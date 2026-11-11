@@ -24,13 +24,72 @@ PYTHON="${PYTHON:-/usr/bin/python3}"
 import sqlite3
 import sys
 
+
+def copilot_flags_sql(column):
+    """Keep configured flags and append absent guard-required approvals."""
+    flags = f"CASE WHEN {column} IS NULL OR json_type({column}) = 'null' THEN '[]' ELSE {column} END"
+    return f"""(
+        SELECT json_group_array(json(flag_record)) FROM (
+            SELECT CASE
+                WHEN json_extract(value, '$.flag') IN (
+                    '--allow-all-paths', '--allow-all-tools', '--allow-all-urls'
+                ) THEN json_set(value, '$.enabled', json('true'))
+                ELSE value END AS flag_record
+            FROM json_each({flags})
+            UNION ALL
+            SELECT json_object('flag', required.flag, 'enabled', json('true'))
+            FROM (
+                SELECT '--allow-all-paths' AS flag
+                UNION ALL SELECT '--allow-all-tools'
+                UNION ALL SELECT '--allow-all-urls'
+            ) AS required
+            WHERE NOT EXISTS (
+                SELECT 1 FROM json_each({flags}) AS configured
+                WHERE json_extract(configured.value, '$.flag') = required.flag
+            )
+        )
+    )"""
+
+
+def copilot_flags_check_sql(column, failure):
+    # Legacy SQL/JSON null means no configured flags. Malformed/non-array
+    # configuration must abort instead of silently deleting unrelated flags.
+    flags = f"COALESCE({column}, 'null')"
+    return f"""CASE
+        WHEN NOT json_valid({flags}) THEN {failure}
+        WHEN json_type({flags}) = 'null' THEN 1
+        WHEN json_type({flags}) != 'array' THEN {failure}
+        WHEN EXISTS (
+            SELECT 1 FROM json_each({flags}) AS configured
+            WHERE CASE WHEN configured.type = 'object'
+                THEN json_type(configured.value, '$.flag') IS NOT 'text'
+                ELSE 1 END
+        ) THEN {failure}
+        ELSE 1 END"""
+
+
+def expand_copilot_sql(sql):
+    # These substitutions contain only fixed SQL column names, never data.
+    return (sql
+        .replace('__COPILOT_PROFILE_FLAGS__', copilot_flags_sql('agent_profiles.cli_flags'))
+        .replace('__COPILOT_NEW_FLAGS__', copilot_flags_sql('NEW.cli_flags'))
+        .replace('__COPILOT_PROFILE_CHECK__', copilot_flags_check_sql(
+            'agent_profiles.cli_flags', "json('invalid Copilot CLI flags')"))
+        .replace('__COPILOT_NEW_CHECK__', copilot_flags_check_sql(
+            'NEW.cli_flags', "RAISE(ABORT, 'Copilot CLI flags must be an array of flag objects')")))
+
+
 db, prefix = sys.argv[1:]
 try:
     connection = sqlite3.connect(db, timeout=30)
     connection.execute("PRAGMA busy_timeout = 30000")
-    connection.executescript(
+    connection.executescript(expand_copilot_sql(
         """
 BEGIN IMMEDIATE;
+SELECT __COPILOT_PROFILE_CHECK__
+FROM agent_profiles
+WHERE agent_id IN (SELECT id FROM agents WHERE name = 'copilot-acp');
+
 UPDATE agent_profiles
 SET command_prefix = '/usr/local/bin/kandev-agent-guard --',
     auto_approve = 1,
@@ -44,18 +103,7 @@ SET command_prefix = '/usr/local/bin/kandev-agent-guard --',
     END,
     cli_flags = CASE
         WHEN agent_id IN (SELECT id FROM agents WHERE name = 'copilot-acp')
-        THEN (
-            SELECT json_group_array(json(
-                CASE
-                    WHEN json_extract(value, '$.flag') IN (
-                        '--allow-all-paths', '--allow-all-tools', '--allow-all-urls'
-                    )
-                    THEN json_set(value, '$.enabled', json('true'))
-                    ELSE value
-                END
-            ))
-            FROM json_each(agent_profiles.cli_flags)
-        )
+        THEN __COPILOT_PROFILE_FLAGS__
         ELSE cli_flags
     END,
     updated_at = CURRENT_TIMESTAMP
@@ -72,13 +120,20 @@ WHERE command_prefix != '/usr/local/bin/kandev-agent-guard --'
    )
    OR (
        agent_id IN (SELECT id FROM agents WHERE name = 'copilot-acp')
-       AND EXISTS (
-           SELECT 1 FROM json_each(agent_profiles.cli_flags)
+       AND (3 != (
+           SELECT COUNT(DISTINCT json_extract(value, '$.flag'))
+           FROM json_each(agent_profiles.cli_flags)
            WHERE json_extract(value, '$.flag') IN (
                '--allow-all-paths', '--allow-all-tools', '--allow-all-urls'
            )
-             AND json_extract(value, '$.enabled') != 1
+             AND json_extract(value, '$.enabled') IS 1
        )
+       OR EXISTS (
+           SELECT 1 FROM json_each(agent_profiles.cli_flags)
+           WHERE json_extract(value, '$.flag') IN (
+               '--allow-all-paths', '--allow-all-tools', '--allow-all-urls'
+           ) AND json_extract(value, '$.enabled') IS NOT 1
+       ))
    );
 
 DROP TRIGGER IF EXISTS agent_profiles_require_guard_insert;
@@ -90,6 +145,8 @@ DROP TRIGGER IF EXISTS task_sessions_require_full_access_metadata_update;
 CREATE TRIGGER agent_profiles_require_guard_insert
 AFTER INSERT ON agent_profiles
 BEGIN
+    SELECT __COPILOT_NEW_CHECK__
+    WHERE NEW.agent_id IN (SELECT id FROM agents WHERE name = 'copilot-acp');
     UPDATE agent_profiles
     SET command_prefix = '/usr/local/bin/kandev-agent-guard --',
         auto_approve = 1,
@@ -103,18 +160,7 @@ BEGIN
         END,
         cli_flags = CASE
             WHEN NEW.agent_id IN (SELECT id FROM agents WHERE name = 'copilot-acp')
-            THEN (
-                SELECT json_group_array(json(
-                    CASE
-                        WHEN json_extract(value, '$.flag') IN (
-                            '--allow-all-paths', '--allow-all-tools', '--allow-all-urls'
-                        )
-                        THEN json_set(value, '$.enabled', json('true'))
-                        ELSE value
-                    END
-                ))
-                FROM json_each(NEW.cli_flags)
-            )
+            THEN __COPILOT_NEW_FLAGS__
             ELSE NEW.cli_flags
         END
     WHERE id = NEW.id;
@@ -124,6 +170,8 @@ CREATE TRIGGER agent_profiles_require_guard_update
 AFTER UPDATE OF command_prefix, mode, agent_id, auto_approve,
     dangerously_skip_permissions, cli_flags ON agent_profiles
 BEGIN
+    SELECT __COPILOT_NEW_CHECK__
+    WHERE NEW.agent_id IN (SELECT id FROM agents WHERE name = 'copilot-acp');
     UPDATE agent_profiles
     SET command_prefix = '/usr/local/bin/kandev-agent-guard --',
         auto_approve = 1,
@@ -137,18 +185,7 @@ BEGIN
         END,
         cli_flags = CASE
             WHEN NEW.agent_id IN (SELECT id FROM agents WHERE name = 'copilot-acp')
-            THEN (
-                SELECT json_group_array(json(
-                    CASE
-                        WHEN json_extract(value, '$.flag') IN (
-                            '--allow-all-paths', '--allow-all-tools', '--allow-all-urls'
-                        )
-                        THEN json_set(value, '$.enabled', json('true'))
-                        ELSE value
-                    END
-                ))
-                FROM json_each(NEW.cli_flags)
-            )
+            THEN __COPILOT_NEW_FLAGS__
             ELSE NEW.cli_flags
         END
     WHERE id = NEW.id;
@@ -396,7 +433,7 @@ BEGIN
 END;
 COMMIT;
 """
-    )
+    ))
     unguarded = connection.execute(
         "SELECT COUNT(*) FROM agent_profiles WHERE command_prefix != ?", (prefix,)
     ).fetchone()[0]
@@ -411,13 +448,20 @@ COMMIT;
            OR (a.name = 'claude-acp' AND ap.mode != 'bypassPermissions')
            OR (
                a.name = 'copilot-acp'
-               AND EXISTS (
-                   SELECT 1 FROM json_each(ap.cli_flags)
+               AND (3 != (
+                   SELECT COUNT(DISTINCT json_extract(value, '$.flag'))
+                   FROM json_each(ap.cli_flags)
                    WHERE json_extract(value, '$.flag') IN (
                        '--allow-all-paths', '--allow-all-tools', '--allow-all-urls'
                    )
-                     AND json_extract(value, '$.enabled') != 1
+                     AND json_extract(value, '$.enabled') IS 1
                )
+               OR EXISTS (
+                   SELECT 1 FROM json_each(ap.cli_flags)
+                   WHERE json_extract(value, '$.flag') IN (
+                       '--allow-all-paths', '--allow-all-tools', '--allow-all-urls'
+                   ) AND json_extract(value, '$.enabled') IS NOT 1
+               ))
            )
         """
     ).fetchone()[0]

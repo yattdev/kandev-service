@@ -242,6 +242,12 @@ Git tries to create `.git/worktrees/<id>/index.lock`. The startup policy in
 database triggers so newly created or edited profiles retain this
 full-access-inside-the-guard invariant for every provider.
 
+For Copilot, enforcement adds missing `--allow-all-tools`, `--allow-all-paths`
+and `--allow-all-urls` entries as well as enabling existing entries. Unrelated
+flags, including `--no-ask-user`, keep their configured values. These settings
+remove inner permission prompts; filesystem and Docker access still pass
+through the outer guard and its broker.
+
 The guard also disables Git's *automatic* maintenance for agent commands.
 Post-fetch maintenance scans and locks every linked worktree's HEAD/reflog,
 which conflicts with the deliberate read-only sibling administration
