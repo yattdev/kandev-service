@@ -487,7 +487,17 @@ Feature 8241 retains its pre-reviewed fixed inode binding and original output
 folder. Feature 8505's owner creates a mode-0700
 `.kandev/volume-preservation-8505` folder; output must be a new `db-cold-*` child.
 Neither registration grants startup, engine changes, source adoption or data edits;
-absent, empty, referenced or mismatched sources fail closed. A fixed, networkless
+absent, empty or mismatched sources fail closed. Feature 8241 additionally permits
+its exact pinned DB/web container pair to remain stopped while the original DB
+container references the volume. The broker checks immutable container identity,
+project/service/config labels, mount, no DB publication, exited state, zero PID,
+disabled restart/auto-remove, and unchanged start/finish/restart epochs before
+and after each helper phase. Any other reference, active/unknown state or epoch
+change rejects the operation; Feature 8505 still requires no references. This
+does not fence a trusted host operator: keep the test instance stopped until the
+owner's preservation command returns successfully. An exit 78 or partial helper
+receipt is not an accepted snapshot; retain partial output and investigate it.
+A fixed, networkless
 platform helper binds the existing engine mountpoint read-only, checks the kernel
 read-only flag, and creates a private tar, inventory and receipt with verified byte
 counts and SHA256s. No named-volume mount or volume creation is used. Ordinary

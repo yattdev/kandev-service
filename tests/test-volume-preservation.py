@@ -57,6 +57,19 @@ class AuthorizationTests(unittest.TestCase):
                                  'com.docker.compose.config-hash': self.scope['config_hash']})
         self.calls = []
         self.consumers = ''
+        self.container_records = []
+        for pin in self.scope.get('stopped_reference_containers', ()):
+            self.container_records.append(dict(
+                Id=pin['id'], Name=pin['name'], Created=pin['created'], Image=pin['image'], RestartCount=0,
+                State=dict(Status='exited', Pid=0, Running=False, Paused=False, Restarting=False, Dead=False,
+                           StartedAt='2026-11-09T15:28:29.62092379Z', FinishedAt='2026-11-11T15:16:13.208550144Z'),
+                HostConfig=dict(RestartPolicy={'Name': 'no'}, AutoRemove=False, PortBindings={}),
+                Config={'Labels': {'com.docker.compose.project': self.scope['project'],
+                                   'com.docker.compose.service': pin['service'],
+                                   'com.docker.compose.config-hash': pin['config_hash']}},
+                Mounts=[dict(Type='volume', Name=self.scope['volume'], Source=self.info['Mountpoint'],
+                             Destination='/var/lib/mysql')] if pin['references_volume'] else []))
+        self.helper_hook = None
         self.absent = False
         self.fake_receipt = {'version': 'task-retained-volume-preservation/v1',
                              'source': {'inventory_metadata_sha256': 'a'*64, 'device': 123, 'inode': 456}, 'verified': True}
@@ -80,6 +93,9 @@ class AuthorizationTests(unittest.TestCase):
             return (1, '', 'missing') if self.absent else (0, json.dumps([self.info]), '')
         if args[:2] == ['ps', '-aq']:
             return 0, self.consumers, ''
+        if args[:3] == ['inspect', '--type', 'container'] and args[3] != 'kandev':
+            self.assertEqual(args[3:], [p['id'] for p in self.scope['stopped_reference_containers']])
+            return 0, json.dumps(self.container_records), ''
         if args[:1] == ['inspect']:
             return 0, 'sha256:'+'b'*64+'\n', ''
         if args[:1] == ['run']:
@@ -89,6 +105,8 @@ class AuthorizationTests(unittest.TestCase):
             self.assertIn('--read-only', args)
             self.assertEqual(args[args.index('--network')+1], 'none')
             self.assertNotIn('/var/run/docker.sock', ' '.join(args))
+            if self.helper_hook:
+                self.helper_hook(json.loads(args[-1]))
             return 0, json.dumps(self.fake_receipt), ''
         self.fail('unexpected Docker operation: '+repr(args))
 
@@ -267,6 +285,94 @@ class RegisteredDirectoryTests(unittest.TestCase):
         (self.cwd/self.scope['output_parent']).chmod(0o755)
         with self.assertRaisesRegex(Denied, 'parent must be owner-private'): self.invoke('preserve')
         self.assertFalse((self.cwd/self.scope['output_parent']/'db-cold-unit').exists())
+
+
+class StoppedReferenceTests(unittest.TestCase):
+    setUp = AuthorizationTests.setUp
+    model_load = AuthorizationTests.model_load
+    command = AuthorizationTests.command
+    invoke = AuthorizationTests.invoke
+
+    def attach_original(self):
+        self.consumers = self.scope['stopped_reference_containers'][0]['id'] + '\n'
+
+    def test_only_exact_stopped_originals_are_accepted_without_lifecycle_mutation(self):
+        self.attach_original()
+        for mode in ('inspect', 'preserve'):
+            result = json.loads(self.invoke(mode)['stdout'])
+            self.assertTrue(result['cold_container_epochs_unchanged'])
+            self.assertEqual([r['id'] for r in result['cold_stopped_references']],
+                             [p['id'] for p in self.scope['stopped_reference_containers']])
+        self.assertFalse(any(call[1] in ('start', 'stop', 'rm', 'create', 'restart', 'update') for call in self.calls))
+        helpers = [json.loads(call[-1]) for call in self.calls if call[1] == 'run']
+        self.assertTrue(all(c['readonly_required'] and c['device'] == self.scope['device']
+                            and c['inode'] == self.scope['inode'] and c['receipt_identity']['cold_stopped_references']
+                            for c in helpers))
+
+    def test_unreviewed_duplicate_or_short_reference_is_denied(self):
+        original = self.scope['stopped_reference_containers'][0]['id']
+        for refs in ('foreign\n', original + '\nforeign\n', original + '\n' + original, original[:12]):
+            with self.subTest(refs=refs):
+                self.consumers = refs; self.calls.clear()
+                with self.assertRaises(Denied): self.invoke()
+                self.assertFalse(any(call[1] == 'run' for call in self.calls))
+
+    def test_other_preservation_scope_still_requires_no_references(self):
+        self.attach_original()
+        self.scope.pop('stopped_reference_containers')
+        with self.assertRaisesRegex(Denied, 'unreferenced volume'): self.invoke()
+        self.assertFalse(any(call[1] == 'run' for call in self.calls))
+
+    def test_active_unknown_or_auto_starting_originals_are_denied(self):
+        self.attach_original()
+        baseline = copy.deepcopy(self.container_records)
+        changes = [('State', 'Status', 'running'), ('State', 'Status', 'created'),
+                   ('State', 'Status', 'removing'), ('State', 'Running', True),
+                   ('State', 'Paused', True), ('State', 'Restarting', True),
+                   ('State', 'Dead', True), ('State', 'Pid', 123),
+                   ('HostConfig', 'RestartPolicy', {'Name': 'always'}),
+                   ('HostConfig', 'AutoRemove', True)]
+        for index in (0, 1):
+            for parent, key, value in changes:
+                with self.subTest(container=index, key=key, value=value):
+                    self.container_records = copy.deepcopy(baseline)
+                    self.container_records[index][parent][key] = value; self.calls.clear()
+                    with self.assertRaises(Denied): self.invoke()
+                    self.assertFalse(any(call[1] == 'run' for call in self.calls))
+
+    def test_replacement_wrong_model_mount_and_database_port_are_denied(self):
+        self.attach_original()
+        baseline = copy.deepcopy(self.container_records)
+        for key in ('Id', 'Name', 'Created', 'Image'):
+            self.container_records = copy.deepcopy(baseline)
+            self.container_records[0][key] = 'replacement'
+            with self.subTest(key=key), self.assertRaises(Denied): self.invoke()
+        self.container_records = copy.deepcopy(baseline)
+        self.container_records[1]['Config']['Labels']['com.docker.compose.project'] = 'foreign'
+        with self.assertRaises(Denied): self.invoke()
+        self.container_records = copy.deepcopy(baseline)
+        self.container_records[0]['Mounts'][0]['Source'] = '/different'
+        with self.assertRaises(Denied): self.invoke()
+        self.container_records = copy.deepcopy(baseline)
+        self.container_records[0]['HostConfig']['PortBindings'] = {'3306/tcp': [{'HostPort': '3306'}]}
+        with self.assertRaises(Denied): self.invoke()
+        self.container_records = copy.deepcopy(baseline)[:1]
+        with self.assertRaises(Denied): self.invoke()
+
+    def test_start_and_restop_during_inspect_or_archive_invalidates_acceptance(self):
+        self.attach_original()
+        def change(cfg):
+            self.container_records[0]['State']['StartedAt'] = 'later-start'
+        self.helper_hook = change
+        with self.assertRaisesRegex(Denied, 'changed during inspection'): self.invoke()
+        self.assertFalse((self.cwd/self.scope['output_parent']/'db-cold-unit').exists())
+        self.container_records[0]['State']['StartedAt'] = '2026-11-09T15:28:29.62092379Z'
+        def archive_change(cfg):
+            if cfg['mode'] == 'preserve':
+                self.container_records[0]['RestartCount'] += 1
+        self.helper_hook = archive_change
+        with self.assertRaisesRegex(Denied, 'archive is not accepted'): self.invoke('preserve')
+        self.assertTrue((self.cwd/self.scope['output_parent']/'db-cold-unit').exists())
 
 
 class ArchiveTests(unittest.TestCase):

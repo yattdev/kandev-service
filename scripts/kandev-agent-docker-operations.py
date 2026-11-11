@@ -27,6 +27,22 @@ PRESERVATION_SCOPE = {
     "inode": 40393626,
     "model_directory": ".tox/phase2_qa",
     "output_parent": ".tox/8241_recovery_20261030",
+    # Only these existing objects may remain attached during a cold read.
+    # This exception does not apply to any other preservation scope.
+    "stopped_reference_containers": (
+        {"id": "9617272f3a1bf8f5281a4dd8cad85e54c99d2640cc514f62cb1bb986bebb11fe",
+         "name": "/kd_8241phase2_20261028-db-1", "service": "db",
+         "created": "2026-11-09T15:28:29.470838188Z",
+         "image": "sha256:d769e37960821dfdcf096954f6e7ac89f747e116c1bba98e48edd265dfc7deae",
+         "config_hash": "65baa958e0e92ac4ec3d3aa22fcda3ec08f1005b5c03837981941100764103e6",
+         "references_volume": True},
+        {"id": "ed4c2d7567788683a54ddfc4582e0d824f9a0a15cec0487db0b904378a5b866d",
+         "name": "/kd_8241phase2_20261028-web-1", "service": "web",
+         "created": "2026-11-10T14:44:54.511342961Z",
+         "image": "sha256:3939c319b2e5d51f627b0e5af4f1ab39e44e7d62bd2c956480e972c7aed639b8",
+         "config_hash": "e029ae38641758443b99ce1c35d9e761ccc84b87a873ec23fcee9cdaf68a3d48",
+         "references_volume": False},
+    ),
 }
 
 PRESERVATION_SCOPES = (PRESERVATION_SCOPE, {
@@ -350,10 +366,69 @@ class VolumePreservation:
                          'retained volume engine metadata does not match the reviewed identity')
         except (ValueError, KeyError, TypeError) as exc:
             raise self.b.BrokerError('retained volume engine identity is unreadable') from exc
-        consumers = self.op.execute(['ps', '-aq', '--filter', 'volume=' + s['volume']])
-        self.require(consumers['returncode'] == 0 and not consumers['stdout'].strip(),
-                     'cold preservation requires an unreferenced volume, including stopped containers')
+        consumers = self.op.execute(['ps', '-aq', '--no-trunc', '--filter', 'volume=' + s['volume']])
+        self.require(consumers['returncode'] == 0, 'retained volume consumers could not be verified')
+        if consumers['stdout'].strip():
+            info['cold_stopped_references'] = self.stopped_references(info, consumers['stdout'].split())
         return info
+
+    def stopped_references(self, info, consumers):
+        """Allow only the reviewed original, exited references; never stop them.
+
+        Every volume recheck returns the same complete lifecycle epochs. A
+        start/re-stop, replacement, extra consumer or unknown state invalidates
+        the operation, even if the original container is exited again.
+        """
+        s = self.scope
+        pins = s.get('stopped_reference_containers', ())
+        self.require(pins, 'cold preservation requires an unreferenced volume, including stopped containers')
+        expected = {p['id'] for p in pins if p['references_volume']}
+        self.require(len(consumers) == len(expected) and set(consumers) == expected,
+                     'retained volume has an unreviewed container reference')
+        result = self.op.execute(['inspect', '--type', 'container', *[p['id'] for p in pins]])
+        self.require(result['returncode'] == 0, 'original stopped containers could not be verified')
+        try:
+            rows = json.loads(result['stdout'])
+            self.require(isinstance(rows, list) and len(rows) == len(pins)
+                         and {r['Id'] for r in rows} == {p['id'] for p in pins},
+                         'original stopped container identity is ambiguous')
+            by_id = {r['Id']: r for r in rows}
+            frozen = []
+            for pin in pins:
+                row = by_id[pin['id']]
+                state, host = row['State'], row['HostConfig']
+                labels = row['Config']['Labels'] or {}
+                self.require(row['Name'] == pin['name'] and row['Created'] == pin['created']
+                             and row['Image'] == pin['image']
+                             and labels.get('com.docker.compose.project') == s['project']
+                             and labels.get('com.docker.compose.service') == pin['service']
+                             and labels.get('com.docker.compose.config-hash') == pin['config_hash'],
+                             'original stopped container metadata differs')
+                self.require(state['Status'] == 'exited' and type(state['Pid']) is int and state['Pid'] == 0
+                             and all(state[k] is False for k in ('Running', 'Paused', 'Restarting', 'Dead'))
+                             and isinstance(state['StartedAt'], str) and bool(state['StartedAt'])
+                             and isinstance(state['FinishedAt'], str) and bool(state['FinishedAt'])
+                             and type(row['RestartCount']) is int and row['RestartCount'] >= 0
+                             and host['RestartPolicy']['Name'] == 'no' and host['AutoRemove'] is False,
+                             'cold preservation requires both original containers stopped without auto-restart')
+                mounts = [m for m in row['Mounts'] if m.get('Name') == s['volume']
+                          or m.get('Source') == info['Mountpoint'] or m.get('Destination') == '/var/lib/mysql']
+                if pin['references_volume']:
+                    self.require(len(mounts) == 1 and mounts[0].get('Type') == 'volume'
+                                 and mounts[0].get('Name') == s['volume']
+                                 and mounts[0].get('Source') == info['Mountpoint']
+                                 and mounts[0].get('Destination') == '/var/lib/mysql',
+                                 'original database mount differs from the retained volume')
+                    self.require(not host.get('PortBindings'), 'original database has published ports')
+                else:
+                    self.require(not mounts, 'original web container has an unexpected database mount')
+                frozen.append({'id': pin['id'], 'created': row['Created'], 'image': row['Image'],
+                               'service': pin['service'], 'started_at': state['StartedAt'],
+                               'finished_at': state['FinishedAt'], 'restart_count': row['RestartCount'],
+                               'state': 'exited'})
+            return frozen
+        except (KeyError, TypeError, ValueError) as exc:
+            raise self.b.BrokerError('original stopped container state is unreadable') from exc
 
     def helper(self, image, info, mode, before=None, output=None):
         s = self.scope
@@ -364,6 +439,8 @@ class VolumePreservation:
                    qualify_directory=not bool(identity), uid=os.getuid(), gid=os.getgid(),
                    readonly_required=True, receipt_identity={'volume': s['volume'], 'project': s['project'],
                    'source_read_only': True, 'mountpoint_sha256': hashlib.sha256(info['Mountpoint'].encode()).hexdigest()})
+        if 'cold_stopped_references' in info:
+            cfg['receipt_identity']['cold_stopped_references'] = info['cold_stopped_references']
         argv = ['run', '--rm', '--name', 'kandev-volume-preserve-' + uuid.uuid4().hex,
                 '--label', 'kandev.volume-preservation=v1', '--network', 'none', '--read-only',
                 '--cap-drop', 'ALL', '--cap-add', 'DAC_OVERRIDE', '--security-opt', 'no-new-privileges:true',
@@ -433,6 +510,9 @@ class VolumePreservation:
                 result['output_directory'] = str(candidate)
             result.update(volume=args[3], project=self.scope['project'], source_read_only=True,
                           mountpoint_sha256=hashlib.sha256(info['Mountpoint'].encode()).hexdigest())
+            if 'cold_stopped_references' in info:
+                result.update(cold_stopped_references=info['cold_stopped_references'],
+                              cold_container_epochs_unchanged=True)
             if self.scope.get('repository_id'):
                 result.update(repository_id=self.scope['repository_id'], original_registered_directory_verified=True,
                               source_directory_pin_established=True,
