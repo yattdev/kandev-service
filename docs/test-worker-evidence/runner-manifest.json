@@ -1,0 +1,28 @@
+{
+  "appliance_manifest_sha256": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a",
+  "artifact_sha256": {
+    "apk-installed.lock": "75767deb9c485745fd323a08656c91cc40a24174156e61c7823663de610e9297",
+    "appliance-manifest.json": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a",
+    "base.qcow2": "b48909a8a006a1e55d26198f834c579d0bf920ef8a859a4cbdf197ae4ddc246b",
+    "initramfs": "f8adf636b615c2057e1c164ae31cadbe8139ba37afd9475bd16cc9d1bf761c95",
+    "kernel": "ef578de35dc292891d34fd05bf963c3bc540185c3a29e846992e8abd35f8c0d1",
+    "runner-apk-installed.lock": "328c9ba0364320f7f1722067f19bf9806cb0416d186dfb7a35a11974b128f80a"
+  },
+  "kernel_append": "root=/dev/vda rw rootfstype=ext4 modules=virtio_pci,virtio_blk,ext4 console=ttyS0 init=/sbin/kandev-test-worker-init",
+  "kind": "kandev-kvm-test-worker-runner",
+  "required_runtime": {
+    "all_capabilities": 0,
+    "apparmor": "docker-default (enforce)",
+    "gid": 1000,
+    "no_new_privs": 1,
+    "seccomp": 2,
+    "uid": 1000
+  },
+  "source_sha256": {
+    "Dockerfile.test-worker-runner": "e3db668d1df99243b384a59a0d88729f4fe9c702b59d250e45154c1a31be9b87",
+    "scripts/build-test-worker-runner": "886298e5dd0653693388ae92624921307bd06080c1ccd6dcdda76135dd63c1f2",
+    "scripts/kandev-test-worker-artifacts.py": "868765ac6208e4147b5ae4b4ae049d90eb94f7a4dd926ca09732a2f194e79ca4",
+    "scripts/kandev-test-worker-entry.py": "29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243"
+  },
+  "version": 1
+}

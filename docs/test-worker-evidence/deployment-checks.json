@@ -1,0 +1,22 @@
+{
+  "activated": true,
+  "assertions": 135,
+  "command": "KANDEV_TEST_WORKSPACE_ID=2e62401b-5ffe-4050-bc1b-d49ea5d5dbcd bash /home/ayattara/Code/kandev/test.sh",
+  "exit": 0,
+  "failures": 0,
+  "guard_fixture_scope": "canonical registered roots with exact reverse backlinks; no foreign worktree fallback",
+  "installed": true,
+  "legacy_harness_skip_count": "not separately reported",
+  "log_location": "/tmp/kandev-test-worker-full-test-final.log",
+  "log_sha256": "a95b97eb3cf5423eee2c11e06e01c9a1f253a4c5e49cc7cbb2e561aa1ec38b78",
+  "native_caller_qualified": false,
+  "native_owner_reviewer_operator_ids": "unverified; existing owner must record native IDs and plan versions",
+  "native_product_qualified": false,
+  "preliminary_full_suite": {
+    "assertions": 135,
+    "failures": 1,
+    "reason": "stale canonical test fixture reverse backlink; unrelated worktree preserved"
+  },
+  "public_runtime_qualified": true,
+  "version": 1
+}

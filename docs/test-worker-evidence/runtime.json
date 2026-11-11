@@ -1,0 +1,100 @@
+{
+  "base": "/tmp/kandev-worker-runtime-39e22d405efd42488eb183bb732768dd",
+  "checks": [
+    {
+      "case": "concurrent-isolated-lifecycle",
+      "count": 2,
+      "elapsed": 10.614,
+      "exit": 0,
+      "results": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "28.3.3\nsynthetic-worker-complete\n",
+          "worker_receipt": {
+            "assets": null,
+            "assurance": "isolated process result; not cryptographic execution attestation",
+            "candidate_unchanged": true,
+            "cleanup_verified": true,
+            "command_returncode": 0,
+            "containment": {
+              "devices": [
+                "/dev/kvm"
+              ],
+              "host_mounts": 0,
+              "host_socket": false,
+              "memory_bytes": 4294967296,
+              "nano_cpus": 2000000000,
+              "network": "none",
+              "pids": 128,
+              "privileged": false,
+              "published_ports": 0,
+              "read_only_root": true
+            },
+            "job_id": "21406c35-e4f9-4fe5-babc-88caac79a9a1",
+            "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+            "source": {
+              "bytes": 10240,
+              "files": 1,
+              "identity_sha256": "4cdb4ba3f243881e82f74e165a979115aee1c6eaf934628473299bd07065da18",
+              "sha256": "f44325e87621bdad83c3bf639022cf7afea32bc1a57b462a6333deb0751bf005",
+              "source_bytes": 47
+            }
+          }
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "28.3.3\nsynthetic-worker-complete\n",
+          "worker_receipt": {
+            "assets": null,
+            "assurance": "isolated process result; not cryptographic execution attestation",
+            "candidate_unchanged": true,
+            "cleanup_verified": true,
+            "command_returncode": 0,
+            "containment": {
+              "devices": [
+                "/dev/kvm"
+              ],
+              "host_mounts": 0,
+              "host_socket": false,
+              "memory_bytes": 4294967296,
+              "nano_cpus": 2000000000,
+              "network": "none",
+              "pids": 128,
+              "privileged": false,
+              "published_ports": 0,
+              "read_only_root": true
+            },
+            "job_id": "949b6263-d143-4d84-945e-179e0ca9345e",
+            "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+            "source": {
+              "bytes": 10240,
+              "files": 1,
+              "identity_sha256": "4cdb4ba3f243881e82f74e165a979115aee1c6eaf934628473299bd07065da18",
+              "sha256": "f44325e87621bdad83c3bf639022cf7afea32bc1a57b462a6333deb0751bf005",
+              "source_bytes": 47
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "revocation-unknown-no-replay",
+      "elapsed": 4.696,
+      "exit": 0
+    },
+    {
+      "case": "restart-recovery-exact-resource-cleanup",
+      "cleanup_verified": true,
+      "exit": 0,
+      "replayed": false,
+      "state": "UNKNOWN"
+    }
+  ],
+  "native_caller_qualified": false,
+  "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+  "source_sha256": "aec4dfdead3303b4ce88a1d0e30d7a977ce240de506e99b2c6bbfa2e5b84638b",
+  "synthetic_only": true,
+  "version": 1
+}

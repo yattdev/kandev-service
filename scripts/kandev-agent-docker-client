@@ -182,6 +182,7 @@ def main() -> int:
         "task_root": task_root,
         "cwd": os.path.realpath(os.getcwd()),
         "args": sys.argv[1:],
+        "test_worker_lease": os.environ.get("KANDEV_TEST_WORKER_LEASE", ""),
         # Compose interpolation needs a few command-scoped values, but the
         # broker remains the policy boundary: it accepts only this allow-list.
         "compose_environment": {
@@ -222,6 +223,8 @@ def main() -> int:
     write_all(sys.stdout, str(response.get("stdout", "")))
     write_all(sys.stderr, str(response.get("stderr", "")))
     write_all(sys.stderr, audit_receipt(response))
+    if isinstance(response.get("worker_receipt"), dict):
+        write_all(sys.stderr, "kandev-test-worker: " + json.dumps(response["worker_receipt"], sort_keys=True) + "\n")
     return int(response.get("returncode", 70))
 
 

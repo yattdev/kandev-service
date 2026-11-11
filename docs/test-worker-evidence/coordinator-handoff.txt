@@ -1,0 +1,49 @@
+Deployment-local isolated Testcontainers delivery
+
+Canonical maintenance workspace: 2e62401b-5ffe-4050-bc1b-d49ea5d5dbcd.
+Canonical Coordinator reference supplied by operator: a68df3ae-aaf5-4591-a46d-9d73db62e46d.
+
+The runner is installed and enabled. Exact installed control and policy hashes
+are in installed-control.json; final public runtime/provisioning/MySQL/Ryuk
+receipts are in this directory. The live guarded broker probe succeeds.
+Native caller authentication and product-candidate qualification remain pending.
+No message delivery or native acceptance is inferred from this file.
+
+Continue through the EXISTING INATrace owner in Co-Up workspace
+25f53734-5aea-490e-b7ba-d5da6fe821dd, task
+63034467-16d2-40bf-8bf4-404e06a60297. Use existing authorized coordination;
+do not introduce a relay, inspect its private worktree from maintenance, create
+a shadow owner, mint credentials or perform foreign task lifecycle actions.
+
+1. Record the existing native owner/reviewer/operator IDs and current native
+   plan versions. They were not fabricated or appointed by this host session.
+2. The existing owner runs this from a fresh native provider launch:
+   docker kandev testcontainers probe
+   Require caller_authenticated=true, launch_bound=true and ready=true.
+   A host/operator probe without that launch correctly returns authentication
+   false and is not qualification. If a fresh launch still fails, return only
+   the nonsecret probe JSON and exact native task/session/environment context
+   through the established authority chain; do not widen socket access.
+3. Qualify the exact dirty candidate, including untracked deliverables, JDK21
+   compatibility and its own task-local Maven dependency cache. Prepare only
+   in ${KANDEV_AGENT_DOCKER_ROOT}/.kandev-test-worker/maven-repository. Do not
+   copy global caches or foreign source. Dependency staging is not a test pass.
+4. Preserve the project's actual Testcontainers image pins. The initial reviewed
+   catalogue has mysql:8.0.41, testcontainers/ryuk:0.11.0 and alpine:3.17 at the
+   exact immutable source digests in installed-control.json. If another existing
+   pin is needed, the deployment operator reviews/adds that exact nonsecret
+   reference and source digest. Never change the product's pin to fit a catalogue.
+5. Execute the unchanged Maven argv through the worker. Fill only --image options
+   with the existing project's reviewed pins; do not alter the command after --:
+
+   docker kandev testcontainers run --image <existing-reviewed-image-pin> [--image <other-existing-reviewed-pin> ...] -- mvn -B --no-transfer-progress -Dtest=FreshInstallMigrationTest,DatabaseUpgradeTest,LegacyUniqueIndexMigrationTest,FrenchLanguageMigrationTest,UserAuthApiTest test
+
+6. Report source/candidate hash and inventory, worker job/image/policy receipt,
+   command exit, tests/failures/errors/skips, isolation and exact cleanup evidence.
+   A stale candidate or unverified cleanup returns exit78; UNKNOWN is not success
+   and must not be automatically replayed. Preserve assertions, authentication,
+   MySQL and Ryuk; no substitution, skipped tests or another-commit CI acceptance.
+
+The next executable action is the existing owner's native probe. Native product
+qualification remains false until the actual owner supplies the resulting test
+evidence and explicit acceptance through its authorized destination.

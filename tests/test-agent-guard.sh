@@ -2,13 +2,103 @@
 # Run inside the Kandev container after it has started.
 set -euo pipefail
 
+KANDEV_TEST_WORKSPACE_ID="${KANDEV_TEST_WORKSPACE_ID:-2e62401b-5ffe-4050-bc1b-d49ea5d5dbcd}"
+[[ "$KANDEV_TEST_WORKSPACE_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]] || {
+    echo "ERROR: KANDEV_TEST_WORKSPACE_ID must be an exact lowercase UUID" >&2
+    exit 2
+}
 GUARD=/usr/local/bin/kandev-agent-guard
+
+# Never scan /data/tasks globally: task files can contain private source. Only
+# exact materialized roots with live repository registrations in this workspace
+# are eligible, and all Git metadata below must resolve to its registered source.
+registered_sources=()
+while IFS= read -r registered_source; do
+    case "$registered_source" in
+        /data/home/Code/*|/data/repos/workspaces/"$KANDEV_TEST_WORKSPACE_ID"/*) ;;
+        *) echo "ERROR: registered source is outside the selected workspace roots" >&2; exit 1 ;;
+    esac
+    [[ -d "$registered_source" ]] || continue
+    resolved_source="$(realpath -e -- "$registered_source")"
+    case "$resolved_source" in
+        /data/home/Code/*|/data/repos/workspaces/"$KANDEV_TEST_WORKSPACE_ID"/*) ;;
+        *) echo "ERROR: registered source resolves outside selected workspace roots" >&2; exit 1 ;;
+    esac
+    registered_sources+=("$resolved_source")
+done < <(sqlite3 /data/data/kandev.db "
+    SELECT DISTINCT local_path FROM repositories
+    WHERE workspace_id = '$KANDEV_TEST_WORKSPACE_ID' AND deleted_at IS NULL
+    ORDER BY local_path;
+")
+registered_git_admin() {
+    local path="$1" source resolved
+    [[ -n "$path" && "$path" != *$'\n'* && "$path" == "$(realpath -m -- "$path")" ]] || return 1
+    resolved="$(realpath -e -- "$path" 2>/dev/null)" || return 1
+    for source in "${registered_sources[@]}"; do
+        if [[ ! -L "$source/.git" \
+              && ( "$path" == "$source/.git" || "$path" == "$source/.git/"* ) \
+              && ( "$resolved" == "$source/.git" || "$resolved" == "$source/.git/"* ) ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+eligible_worktree_marker() {
+    local marker="$1" admin common backlink entry
+    [[ ! -L "$marker" && -f "$marker" ]] || return 1
+    admin="$(sed -n 's/^gitdir: //p' "$marker" | head -n 1)"
+    [[ -n "$admin" ]] || return 1
+    [[ "$admin" == /* ]] || admin="$(dirname "$marker")/$admin"
+    admin="$(realpath -m -s -- "$admin")"
+    registered_git_admin "$admin" || return 1
+    admin="$(realpath -e -- "$admin")"
+    [[ ! -L "$admin/commondir" && -f "$admin/commondir" ]] || return 1
+    common="$(realpath -e -- "$admin/$(head -n 1 "$admin/commondir")" 2>/dev/null)" || return 1
+    registered_git_admin "$common" || return 1
+    [[ "$admin" == "$common/worktrees/"* ]] || return 1
+    entry="${admin#"$common/worktrees/"}"
+    [[ -n "$entry" && "$entry" != */* && ! -L "$admin/gitdir" && -f "$admin/gitdir" ]] || return 1
+    backlink="$(head -n 1 "$admin/gitdir")"
+    [[ -n "$backlink" ]] || return 1
+    [[ "$backlink" == /* ]] || backlink="$admin/$backlink"
+    # Reject a foreign/stale nominated target textually before resolving or
+    # opening it. Only the exact already-selected canonical marker is eligible.
+    [[ "$(realpath -m -s -- "$backlink")" == "$marker" ]] || return 1
+    [[ "$(realpath -e -- "$backlink")" == "$(realpath -e -- "$marker")" ]] || return 1
+    marker_gitdir="$admin"
+    marker_common="$common"
+}
+registered_markers=()
+while IFS= read -r registered_dir; do
+    [[ "$registered_dir" =~ ^[A-Za-z0-9_-]+$ ]] || {
+        echo "ERROR: invalid registered task directory" >&2; exit 1;
+    }
+    registered_root="/data/tasks/$registered_dir"
+    [[ -d "$registered_root" && ! -L "$registered_root" ]] || continue
+    while IFS= read -r registered_marker; do
+        registered_markers+=("$registered_marker")
+    done < <(find "$registered_root" -mindepth 2 -maxdepth 2 -type f -name .git -print)
+done < <(sqlite3 /data/data/kandev.db "
+    SELECT DISTINCT te.task_dir_name FROM task_environments te
+    JOIN tasks t ON t.id = te.task_id
+    WHERE t.workspace_id = '$KANDEV_TEST_WORKSPACE_ID'
+      AND t.archived_at IS NULL AND te.task_dir_name <> ''
+      AND EXISTS (SELECT 1 FROM task_repositories tr
+          JOIN repositories r ON r.id = tr.repository_id
+          WHERE tr.task_id = t.id AND r.workspace_id = t.workspace_id
+            AND r.deleted_at IS NULL)
+    ORDER BY te.task_dir_name;
+")
+[[ "${#registered_markers[@]}" -gt 0 ]] || {
+    echo "ERROR: no registered task Git markers in selected workspace" >&2; exit 1;
+}
 task_root=""
 while IFS= read -r task_dir_name; do
+    [[ "$task_dir_name" =~ ^[A-Za-z0-9_-]+$ ]] || exit 1
     candidate="/data/tasks/$task_dir_name"
     # Skip workspaces the guard legitimately refuses (e.g. a recovered task
     # whose Git worktree backlink no longer matches its marker).
-    if [[ -d "$candidate" ]] && (cd "$candidate" && "$GUARD" -- true) >/dev/null 2>&1; then
+    if [[ -d "$candidate" && ! -L "$candidate" ]] && (cd "$candidate" && "$GUARD" -- true) >/dev/null 2>&1; then
         task_root="$candidate"
         break
     fi
@@ -16,7 +106,8 @@ done < <(sqlite3 /data/data/kandev.db "
     SELECT te.task_dir_name
     FROM task_environments te
     JOIN tasks t ON t.id = te.task_id
-    WHERE t.archived_at IS NULL AND te.task_dir_name <> ''
+    WHERE t.workspace_id = '$KANDEV_TEST_WORKSPACE_ID'
+      AND t.archived_at IS NULL AND te.task_dir_name <> ''
       AND NOT EXISTS (
           SELECT 1 FROM task_repositories tr
           JOIN repositories r ON r.id = tr.repository_id
@@ -38,11 +129,13 @@ sibling_task_dir="$(sqlite3 -noheader /data/data/kandev.db "
     SELECT te.task_dir_name
     FROM task_environments te
     JOIN tasks t ON t.id = te.task_id
-    WHERE t.archived_at IS NULL AND te.task_dir_name <> ''
+    WHERE t.workspace_id = '$KANDEV_TEST_WORKSPACE_ID'
+      AND t.archived_at IS NULL AND te.task_dir_name <> ''
       AND te.task_dir_name <> '${task_root#/data/tasks/}'
     ORDER BY t.updated_at DESC LIMIT 1;
 ")"
-if [[ -n "$sibling_task_dir" && -d "/data/tasks/$sibling_task_dir" ]]; then
+if [[ -n "$sibling_task_dir" && "$sibling_task_dir" =~ ^[A-Za-z0-9_-]+$ \
+      && -d "/data/tasks/$sibling_task_dir" && ! -L "/data/tasks/$sibling_task_dir" ]]; then
     (cd "$task_root" && "$GUARD" -- sh -ceu 'test ! -e "$1"' sh "/data/tasks/$sibling_task_dir")
 fi
 
@@ -69,6 +162,9 @@ fi
     test ! -e /run/docker.sock
     test ! -S /var/run/docker.sock
     test ! -e /run/kandev-agent-docker/scout-auth
+    test ! -e /run/kandev-agent-docker/worker-control.sock
+    test ! -e /data/test-workers/instance.json
+    test ! -e "${KANDEV_HOST_DATA_DIR:-/nonexistent}/test-workers/instance.json"
     test -S "${KANDEV_AGENT_DOCKER_SOCKET:?}"
     docker compose version >/dev/null
     if docker kandev source list >/dev/null 2>&1; then
@@ -104,6 +200,9 @@ utility_root="$utility_parent/claude-acp"
     test ! -S /var/run/docker.sock
     test -z "${KANDEV_AGENT_DOCKER_SOCKET:-}"
     test ! -e /dev/kvm
+    test ! -e /run/kandev-agent-docker/worker-control.sock
+    test ! -e /data/test-workers/instance.json
+    test ! -e "${KANDEV_HOST_DATA_DIR:-/nonexistent}/test-workers/instance.json"
 ')
 
 fake_utility_parent="/tmp/kandev-host-utility-$backend_pid-999999999"
@@ -171,30 +270,35 @@ rmdir "$utility_nested"
 
 # A linked task worktree may point to a repository nested at any depth below
 # Code. Verify that Git works, while the source repository's working tree stays
-# read-only. This is the layout used by inno-prod/projects/co-up.
+# read-only. Select only registered worktrees in this maintenance workspace.
 linked_marker=""
 while IFS= read -r candidate; do
-    candidate_gitdir="$(sed -n 's/^gitdir: //p' "$candidate" | head -n 1)"
-    [[ -n "$candidate_gitdir" && -f "$candidate_gitdir/commondir" ]] || continue
-    candidate_common="$(realpath -e -- "$candidate_gitdir/$(head -n 1 "$candidate_gitdir/commondir")" 2>/dev/null || true)"
-    if [[ "$candidate_common" == /data/home/Code/*/.git ]]; then
+    eligible_worktree_marker "$candidate" || continue
+    candidate_gitdir="$marker_gitdir"
+    candidate_common="$marker_common"
+    if [[ "$candidate_common" == /data/home/Code/*/.git \
+          && "$candidate_common" != /data/home/Code/coordinator/.git ]] \
+        && (cd "$(dirname "$candidate")" && "$GUARD" -- true) >/dev/null 2>&1; then
         linked_marker="$candidate"
         gitdir="$(realpath -e -- "$candidate_gitdir")"
         common="$candidate_common"
         break
     fi
-done < <(find /data/tasks -mindepth 3 -maxdepth 3 -type f -name .git -print)
+done < <(printf '%s\n' "${registered_markers[@]}")
 [[ -n "$linked_marker" ]] || { echo "ERROR: no linked task worktree available for guard test" >&2; exit 1; }
 linked_root="$(dirname "$linked_marker")"
 source_root="${common%/.git}"
 sibling_gitdir=""
-while IFS= read -r candidate; do
-    candidate="$(realpath -e -- "$candidate")"
-    if [[ "$candidate" != "$gitdir" ]]; then
+while IFS= read -r sibling_marker; do
+    eligible_worktree_marker "$sibling_marker" || continue
+    candidate="$marker_gitdir"
+    if [[ "$marker_common" == "$common" && "$candidate" != "$gitdir" \
+          && "$(dirname "$(dirname "$sibling_marker")")" != "$(dirname "$linked_root")" ]] \
+        && (cd "$(dirname "$sibling_marker")" && "$GUARD" -- true) >/dev/null 2>&1; then
         sibling_gitdir="$candidate"
         break
     fi
-done < <(find "$common/worktrees" -mindepth 1 -maxdepth 1 -type d -print)
+done < <(printf '%s\n' "${registered_markers[@]}")
 [[ -n "$sibling_gitdir" ]] || { echo "ERROR: no sibling Git worktree admin directory available" >&2; exit 1; }
 (cd "$linked_root" && "$GUARD" -- sh -ceu '
     assert_mount_mode() {
@@ -232,18 +336,19 @@ fi
 # managed repository's working tree writable.
 managed_marker=""
 while IFS= read -r candidate; do
-    candidate_gitdir="$(sed -n 's/^gitdir: //p' "$candidate" | head -n 1)"
-    [[ -n "$candidate_gitdir" && -f "$candidate_gitdir/commondir" ]] || continue
-    candidate_common="$(realpath -e -- "$candidate_gitdir/$(head -n 1 "$candidate_gitdir/commondir")" 2>/dev/null || true)"
+    eligible_worktree_marker "$candidate" || continue
+    candidate_gitdir="$marker_gitdir"
+    candidate_common="$marker_common"
     candidate_root="$(dirname "$candidate")"
-    if [[ "$candidate_common" == /data/repos/workspaces/*/github/kdlbs/kandev/.git \
-          && -f "$candidate_root/mise.toml" ]]; then
+    if [[ "$candidate_common" == /data/repos/workspaces/"$KANDEV_TEST_WORKSPACE_ID"/github/kdlbs/kandev/.git \
+          && -f "$candidate_root/mise.toml" ]] \
+        && (cd "$candidate_root" && "$GUARD" -- true) >/dev/null 2>&1; then
         managed_marker="$candidate"
         managed_gitdir="$(realpath -e -- "$candidate_gitdir")"
         managed_common="$candidate_common"
         break
     fi
-done < <(find /data/tasks -mindepth 3 -maxdepth 3 -type f -name .git -print)
+done < <(printf '%s\n' "${registered_markers[@]}")
 [[ -n "$managed_marker" ]] || { echo "ERROR: no managed kdlbs/kandev task worktree with mise.toml available for guard test" >&2; exit 1; }
 managed_root="$(dirname "$managed_marker")"
 managed_source="${managed_common%/.git}"
@@ -529,9 +634,12 @@ EOF
 # not used because multiple workspace coordinators can point at it.
 coordinator_root=""
 while IFS= read -r task_dir_name; do
+    [[ "$task_dir_name" =~ ^[A-Za-z0-9_-]+$ ]] || exit 1
     candidate="/data/tasks/$task_dir_name/coordinator"
+    [[ ! -L "/data/tasks/$task_dir_name" && ! -L "$candidate" ]] || continue
     [[ -f "$candidate/.git" ]] || continue
     candidate_gitdir="$(sed -n 's/^gitdir: //p' "$candidate/.git" | head -n 1)"
+    registered_git_admin "$candidate_gitdir" || continue
     [[ -n "$candidate_gitdir" && -d "$candidate_gitdir" ]] || continue
     candidate_common="$candidate_gitdir"
     if [[ -f "$candidate_gitdir/commondir" ]]; then
@@ -545,7 +653,8 @@ done < <(sqlite3 /data/data/kandev.db "
     SELECT te.task_dir_name
     FROM task_environments te
     JOIN tasks t ON t.id = te.task_id
-    WHERE t.archived_at IS NULL AND te.task_dir_name <> ''
+    WHERE t.workspace_id = '$KANDEV_TEST_WORKSPACE_ID'
+      AND t.archived_at IS NULL AND te.task_dir_name <> ''
       AND (SELECT COUNT(*) FROM task_repositories tr WHERE tr.task_id = t.id) = 1
       AND EXISTS (
           SELECT 1 FROM task_repositories tr
@@ -607,6 +716,7 @@ coordinator_context="$(sqlite3 -separator '|' /data/data/kandev.db "
 ")"
 IFS='|' read -r coordinator_task_id coordinator_workspace_id <<<"$coordinator_context"
 [[ -n "$coordinator_task_id" && -n "$coordinator_workspace_id" ]]
+[[ "$coordinator_workspace_id" == "$KANDEV_TEST_WORKSPACE_ID" ]]
 coordinator_session_id="$(sqlite3 /data/data/kandev.db "
     SELECT id FROM task_sessions
     WHERE task_id = '$coordinator_task_id'
@@ -624,6 +734,17 @@ coordinator_session_id="$(sqlite3 /data/data/kandev.db "
 fallback_db="${coordinator_root%/coordinator}/.kandev-guard-fallback-$$.db"
 fallback_audit="${coordinator_root%/coordinator}/.kandev-guard-fallback-audit-$$.jsonl"
 fallback_session_id=11111111-1111-1111-1111-111111111111
+# A synthetic foreign task proves cross-workspace denial without selecting,
+# opening, or attempting a write in any real private consumer worktree.
+foreign_fixture_root="$(mktemp -d /data/tasks/kandev-guard-foreign-XXXXXX)"
+foreign_fixture_dir="${foreign_fixture_root##*/}"
+printf 'synthetic foreign fixture\n' > "$foreign_fixture_root/sentinel"
+cleanup_fallback() {
+    rm -f -- "$fallback_db" "$fallback_audit"
+    rm -f -- "$foreign_fixture_root/sentinel" "$foreign_fixture_root/.kandev-coordinator-foreign-probe"
+    rmdir -- "$foreign_fixture_root"
+}
+trap cleanup_fallback EXIT
 sqlite3 "$fallback_db" <<SQL
 CREATE TABLE workspaces (id TEXT PRIMARY KEY, name TEXT);
 CREATE TABLE tasks (id TEXT PRIMARY KEY, workspace_id TEXT, archived_at TEXT);
@@ -634,8 +755,11 @@ CREATE TABLE task_repositories (task_id TEXT, repository_id TEXT);
 CREATE TABLE repositories (id TEXT PRIMARY KEY, workspace_id TEXT, local_path TEXT, deleted_at TEXT);
 CREATE TABLE task_workspace_folders (task_id TEXT, local_path TEXT);
 INSERT INTO workspaces VALUES ('$coordinator_workspace_id', 'fallback-test');
+INSERT INTO workspaces VALUES ('00000000-0000-0000-0000-000000000002', 'synthetic-foreign');
 INSERT INTO tasks VALUES ('$coordinator_task_id', '$coordinator_workspace_id', NULL);
+INSERT INTO tasks VALUES ('00000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000002', NULL);
 INSERT INTO task_environments VALUES ('$coordinator_task_id', '$coordinator_task_dir');
+INSERT INTO task_environments VALUES ('00000000-0000-0000-0000-000000000003', '$foreign_fixture_dir');
 INSERT INTO task_sessions VALUES ('$fallback_session_id', '$coordinator_task_id', 'WAITING_FOR_INPUT', '$coordinator_root');
 INSERT INTO executors_running VALUES ('$fallback_session_id', '$coordinator_task_id', 'starting', '33333333-3333-3333-3333-333333333333', '$coordinator_root');
 INSERT INTO repositories VALUES ('22222222-2222-2222-2222-222222222222', '$coordinator_workspace_id', '/data/home/Code/coordinator', NULL);
@@ -651,7 +775,25 @@ fallback_probe="/data/home/Code/coordinator/.kandev-fallback-probe-$$"
 )
 [[ ! -e "$fallback_probe" ]]
 grep -q "\"session_id\": \"$fallback_session_id\"" "$fallback_audit"
-rm -f "$fallback_db" "$fallback_audit"
+(
+    export KANDEV_DB="$fallback_db"
+    export KANDEV_COORDINATOR_SCOPE_AUDIT_LOG="$fallback_audit"
+    export KANDEV_TASK_ID="$coordinator_task_id"
+    export KANDEV_SESSION_ID="$fallback_session_id"
+    export KANDEV_WORKSPACE_ID="$coordinator_workspace_id"
+    cd "$coordinator_root"
+    "$GUARD" -- sh -ceu '
+        test ! -e "$1/sentinel"
+        if touch "$1/.kandev-coordinator-foreign-probe" 2>/dev/null; then
+            echo "ERROR: coordinator wrote into another workspace" >&2
+            exit 1
+        fi
+    ' sh "$foreign_fixture_root"
+)
+test "$(cat "$foreign_fixture_root/sentinel")" = 'synthetic foreign fixture'
+test ! -e "$foreign_fixture_root/.kandev-coordinator-foreign-probe"
+cleanup_fallback
+trap - EXIT
 coordinator_guard() {
     (
         export KANDEV_TASK_ID="$coordinator_task_id"
@@ -684,6 +826,7 @@ done < <(sqlite3 -separator '|' /data/data/kandev.db "
           SELECT 1 FROM task_repositories tr
           JOIN repositories r ON r.id = tr.repository_id
           WHERE tr.task_id = t.id
+            AND r.workspace_id = t.workspace_id
             AND r.local_path LIKE '/data/home/Code/%'
             AND r.deleted_at IS NULL
       )
@@ -691,7 +834,8 @@ done < <(sqlite3 -separator '|' /data/data/kandev.db "
           SELECT 1 FROM task_repositories tr
           JOIN repositories r ON r.id = tr.repository_id
           WHERE tr.task_id = t.id
-            AND (r.local_path NOT LIKE '/data/home/Code/%' OR r.deleted_at IS NOT NULL)
+            AND (r.workspace_id <> t.workspace_id
+                 OR r.local_path NOT LIKE '/data/home/Code/%' OR r.deleted_at IS NOT NULL)
       )
       AND NOT EXISTS (
           SELECT 1 FROM task_sessions ts
@@ -722,24 +866,10 @@ done < <(sqlite3 /data/data/kandev.db "
              local_path;
 ")
 [[ -d "$registered_repo" ]] || { echo "ERROR: no registered source repository for coordinator test" >&2; exit 1; }
-foreign_task_root=""
-while IFS= read -r candidate_dir; do
-    candidate_root="/data/tasks/$candidate_dir"
-    if [[ -d "$candidate_root" ]]; then
-        foreign_task_root="$candidate_root"
-        break
-    fi
-done < <(sqlite3 /data/data/kandev.db "
-    SELECT te.task_dir_name
-    FROM tasks t
-    JOIN task_environments te ON te.task_id = t.id
-    WHERE t.workspace_id <> '$coordinator_workspace_id'
-      AND t.archived_at IS NULL AND te.task_dir_name <> ''
-    ORDER BY t.updated_at DESC;
-")
-[[ -n "$foreign_task_root" ]] || { echo "ERROR: no foreign workspace task for isolation test" >&2; exit 1; }
-
 coordinator_guard sh -ceu '
+    test ! -e /run/kandev-agent-docker/worker-control.sock
+    test ! -e /data/test-workers/instance.json
+    test ! -e "${KANDEV_HOST_DATA_DIR:-/nonexistent}/test-workers/instance.json"
     for path in "$1" "$2"; do
         options="$(findmnt -T "$path" -n -o OPTIONS)"
         case ",$options," in *",rw,"*) ;; *) echo "ERROR: coordinator path is not rw: $path ($options)" >&2; exit 1;; esac
@@ -747,12 +877,7 @@ coordinator_guard sh -ceu '
         printf allowed > "$probe"
         rm -f "$probe"
     done
-    if touch "$3/.kandev-coordinator-foreign-probe-$$" 2>/dev/null; then
-        rm -f "$3/.kandev-coordinator-foreign-probe-$$"
-        echo "ERROR: coordinator wrote into another workspace" >&2
-        exit 1
-    fi
-' sh "$workspace_target_root" "$registered_repo" "$foreign_task_root"
+' sh "$workspace_target_root" "$registered_repo"
 
 workspace_probe="$(coordinator_guard docker kandev workspace probe "$workspace_target_id")"
 grep -q 'task_write=ok' <<<"$workspace_probe"

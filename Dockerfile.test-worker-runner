@@ -1,0 +1,15 @@
+ARG ALPINE_IMAGE=alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+FROM ${ALPINE_IMAGE} AS tools
+RUN apk add --no-cache qemu-system-x86_64=10.0.0-r1 qemu-img=10.0.0-r1 python3=3.12.16-r0 \
+        skopeo=1.20.0-r4 e2fsprogs=1.47.2-r2 \
+    && addgroup -S -g 1000 worker && adduser -D -u 1000 -G worker worker \
+    && mkdir -p /work /opt/kandev/appliance /usr/local/share/kandev \
+    && apk info -v | LC_ALL=C sort > /usr/local/share/kandev/runner-apk-installed.lock
+COPY --chmod=0555 kandev-test-worker-entry.py /usr/local/bin/kandev-test-worker-entry.py
+COPY --chmod=0555 kandev-test-worker-artifacts.py /usr/local/bin/kandev-test-worker-artifacts.py
+FROM tools AS runner
+COPY artifacts/ /opt/kandev/appliance/
+RUN find /opt/kandev/appliance -type d -exec chmod 0555 {} + \
+    && find /opt/kandev/appliance -type f -exec chmod 0444 {} +
+USER 1000:1000
+ENTRYPOINT ["python3","/usr/local/bin/kandev-test-worker-entry.py"]

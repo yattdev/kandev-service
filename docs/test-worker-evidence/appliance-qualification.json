@@ -1,0 +1,132 @@
+{
+  "appliance_manifest": {
+    "architecture": "x86_64",
+    "artifact_sha256": {
+      "apk-installed.lock": "75767deb9c485745fd323a08656c91cc40a24174156e61c7823663de610e9297",
+      "builder-image-id": "f8c259a7e54f540e5b3199b050eddad9d3d306c53edc1151fa833eedba0808be",
+      "guest-agent.sha256": "6d49f752beb4e1a1760826fd7b1b7377c5e3bbb9bfa0c6b4aefed72a5ee5aa52",
+      "initramfs": "f8adf636b615c2057e1c164ae31cadbe8139ba37afd9475bd16cc9d1bf761c95",
+      "kernel": "ef578de35dc292891d34fd05bf963c3bc540185c3a29e846992e8abd35f8c0d1",
+      "root.ext4": "6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43"
+    },
+    "base_image": "alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+    "docker_api_location": "guest-only Unix socket",
+    "kernel_append": "root=/dev/vda rw rootfstype=ext4 modules=virtio_pci,virtio_blk,ext4 console=ttyS0 init=/sbin/kandev-test-worker-init",
+    "kind": "kandev-kvm-test-worker",
+    "root_disk_bytes": 12884901888,
+    "source_sha256": {
+      "Dockerfile.test-worker-appliance": "4bee97b6abe5846717169a6e0cedd5b1baaceb8ab91c027d5d11633e150c4c05",
+      "scripts/build-test-worker-appliance": "16d7cc4a5e1870109910c6fd264fd8eb970bf68081e98303149975192c4929ac",
+      "scripts/kandev-test-worker-artifacts.py": "868765ac6208e4147b5ae4b4ae049d90eb94f7a4dd926ca09732a2f194e79ca4",
+      "scripts/kandev-test-worker-guest.py": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "version": 1
+  },
+  "appliance_manifest_sha256": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a",
+  "kind": "final-public-isolated-test-worker-qualification",
+  "next_action": "Parent applies independent review and installation/activation gates, then existing native owner qualifies exact private candidate through authenticated own-task caller.",
+  "offline_tests": {
+    "command": "python3 -B tests/test-test-worker-guest.py",
+    "errors": 0,
+    "exit": 0,
+    "failures": 0,
+    "skips": 0,
+    "tests": 21
+  },
+  "qualified_behaviors": [
+    "effective AppArmor enforce/seccomp2/NNP1/allcapsets0 beforeQEMU",
+    "finite cgroup limits and raw fixed-capacity disk",
+    "sealed exact source includes task-owned Maven repository",
+    "fixed HOME and unchanged Maven argv",
+    "real MySQL8.0.41 authentication SQL CRUD mappedport AlwaysPull explicitcleanup",
+    "Ryuk0.11.0 running",
+    "JVM Runtime.halt triggers exact Ryuk orphan container network volume cleanup",
+    "no guestNIC or host source/socket mounts or host publishedports",
+    "exact outer resource cleanup verified"
+  ],
+  "recorded_at": "2026-11-11T20:43:10.476301+00:00",
+  "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+  "runner_manifest": {
+    "appliance_manifest_sha256": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a",
+    "artifact_sha256": {
+      "apk-installed.lock": "75767deb9c485745fd323a08656c91cc40a24174156e61c7823663de610e9297",
+      "appliance-manifest.json": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a",
+      "base.qcow2": "b48909a8a006a1e55d26198f834c579d0bf920ef8a859a4cbdf197ae4ddc246b",
+      "initramfs": "f8adf636b615c2057e1c164ae31cadbe8139ba37afd9475bd16cc9d1bf761c95",
+      "kernel": "ef578de35dc292891d34fd05bf963c3bc540185c3a29e846992e8abd35f8c0d1",
+      "runner-apk-installed.lock": "328c9ba0364320f7f1722067f19bf9806cb0416d186dfb7a35a11974b128f80a"
+    },
+    "kernel_append": "root=/dev/vda rw rootfstype=ext4 modules=virtio_pci,virtio_blk,ext4 console=ttyS0 init=/sbin/kandev-test-worker-init",
+    "kind": "kandev-kvm-test-worker-runner",
+    "required_runtime": {
+      "all_capabilities": 0,
+      "apparmor": "docker-default (enforce)",
+      "gid": 1000,
+      "no_new_privs": 1,
+      "seccomp": 2,
+      "uid": 1000
+    },
+    "source_sha256": {
+      "Dockerfile.test-worker-runner": "e3db668d1df99243b384a59a0d88729f4fe9c702b59d250e45154c1a31be9b87",
+      "scripts/build-test-worker-runner": "886298e5dd0653693388ae92624921307bd06080c1ccd6dcdda76135dd63c1f2",
+      "scripts/kandev-test-worker-artifacts.py": "868765ac6208e4147b5ae4b4ae049d90eb94f7a4dd926ca09732a2f194e79ca4",
+      "scripts/kandev-test-worker-entry.py": "29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243"
+    },
+    "version": 1
+  },
+  "runner_manifest_sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102",
+  "scope": {
+    "activation_assessed": false,
+    "canonical_caller_auth_qualified": false,
+    "installation_assessed": false,
+    "native_requested_product_tests_run": false,
+    "private_native_product_candidate_qualified": false,
+    "public_synthetic_fixture_only": true
+  },
+  "sdk_qualification": {
+    "cleanup_verified": true,
+    "command": "python3 -B /tmp/kandev-test-worker-sdk-integration-qa.py",
+    "elapsed_seconds": 53.053,
+    "errors": 0,
+    "exact_instance_no_leftovers": true,
+    "exit": 0,
+    "failures": 0,
+    "guest_returncode": 0,
+    "manager_source_sha256": "aec4dfdead3303b4ce88a1d0e30d7a977ce240de506e99b2c6bbfa2e5b84638b",
+    "native_guest_argv": [
+      "mvn",
+      "-B",
+      "--no-transfer-progress",
+      "test"
+    ],
+    "receipt_path": "/tmp/kandev-sdk-integration-86d5ce6d72f74dfeb425ad71e520634a/qualification.json",
+    "receipt_sha256": "d9acc9dc6b594b6cefcc97d74958d9c0dc6bfd35fa17e5725516c8942227832c",
+    "skips": 0,
+    "source": {
+      "bytes": 108636160,
+      "files": 3313,
+      "identity_sha256": "f699d97c691ddcfe142f16059081aa31b85efa5e2d7fdce03fa8764038d6021c",
+      "sha256": "375d6c9ca1f0c5ac2e0b4e6e4f72944c22db0b5aad7d6a528d37ced3fc814cda",
+      "source_bytes": 104760995
+    },
+    "source_unchanged": true,
+    "stderr_bytes": 3056,
+    "stdout_bytes": 2099,
+    "tests": 2
+  },
+  "source_sha256": {
+    "Dockerfile.test-worker-appliance": "4bee97b6abe5846717169a6e0cedd5b1baaceb8ab91c027d5d11633e150c4c05",
+    "Dockerfile.test-worker-runner": "e3db668d1df99243b384a59a0d88729f4fe9c702b59d250e45154c1a31be9b87",
+    "scripts/build-test-worker-appliance": "16d7cc4a5e1870109910c6fd264fd8eb970bf68081e98303149975192c4929ac",
+    "scripts/build-test-worker-runner": "886298e5dd0653693388ae92624921307bd06080c1ccd6dcdda76135dd63c1f2",
+    "scripts/kandev-test-worker-entry.py": "29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243",
+    "scripts/kandev-test-worker-guest.py": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc",
+    "tests/fixtures/test-worker-mysql/README.md": "9f8e07d75c9f921648728e57b65c9438f4aab251d63453d3eb571ae2107ce588",
+    "tests/fixtures/test-worker-mysql/pom.xml": "556209c20897ebf38b709d27f131383c6adfb106cf18a9a68f5005b5d93a0558",
+    "tests/fixtures/test-worker-mysql/src/test/java/qa/MySQLLifecycleTest.java": "5789ae6135ed4b92745b5382cfe6b62dbd5737fb6c535fb3582526c65095b634",
+    "tests/fixtures/test-worker-mysql/src/test/java/qa/RyukCrashCleanupTest.java": "2441a18067a69fc1c029b68d78c7a69260eaec82e6199a39ce583d1fccaccbac",
+    "tests/fixtures/test-worker-mysql/src/test/java/qa/RyukOrphanChild.java": "2229bb632f6531d47a6d5a23d8119b6f486e293f57c4d31da959417d00f8fa94",
+    "tests/test-test-worker-guest.py": "4b8f5c17a7393da46bbe8dc27f5cab0e5083bc4d51a205ba99bba7e0614501d8"
+  },
+  "version": 1
+}

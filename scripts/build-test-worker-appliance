@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Build only the disposable guest artifact. Never recreate the Kandev service.
+set -euo pipefail
+umask 077
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+"$ROOT/scripts/require-main-branch.sh" "$ROOT"
+[[ "$#" == 1 ]] || { echo 'usage: build-test-worker-appliance <new-output-directory>' >&2; exit 64; }
+OUTPUT="$(realpath -m -- "$1")"
+[[ ! -e "$OUTPUT" ]] || { echo 'output directory must not already exist' >&2; exit 78; }
+mkdir -p -- "$(dirname "$OUTPUT")"
+TEMPORARY="$(mktemp -d "$(dirname "$OUTPUT")/.appliance-build.XXXXXXXX")"
+chmod 0700 "$TEMPORARY"
+CONTAINER=""
+IMAGE="kandev-test-worker-appliance-build:$(basename "$TEMPORARY" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9')"
+cleanup() {
+    if [[ -n "$CONTAINER" ]]; then docker rm -f "$CONTAINER" >/dev/null 2>&1 || true; fi
+    rm -rf -- "$TEMPORARY"
+}
+trap cleanup EXIT
+mkdir "$TEMPORARY/context" "$TEMPORARY/output"
+mkdir "$TEMPORARY/context/optional"
+cp "$ROOT/Dockerfile.test-worker-appliance" "$TEMPORARY/context/Dockerfile"
+cp "$ROOT/scripts/kandev-test-worker-guest.py" "$TEMPORARY/context/kandev-test-worker-guest.py"
+cp "$ROOT/scripts/build-test-worker-appliance" "$TEMPORARY/source-build-script"
+if [[ -f "$ROOT/scripts/kandev-test-worker-artifacts.py" ]]; then
+    cp "$ROOT/scripts/kandev-test-worker-artifacts.py" "$TEMPORARY/context/optional/kandev-test-worker-artifacts.py"
+fi
+timeout 1800 docker build --network host --tag "$IMAGE" "$TEMPORARY/context"
+BUILDER_ID="$(docker image inspect "$IMAGE" --format '{{.Id}}')"
+CONTAINER="kandev-appliance-extract-$(basename "$TEMPORARY" | tr -cd 'a-zA-Z0-9')"
+# The helper has no engine socket, device or network. Only its new artifact
+# directory is writable on the host; mke2fs populates an image without mounting.
+docker run --name "$CONTAINER" --network none --cap-drop ALL --cap-add CHOWN \
+    --cap-add DAC_OVERRIDE --security-opt no-new-privileges:true \
+    --mount "type=bind,source=$TEMPORARY/output,target=/out" \
+    "$BUILDER_ID" -ceu '
+        mkdir /rootfs
+        tar -xpf /rootfs.tar -C /rootfs
+        truncate -s 12G /out/root.ext4
+        mke2fs -q -t ext4 -F -d /rootfs /out/root.ext4
+        cp /boot/vmlinuz-virt /out/kernel
+        cp /boot/initramfs-virt /out/initramfs
+        cp /usr/local/share/kandev/apk-installed.lock /out/apk-installed.lock
+        cp /usr/local/share/kandev/guest-agent.sha256 /out/guest-agent.sha256
+        chmod 0444 /out/*
+        chown "$1:$2" /out/*
+    ' sh "$(id -u)" "$(id -g)"
+docker rm "$CONTAINER" >/dev/null
+CONTAINER=""
+printf '%s\n' "$BUILDER_ID" > "$TEMPORARY/output/builder-image-id"
+python3 - "$TEMPORARY/context" "$TEMPORARY/source-build-script" "$TEMPORARY/output" <<'PY'
+import hashlib,json,sys
+from pathlib import Path
+context,build_script,output=map(Path,sys.argv[1:])
+def checksum(path):
+    digest=hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda:stream.read(4*1024*1024),b''):digest.update(chunk)
+    return digest.hexdigest()
+manifest={'version':1,'kind':'kandev-kvm-test-worker','architecture':'x86_64',
+          'root_disk_bytes':12*1024**3,'docker_api_location':'guest-only Unix socket',
+          'base_image':'alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f',
+          'source_sha256':{'Dockerfile.test-worker-appliance':checksum(context/'Dockerfile'),
+                           'scripts/kandev-test-worker-guest.py':checksum(context/'kandev-test-worker-guest.py'),
+                           'scripts/build-test-worker-appliance':checksum(build_script)},
+          'artifact_sha256':{name:checksum(output/name) for name in
+              ('kernel','initramfs','root.ext4','apk-installed.lock','guest-agent.sha256','builder-image-id')},
+          'kernel_append':'root=/dev/vda rw rootfstype=ext4 modules=virtio_pci,virtio_blk,ext4 console=ttyS0 init=/sbin/kandev-test-worker-init'}
+if (context/'optional/kandev-test-worker-artifacts.py').is_file():
+    manifest['source_sha256']['scripts/kandev-test-worker-artifacts.py']=checksum(context/'optional/kandev-test-worker-artifacts.py')
+(output/'manifest.json').write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\n')
+PY
+mv -- "$TEMPORARY/output" "$OUTPUT"
+echo "Test worker appliance built at $OUTPUT"

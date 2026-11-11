@@ -326,6 +326,12 @@ dump a source database exposed on a TCP port into its worktree and restore it
 into an isolated Compose database volume without access to the source
 container's Docker control plane.
 
+For native Testcontainers tests, the deployment also supports
+[isolated disposable workers](docs/testcontainers-workers.md). Use
+`docker kandev testcontainers probe` to check installation, activation and
+launch authentication separately. The guest contains its own Docker engine;
+the guarded task never receives the host socket.
+
 ### Workspace coordinator source access
 
 Agents whose **task worktree has exactly one registered repository**, the

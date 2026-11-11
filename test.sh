@@ -10,6 +10,13 @@
 set -euo pipefail
 
 COMPOSE_DIR="$(cd "$(dirname "$0")" && pwd)"
+# Source/worktree probes stay in the canonical maintenance workspace unless the
+# operator explicitly selects another exact workspace. Validate before Docker.
+KANDEV_TEST_WORKSPACE_ID="${KANDEV_TEST_WORKSPACE_ID:-2e62401b-5ffe-4050-bc1b-d49ea5d5dbcd}"
+if [[ ! "$KANDEV_TEST_WORKSPACE_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
+  echo "ERROR: KANDEV_TEST_WORKSPACE_ID must be an exact lowercase UUID" >&2
+  exit 2
+fi
 PASS=0
 FAIL=0
 ERRORS=()
@@ -952,6 +959,32 @@ fi
 # ── 15. Per-agent filesystem boundary ────────────────────────────────────────────────
 section "15. Per-agent filesystem boundary"
 
+# COPY can otherwise inherit group-writable checkout modes. Trusted launch
+# registration must validate the actual installed inodes, not source modes.
+if docker exec -u kandev kandev /usr/bin/python3 -I -c '
+import os, stat
+for name in ("kandev-agent-guard", "kandev-test-worker.py",
+             "kandev-agent-docker-broker", "kandev-agent-docker-client"):
+    info = os.lstat("/usr/local/bin/" + name)
+    assert stat.S_ISREG(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o022
+with open("/usr/local/bin/kandev-agent-docker-broker", "rb") as installed:
+    assert installed.readline(128) == b"#!/usr/bin/python3 -I\n"
+descriptor = os.pidfd_open(os.getpid())
+os.close(descriptor)
+' >/dev/null 2>&1; then
+  ok "installed worker trust anchors are immutable to group/other and broker interpreter supports pidfd"
+else
+  fail "installed worker trust anchors or pinned broker interpreter/pidfd support are invalid"
+fi
+
+for worker_suite in test_test_worker.py test-test-worker-guest.py test-test-worker-artifacts.py; do
+  if PYTHONDONTWRITEBYTECODE=1 python3 "$COMPOSE_DIR/tests/$worker_suite" >/dev/null 2>&1; then
+    ok "isolated worker offline suite passes ($worker_suite)"
+  else
+    fail "tests/$worker_suite failed"
+  fi
+done
+
 if PYTHONDONTWRITEBYTECODE=1 python3 "$COMPOSE_DIR/tests/test-workspace-registration.py" >/dev/null 2>&1; then
   ok "in-place workspace repair preserves identities and fails closed"
 else
@@ -1002,7 +1035,8 @@ fi
 
 # Stream the test into the running container so this also works from an
 # alternate Git worktree that is not one of the container's identity mounts.
-GUARD_TEST_OUT="$(docker exec -i -u kandev -w /data/tasks kandev bash -s \
+GUARD_TEST_OUT="$(docker exec -i -u kandev -w /data/tasks \
+  -e "KANDEV_TEST_WORKSPACE_ID=$KANDEV_TEST_WORKSPACE_ID" kandev bash -s \
   < "$COMPOSE_DIR/tests/test-agent-guard.sh" 2>&1 || true)"
 if grep -q '^PASS: linked-task Git isolation, registered host-utility scope, writable task Compose/Android QA, attested coordinator workspace/source/probe scope, and cross-workspace/Code-root/raw-socket/sudo boundaries work' <<<"$GUARD_TEST_OUT"; then
   ok "ordinary tasks and registered host utilities are isolated while attested coordinators retain same-workspace authority"

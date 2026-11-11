@@ -12,10 +12,13 @@ import os
 from contextlib import contextmanager
 from pathlib import Path
 import sqlite3
+import socket
 import tempfile
 import io
 import struct
 import time
+from types import SimpleNamespace
+from unittest import mock
 
 
 BROKER_PATH = Path(__file__).resolve().parents[1] / "scripts" / "kandev-agent-docker-broker"
@@ -34,7 +37,45 @@ def expect_denied(function, message: str) -> None:
     raise AssertionError(message)
 
 
+def test_real_unix_handler_transport() -> None:
+    """Exercise the real request entry and kernel credentials, without dispatch."""
+    request = {"fixture": "synthetic", "peer_pid": 999999999}
+    reply = {"returncode": 0, "stdout": "synthetic-handler-reply\n", "stderr": ""}
+    key = b"synthetic-transport-key"
+    for payload, expected, dispatches in (
+        (json.dumps(request).encode() + b"\n", reply, 1),
+        (b"invalid-json\n", None, 0),
+    ):
+        # Anonymous AF_UNIX sockets have no pathname, listener or external
+        # endpoint. SO_PEERCRED remains real, so missing socket imports or
+        # replacing the kernel PID with a submitted field fail this test.
+        client, connection = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
+        with client, connection, mock.patch.object(broker, "handle_request", return_value=reply) as handle:
+            client.settimeout(2)
+            connection.settimeout(2)
+            client.sendall(payload)
+            client.shutdown(socket.SHUT_WR)
+            broker.BrokerHandler(connection, "synthetic-local-peer", SimpleNamespace(broker_key=key))
+            response = bytearray()
+            while b"\n" not in response:
+                chunk = client.recv(4096)
+                assert chunk and len(response) + len(chunk) <= 4096
+                response.extend(chunk)
+            actual = json.loads(response)
+            assert handle.call_count == dispatches
+            if expected is not None:
+                assert actual == expected
+                args, kwargs = handle.call_args
+                assert args[:2] == (request, key)
+                assert isinstance(args[2], broker.FramedInput)
+                assert kwargs == {"peer_pid": os.getpid()}
+            else:
+                assert actual["returncode"] == 78 and not actual["stdout"]
+    print("PASS: real Unix broker transport uses the kernel peer PID and rejects malformed JSON")
+
+
 def main() -> None:
+    test_real_unix_handler_transport()
     with tempfile.TemporaryDirectory(prefix="kandev-broker-test-") as temporary:
         base = Path(temporary).resolve()
         task_root = base / "task"

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3 -I
 """Constrained Docker Compose broker for filesystem-guarded Kandev agents.
 
 The broker runs outside Bubblewrap and owns the host Docker socket. Agents only
@@ -23,6 +23,7 @@ import secrets
 import selectors
 import stat
 import struct
+import socket
 import socketserver
 import sqlite3
 import subprocess
@@ -91,6 +92,7 @@ NETWORK_SLOT_POOL = ipaddress.IPv4Network("198.18.0.0/15")
 ACTIVE_TASK_SESSION_STATES = {"CREATED", "STARTING", "RUNNING", "WAITING_FOR_INPUT"}
 ACTIVE_TASK_ENVIRONMENT_STATES = {"creating", "ready"}
 ACTIVE_EXECUTOR_STATES = {"starting", "prepared", "running", "ready"}
+TEST_WORKERS = None
 RUNTIME_IDENTITY_LABELS = {
     "kandev.managed",
     "kandev.task_id",
@@ -2827,7 +2829,8 @@ def handle_git(
 
 
 def handle_request(
-    request: dict[str, Any], key: bytes, stdin_stream: FramedInput | None = None
+    request: dict[str, Any], key: bytes, stdin_stream: FramedInput | None = None,
+    peer_pid: int | None = None,
 ) -> dict[str, Any]:
     task_root_raw = request.get("task_root")
     cwd_raw = request.get("cwd")
@@ -2847,6 +2850,18 @@ def handle_request(
         raise BrokerError("working directory is outside this agent task")
     if not hmac.compare_digest(token, expected_token(key, task_root)):
         raise BrokerError("invalid task-scoped Docker token")
+
+    if args[:2] == ['kandev', 'testcontainers']:
+        if TEST_WORKERS is None:
+            raise BrokerError('isolated test worker service is unavailable')
+        try:
+            return TEST_WORKERS.handle(request, task_root, cwd, args[2:], peer_pid)
+        except (OSError, ValueError, sqlite3.Error, subprocess.SubprocessError):
+            raise BrokerError('isolated test worker operation failed; completion may be unknown') from None
+        except RuntimeError as error:
+            if type(error).__name__ == 'WorkerError':
+                raise BrokerError(str(error)) from None
+            raise
 
     if args[:2] == ["kandev", "git"]:
         return handle_git(task_root, cwd, args[2:], request, stdin_stream)
@@ -2962,7 +2977,8 @@ class BrokerHandler(socketserver.StreamRequestHandler):
             try:
                 request = json.loads(line)
                 response = handle_request(
-                    request, self.server.broker_key, FramedInput(self.rfile)
+                    request, self.server.broker_key, FramedInput(self.rfile),
+                    peer_pid=struct.unpack('3i', self.connection.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))[0],
                 )  # type: ignore[attr-defined]
             except ComposeAuditError as exc:
                 response = {
@@ -2995,7 +3011,19 @@ def load_or_create_key() -> bytes:
 
 
 def main() -> int:
+    global TEST_WORKERS
     key = load_or_create_key()
+    worker_module = Path(__file__).with_name('kandev-test-worker.py')
+    if worker_module.is_file():
+        try:
+            worker = runpy.run_path(str(worker_module))
+            candidate = worker['Service'](KANDEV_DB)
+            candidate.start()
+            TEST_WORKERS = candidate
+        except Exception:
+            # This optional capability must fail closed without taking down
+            # the existing guarded Compose/source broker. No private error text.
+            print('kandev-agent-docker-broker: isolated test worker unavailable', file=sys.stderr)
     SOCKET_PATH.unlink(missing_ok=True)
     server = ThreadedUnixServer(str(SOCKET_PATH), BrokerHandler)
     server.broker_key = key

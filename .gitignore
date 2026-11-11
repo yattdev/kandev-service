@@ -21,3 +21,6 @@ support-evidence/
 
 # Private, operator-reviewed project artifact identity/metadata registration.
 .local-project-artifacts/registry.json
+
+# Exact local runner image/manifest pins, installed root-owned in the image.
+.local-test-workers/registry.json

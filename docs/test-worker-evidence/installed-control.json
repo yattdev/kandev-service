@@ -1,0 +1,51 @@
+{
+  "apparmor": "kandev-codex",
+  "broker_socket": true,
+  "deployment_image": "sha256:690ee4d0bfb2bc1ebe7bfa146e7200997b1a48dd172d1a85fd79fa23237f4792",
+  "files": {
+    "kandev-agent-docker-broker": {
+      "mode": "0o555",
+      "sha256": "27b2cf41d0843a97cc50d7bbb34b234b7f4b1b603c6c9cd5a7c5f5983a5a8a20",
+      "uid": 0
+    },
+    "kandev-agent-docker-client": {
+      "mode": "0o555",
+      "sha256": "b723c240d92c2cea3125c88695a2f0a6b2f17870071e12c0330e5192dd5b76b5",
+      "uid": 0
+    },
+    "kandev-agent-guard": {
+      "mode": "0o555",
+      "sha256": "def13dfb2a5c6ea60cc92efafb70db4d87f2442e7510ff251cae97d0b3dcc38f",
+      "uid": 0
+    },
+    "kandev-test-worker.py": {
+      "mode": "0o555",
+      "sha256": "aec4dfdead3303b4ce88a1d0e30d7a977ce240de506e99b2c6bbfa2e5b84638b",
+      "uid": 0
+    }
+  },
+  "installed": true,
+  "kvm_present": true,
+  "native_caller_qualified": false,
+  "policy": {
+    "approved_images": {
+      "docker.io/library/alpine:3.17": "sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+      "docker.io/library/mysql:8.0.41": "sha256:bf577825b52ab281d6281fb281eabbfdc73507eda8f2c2745790251533ef0306",
+      "docker.io/testcontainers/ryuk:0.11.0": "sha256:2eaec4fc2cf1f67eb6624d4463467ea8aac999a01b2ff74b5973e9a563b7c2b5"
+    },
+    "artifact_fetch_enabled": true,
+    "enabled": true,
+    "max_workers": 2,
+    "network": "none",
+    "retention_seconds": 86400,
+    "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+    "runner_manifest_sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102",
+    "timeout_seconds": 1800,
+    "version": 1
+  },
+  "policy_enabled": true,
+  "policy_sha256": "fa6e4dbf6a5475b9086d44dcdac5d22b39422684ef00414945710d928cb15ce9",
+  "registration_socket": true,
+  "seccomp_configured": true,
+  "source_matches": true
+}

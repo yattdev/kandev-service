@@ -1,0 +1,12 @@
+{
+  "activated": true,
+  "caller_authenticated": false,
+  "caller_qualified": false,
+  "guard_control_socket_hidden": true,
+  "guard_private_state_hidden": true,
+  "installed": true,
+  "launch_bound": false,
+  "probe_exit": 0,
+  "reason": "operator probe is not an existing native provider launch; existing owner must probe natively",
+  "version": 1
+}

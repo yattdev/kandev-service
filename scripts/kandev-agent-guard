@@ -187,6 +187,14 @@ bwrap_args=(
     --bind "$writable_root" "$writable_root"
 )
 
+# Backend worker ledgers and sealed candidates must never be inherited even
+# read-only: agents share the backend UID. Hide both data-mount identities.
+for worker_state in /data/test-workers "${KANDEV_HOST_DATA_DIR:-/nonexistent}/test-workers"; do
+    if [[ -d "$worker_state" ]]; then
+        bwrap_args+=(--tmpfs "$worker_state")
+    fi
+done
+
 # Kandev v0.96 prepares a per-user managed npm project under the host /tmp
 # before launching npx. The private /tmp below deliberately hides that host
 # directory, so recreate only the recognized project root inside this agent's
@@ -612,6 +620,17 @@ fi
 if [[ "${KANDEV_AGENT_GUARD_DEBUG:-0}" == "1" ]]; then
     echo "$GUARD_NAME: cwd=$cwd writable_root=$writable_root" >&2
     for path in "${!bound[@]}"; do echo "$GUARD_NAME: rw=$path" >&2; done
+fi
+
+# The outer launcher registers before entering task namespaces. The control
+# socket is hidden by /run tmpfs; a nested agent cannot issue its own lease.
+worker_lease=""
+if [[ "$scope_kind" == "project" && -S /run/kandev-agent-docker/worker-control.sock \
+      && -f /usr/local/bin/kandev-test-worker.py ]]; then
+    worker_lease="$(/usr/bin/python3 -I /usr/local/bin/kandev-test-worker.py register "$writable_root" "$$")" || worker_lease=""
+fi
+if [[ "$worker_lease" =~ ^[0-9a-f-]{36}$ ]]; then
+    agent_docker_env+=(--setenv KANDEV_TEST_WORKER_LEASE "$worker_lease")
 fi
 
 run_guarded=(

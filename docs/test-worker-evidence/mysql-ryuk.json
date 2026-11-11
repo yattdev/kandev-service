@@ -1,0 +1,141 @@
+{
+  "canonical_request_auth_qualified": false,
+  "elapsed_seconds": 53.344,
+  "errors": 0,
+  "exact_instance_no_leftovers": true,
+  "failures": 0,
+  "kind": "public-synthetic-sdk-mysql-ryuk-qualification",
+  "manager_source_sha256": "aec4dfdead3303b4ce88a1d0e30d7a977ce240de506e99b2c6bbfa2e5b84638b",
+  "native_product_qualified": false,
+  "public_assets_origin": {
+    "container": "d395aed0862b1029dae97ab21177993beca494a39637650f581feb972e3415b9",
+    "elapsed_seconds": 28.194,
+    "evidence": "/tmp/kandev-public-fixture-cf9f4f68-b22b-4fb7-8893-085c27cb6240",
+    "image": "sha256:c0e507e0344b42714b987d5129cedc68b8afc16efe9274756bdae5b2a8927f50",
+    "nonce": "cf9f4f68-b22b-4fb7-8893-085c27cb6240",
+    "receipt": {
+      "disk_bytes": 1526726656,
+      "disk_sha256": "6d459ebe3dc3e94ebf68998826296a40667a266ecc67549ea78048bed8888d7c",
+      "images": [
+        {
+          "canonical_reference": "docker.io/library/mysql:8.0.41",
+          "digest_lookup": "offline-registry",
+          "image_id": "sha256:1c83f38450c378c8df08cc10dd46400d17a404c68a63cf92ccfb49fb75b9cdfb",
+          "reference": "mysql:8.0.41",
+          "selected_manifest_digest": "sha256:d226408713974bd903e3bc40d0dc5d345e2e2e12131222de6ec4fba0e82fbec5",
+          "source_digest": "sha256:bf577825b52ab281d6281fb281eabbfdc73507eda8f2c2745790251533ef0306"
+        },
+        {
+          "canonical_reference": "docker.io/testcontainers/ryuk:0.11.0",
+          "digest_lookup": "offline-registry",
+          "image_id": "sha256:0cd5951d043f34c6fdb61274eb61c42bbb15aa8e05eab35c110ffd69a84e9463",
+          "reference": "testcontainers/ryuk:0.11.0",
+          "selected_manifest_digest": "sha256:d5db34750d030ef4ae63c9927a8c3a833761c9d7092350d2cd646670234c349f",
+          "source_digest": "sha256:2eaec4fc2cf1f67eb6624d4463467ea8aac999a01b2ff74b5973e9a563b7c2b5"
+        },
+        {
+          "canonical_reference": "docker.io/library/alpine:3.17",
+          "digest_lookup": "offline-registry",
+          "image_id": "sha256:775f483016a7d128be2a6c6978785619990f9ac24abb5ff1868222020118b279",
+          "reference": "alpine:3.17",
+          "selected_manifest_digest": "sha256:920690a8d840be3c20bf5205001bc913be3a4d8c39ea191bbdaf8e187ffcb180",
+          "source_digest": "sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+        }
+      ],
+      "kind": "kandev-offline-assets",
+      "manifest_sha256": "d4e32d7baa444e26061a3c197ad4fdac5ed09c5b7d5d1c983e15b96d09a7dd31",
+      "recipe_sha256": "78a913497cdecef0e62cd4c3db216e7e5fa4a863b1bdcf53738fe51cc1a7d793",
+      "registry_sha256": "afa31537376139d410063ef8d1d44a3a5ef7ef38fc66d4b138cc195330c987a0",
+      "version": 1
+    },
+    "state": {
+      "Dead": false,
+      "Error": "",
+      "ExitCode": 0,
+      "FinishedAt": "2026-11-11T20:30:51.178184859Z",
+      "OOMKilled": false,
+      "Paused": false,
+      "Pid": 0,
+      "Restarting": false,
+      "Running": false,
+      "StartedAt": "2026-11-11T20:30:23.399277144Z",
+      "Status": "exited"
+    },
+    "version": 1,
+    "volume": "kandev-public-fixture-cf9f4f68-b22b-4fb7-8893-085c27cb6240"
+  },
+  "result": {
+    "returncode": 0,
+    "stderr": "[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.20.4\n[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with Environment variables, system properties and defaults. Resolved dockerHost=unix:///var/run/docker.sock\n[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is 127.0.0.1\n[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: \n  Server Version: 28.3.3\n  API Version: 1.51\n  Operating System: Alpine Linux v3.22\n  Total Memory: 2919 MB\n[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()\n[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')\n[main] INFO tc.testcontainers/ryuk:0.11.0 - Creating container for image: testcontainers/ryuk:0.11.0\n[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.11.0, configFile: /home/worker/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/worker/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)\n[main] INFO tc.testcontainers/ryuk:0.11.0 - Container testcontainers/ryuk:0.11.0 is starting: ecad365eec51f91a1afa19894401682029ffeb84d265671f3c428f552bf25d1b\n[main] INFO tc.testcontainers/ryuk:0.11.0 - Container testcontainers/ryuk:0.11.0 started in PT0.313547622S\n[main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit\n[main] INFO org.testcontainers.DockerClientFactory - Checking the system...\n[main] INFO org.testcontainers.DockerClientFactory - \u2714\ufe0e Docker server version should be at least 1.6.0\n[main] INFO tc.mysql:8.0.41 - Pulling docker image: mysql:8.0.41. Please be patient; this may take some time but only needs to be done once.\n[docker-java-stream--364514305] INFO tc.mysql:8.0.41 - Starting to pull image\n[docker-java-stream--364514305] INFO tc.mysql:8.0.41 - Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)\n[main] INFO tc.mysql:8.0.41 - Image mysql:8.0.41 pull took PT0.050307019S\n[main] INFO tc.mysql:8.0.41 - Creating container for image: mysql:8.0.41\n[main] INFO tc.mysql:8.0.41 - Container mysql:8.0.41 is starting: c37a16869275d3ccc39598c5b3bff6fb4363f281e0a089f513b406b1710efc9c\n[main] INFO tc.mysql:8.0.41 - Waiting for database connection to become available at jdbc:mysql://127.0.0.1:32770/fixture using query 'SELECT 1'\n[main] INFO tc.mysql:8.0.41 - Container mysql:8.0.41 started in PT10.941036397S\n[main] INFO tc.mysql:8.0.41 - Container is started (JDBC URL: jdbc:mysql://127.0.0.1:32770/fixture)\n",
+    "stdout": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -------------< org.kandev.publicqa:isolated-mysql-fixture >-------------\n[INFO] Building isolated-mysql-fixture 1.0.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ isolated-mysql-fixture ---\n[INFO] skip non existing resourceDirectory /data/tasks/worker-qa/src/main/resources\n[INFO] \n[INFO] --- compiler:3.13.0:compile (default-compile) @ isolated-mysql-fixture ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ isolated-mysql-fixture ---\n[INFO] skip non existing resourceDirectory /data/tasks/worker-qa/src/test/resources\n[INFO] \n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ isolated-mysql-fixture ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 3 source files with javac [debug release 17] to target/test-classes\n[INFO] \n[INFO] --- surefire:3.5.2:test (default-test) @ isolated-mysql-fixture ---\n[INFO] Using configured provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running qa.RyukCrashCleanupTest\nRYUK_CRASH_CLEANUP_PASS exact_container_network_volume\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.53 s -- in qa.RyukCrashCleanupTest\n[INFO] Running qa.MySQLLifecycleTest\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.42 s -- in qa.MySQLLifecycleTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  25.066 s\n[INFO] Finished at: 2026-11-11T20:42:32Z\n[INFO] ------------------------------------------------------------------------\n",
+    "worker_receipt": {
+      "assets": {
+        "disk_bytes": 1526726656,
+        "disk_sha256": "6d459ebe3dc3e94ebf68998826296a40667a266ecc67549ea78048bed8888d7c",
+        "images": [
+          {
+            "canonical_reference": "docker.io/library/mysql:8.0.41",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:1c83f38450c378c8df08cc10dd46400d17a404c68a63cf92ccfb49fb75b9cdfb",
+            "reference": "mysql:8.0.41",
+            "selected_manifest_digest": "sha256:d226408713974bd903e3bc40d0dc5d345e2e2e12131222de6ec4fba0e82fbec5",
+            "source_digest": "sha256:bf577825b52ab281d6281fb281eabbfdc73507eda8f2c2745790251533ef0306"
+          },
+          {
+            "canonical_reference": "docker.io/testcontainers/ryuk:0.11.0",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:0cd5951d043f34c6fdb61274eb61c42bbb15aa8e05eab35c110ffd69a84e9463",
+            "reference": "testcontainers/ryuk:0.11.0",
+            "selected_manifest_digest": "sha256:d5db34750d030ef4ae63c9927a8c3a833761c9d7092350d2cd646670234c349f",
+            "source_digest": "sha256:2eaec4fc2cf1f67eb6624d4463467ea8aac999a01b2ff74b5973e9a563b7c2b5"
+          },
+          {
+            "canonical_reference": "docker.io/library/alpine:3.17",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:775f483016a7d128be2a6c6978785619990f9ac24abb5ff1868222020118b279",
+            "reference": "alpine:3.17",
+            "selected_manifest_digest": "sha256:920690a8d840be3c20bf5205001bc913be3a4d8c39ea191bbdaf8e187ffcb180",
+            "source_digest": "sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+          }
+        ],
+        "kind": "kandev-offline-assets",
+        "manifest_sha256": "d4e32d7baa444e26061a3c197ad4fdac5ed09c5b7d5d1c983e15b96d09a7dd31",
+        "recipe_sha256": "78a913497cdecef0e62cd4c3db216e7e5fa4a863b1bdcf53738fe51cc1a7d793",
+        "registry_sha256": "afa31537376139d410063ef8d1d44a3a5ef7ef38fc66d4b138cc195330c987a0",
+        "version": 1
+      },
+      "assurance": "isolated process result; not cryptographic execution attestation",
+      "candidate_unchanged": true,
+      "cleanup_verified": true,
+      "command_returncode": 0,
+      "containment": {
+        "devices": [
+          "/dev/kvm"
+        ],
+        "host_mounts": 0,
+        "host_socket": false,
+        "memory_bytes": 4294967296,
+        "nano_cpus": 2000000000,
+        "network": "none",
+        "pids": 128,
+        "privileged": false,
+        "published_ports": 0,
+        "read_only_root": true
+      },
+      "job_id": "98647aa8-691e-49db-a088-26ed9656fa39",
+      "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+      "source": {
+        "bytes": 108636160,
+        "files": 3313,
+        "identity_sha256": "f699d97c691ddcfe142f16059081aa31b85efa5e2d7fdce03fa8764038d6021c",
+        "sha256": "375d6c9ca1f0c5ac2e0b4e6e4f72944c22db0b5aad7d6a528d37ced3fc814cda",
+        "source_bytes": 104760995
+      }
+    }
+  },
+  "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+  "skips": 0,
+  "source_unchanged": true,
+  "tests": 2,
+  "version": 1
+}

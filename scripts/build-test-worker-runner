@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+"$ROOT/scripts/require-main-branch.sh" "$ROOT"
+[[ "$#" == 2 ]] || { echo 'usage: build-test-worker-runner <appliance-directory> <new-output-directory>' >&2; exit 64; }
+APPLIANCE="$(realpath -e -- "$1")"
+OUTPUT="$(realpath -m -- "$2")"
+[[ ! -e "$OUTPUT" ]] || { echo 'output must be a new directory' >&2; exit 78; }
+mkdir -p -- "$(dirname "$OUTPUT")"
+TEMPORARY="$(mktemp -d "$(dirname "$OUTPUT")/.runner-build.XXXXXXXX")"
+trap 'rm -rf -- "$TEMPORARY"' EXIT
+mkdir "$TEMPORARY/context" "$TEMPORARY/context/artifacts" "$TEMPORARY/output"
+cp "$ROOT/Dockerfile.test-worker-runner" "$TEMPORARY/context/Dockerfile"
+cp "$ROOT/scripts/kandev-test-worker-entry.py" "$TEMPORARY/context/kandev-test-worker-entry.py"
+cp "$ROOT/scripts/kandev-test-worker-artifacts.py" "$TEMPORARY/context/kandev-test-worker-artifacts.py"
+cp "$ROOT/scripts/build-test-worker-runner" "$TEMPORARY/build-script"
+TAG="kandev-test-worker-runner:$(basename "$TEMPORARY" | tr -cd 'a-zA-Z0-9' | tr '[:upper:]' '[:lower:]')"
+docker build --network host --target tools --tag "$TAG-tools" "$TEMPORARY/context"
+TOOLS_ID="$(docker image inspect "$TAG-tools" --format '{{.Id}}')"
+docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges:true \
+    --entrypoint /bin/cat "$TOOLS_ID" /usr/local/share/kandev/runner-apk-installed.lock \
+    > "$TEMPORARY/context/artifacts/runner-apk-installed.lock"
+docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges:true \
+    --user "$(id -u):$(id -g)" \
+    --mount "type=bind,source=$APPLIANCE,target=/input,readonly" \
+    --mount "type=bind,source=$TEMPORARY/context/artifacts,target=/out" \
+    --entrypoint /usr/bin/qemu-img "$TOOLS_ID" convert -O qcow2 -c /input/root.ext4 /out/base.qcow2
+for name in kernel initramfs apk-installed.lock; do cp "$APPLIANCE/$name" "$TEMPORARY/context/artifacts/$name"; done
+cp "$APPLIANCE/manifest.json" "$TEMPORARY/context/artifacts/appliance-manifest.json"
+python3 - "$TEMPORARY/context" "$TEMPORARY/build-script" <<'PY'
+import hashlib,json,sys
+from pathlib import Path
+context,script=map(Path,sys.argv[1:]);artifacts=context/'artifacts'
+def digest(path):
+    value=hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda:stream.read(4*1024*1024),b''):value.update(chunk)
+    return value.hexdigest()
+appliance=json.loads((artifacts/'appliance-manifest.json').read_text())
+for name in ('kernel','initramfs','apk-installed.lock'):
+    if digest(artifacts/name)!=appliance['artifact_sha256'][name]:raise SystemExit('appliance artifact mismatch')
+manifest={'version':1,'kind':'kandev-kvm-test-worker-runner',
+          'required_runtime':{'uid':1000,'gid':1000,'apparmor':'docker-default (enforce)',
+                              'seccomp':2,'no_new_privs':1,'all_capabilities':0},
+          'kernel_append':appliance['kernel_append'],
+          'appliance_manifest_sha256':digest(artifacts/'appliance-manifest.json'),
+          'source_sha256':{'Dockerfile.test-worker-runner':digest(context/'Dockerfile'),
+                           'scripts/kandev-test-worker-entry.py':digest(context/'kandev-test-worker-entry.py'),
+                           'scripts/kandev-test-worker-artifacts.py':digest(context/'kandev-test-worker-artifacts.py'),
+                           'scripts/build-test-worker-runner':digest(script)},
+          'artifact_sha256':{name:digest(artifacts/name) for name in
+              ('kernel','initramfs','base.qcow2','appliance-manifest.json','apk-installed.lock','runner-apk-installed.lock')}}
+(artifacts/'manifest.json').write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\n')
+PY
+# Keep the same build network/cache key as the package stage. This is only
+# signed dependency acquisition; every launched worker is --network none.
+docker build --network host --target runner --tag "$TAG" "$TEMPORARY/context"
+docker image inspect "$TAG" --format '{{.Id}}' > "$TEMPORARY/output/image-id"
+cp "$TEMPORARY/context/artifacts/manifest.json" "$TEMPORARY/output/manifest.json"
+cp "$TEMPORARY/context/artifacts/runner-apk-installed.lock" "$TEMPORARY/output/runner-apk-installed.lock"
+mv -- "$TEMPORARY/output" "$OUTPUT"
+echo "Test worker runner built at $OUTPUT"
