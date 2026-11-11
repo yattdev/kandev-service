@@ -31,7 +31,7 @@ STATE = '/data/test-workers'
 GUARD = '/usr/local/bin/kandev-agent-guard'
 ACTIVE_SESSIONS = ('CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT')
 ACTIVE_EXECUTIONS = ('starting', 'prepared', 'running', 'ready')
-ID = re.compile(r'^[0-9a-f-]{36}$')
+ID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
 IMAGE = re.compile(r'^sha256:[0-9a-f]{64}$')
 MAX_SOURCE = 1024 ** 3
 MAX_FILES = 100000
@@ -40,7 +40,10 @@ MAX_HEADER = 16384
 MAX_COMMAND = 65536
 MAX_ARCHIVE = MAX_SOURCE + 64 * 1024 ** 2
 MAX_LEASES = 4096
+MAX_LAUNCH_METADATA = 256 * 1024
 ADMISSION_LOCK = threading.RLock()
+NATIVE_BINARY_LOCK = threading.RLock()
+NATIVE_BINARY_CACHE = {}
 
 
 class WorkerError(RuntimeError):
@@ -119,13 +122,22 @@ def ancestry(pid):
         require(pid not in result, 'invalid worker process ancestry')
         current = process(pid)
         result[pid] = current
+        # All required native provenance ends at the installed backend. Its
+        # root-owned init/supervisor parent is outside the caller's authority
+        # and may be intentionally unreadable to the service UID.
+        if b'__backend' in current.get('argv', [])[:3]:
+            trusted = Path('/app/apps/backend/bin/kandev').stat()
+            executable = current.get('exe')
+            if (executable is not None and trusted.st_uid in (0, os.getuid()) and not trusted.st_mode & 0o022
+                    and (executable.st_dev, executable.st_ino) == (trusted.st_dev, trusted.st_ino)):
+                return result
         if current['ppid'] <= 0 or current['ppid'] == pid:
             return result
         pid = current['ppid']
     raise WorkerError('worker process ancestry exceeds limit')
 
 
-def metadata(database, root, hints=None, ancestors=None, registering=False):
+def metadata(database, root, hints=None, ancestors=None, registering=False, native=None):
     """Resolve only the requesting task's exact active launch and incarnation."""
     root = Path(root)
     require(root.parent == Path('/data/tasks') and re.fullmatch(r'[A-Za-z0-9_-]+', root.name),
@@ -141,8 +153,26 @@ def metadata(database, root, hints=None, ancestors=None, registering=False):
         rows = db.execute('''
             SELECT t.id AS task_id,t.workspace_id,s.id AS session_id,
                    s.queue_incarnation_id AS incarnation,e.id AS environment_id,
-                   e.ownership_generation,x.id AS execution_id,x.pid,x.local_pid,
-                   x.status AS execution_status,x.worktree_path
+                   e.ownership_generation,x.agent_execution_id AS execution_id,x.pid,x.local_pid,
+                   x.status AS execution_status,
+                   e.workspace_path AS environment_workspace_path,
+                   s.workspace_path AS session_workspace_path,
+                   CASE WHEN length(CAST(x.metadata AS BLOB))<=? THEN
+                    CASE WHEN json_valid(x.metadata) THEN
+                     CASE WHEN json_type(x.metadata)='object' THEN
+                       CASE WHEN json_type(x.metadata,'$.original_workspace_path') IS NULL
+                         THEN x.worktree_path
+                         WHEN json_type(x.metadata,'$.original_workspace_path')='text'
+                         THEN json_extract(x.metadata,'$.original_workspace_path')
+                       END
+                     END
+                    END
+                   END AS launch_workspace_path,
+                   CASE WHEN length(CAST(x.metadata AS BLOB))<=? THEN
+                     CASE WHEN json_valid(x.metadata) THEN
+                       json_type(x.metadata,'$.original_workspace_path')
+                     END
+                   END AS execution_path_type
             FROM task_environments e JOIN tasks t ON t.id=e.task_id
             JOIN task_sessions s ON s.task_id=t.id AND s.task_environment_id=e.id
             JOIN executors_running x ON x.task_id=t.id AND x.session_id=s.id
@@ -150,16 +180,32 @@ def metadata(database, root, hints=None, ancestors=None, registering=False):
               AND e.status IN ('creating','ready')
               AND s.state IN ('CREATED','STARTING','RUNNING','WAITING_FOR_INPUT')
               AND x.status IN ('starting','prepared','running','ready')
-              AND (x.worktree_path=? OR substr(x.worktree_path,1,?)=?)
-            ''', (root.name, str(root), len(str(root)) + 1, str(root) + '/')).fetchall()
+              AND x.runtime='standalone'
+              AND (SELECT count(*) FROM json_each(
+                  CASE WHEN length(CAST(x.metadata AS BLOB))>? THEN '{}'
+                    WHEN json_valid(x.metadata) THEN x.metadata ELSE '{}' END)
+                   WHERE key='original_workspace_path') <= 1
+            LIMIT 65
+            ''', (MAX_LAUNCH_METADATA, MAX_LAUNCH_METADATA, root.name, MAX_LAUNCH_METADATA)).fetchall()
+    require(len(rows) <= 64, 'worker launch inventory exceeds limit')
     eligible = []
     for row in rows:
         row = dict(row)
-        if os.path.normpath(row['worktree_path']) != row['worktree_path']:
+        path = row['launch_workspace_path']
+        if not isinstance(path, str) or os.path.normpath(path) != path:
+            continue
+        if path != str(root) and not path.startswith(str(root) + '/'):
+            continue
+        if row['execution_path_type'] is not None and (
+                path != row['environment_workspace_path'] or path != row['session_workspace_path']):
             continue
         if task_hint and (row['task_id'] != task_hint or row['session_id'] != session_hint):
             continue
         if workspace_hint and row['workspace_id'] != workspace_hint:
+            continue
+        if native is not None and (row['execution_id'] != native['execution_id']
+                or row['local_pid'] != native['controller_pid']
+                or row['execution_status'] not in ('running', 'ready')):
             continue
         pids = {int(row[key] or 0) for key in ('pid', 'local_pid')} - {0}
         if ancestors is not None and pids and not pids.intersection(ancestors):
@@ -168,13 +214,334 @@ def metadata(database, root, hints=None, ancestors=None, registering=False):
         # registration event, with an exact native task/session pair.
         if not pids and (not registering or not task_hint or row['execution_status'] != 'starting'):
             continue
-        if not row['incarnation'] or not row['execution_id']:
+        if not all(isinstance(row[key], str) and ID.fullmatch(row[key]) for key in (
+                'task_id', 'workspace_id', 'session_id', 'incarnation', 'environment_id', 'execution_id')):
+            continue
+        if type(row['ownership_generation']) is not int or row['ownership_generation'] < 1:
             continue
         eligible.append(row)
     require(len(eligible) == 1, 'worker launch is not uniquely authenticated')
-    return {key: eligible[0][key] for key in (
+    owner = {key: eligible[0][key] for key in (
         'task_id', 'workspace_id', 'session_id', 'incarnation', 'environment_id',
         'ownership_generation', 'execution_id')}
+    if eligible[0]['execution_path_type'] is not None:
+        owner['execution_workspace_path'] = eligible[0]['launch_workspace_path']
+    return owner
+
+
+def native_launch_ids(data):
+    """Select only managed nonsecret IDs; never retain other environment fields."""
+    require(isinstance(data, bytes) and len(data) <= 1024 * 1024, 'native launch environment exceeds limit')
+    keys = {b'KANDEV_TASK_ID': 'task_id', b'KANDEV_SESSION_ID': 'session_id',
+            b'KANDEV_INSTANCE_ID': 'execution_id', b'KANDEV_WORKSPACE_ID': 'workspace_id'}
+    result = {}
+    for entry in data.split(b'\0'):
+        key, separator, value = entry.partition(b'=')
+        if key in keys:
+            name = keys[key]
+            require(separator and name not in result, 'native launch identity is ambiguous')
+            try:
+                text = value.decode('ascii')
+            except UnicodeError:
+                raise WorkerError('native launch identity is invalid') from None
+            require(ID.fullmatch(text), 'native launch identity is invalid')
+            result[name] = text
+    require({'task_id', 'session_id', 'execution_id'} <= set(result), 'native launch identity is incomplete')
+    return result
+
+
+def native_file_hash(path):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        info = os.fstat(stream.fileno())
+        require(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o022
+                and info.st_nlink == 1 and info.st_size <= 1024 * 1024,
+                'native admission control is not trusted')
+        data = stream.read(1024 * 1024 + 1)
+    require(len(data) <= 1024 * 1024, 'native admission control exceeds limit')
+    return hashlib.sha256(data).hexdigest()
+
+
+def native_boot_id():
+    value = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+    require(ID.fullmatch(value), 'native boot identity is unavailable')
+    return value
+
+
+def native_process_identity(record):
+    return {key: record[key] for key in ('pid', 'start', 'mnt', 'pidns', 'userns')} | {
+        'exe_device': record['exe'].st_dev, 'exe_inode': record['exe'].st_ino}
+
+
+def native_state_hidden(peer_pid, directory):
+    native_backend_readonly(peer_pid)
+    paths = {Path(directory)}
+    host_data = os.environ.get('KANDEV_HOST_DATA_DIR')
+    if host_data:
+        paths.add(Path(host_data) / 'test-workers')
+    for path in paths:
+        outer = path.stat()
+        inside = Path('/proc') / str(peer_pid) / 'root' / path.relative_to('/')
+        try:
+            inner = inside.stat()
+        except FileNotFoundError:
+            continue
+        require((inner.st_dev, inner.st_ino) != (outer.st_dev, outer.st_ino),
+                'native guard exposes worker control state')
+
+
+def native_backend_readonly(peer_pid):
+    info = os.statvfs('/proc/' + str(peer_pid) + '/root/app/apps/backend/bin/kandev')
+    require(info.f_flag & os.ST_RDONLY, 'native guard exposes a writable backend')
+
+
+def native_backend_custody(record, path='/app/apps/backend/bin/kandev'):
+    """Hash the running inode once per fingerprint; a changed fingerprint is
+    still compared against the immutable operator receipt on every use."""
+    with NATIVE_BINARY_LOCK:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            require(stat.S_ISREG(info.st_mode) and info.st_uid in (0, os.getuid())
+                    and not info.st_mode & 0o022 and info.st_nlink == 1
+                    and info.st_size <= 512 * 1024 * 1024
+                    and (info.st_dev, info.st_ino) == (record['exe'].st_dev, record['exe'].st_ino),
+                    'native backend custody differs')
+            def fingerprint(value):
+                return [value.st_dev, value.st_ino, value.st_uid, value.st_mode,
+                        value.st_nlink, value.st_size, value.st_mtime_ns, value.st_ctime_ns]
+            pinned = fingerprint(info)
+            key = tuple(pinned)
+            digest = NATIVE_BINARY_CACHE.get(key)
+            if digest is None:
+                hasher, total = hashlib.sha256(), 0
+                while True:
+                    block = stream.read(1024 * 1024)
+                    if not block:
+                        break
+                    total += len(block)
+                    require(total <= 512 * 1024 * 1024, 'native backend exceeds custody limit')
+                    hasher.update(block)
+                require(total == info.st_size, 'native backend size changed')
+                digest = hasher.hexdigest()
+            require(fingerprint(os.fstat(stream.fileno())) == pinned
+                    and fingerprint(os.stat(path, follow_symlinks=False)) == pinned,
+                    'native backend changed during custody verification')
+            if len(NATIVE_BINARY_CACHE) >= 16:
+                NATIVE_BINARY_CACHE.clear()
+            NATIVE_BINARY_CACHE[key] = digest
+            return {'sha256': digest, 'fingerprint': pinned}
+
+
+def native_executable(record, path, allow_service_owner=False):
+    info = Path(path).stat()
+    require(info.st_uid in ((0, os.getuid()) if allow_service_owner else (0,)) and not info.st_mode & 0o022
+            and (record['exe'].st_dev, record['exe'].st_ino) == (info.st_dev, info.st_ino),
+            'native launcher executable is not trusted')
+
+
+def native_binding_snapshot(database, root, anchor_pid, broker_pid=None, policy_path=POLICY):
+    """Read-only structural evidence; not a caller operation or an acceptance."""
+    broker = process(os.getpid() if broker_pid is None else broker_pid)
+    chain = ancestry(anchor_pid)
+    anchor = chain.get(anchor_pid)
+    require(anchor is not None, 'native outer launcher is unavailable')
+    native_executable(anchor, '/usr/bin/bwrap')
+    require(all(anchor[k] == broker[k] for k in ('mnt', 'pidns', 'userns')),
+            'native launcher is not in the outer namespaces')
+    controller = chain.get(anchor['ppid'])
+    require(controller is not None, 'native controller is unavailable')
+    native_executable(controller, '/usr/local/bin/agentctl')
+    backend = chain.get(controller['ppid'])
+    require(backend is not None and b'__backend' in backend['argv'][:3],
+            'native controller is not backend owned')
+    native_executable(backend, '/app/apps/backend/bin/kandev', allow_service_owner=True)
+    require(all(controller[k] == broker[k] == backend[k] for k in ('mnt', 'pidns', 'userns')),
+            'native controller namespace differs')
+    with open('/proc/' + str(anchor_pid) + '/environ', 'rb') as stream:
+        ids = native_launch_ids(stream.read(1024 * 1024 + 1))
+    owner = metadata(database, root, ids, chain, native={
+        'execution_id': ids['execution_id'], 'controller_pid': controller['pid']})
+    require(owner['execution_id'] == ids['execution_id'] and 'execution_workspace_path' in owner,
+            'native execution has no exact upstream workspace proof')
+    workspace_identity = execution_workspace_identity(owner['execution_workspace_path'], root)
+    cwd_identity = os.stat('/proc/' + str(anchor_pid) + '/cwd')
+    require(anchor['cwd'] == owner['execution_workspace_path']
+            and (cwd_identity.st_dev, cwd_identity.st_ino) == workspace_identity,
+            'native launch workspace differs')
+    root_identity = execution_workspace_identity(str(root), root)
+    return {'version': 2, 'boot_id': native_boot_id(), 'owner': owner, 'root': str(root),
+            'root_identity': list(root_identity), 'workspace_identity': list(workspace_identity),
+            'anchor': native_process_identity(anchor), 'controller': native_process_identity(controller),
+            'backend': native_process_identity(backend) | {'custody': native_backend_custody(backend)},
+            'broker': native_process_identity(broker),
+            'control_sha256': native_file_hash(__file__),
+            'transport_sha256': native_file_hash(Path(__file__).with_name('kandev-agent-docker-operations.py')),
+            'client_sha256': native_file_hash(Path(__file__).with_name('kandev-agent-docker-client')),
+            'policy_sha256': native_file_hash(policy_path)}
+
+
+class AcceptedNativeLaunches:
+    """A finite explicit operator grant; native callers cannot create or renew it."""
+    def __init__(self, database, directory, control_hash):
+        self.database, self.directory, self.control_hash = database, Path(directory), control_hash
+        self.entries = {}
+        self.lock = threading.RLock()
+
+    def receipt(self, root):
+        directory = self.directory / 'native-bindings'
+        require(directory.resolve(strict=True) == directory, 'native acceptance directory is not canonical')
+        fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            info = os.fstat(fd)
+            require(info.st_uid == 0 and not info.st_mode & 0o022, 'native acceptance directory is not protected')
+            name = hashlib.sha256(os.fsencode(str(root))).hexdigest() + '.json'
+            record_fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
+            with os.fdopen(record_fd, 'rb') as stream:
+                info = os.fstat(stream.fileno())
+                require(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o022
+                        and info.st_nlink == 1 and info.st_size <= MAX_HEADER,
+                        'native acceptance record is not protected')
+                raw = stream.read(MAX_HEADER + 1)
+        finally:
+            os.close(fd)
+        require(len(raw) <= MAX_HEADER, 'native acceptance exceeds limit')
+        record = decode(raw)
+        require(isinstance(record, dict) and set(record) == {
+            'version', 'acceptance_id', 'accepted', 'accepted_at', 'expires_at', 'binding'},
+            'native acceptance schema differs')
+        require(record['version'] == 3 and type(record['accepted']) is bool
+                and isinstance(record['acceptance_id'], str) and ID.fullmatch(record['acceptance_id'])
+                and type(record['accepted_at']) in (int, float) and type(record['expires_at']) in (int, float)
+                and 0 < record['expires_at'] - record['accepted_at'] <= 86400,
+                'native acceptance is invalid or expired')
+        return record
+
+    def revoked(self, record):
+        return self.directory / 'native-binding-revocations' / (record['acceptance_id'] + '.json')
+
+    def revoke_owned(self, root, peer_pid, original_peer_fd=None):
+        """Only the accepted process's actual descendants can revoke its grant."""
+        with self.lock:
+            require(original_peer_fd is None or not select.select([original_peer_fd], [], [], 0)[0],
+                    'native socket peer exited before revocation')
+            records = [entry['receipt'] for entry in self.entries.values()]
+            try:
+                records.append(self.receipt(root))
+            except (WorkerError, OSError, ValueError):
+                pass
+            chain = ancestry(peer_pid)
+            for record in records:
+                binding = record.get('binding', {})
+                if not isinstance(binding, dict):
+                    continue
+                expected = binding.get('anchor', {})
+                anchor = chain.get(expected.get('pid'))
+                if (binding.get('root') == str(root) and anchor is not None
+                        and native_process_identity(anchor) == expected):
+                    require(original_peer_fd is None or not select.select([original_peer_fd], [], [], 0)[0],
+                            'native socket peer exited before revocation')
+                    atomic_json(self.revoked(record), {'version': 2, 'revoked': True})
+
+    def bind(self, root, peer_pid, original_peer_fd=None):
+        with self.lock:
+            require(original_peer_fd is None or not select.select([original_peer_fd], [], [], 0)[0],
+                    'native socket peer exited')
+            try:
+                record = self.receipt(root)
+            except (WorkerError, OSError, ValueError):
+                self.revoke_owned(root, peer_pid, original_peer_fd)
+                raise WorkerError('native acceptance is unavailable') from None
+            require(not self.revoked(record).exists(), 'native acceptance was revoked')
+            require(isinstance(record['binding'], dict), 'native acceptance binding is invalid')
+            anchor_expected = record['binding'].get('anchor', {})
+            chain = ancestry(peer_pid)
+            anchor = chain.get(anchor_expected.get('pid'))
+            # Foreign callers cannot invalidate another native process's receipt.
+            require(anchor is not None and native_process_identity(anchor) == anchor_expected,
+                    'native caller is not the accepted process descendant')
+            peer = chain.get(peer_pid)
+            require(peer is not None and peer['mnt'] != anchor['mnt'] and peer['userns'] != anchor['userns'],
+                    'native caller has no guarded namespace boundary')
+            native_state_hidden(peer_pid, self.directory)
+            fd = os.pidfd_open(anchor['pid'])
+            try:
+                try:
+                    require(record['accepted'] is True and record['accepted_at'] <= time.time() < record['expires_at'],
+                            'native acceptance expired')
+                    snapshot = native_binding_snapshot(self.database, root, anchor['pid'])
+                    require(snapshot['control_sha256'] == self.control_hash
+                            and snapshot == record['binding'], 'native acceptance no longer matches')
+                    require(not select.select([fd], [], [], 0)[0]
+                            and process(anchor['pid'])['start'] == anchor['start'], 'native launcher changed')
+                    require(original_peer_fd is None or not select.select([original_peer_fd], [], [], 0)[0],
+                            'native socket peer exited during admission')
+                except (WorkerError, OSError, ValueError, sqlite3.Error):
+                    require(original_peer_fd is None or not select.select([original_peer_fd], [], [], 0)[0],
+                            'native socket peer exited before revocation')
+                    atomic_json(self.revoked(record), {'version': 2, 'revoked': True})
+                    raise WorkerError('native acceptance was revoked') from None
+                lease_id = record['acceptance_id']
+                old = self.entries.get(lease_id)
+                if old is not None:
+                    if old['receipt'] != record:
+                        self.revoke_owned(root, peer_pid, original_peer_fd)
+                        raise WorkerError('native acceptance changed after binding')
+                    return lease_id
+                require(len(self.entries) < MAX_LEASES, 'native binding inventory exceeds limit')
+                self.entries[lease_id] = {'receipt': record, 'owner': snapshot['owner'], 'pidfd': fd}
+                fd = None
+                return lease_id
+            finally:
+                if fd is not None:
+                    os.close(fd)
+
+    def verify(self, lease_id, root, peer_pid, original_peer_fd=None):
+        with self.lock:
+            require(lease_id in self.entries, 'native binding is unavailable')
+            lease = self.entries[lease_id]
+            require(not select.select([lease['pidfd']], [], [], 0)[0], 'native launcher exited')
+            require(self.bind(root, peer_pid, original_peer_fd) == lease_id, 'native acceptance changed')
+            return lease
+
+
+class ExistingNativeService:
+    """Use the original supervisor, runner and ledger without restarting it."""
+    def __init__(self, original, database, control_hash, *, protocol_generation):
+        require(type(protocol_generation) is int and protocol_generation == 3, 'native protocol generation differs')
+        self.original, self.control_hash = original, control_hash
+        self.directory, self.policy_path = original.directory, original.policy_path
+        self.launches = AcceptedNativeLaunches(database, self.directory, control_hash)
+
+    @property
+    def recovered(self):
+        return self.original.recovered
+
+    def runner(self):
+        return self.original.runner()
+
+    def reject(self, root, peer_pid, original_peer_fd):
+        self.launches.revoke_owned(root, peer_pid, original_peer_fd)
+
+    def handle(self, root, cwd, args, peer_pid, original_peer_fd):
+        require(args and args[0] in ('probe', 'run', 'status', 'receive'), 'invalid native worker operation')
+        require(original_peer_fd is not None, 'native socket peer identity is unavailable')
+        lease_id = self.launches.bind(root, peer_pid, original_peer_fd)
+        return Service.handle(self, {'test_worker_lease': lease_id}, root, cwd, args, peer_pid, original_peer_fd)
+
+
+def execution_workspace_identity(path, root):
+    require(isinstance(path, str) and '\0' not in path and len(os.fsencode(path)) <= 4096,
+            'worker execution workspace is invalid')
+    try:
+        resolved = Path(path).resolve(strict=True)
+        require(str(resolved) == path and (resolved == root or root in resolved.parents),
+                'worker execution workspace is not canonical and task owned')
+        info = resolved.stat(follow_symlinks=False)
+        require(stat.S_ISDIR(info.st_mode), 'worker execution workspace is not a directory')
+        return info.st_dev, info.st_ino
+    except (OSError, RuntimeError):
+        raise WorkerError('worker execution workspace is unavailable') from None
 
 
 class Launches:
@@ -224,19 +591,32 @@ class Launches:
                     and (anchor['exe'].st_dev, anchor['exe'].st_ino) == (shell.st_dev, shell.st_ino),
                     'worker guard executable is not trusted')
             root = Path(request.get('root', '')).resolve(strict=True)
+            root_info = root.stat()
+            root_identity = (root_info.st_dev, root_info.st_ino)
             cwd = Path(anchor['cwd']).resolve(strict=True)
             require(cwd == root or root in cwd.parents, 'worker launch escapes task root')
             chain = ancestry(anchor['pid'])
             owner = metadata(self.database, root, request, chain, registering=True)
+            workspace_identity = None
+            if 'execution_workspace_path' in owner:
+                workspace_identity = execution_workspace_identity(owner['execution_workspace_path'], root)
+                kernel_cwd = os.stat('/proc/' + str(anchor['pid']) + '/cwd')
+                require(str(cwd) == owner['execution_workspace_path']
+                        and (kernel_cwd.st_dev, kernel_cwd.st_ino) == workspace_identity,
+                        'worker execution workspace differs from the trusted launcher')
             require(process(anchor['pid'])['start'] == anchor['start'] and not select.select([fd], [], [], 0)[0],
                     'worker launcher changed during admission')
             require(process(pid)['start'] == child['start'] and not select.select([peer_fd], [], [], 0)[0],
                     'worker registration process changed')
             require(ancestry(pid).get(guard_pid, {}).get('start') == anchor['start'],
                     'worker launcher lineage changed')
+            current_root = root.stat()
+            require((current_root.st_dev, current_root.st_ino) == root_identity,
+                    'worker task root changed during admission')
             lease_id = str(uuid.uuid4())
             lease = {'id': lease_id, 'epoch': self.epoch, 'owner': owner,
-                     'root': str(root), 'root_identity': (root.stat().st_dev, root.stat().st_ino),
+                     'root': str(root), 'root_identity': root_identity,
+                     'workspace_identity': workspace_identity,
                      'guard_pid': anchor['pid'], 'guard_start': anchor['start'], 'pidfd': fd}
             with self.lock:
                 self.collect()
@@ -261,6 +641,9 @@ class Launches:
                     'worker lease does not belong to this process launch')
             current = metadata(self.database, root, lease['owner'], chain)
             require(current == lease['owner'], 'worker launch incarnation changed')
+            if 'execution_workspace_path' in current:
+                require(execution_workspace_identity(current['execution_workspace_path'], Path(root))
+                        == lease['workspace_identity'], 'worker execution workspace changed')
             info = Path(root).stat()
             require((info.st_dev, info.st_ino) == lease['root_identity'], 'worker source root changed')
             return lease
@@ -1021,7 +1404,7 @@ class Service:
                     pass  # Custody uncertainty never permits broader removal.
         threading.Thread(target=retention, daemon=True).start()
 
-    def handle(self, request, root, cwd, args, peer_pid):
+    def handle(self, request, root, cwd, args, peer_pid, original_peer_fd=None):
         require(peer_pid is not None, 'worker peer identity is unavailable')
         require(args and args[0] in ('probe', 'run', 'status', 'receive'), 'invalid test worker operation')
         if args == ['probe']:
@@ -1039,8 +1422,14 @@ class Service:
             def valid():
                 require(not select.select([peer_fd], [], [], 0)[0]
                         and process(peer_pid)['start'] == peer_start, 'worker caller disconnected')
+                require(original_peer_fd is None or not select.select([original_peer_fd], [], [], 0)[0],
+                        'native socket peer exited')
                 require(load_policy(self.policy_path) == policy, 'worker policy changed during execution')
-                return self.launches.verify(lease_id, root, peer_pid)
+                result = (self.launches.verify(lease_id, root, peer_pid, original_peer_fd)
+                          if original_peer_fd is not None else self.launches.verify(lease_id, root, peer_pid))
+                require(original_peer_fd is None or not select.select([original_peer_fd], [], [], 0)[0],
+                        'native socket peer exited during verification')
+                return result
             try:
                 lease = valid()
             except WorkerError:

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "install-test-worker-admission.py": "83f82448dd2d72157421d1772cdc6e5db56b66fe043bcb0d93d27aa3689d4c34",
+    "kandev-agent-docker-client": "c4d54c798fbdda660a19ac9b11d36e65db1a6bc8a19cce84010f2c612f19ebd7",
+    "kandev-agent-docker-operations.py": "9562eb0399248ef62728e1dae23c5ff539aabcab958818208bb00dcc55a4572d",
+    "kandev-test-worker.py": "d5bd19a7ce458917a426efc6036bbaeac8c684c1d4f5500e48ab17b5fd9af5b4"
+  },
+  "version": 2
+}

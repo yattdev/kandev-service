@@ -13,6 +13,8 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import runpy
+import socket
 import stat
 import sys
 import tarfile
@@ -86,22 +88,23 @@ class MetadataTests(OfflineCase):
                 CREATE TABLE tasks(id TEXT,workspace_id TEXT,archived_at TEXT);
                 CREATE TABLE task_environments(
                     id TEXT,task_id TEXT,task_dir_name TEXT,status TEXT,
-                    ownership_generation INTEGER);
+                    ownership_generation INTEGER,workspace_path TEXT);
                 CREATE TABLE task_sessions(
                     id TEXT,task_id TEXT,task_environment_id TEXT,
-                    queue_incarnation_id TEXT,state TEXT);
+                    queue_incarnation_id TEXT,state TEXT,workspace_path TEXT);
                 CREATE TABLE executors_running(
                     id TEXT,task_id TEXT,session_id TEXT,pid INTEGER,
-                    local_pid INTEGER,status TEXT,worktree_path TEXT);
+                    local_pid INTEGER,status TEXT,worktree_path TEXT,
+                    agent_execution_id TEXT,runtime TEXT,metadata TEXT);
             ''')
             connection.execute('INSERT INTO tasks VALUES(?,?,NULL)', (TASK, WORKSPACE))
-            connection.execute('INSERT INTO task_environments VALUES(?,?,?,?,?)',
-                               (ENVIRONMENT, TASK, TASK_ROOT.name, 'ready', 1))
-            connection.execute('INSERT INTO task_sessions VALUES(?,?,?,?,?)',
-                               (SESSION, TASK, ENVIRONMENT, INCARNATION, 'RUNNING'))
-            connection.execute('INSERT INTO executors_running VALUES(?,?,?,?,?,?,?)',
-                               (EXECUTION, TASK, SESSION, 100, 0, 'running',
-                                str(TASK_ROOT / 'repo')))
+            connection.execute('INSERT INTO task_environments VALUES(?,?,?,?,?,?)',
+                               (ENVIRONMENT, TASK, TASK_ROOT.name, 'ready', 1, str(TASK_ROOT)))
+            connection.execute('INSERT INTO task_sessions VALUES(?,?,?,?,?,?)',
+                               (SESSION, TASK, ENVIRONMENT, INCARNATION, 'RUNNING', str(TASK_ROOT)))
+            connection.execute('INSERT INTO executors_running VALUES(?,?,?,?,?,?,?,?,?,?)',
+                               (SESSION, TASK, SESSION, 100, 0, 'running',
+                                str(TASK_ROOT / 'repo'), EXECUTION, 'standalone', '{}'))
 
     def update(self, sql, values=()):
         with sqlite3.connect(self.database) as connection:
@@ -131,6 +134,92 @@ class MetadataTests(OfflineCase):
                 with self.assertRaises(worker.WorkerError):
                     self.resolve()
 
+    def test_root_only_backend_execution_path_does_not_require_git_metadata(self):
+        self.update("UPDATE executors_running SET worktree_path='', metadata=?",
+                    (json.dumps({'original_workspace_path': str(TASK_ROOT)}),))
+        self.assertEqual(self.resolve(), {**OWNER, 'execution_workspace_path': str(TASK_ROOT)})
+
+    def test_existing_upstream_workspace_records_must_agree(self):
+        self.update("UPDATE executors_running SET worktree_path='', metadata=?",
+                    (json.dumps({'original_workspace_path': str(TASK_ROOT)}),))
+        for table in ('task_sessions', 'task_environments'):
+            for value in ('', None, '/data/tasks/foreign', str(TASK_ROOT / 'other')):
+                self.update('UPDATE ' + table + ' SET workspace_path=?', (value,))
+                with self.subTest(table=table, value=value), self.assertRaises(worker.WorkerError):
+                    self.resolve()
+            self.update('UPDATE ' + table + ' SET workspace_path=?', (str(TASK_ROOT),))
+        self.assertEqual(self.resolve(), {**OWNER, 'execution_workspace_path': str(TASK_ROOT)})
+
+    def test_uninstalled_core_metadata_is_not_an_admission_source(self):
+        self.update("UPDATE executors_running SET worktree_path='', metadata=?",
+                    (json.dumps({'execution_workspace_path': str(TASK_ROOT)}),))
+        with self.assertRaises(worker.WorkerError):
+            self.resolve()
+
+    def test_invalid_execution_workspace_proof_never_falls_back_to_git(self):
+        for path in ('', None, 3, '/data/tasks/foreign',
+                     '/data/tasks/task_a/../foreign', 'relative/path'):
+            self.update('UPDATE executors_running SET metadata=?',
+                        (json.dumps({'original_workspace_path': path}),))
+            with self.subTest(path=path), self.assertRaises(worker.WorkerError):
+                self.resolve()
+        self.update("UPDATE executors_running SET metadata='not-json'")
+        with self.assertRaises(worker.WorkerError):
+            self.resolve()
+
+    def test_oversized_or_duplicate_workspace_metadata_fails_closed(self):
+        values = (
+            json.dumps({'padding': 'x' * (256 * 1024)}),
+            '{"original_workspace_path":"/data/tasks/task_a","original_workspace_path":"/data/tasks/task_a"}',
+        )
+        for value in values:
+            self.update('UPDATE executors_running SET metadata=?', (value,))
+            with self.subTest(bytes=len(value)), self.assertRaises(worker.WorkerError):
+                self.resolve()
+
+    def test_malformed_runtime_identity_and_zero_generation_fail_closed(self):
+        for column in ('agent_execution_id',):
+            for value in (' ', 'not-an-execution', '-' * 36):
+                self.update('UPDATE executors_running SET ' + column + '=?', (value,))
+                with self.subTest(value=value), self.assertRaises(worker.WorkerError):
+                    self.resolve()
+        self.update('UPDATE executors_running SET agent_execution_id=?', (EXECUTION,))
+        self.update('UPDATE task_environments SET ownership_generation=0')
+        with self.assertRaises(worker.WorkerError):
+            self.resolve()
+
+    def test_missing_root_only_workspace_proof_remains_denied(self):
+        self.update("UPDATE executors_running SET worktree_path='',metadata='{}'")
+        with self.assertRaises(worker.WorkerError):
+            self.resolve()
+
+    def test_native_witness_requires_actual_execution_controller_and_running_state(self):
+        self.update("UPDATE executors_running SET pid=0,local_pid=100")
+        good = {'execution_id': EXECUTION, 'controller_pid': 100}
+        self.assertEqual(worker.metadata(self.database, TASK_ROOT, HINTS, {100: {}}, native=good), OWNER)
+        for witness in ({**good, 'execution_id': OTHER}, {**good, 'controller_pid': 101}):
+            with self.subTest(witness=witness), self.assertRaises(worker.WorkerError):
+                worker.metadata(self.database, TASK_ROOT, HINTS, {100: {}}, native=witness)
+        self.update("UPDATE executors_running SET status='starting'")
+        with self.assertRaises(worker.WorkerError):
+            worker.metadata(self.database, TASK_ROOT, HINTS, {100: {}}, native=good)
+
+    def test_runtime_execution_replacement_is_not_the_unchanged_session_row(self):
+        self.assertEqual(self.resolve()['execution_id'], EXECUTION)
+        self.update('UPDATE executors_running SET agent_execution_id=?', (OTHER,))
+        self.assertEqual(self.resolve()['execution_id'], OTHER)
+
+    def test_empty_runtime_identity_and_non_native_runtimes_fail_closed(self):
+        for value in ('', None):
+            self.update('UPDATE executors_running SET agent_execution_id=?', (value,))
+            with self.assertRaises(worker.WorkerError):
+                self.resolve()
+        self.update('UPDATE executors_running SET agent_execution_id=?', (EXECUTION,))
+        for runtime in ('docker', 'remote_ssh', 'sprites', '', None):
+            self.update('UPDATE executors_running SET runtime=?', (runtime,))
+            with self.assertRaises(worker.WorkerError):
+                self.resolve()
+
     def test_spoofed_partial_and_foreign_principals_are_rejected(self):
         for hints in ({'task_id': TASK}, {'session_id': SESSION},
                       {**HINTS, 'task_id': OTHER}, {**HINTS, 'session_id': OTHER},
@@ -154,8 +243,8 @@ class MetadataTests(OfflineCase):
             self.resolve(registering=True)
 
     def test_ambiguous_active_execution_is_not_selected_arbitrarily(self):
-        self.update('INSERT INTO executors_running VALUES(?,?,?,?,?,?,?)',
-                    (OTHER, TASK, SESSION, 100, 0, 'running', str(TASK_ROOT / 'repo')))
+        self.update('INSERT INTO executors_running VALUES(?,?,?,?,?,?,?,?,?,?)',
+                    (OTHER, TASK, SESSION, 100, 0, 'running', str(TASK_ROOT / 'repo'), OTHER, 'standalone', '{}'))
         with self.assertRaises(worker.WorkerError):
             self.resolve()
 
@@ -174,6 +263,371 @@ class MetadataTests(OfflineCase):
                     self.resolve()
                 if restore:
                     self.update(restore)
+
+
+class NativeAcceptanceTests(OfflineCase):
+    def test_native_launch_environment_is_closed_bounded_and_nonsecret(self):
+        raw = (b'KANDEV_TASK_ID=' + TASK.encode() + b'\0KANDEV_SESSION_ID=' + SESSION.encode()
+               + b'\0KANDEV_INSTANCE_ID=' + EXECUTION.encode() + b'\0SECRET=synthetic-secret\0')
+        self.assertEqual(worker.native_launch_ids(raw),
+                         {'task_id': TASK, 'session_id': SESSION, 'execution_id': EXECUTION})
+        for data in (b'', raw + b'KANDEV_TASK_ID=' + TASK.encode() + b'\0',
+                     raw.replace(EXECUTION.encode(), b'synthetic-secret'), b'x' * (1024 * 1024 + 1)):
+            with self.subTest(size=len(data)), self.assertRaises(worker.WorkerError) as caught:
+                worker.native_launch_ids(data)
+            self.assertNotIn('synthetic-secret', str(caught.exception))
+
+
+class NativeSnapshotTests(OfflineCase):
+    @contextmanager
+    def fixture(self):
+        root = Path(tempfile.mkdtemp(prefix='source-', dir=self.base))
+        def exe(inode):
+            return types.SimpleNamespace(st_uid=0, st_mode=0o100755, st_dev=9, st_ino=inode)
+        outer = {'mnt': 'outer-mnt', 'userns': 'outer-user', 'pidns': 'outer-pid'}
+        broker = {**outer, 'pid': 99, 'start': 990, 'exe': exe(99)}
+        backend = {**outer, 'pid': 67, 'ppid': 1, 'start': 670, 'exe': exe(67), 'argv': [b'kandev', b'__backend']}
+        controller = {**outer, 'pid': 267, 'ppid': 67, 'start': 2670, 'exe': exe(267)}
+        anchor = {**outer, 'pid': 10, 'ppid': 267, 'start': 100, 'exe': exe(10), 'cwd': str(root)}
+        chain = {10: anchor, 267: controller, 67: backend}
+        owner = {**OWNER, 'execution_workspace_path': str(root)}
+        raw = (b'KANDEV_TASK_ID=' + TASK.encode() + b'\0KANDEV_SESSION_ID=' + SESSION.encode()
+               + b'\0KANDEV_INSTANCE_ID=' + EXECUTION.encode() + b'\0')
+        original_open, original_stat = open, os.stat
+        files = {'/usr/bin/bwrap': exe(10), '/usr/local/bin/agentctl': exe(267),
+                 '/app/apps/backend/bin/kandev': exe(67), '/proc/10/cwd': root.stat()}
+        def fixture_stat(path, *args, **kwargs):
+            if os.fsdecode(path) in files:
+                return files[os.fsdecode(path)]
+            return original_stat(path, *args, **kwargs)
+        def fixture_open(path, *args, **kwargs):
+            if os.fsdecode(path) == '/proc/10/environ':
+                return io.BytesIO(raw)
+            return original_open(path, *args, **kwargs)
+        with ExitStack() as stack:
+            stack.enter_context(mock.patch.object(worker, 'process', return_value=broker))
+            stack.enter_context(mock.patch.object(worker, 'ancestry', return_value=chain))
+            metadata = stack.enter_context(mock.patch.object(worker, 'metadata', return_value=owner))
+            stack.enter_context(mock.patch.object(worker, 'native_boot_id', return_value=OTHER))
+            stack.enter_context(mock.patch.object(worker, 'native_file_hash', return_value='a' * 64))
+            stack.enter_context(mock.patch.object(worker, 'native_backend_custody', return_value={'sha256': 'b' * 64, 'fingerprint': [1, 2]}))
+            stack.enter_context(mock.patch.object(worker.os, 'stat', side_effect=fixture_stat))
+            stack.enter_context(mock.patch('builtins.open', side_effect=fixture_open))
+            yield root, chain, files, metadata
+
+    def test_exact_native_process_and_existing_upstream_path_produce_structural_evidence_only(self):
+        with self.fixture() as (root, chain, files, metadata):
+            result = worker.native_binding_snapshot('fixture.db', root, 10)
+            self.assertEqual(result['owner']['execution_id'], EXECUTION)
+            self.assertEqual(result['anchor']['pid'], 10)
+            self.assertEqual(result['controller']['pid'], 267)
+            self.assertNotIn('argv', str(result))
+
+    def test_official_service_owned_backend_is_allowed_without_chown_or_binary_changes(self):
+        with self.fixture() as (root, chain, files, metadata):
+            files['/app/apps/backend/bin/kandev'].st_uid = os.getuid()
+            snapshot = worker.native_binding_snapshot('fixture.db', root, 10)
+            self.assertIn('custody', snapshot['backend'])
+
+    def test_wrong_outer_namespace_parent_executable_backend_or_workspace_is_denied(self):
+        cases = ('namespace', 'parent', 'executable', 'backend', 'workspace', 'execution')
+        for case in cases:
+            with self.subTest(case=case), self.fixture() as (root, chain, files, metadata):
+                if case == 'namespace': chain[10]['mnt'] = 'inner'
+                if case == 'parent': chain[10]['ppid'] = 123
+                if case == 'executable': chain[10]['exe'] = types.SimpleNamespace(st_dev=9, st_ino=123)
+                if case == 'backend': chain[67]['argv'] = [b'fake']
+                if case == 'workspace': chain[10]['cwd'] = str(root / 'foreign')
+                if case == 'execution': metadata.return_value = {**metadata.return_value, 'execution_id': OTHER}
+                with self.assertRaises(worker.WorkerError):
+                    worker.native_binding_snapshot('fixture.db', root, 10)
+
+
+class NativeBackendCustodyTests(OfflineCase):
+    def test_shipped_service_owned_backend_is_hashed_and_fingerprint_changes_are_visible(self):
+        path = self.base / 'synthetic-backend'
+        path.write_bytes(b'official synthetic binary')
+        path.chmod(0o644)
+        record = {'exe': path.stat()}
+        original = worker.native_backend_custody(record, path)
+        self.assertEqual(original['sha256'], hashlib.sha256(path.read_bytes()).hexdigest())
+        self.assertEqual(worker.native_backend_custody(record, path), original)
+        path.write_bytes(b'changed synthetic binary!')
+        changed = worker.native_backend_custody(record, path)
+        self.assertNotEqual(changed['sha256'], original['sha256'])
+        self.assertNotEqual(changed['fingerprint'], original['fingerprint'])
+        path.write_bytes(b'official synthetic binary')
+        restored = worker.native_backend_custody(record, path)
+        self.assertEqual(restored['sha256'], original['sha256'])
+        self.assertNotEqual(restored['fingerprint'], original['fingerprint'])
+
+    def test_wrong_running_inode_group_writes_and_symlink_are_not_backend_custody(self):
+        path = self.base / 'synthetic-backend'
+        path.write_bytes(b'official fixture')
+        path.chmod(0o644)
+        info = path.stat()
+        with self.assertRaises(worker.WorkerError):
+            worker.native_backend_custody({'exe': types.SimpleNamespace(st_dev=info.st_dev, st_ino=info.st_ino+1)}, path)
+        path.chmod(0o664)
+        with self.assertRaises(worker.WorkerError):
+            worker.native_backend_custody({'exe': info}, path)
+        path.chmod(0o644)
+        alias = self.base / 'alias'
+        alias.symlink_to(path)
+        with self.assertRaises(OSError):
+            worker.native_backend_custody({'exe': info}, alias)
+
+    def test_actual_peer_backend_view_must_be_read_only(self):
+        with mock.patch.object(worker.os, 'statvfs', return_value=types.SimpleNamespace(f_flag=os.ST_RDONLY)):
+            worker.native_backend_readonly(30)
+        with mock.patch.object(worker.os, 'statvfs', return_value=types.SimpleNamespace(f_flag=0)):
+            with self.assertRaises(worker.WorkerError):
+                worker.native_backend_readonly(30)
+
+
+class NativePluginTransportTests(OfflineCase):
+    def test_actual_unix_socket_peer_is_forwarded_and_duplicate_fd_closed(self):
+        module = runpy.run_path(str(ROOT / 'scripts/kandev-agent-docker-operations.py'))
+        original = types.SimpleNamespace(lock=threading.RLock())
+        adapter = types.SimpleNamespace(control_hash='', handle=mock.Mock(return_value={'returncode': 0}))
+        factory = mock.Mock(return_value=adapter)
+        broker = types.SimpleNamespace(TEST_WORKERS=original, KANDEV_DB='fixture.db', BrokerError=worker.WorkerError)
+        worker_path = ROOT / 'scripts/kandev-test-worker.py'
+        digest = hashlib.sha256(worker_path.read_bytes()).hexdigest()
+        adapter.control_hash = digest
+        original_fstat = os.fstat
+        def root_owned(fd):
+            info = original_fstat(fd)
+            values = list(info)
+            values[4] = 0
+            values[0] &= ~0o022
+            return os.stat_result(values)
+        left, right = socket.socketpair()
+        duplicated = []
+        original_fromfd = socket.fromfd
+        original_exec = exec
+        def execute(code, namespace):
+            original_exec(code, namespace)
+            namespace['ExistingNativeService'] = factory
+        def duplicate(*args):
+            peer = original_fromfd(*args)
+            duplicated.append(peer)
+            return peer
+        try:
+            with left.makefile('rb') as stream, mock.patch.object(os, 'fstat', root_owned), \
+                 mock.patch('builtins.exec', side_effect=execute), \
+                 mock.patch.object(module['socket'], 'fromfd', side_effect=duplicate):
+                stdin = types.SimpleNamespace(stream=stream)
+                for _ in range(2):
+                    self.assertEqual(module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin),
+                                     {'returncode': 0})
+                factory.assert_called_once_with(original, 'fixture.db', digest, protocol_generation=3)
+                self.assertEqual(adapter.handle.call_args.args[:4], (TASK_ROOT, TASK_ROOT, ['probe'], os.getpid()))
+                self.assertIsInstance(adapter.handle.call_args.args[4], int)
+                self.assertTrue(all(peer.fileno() == -1 for peer in duplicated))
+                with mock.patch.object(module['select'], 'select', return_value=([123], [], [])):
+                    with self.assertRaises(worker.WorkerError):
+                        module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                self.assertEqual(adapter.handle.call_count, 2)
+                adapter.reject = mock.Mock()
+                adapter.control_hash = 'b' * 64
+                with self.assertRaises(worker.WorkerError):
+                    module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                self.assertEqual(adapter.reject.call_args.args[:2], (TASK_ROOT, os.getpid()))
+                self.assertIsInstance(adapter.reject.call_args.args[2], int)
+                self.assertEqual(adapter.handle.call_count, 2)
+                adapter.control_hash = digest
+                adapter.reject.reset_mock()
+                with mock.patch.dict(module['native_worker'].__globals__, {
+                        'native_module_bytes': mock.Mock(side_effect=OSError('synthetic-secret'))}):
+                    with self.assertRaises(worker.WorkerError):
+                        module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                self.assertEqual(adapter.reject.call_args.args[:2], (TASK_ROOT, os.getpid()))
+                self.assertEqual(adapter.handle.call_count, 2)
+        finally:
+            left.close()
+            right.close()
+
+    def test_tcp_socket_is_not_a_native_broker_transport(self):
+        module = runpy.run_path(str(ROOT / 'scripts/kandev-agent-docker-operations.py'))
+        broker = types.SimpleNamespace(BrokerError=worker.WorkerError)
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as connection:
+            stdin = types.SimpleNamespace(stream=connection)
+            with self.assertRaises(worker.WorkerError):
+                module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+
+    def test_non_socket_missing_stream_and_partial_module_upgrade_fail_with_fixed_error(self):
+        module = runpy.run_path(str(ROOT / 'scripts/kandev-agent-docker-operations.py'))
+        broker = types.SimpleNamespace(BrokerError=worker.WorkerError)
+        with tempfile.TemporaryFile() as regular:
+            for stdin in (None, types.SimpleNamespace(stream=io.BytesIO()), types.SimpleNamespace(stream=regular)):
+                with self.subTest(stdin=type(stdin)), self.assertRaises(worker.WorkerError) as caught:
+                    module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                self.assertEqual(str(caught.exception), 'native test worker admission failed; no automatic retry')
+
+
+class AcceptedNativeBindingTests(OfflineCase):
+    @contextmanager
+    def fixture(self):
+        directory = Path(tempfile.mkdtemp(prefix='worker-state-', dir=self.base))
+        protected = directory / 'native-bindings'
+        protected.mkdir(mode=0o700)
+        anchor = {'pid': 10, 'start': 100, 'mnt': 'outer', 'pidns': 'pid', 'userns': 'outer-user',
+                  'exe': types.SimpleNamespace(st_dev=9, st_ino=10)}
+        peer = {**anchor, 'pid': 30, 'start': 300, 'mnt': 'inner', 'userns': 'inner-user'}
+        binding = {'version': 2, 'owner': dict(OWNER), 'root': str(TASK_ROOT),
+                   'anchor': worker.native_process_identity(anchor), 'control_sha256': 'a' * 64,
+                   'incarnation_fixture': INCARNATION, 'generation_fixture': 1,
+                   'policy_fixture': 'b' * 64, 'workspace_fixture': [1, 2]}
+        record = {'version': 3, 'acceptance_id': EXECUTION, 'accepted': True,
+                  'accepted_at': 1000, 'expires_at': 2000, 'binding': copy.deepcopy(binding)}
+        path = protected / (hashlib.sha256(os.fsencode(str(TASK_ROOT))).hexdigest() + '.json')
+        def save(value):
+            temporary = protected / 'staged'
+            temporary.write_text(json.dumps(value))
+            temporary.chmod(0o444)
+            temporary.replace(path)
+        save(record)
+        owner_uid = [0]
+        original_fstat = os.fstat
+        def root_owned(fd):
+            values = list(original_fstat(fd))
+            values[4] = owner_uid[0]
+            return os.stat_result(values)
+        original_close = os.close
+        def close(fd):
+            if fd < 10000:
+                return original_close(fd)
+        with ExitStack() as stack:
+            stack.enter_context(mock.patch.object(worker.os, 'fstat', side_effect=root_owned))
+            stack.enter_context(mock.patch.object(worker.os, 'pidfd_open', return_value=10000))
+            stack.enter_context(mock.patch.object(worker.os, 'close', side_effect=close))
+            stack.enter_context(mock.patch.object(worker.time, 'time', return_value=1500))
+            stack.enter_context(mock.patch.object(worker.select, 'select', return_value=([], [], [])))
+            chain = stack.enter_context(mock.patch.object(worker, 'ancestry', return_value={10: anchor, 30: peer}))
+            process = stack.enter_context(mock.patch.object(worker, 'process', return_value=anchor))
+            snapshot = stack.enter_context(mock.patch.object(worker, 'native_binding_snapshot', return_value=binding))
+            hidden = stack.enter_context(mock.patch.object(worker, 'native_state_hidden'))
+            fixture = types.SimpleNamespace(record=record, binding=binding, save=save, path=path,
+                owner_uid=owner_uid, chain=chain, process=process, snapshot=snapshot, hidden=hidden,
+                directory=directory, peer=peer, anchor=anchor)
+            yield worker.AcceptedNativeLaunches('fixture.db', directory, 'a' * 64), fixture
+
+    def test_exact_acceptance_reuses_one_binding_and_checks_native_peer_each_use(self):
+        with self.fixture() as (registry, fixture):
+            first = registry.bind(TASK_ROOT, 30)
+            self.assertEqual(first, EXECUTION)
+            self.assertEqual(registry.bind(TASK_ROOT, 30), first)
+            self.assertEqual(len(registry.entries), 1)
+            self.assertEqual(registry.verify(first, TASK_ROOT, 30)['owner'], OWNER)
+            self.assertEqual(fixture.hidden.call_count, 3)
+
+    def test_foreign_peer_spoofed_identity_or_outer_namespace_is_denied_without_revoking_owner(self):
+        with self.fixture() as (registry, fixture):
+            for chain in ({30: fixture.peer}, {10: {**fixture.anchor, 'start': 101}, 30: fixture.peer},
+                          {10: fixture.anchor, 30: fixture.anchor}):
+                fixture.chain.return_value = chain
+                with self.subTest(chain=chain), self.assertRaises(worker.WorkerError):
+                    registry.bind(TASK_ROOT, 30)
+                self.assertFalse(registry.revoked(fixture.record).exists())
+
+    def test_incarnation_generation_policy_control_and_workspace_changes_before_first_bind_revoke(self):
+        for field, value in [('incarnation_fixture', OTHER), ('generation_fixture', 2),
+                             ('control_sha256', 'c' * 64), ('policy_fixture', 'c' * 64),
+                             ('workspace_fixture', [1, 3])]:
+            with self.subTest(field=field), self.fixture() as (registry, fixture):
+                fixture.snapshot.return_value = {**fixture.binding, field: value}
+                with self.assertRaises(worker.WorkerError):
+                    registry.bind(TASK_ROOT, 30)
+                self.assertTrue(registry.revoked(fixture.record).is_file())
+                fixture.snapshot.return_value = fixture.binding
+                fresh_cache = worker.AcceptedNativeLaunches('fixture.db', fixture.directory, 'a' * 64)
+                with self.assertRaises(worker.WorkerError):
+                    fresh_cache.bind(TASK_ROOT, 30)
+
+    def test_missing_expired_changed_unknown_fields_and_unsafe_receipts_deny(self):
+        with self.fixture() as (registry, fixture):
+            for change in ({'accepted': False}, {'expires_at': 1499}, {'expires_at': 100000},
+                           {'accepted_at': 1501}, {'extra': 'synthetic-secret'},
+                           {'acceptance_id': '../synthetic-secret'}):
+                fixture.save({**fixture.record, **change})
+                with self.subTest(change=change), self.assertRaises(worker.WorkerError) as caught:
+                    registry.bind(TASK_ROOT, 30)
+                self.assertNotIn('synthetic-secret', str(caught.exception))
+            fixture.save(fixture.record)
+            fixture.owner_uid[0] = 1000
+            with self.assertRaises(worker.WorkerError):
+                registry.bind(TASK_ROOT, 30)
+            fixture.owner_uid[0] = 0
+            os.link(fixture.path, fixture.path.with_suffix('.hardlink'))
+            with self.assertRaises(worker.WorkerError):
+                registry.bind(TASK_ROOT, 30)
+            fixture.path.unlink()
+            fixture.path.symlink_to('missing')
+            with self.assertRaises(worker.WorkerError):
+                registry.bind(TASK_ROOT, 30)
+
+    def test_observed_expiry_or_receipt_removal_cannot_be_undone_by_restore_or_cache_reload(self):
+        for fault in ('expired', 'removed', 'malformed'):
+            with self.subTest(fault=fault), self.fixture() as (registry, fixture):
+                registry.bind(TASK_ROOT, 30)
+                if fault == 'expired':
+                    fixture.save({**fixture.record, 'expires_at': 1499})
+                elif fault == 'removed':
+                    fixture.path.unlink()
+                else:
+                    fixture.save({'invalid': 'synthetic-secret'})
+                with self.assertRaises(worker.WorkerError):
+                    registry.bind(TASK_ROOT, 30)
+                fixture.save(fixture.record)
+                fresh = worker.AcceptedNativeLaunches('fixture.db', fixture.directory, 'a' * 64)
+                with self.assertRaises(worker.WorkerError):
+                    fresh.bind(TASK_ROOT, 30)
+
+    def test_exited_or_reused_socket_peer_cannot_write_a_revocation(self):
+        with self.fixture() as (registry, fixture):
+            registry.bind(TASK_ROOT, 30)
+            with mock.patch.object(worker.select, 'select', return_value=([123], [], [])):
+                with self.assertRaises(worker.WorkerError):
+                    registry.revoke_owned(TASK_ROOT, 30, original_peer_fd=123)
+            self.assertFalse(registry.revoked(fixture.record).exists())
+        with self.fixture() as (registry, fixture):
+            registry.bind(TASK_ROOT, 30)
+            with mock.patch.object(worker.select, 'select', side_effect=[([], [], []), ([123], [], [])]):
+                with self.assertRaises(worker.WorkerError):
+                    registry.revoke_owned(TASK_ROOT, 30, original_peer_fd=123)
+            self.assertFalse(registry.revoked(fixture.record).exists())
+
+    def test_original_socket_peer_exit_rejects_before_any_binding(self):
+        with self.fixture() as (registry, fixture), mock.patch.object(worker.select, 'select', return_value=([123], [], [])):
+            with self.assertRaises(worker.WorkerError):
+                registry.bind(TASK_ROOT, 30, original_peer_fd=123)
+            self.assertFalse(registry.entries)
+
+    def test_concurrent_first_use_installs_one_binding(self):
+        with self.fixture() as (registry, fixture):
+            results = []
+            threads = [threading.Thread(target=lambda: results.append(registry.bind(TASK_ROOT, 30))) for _ in range(8)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+            self.assertEqual(results, [EXECUTION] * 8)
+            self.assertEqual(len(registry.entries), 1)
+
+    def test_adapter_shares_original_runner_and_live_recovery_flag(self):
+        original = types.SimpleNamespace(directory=self.base, policy_path='policy', recovered=False,
+                                         runner=mock.Mock(return_value='original-runner'))
+        with self.assertRaises(TypeError):
+            worker.ExistingNativeService(original, 'fixture.db', 'a' * 64)
+        with self.assertRaises(worker.WorkerError):
+            worker.ExistingNativeService(original, 'fixture.db', 'a' * 64, protocol_generation=2)
+        adapter = worker.ExistingNativeService(original, 'fixture.db', 'a' * 64, protocol_generation=3)
+        self.assertEqual(adapter.runner(), 'original-runner')
+        self.assertFalse(adapter.recovered)
+        original.recovered = True
+        self.assertTrue(adapter.recovered)
+        original.runner.assert_called_once_with()
 
 
 class LaunchTests(OfflineCase):
@@ -202,6 +656,7 @@ class LaunchTests(OfflineCase):
         }
         dead = set()
         original_stat = os.stat
+        cwd_identity = [root.stat()]
 
         def fixture_stat(path, *args, **kwargs):
             spelling = os.fsdecode(path) if isinstance(path, (str, bytes, os.PathLike)) else ''
@@ -209,6 +664,8 @@ class LaunchTests(OfflineCase):
                 return script
             if spelling == '/proc/10/fd/255':
                 return script_descriptor
+            if spelling == '/proc/10/cwd':
+                return cwd_identity[0]
             if spelling == '/usr/bin/bash':
                 return shell
             if spelling == '/usr/bin/python3':
@@ -236,11 +693,74 @@ class LaunchTests(OfflineCase):
                                             process=processes, chain=chain, metadata=metadata,
                                             descriptors=descriptors, closed=closed,
                                             script=script, script_descriptor=script_descriptor,
-                                            helper=helper)
+                                            helper=helper, cwd_identity=cwd_identity)
             yield worker.Launches(self.base / 'unused.db'), fixture
 
     def register(self, launches, fixture):
         return launches.register({'root': str(fixture.root), **HINTS}, (20, 1000, 1000))
+
+    def test_backend_workspace_matches_real_guard_cwd_and_rejects_aliases(self):
+        with self.launch_fixture() as (launches, fixture):
+            fixture.metadata.return_value = {**OWNER, 'execution_workspace_path': str(fixture.root)}
+            lease_id = self.register(launches, fixture)
+            self.assertEqual(launches.verify(lease_id, fixture.root, 30)['owner'], fixture.metadata.return_value)
+        with self.launch_fixture() as (launches, fixture):
+            alias = fixture.root / 'alias'
+            alias.symlink_to('.')
+            fixture.metadata.return_value = {**OWNER, 'execution_workspace_path': str(alias)}
+            with self.assertRaises(worker.WorkerError):
+                self.register(launches, fixture)
+            self.assertFalse(launches.entries)
+
+    def test_backend_workspace_symlink_loop_has_only_a_fixed_public_error(self):
+        with self.launch_fixture() as (launches, fixture):
+            alias = fixture.root / 'synthetic-private-path'
+            alias.symlink_to('synthetic-private-path')
+            fixture.metadata.return_value = {**OWNER, 'execution_workspace_path': str(alias)}
+            with self.assertRaises(worker.WorkerError) as caught:
+                self.register(launches, fixture)
+            self.assertNotIn('synthetic-private-path', str(caught.exception))
+            self.assertFalse(launches.entries)
+
+    def test_backend_workspace_replacement_during_registration_is_rejected(self):
+        with self.launch_fixture() as (launches, fixture):
+            child = fixture.root / 'checkout'
+            child.mkdir()
+            fixture.records[10]['cwd'] = str(child)
+            fixture.cwd_identity[0] = child.stat()
+            def replace(*_args, **_kwargs):
+                child.rename(fixture.root / 'retired-checkout')
+                child.mkdir()
+                return {**OWNER, 'execution_workspace_path': str(child)}
+            fixture.metadata.side_effect = replace
+            with self.assertRaises(worker.WorkerError):
+                self.register(launches, fixture)
+            self.assertFalse(launches.entries)
+
+    def test_backend_workspace_replacement_revokes_the_pinned_launch(self):
+        with self.launch_fixture() as (launches, fixture):
+            child = fixture.root / 'checkout'
+            child.mkdir()
+            fixture.records[10]['cwd'] = str(child)
+            fixture.cwd_identity[0] = child.stat()
+            fixture.metadata.return_value = {**OWNER, 'execution_workspace_path': str(child)}
+            lease_id = self.register(launches, fixture)
+            launches.verify(lease_id, fixture.root, 30)
+            child.rename(fixture.root / 'retired-checkout')
+            child.mkdir()
+            with self.assertRaises(worker.WorkerError):
+                launches.verify(lease_id, fixture.root, 30)
+
+    def test_task_root_replacement_during_registration_is_rejected(self):
+        with self.launch_fixture() as (launches, fixture):
+            def replace(*_args, **_kwargs):
+                fixture.root.rename(self.base / 'retired-root')
+                fixture.root.mkdir()
+                return dict(OWNER)
+            fixture.metadata.side_effect = replace
+            with self.assertRaises(worker.WorkerError):
+                self.register(launches, fixture)
+            self.assertFalse(launches.entries)
 
     def test_trusted_registration_pins_guard_and_checks_actual_process_evidence(self):
         with self.launch_fixture() as (launches, fixture):
@@ -370,6 +890,34 @@ class LaunchTests(OfflineCase):
         with mock.patch.object(worker, 'process', side_effect=lambda pid: {'pid': pid, 'ppid': 3 - pid}):
             with self.assertRaises(worker.WorkerError):
                 worker.ancestry(1)
+
+    def test_ancestry_stops_at_the_verified_backend_without_inspecting_foreign_init(self):
+        binary = types.SimpleNamespace(st_uid=0, st_mode=0o100755, st_dev=9, st_ino=67)
+        records = {10: {'pid': 10, 'ppid': 267, 'argv': []},
+                   267: {'pid': 267, 'ppid': 67, 'argv': []},
+                   67: {'pid': 67, 'ppid': 1, 'argv': [b'kandev', b'__backend'], 'exe': binary}}
+        with mock.patch.object(worker, 'process', side_effect=lambda pid: records[pid]) as read, \
+             mock.patch.object(Path, 'stat', return_value=binary):
+            self.assertEqual(set(worker.ancestry(10)), {10, 267, 67})
+            self.assertNotIn(mock.call(1), read.call_args_list)
+
+    def test_backend_marker_wrong_inode_or_untrusted_file_cannot_truncate_ancestry(self):
+        for fault in ('inode', 'uid', 'writable', 'marker'):
+            with self.subTest(fault=fault):
+                trusted = types.SimpleNamespace(st_uid=999 if fault == 'uid' else 0,
+                    st_mode=0o100775 if fault == 'writable' else 0o100755, st_dev=9, st_ino=67)
+                executable = types.SimpleNamespace(st_dev=9, st_ino=68 if fault == 'inode' else 67)
+                backend = {'pid': 67, 'ppid': 1, 'exe': executable,
+                           'argv': [b'kandev', b'wrong'] if fault == 'marker' else [b'kandev', b'__backend']}
+                def read(pid):
+                    if pid == 67:
+                        return backend
+                    raise worker.WorkerError('unreadable foreign init fixture')
+                with mock.patch.object(worker, 'process', side_effect=read) as reader, \
+                     mock.patch.object(Path, 'stat', return_value=trusted):
+                    with self.assertRaises(worker.WorkerError):
+                        worker.ancestry(67)
+                    self.assertIn(mock.call(1), reader.call_args_list)
 
 
 class SourceSealTests(OfflineCase):

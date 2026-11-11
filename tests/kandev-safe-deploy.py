@@ -18,6 +18,7 @@ SAFE_DEPLOY = REPOSITORY / "scripts/kandev-safe-deploy"
 
 FAKE_DOCKER = r"""#!/usr/bin/env python3
 import os
+import json
 from pathlib import Path
 import sys
 
@@ -68,6 +69,11 @@ elif args and args[0] == "compose":
         if os.environ.get("KANDEV_DEPLOY_TEST_UP_FAIL") == "candidate" and count == 1:
             raise SystemExit(17)
 elif args[:2] == ["buildx", "bake"]:
+    # The real command consumes the Compose build plan from stdin. Exiting
+    # without reading it races the producer and causes unrelated EPIPE failures.
+    plan = json.load(sys.stdin)
+    if plan.get("group", {}).get("default", {}).get("targets") != ["kandev"]:
+        raise SystemExit("Compose build plan missing")
     if "--allow=network.host" not in args:
         raise SystemExit("host-network build entitlement missing")
     (state / "build-entitlement").write_text("network.host")

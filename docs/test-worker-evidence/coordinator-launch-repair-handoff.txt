@@ -1,0 +1,17 @@
+The deployment-local Testcontainers admission repair is installed for the existing MAIN runtime. Kandev backend and agentctl remain byte-for-byte upstream; MAIN, broker, conversation, pending queue, incarnation and roles were not restarted or reset.
+
+Have the existing INATrace owner in MAIN a8f5343a-d7f8-49ec-a338-d7f76af2191e run exactly one:
+
+docker kandev testcontainers probe
+
+Require caller_authenticated=true, launch_bound=true and ready=true. Installation and structural operator checks are not this native acceptance. If any field is false, return the exact bounded probe result through the established parent/Support chain; do not recycle MAIN or repeat generic Docker approval requests.
+
+If all three fields are true, qualify the exact dirty candidate including untracked deliverables, its native caller, JDK21, own Maven cache and actual approved immutable image pins. Run unchanged through the isolated worker:
+
+mvn -B --no-transfer-progress -Dtest=FreshInstallMigrationTest,DatabaseUpgradeTest,LegacyUniqueIndexMigrationTest,FrenchLanguageMigrationTest,UserAuthApiTest test
+
+Keep authentication, assertions, real MySQL, Ryuk and image pins intact. Report actual command, candidate hashes/inventory qualification, JUnit counts, exit, failures/errors/skips and exact resource cleanup. Another commit's CI, compilation or queued delivery is not a pass.
+
+The explicit compatibility approval is finite (24 hours), exact to the existing task/workspace/session/incarnation/environment/generation/execution and kernel process identities. It cannot be renewed by an agent; mismatch revokes access. No blanket cross-workspace access was added. Native readiness of every other existing workspace has not been established; the generic standard registrar source repair is retained for the next normal safe deployment with unmodified upstream binaries.
+
+Evidence: docs/test-worker-evidence/native-admission-v3-installed.json and native-admission-v3-reviewed-manifest.json. The earlier failed local operation remains terminal in native-admission-v2-installed.json. No private consumer worktree was inspected/exported by this host maintenance work. No product tests or native caller probe were run by the operator.

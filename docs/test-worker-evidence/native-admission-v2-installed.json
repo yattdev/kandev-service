@@ -1,0 +1,59 @@
+{
+  "activation_scope": "exact existing MAIN only; finite 24 hours; no automatic renewal",
+  "backup_location": "/data/test-workers/control-backups/a2cdf20d-2bf2-412f-b166-51e0442a16e4",
+  "core_binary_hashes_before": [
+    "142d4d43eb1e82f6748fe1a8f62bffa9d81d563ae7006e701a52d7abb50a0d75  /app/apps/backend/bin/kandev",
+    "c11380c778843df5c1f1052a59ebcaba371c7a68b2f33e1d51e5a9e363b8fa26  /usr/local/bin/agentctl"
+  ],
+  "expected_owner": {
+    "environment_id": "49a07aec-5455-47e5-9ade-e68defa546f8",
+    "execution_id": "042cfd33-1419-4bbb-bcfc-d4e1e8e23939",
+    "execution_workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88",
+    "incarnation": "ba808b3e-6ef1-49f3-82b8-65028919fe87",
+    "ownership_generation": 1,
+    "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+    "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+    "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd"
+  },
+  "failed_or_unknown_stage": "LOCAL_SCRIPTS_INSTALLED",
+  "installation": {
+    "installed": {
+      "kandev-agent-docker-client": "c4d54c798fbdda660a19ac9b11d36e65db1a6bc8a19cce84010f2c612f19ebd7",
+      "kandev-agent-docker-operations.py": "9562eb0399248ef62728e1dae23c5ff539aabcab958818208bb00dcc55a4572d",
+      "kandev-test-worker.py": "d5bd19a7ce458917a426efc6036bbaeac8c684c1d4f5500e48ab17b5fd9af5b4"
+    },
+    "operation_id": "a2cdf20d-2bf2-412f-b166-51e0442a16e4",
+    "previous": {
+      "kandev-agent-docker-client": {
+        "mode": 365,
+        "sha256": "b723c240d92c2cea3125c88695a2f0a6b2f17870071e12c0330e5192dd5b76b5"
+      },
+      "kandev-agent-docker-operations.py": {
+        "mode": 420,
+        "sha256": "21413d0b346768b64f94993d1d1ec1e8dc33ac16271ce214a38f7f788539360c"
+      },
+      "kandev-test-worker.py": {
+        "mode": 365,
+        "sha256": "aec4dfdead3303b4ce88a1d0e30d7a977ce240de506e99b2c6bbfa2e5b84638b"
+      }
+    }
+  },
+  "installed": true,
+  "main_and_broker_restarted": false,
+  "native_caller_qualified": false,
+  "native_probe_run": false,
+  "operation_id": "a2cdf20d-2bf2-412f-b166-51e0442a16e4",
+  "operator_host_uid": 1000,
+  "product_tests_run": false,
+  "reviewed_manifest": {
+    "files": {
+      "install-test-worker-admission.py": "83f82448dd2d72157421d1772cdc6e5db56b66fe043bcb0d93d27aa3689d4c34",
+      "kandev-agent-docker-client": "c4d54c798fbdda660a19ac9b11d36e65db1a6bc8a19cce84010f2c612f19ebd7",
+      "kandev-agent-docker-operations.py": "9562eb0399248ef62728e1dae23c5ff539aabcab958818208bb00dcc55a4572d",
+      "kandev-test-worker.py": "d5bd19a7ce458917a426efc6036bbaeac8c684c1d4f5500e48ab17b5fd9af5b4"
+    },
+    "version": 2
+  },
+  "state": "FAILED_OR_UNKNOWN_DO_NOT_REPLAY",
+  "version": 2
+}

@@ -1,0 +1,38 @@
+{
+  "acceptance_expires_utc": "2026-11-12T23:20:00.745765+00:00",
+  "acceptance_id": "b7e93dcd-c6e6-4014-9c27-3c2672fe749c",
+  "activation": "finite explicit exact existing MAIN runtime only",
+  "command": "bash test.sh",
+  "core_modified": false,
+  "deployment_image": "sha256:690ee4d0bfb2bc1ebe7bfa146e7200997b1a48dd172d1a85fd79fa23237f4792",
+  "exit": 0,
+  "failed_checks": 0,
+  "focused_checks": {
+    "admission_cases": 105,
+    "client_regression": "passed",
+    "errors": 0,
+    "failures": 0,
+    "forbidden_offline_live_actions": 0,
+    "installer_cases": 4,
+    "safe_deploy_cases": 6,
+    "skips": 0
+  },
+  "http_status": 200,
+  "initial_run": {
+    "exit": 1,
+    "failed_checks": 1,
+    "fix": "consume and validate the synthetic Compose build plan; all original deployment assertions retained",
+    "log_sha256": "6e1667fc7762eb4e297408f5061ad92953c591b99be2672bb41bd9eefbb2df8d",
+    "passed_checks": 135,
+    "root_cause": "fake buildx bake did not consume stdin, intermittently breaking the Compose build-plan producer with BrokenPipeError exit120"
+  },
+  "installed": true,
+  "log_sha256": "d9414439f2777d308faa4b7122f6d2ebe6b93618f45bf290e75d1dd99c8f1260",
+  "main_or_broker_restarted": false,
+  "native_caller_qualified": false,
+  "native_probe_run_by_operator": false,
+  "passed_checks": 136,
+  "product_tests_run_by_operator": false,
+  "scope_limit": "not qualification for every existing workspace; generic standard registrar source is retained for normal future safe deployment",
+  "version": 3
+}

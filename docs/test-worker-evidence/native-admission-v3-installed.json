@@ -1,0 +1,149 @@
+{
+  "activation_scope": "exact existing MAIN only; finite 24 hours; no automatic renewal",
+  "backup_location": "/data/test-workers/control-backups/4862ce48-3ca1-49e0-8535-e803c9572752",
+  "core_binary_hashes_after": [
+    "142d4d43eb1e82f6748fe1a8f62bffa9d81d563ae7006e701a52d7abb50a0d75  /app/apps/backend/bin/kandev",
+    "c11380c778843df5c1f1052a59ebcaba371c7a68b2f33e1d51e5a9e363b8fa26  /usr/local/bin/agentctl"
+  ],
+  "core_binary_hashes_before": [
+    "142d4d43eb1e82f6748fe1a8f62bffa9d81d563ae7006e701a52d7abb50a0d75  /app/apps/backend/bin/kandev",
+    "c11380c778843df5c1f1052a59ebcaba371c7a68b2f33e1d51e5a9e363b8fa26  /usr/local/bin/agentctl"
+  ],
+  "core_unchanged": true,
+  "expected_owner": {
+    "environment_id": "49a07aec-5455-47e5-9ade-e68defa546f8",
+    "execution_id": "042cfd33-1419-4bbb-bcfc-d4e1e8e23939",
+    "execution_workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88",
+    "incarnation": "ba808b3e-6ef1-49f3-82b8-65028919fe87",
+    "ownership_generation": 1,
+    "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+    "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+    "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd"
+  },
+  "explicit_exact_runtime_acceptance": {
+    "acceptance_id": "b7e93dcd-c6e6-4014-9c27-3c2672fe749c",
+    "expires_at": 1794525600.7457654,
+    "native_caller_qualified": false,
+    "receipt_sha256": "6fa6853b8e6c2ecf0654d7d89bd05bcdff2bf2ffc4713b41ed3fc8833cd67f4d"
+  },
+  "installation": {
+    "installed": {
+      "kandev-agent-docker-client": "6f1a00436979facd740646d68b3df70e75d2b078d5f4c30f9c6c53b6f7bb25e9",
+      "kandev-agent-docker-operations.py": "61581e7816a6c24ae10495a000dd2c2949b818cbcf98102fb2f79416a2860755",
+      "kandev-test-worker.py": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498"
+    },
+    "operation_id": "4862ce48-3ca1-49e0-8535-e803c9572752",
+    "previous": {
+      "kandev-agent-docker-client": {
+        "mode": 365,
+        "sha256": "c4d54c798fbdda660a19ac9b11d36e65db1a6bc8a19cce84010f2c612f19ebd7"
+      },
+      "kandev-agent-docker-operations.py": {
+        "mode": 365,
+        "sha256": "9562eb0399248ef62728e1dae23c5ff539aabcab958818208bb00dcc55a4572d"
+      },
+      "kandev-test-worker.py": {
+        "mode": 365,
+        "sha256": "d5bd19a7ce458917a426efc6036bbaeac8c684c1d4f5500e48ab17b5fd9af5b4"
+      }
+    }
+  },
+  "installed": true,
+  "main_and_broker_restarted": false,
+  "native_caller_qualified": false,
+  "native_probe_run": false,
+  "operation_id": "4862ce48-3ca1-49e0-8535-e803c9572752",
+  "operator_host_uid": 1000,
+  "product_tests_run": false,
+  "reviewed_manifest": {
+    "files": {
+      "install-test-worker-admission.py": "b152f6d5bc0802bab2812b393e48849476383e7f2bd1e72e1b069576cebf23c7",
+      "kandev-agent-docker-client": "6f1a00436979facd740646d68b3df70e75d2b078d5f4c30f9c6c53b6f7bb25e9",
+      "kandev-agent-docker-operations.py": "61581e7816a6c24ae10495a000dd2c2949b818cbcf98102fb2f79416a2860755",
+      "kandev-test-worker.py": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498"
+    },
+    "version": 2
+  },
+  "state": "EXACT_RUNTIME_ACCEPTED_NATIVE_PROBE_PENDING",
+  "structural_evidence": {
+    "binding": {
+      "anchor": {
+        "exe_device": 70,
+        "exe_inode": 17981257,
+        "mnt": "mnt:[4026533685]",
+        "pid": 36298,
+        "pidns": "pid:[4026533690]",
+        "start": 54671896,
+        "userns": "user:[4026531837]"
+      },
+      "backend": {
+        "custody": {
+          "fingerprint": [
+            70,
+            17827719,
+            1000,
+            33261,
+            1,
+            214002296,
+            1794186947000000000,
+            1794213018942295527
+          ],
+          "sha256": "142d4d43eb1e82f6748fe1a8f62bffa9d81d563ae7006e701a52d7abb50a0d75"
+        },
+        "exe_device": 70,
+        "exe_inode": 17827719,
+        "mnt": "mnt:[4026533685]",
+        "pid": 67,
+        "pidns": "pid:[4026533690]",
+        "start": 54542836,
+        "userns": "user:[4026531837]"
+      },
+      "boot_id": "3d9b21e8-3233-40ed-8681-645e83561797",
+      "broker": {
+        "exe_device": 70,
+        "exe_inode": 17730533,
+        "mnt": "mnt:[4026533685]",
+        "pid": 41,
+        "pidns": "pid:[4026533690]",
+        "start": 54542821,
+        "userns": "user:[4026531837]"
+      },
+      "client_sha256": "6f1a00436979facd740646d68b3df70e75d2b078d5f4c30f9c6c53b6f7bb25e9",
+      "control_sha256": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498",
+      "controller": {
+        "exe_device": 70,
+        "exe_inode": 17827700,
+        "mnt": "mnt:[4026533685]",
+        "pid": 267,
+        "pidns": "pid:[4026533690]",
+        "start": 54543065,
+        "userns": "user:[4026531837]"
+      },
+      "owner": {
+        "environment_id": "49a07aec-5455-47e5-9ade-e68defa546f8",
+        "execution_id": "042cfd33-1419-4bbb-bcfc-d4e1e8e23939",
+        "execution_workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88",
+        "incarnation": "ba808b3e-6ef1-49f3-82b8-65028919fe87",
+        "ownership_generation": 1,
+        "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+        "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+        "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd"
+      },
+      "policy_sha256": "fa6e4dbf6a5475b9086d44dcdac5d22b39422684ef00414945710d928cb15ce9",
+      "root": "/data/tasks/8353-establish-the-i_lmgwxk88",
+      "root_identity": [
+        64512,
+        196913054
+      ],
+      "transport_sha256": "61581e7816a6c24ae10495a000dd2c2949b818cbcf98102fb2f79416a2860755",
+      "version": 2,
+      "workspace_identity": [
+        64512,
+        196913054
+      ]
+    },
+    "guard_state_hidden": true,
+    "native_probe_run": false
+  },
+  "version": 2
+}

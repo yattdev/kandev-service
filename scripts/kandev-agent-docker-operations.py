@@ -6,7 +6,11 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
+import select
+import socket
 import stat
+import struct
 import uuid
 
 
@@ -803,7 +807,73 @@ class Operations:
         raise self.b.BrokerError("unsupported task Docker command; run docker --help for available commands")
 
 
+def native_module_bytes(path):
+    module_fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(module_fd, 'rb') as stream:
+        info = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022
+                or info.st_nlink != 1 or info.st_size > 1024 * 1024):
+            raise ValueError('invalid worker module')
+        source = stream.read(1024 * 1024 + 1)
+    if len(source) > 1024 * 1024:
+        raise ValueError('worker module exceeds limit')
+    return source
+
+
+def native_worker(broker, root, cwd, args, stdin):
+    """Versioned compatibility dispatch through the existing authenticated socket."""
+    peer_fd = None
+    try:
+        if stdin is None or not hasattr(stdin, 'stream'):
+            raise ValueError('missing kernel peer')
+        with socket.fromfd(stdin.stream.fileno(), socket.AF_UNIX, socket.SOCK_STREAM) as peer:
+            if (peer.getsockopt(socket.SOL_SOCKET, socket.SO_DOMAIN) != socket.AF_UNIX
+                    or peer.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) != socket.SOCK_STREAM):
+                raise ValueError('invalid peer transport')
+            pid, uid, _ = struct.unpack('3i', peer.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+            # Linux SO_PEERPIDFD binds the socket's original peer, including
+            # when its numeric PID has since been reused. No numeric fallback.
+            peer_fd = peer.getsockopt(socket.SOL_SOCKET, 77)
+        if pid <= 0 or uid != os.getuid():
+            raise ValueError('invalid kernel peer')
+        if select.select([peer_fd], [], [], 0)[0]:
+            raise ValueError('original peer exited')
+        original = broker.TEST_WORKERS
+        if original is None:
+            raise ValueError('worker service unavailable')
+        path = Path(__file__).with_name('kandev-test-worker.py')
+        try:
+            source = native_module_bytes(path)
+        except Exception:
+            with original.lock:
+                adapter = getattr(original, '_native_admission_v3', None)
+                if adapter is not None:
+                    adapter.reject(root, pid, peer_fd)
+            raise
+        digest = hashlib.sha256(source).hexdigest()
+        with original.lock:
+            adapter = getattr(original, '_native_admission_v3', None)
+            if adapter is None:
+                module = {'__file__': str(path), '__name__': 'kandev_native_admission_v3'}
+                exec(compile(source, str(path), 'exec'), module)
+                adapter = module['ExistingNativeService'](original, broker.KANDEV_DB, digest, protocol_generation=3)
+                original._native_admission_v3 = adapter
+            if adapter.control_hash != digest:
+                adapter.reject(root, pid, peer_fd)
+                raise ValueError('cached worker revision differs')
+        return adapter.handle(root, cwd, args, pid, peer_fd)
+    except Exception:
+        # Never reflect process environments, source paths, socket details or
+        # rejected record content. No failed/unknown job is retried here.
+        raise broker.BrokerError('native test worker admission failed; no automatic retry') from None
+    finally:
+        if peer_fd is not None:
+            os.close(peer_fd)
+
+
 def handle(broker, root, cwd, args, stdin=None):
+    if args[:1] == ['kandev-worker-v3']:
+        return native_worker(broker, root, cwd, args[1:], stdin)
     operations = Operations(broker, root, cwd, stdin)
     operations.original_prefix = args[:1]
     return operations.handle(args)

@@ -1,0 +1,31 @@
+{
+  "actor_host_uid": 1000,
+  "approval": "source GO for reviewed manifest; installation/native/product qualification are distinct",
+  "core_patching": "excluded; upstream bytes and ownership unchanged",
+  "native_caller_probe": "pending existing owner",
+  "native_plan_versions": null,
+  "native_role_assignments_verified": false,
+  "product_tests": "not run by operator",
+  "reviewed_manifest": {
+    "files": {
+      "install-test-worker-admission.py": "b152f6d5bc0802bab2812b393e48849476383e7f2bd1e72e1b069576cebf23c7",
+      "kandev-agent-docker-client": "6f1a00436979facd740646d68b3df70e75d2b078d5f4c30f9c6c53b6f7bb25e9",
+      "kandev-agent-docker-operations.py": "61581e7816a6c24ae10495a000dd2c2949b818cbcf98102fb2f79416a2860755",
+      "kandev-test-worker.py": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498"
+    },
+    "version": 2
+  },
+  "reviewer": "/root/native_admission_review",
+  "scope": "advisory host security/source review; exact existing MAIN local installation only",
+  "source_operator_host_thread": "01a1c739-a14c-7922-a1b7-9d92ee9b579f",
+  "verification": {
+    "client_regression": "passed",
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_network_process_reads_or_dispatch": 0,
+    "installer_tests": 4,
+    "offline_admission_tests": 105,
+    "skips": 0
+  },
+  "version": 3
+}
