@@ -1,0 +1,110 @@
+diff --git a/apps/backend/internal/task/handlers/task_http_description_bytes_test.go b/apps/backend/internal/task/handlers/task_http_description_bytes_test.go
+new file mode 100644
+index 0000000000..9b0e4d95d8
+--- /dev/null
++++ b/apps/backend/internal/task/handlers/task_http_description_bytes_test.go
+@@ -0,0 +1,80 @@
++package handlers
++
++import (
++	"context"
++	"crypto/sha256"
++	"strings"
++	"testing"
++
++	"github.com/gin-gonic/gin"
++)
++
++func TestHTTPUpdateTaskPreservesDescriptionBytes(t *testing.T) {
++	gin.SetMode(gin.TestMode)
++	fixture := fieldProtocolPair(t)[0]
++	tests := []struct {
++		name        string
++		description string
++		omit        bool
++		null        bool
++	}{
++		{name: "no_final_lf", description: "# Charter\nExact text."},
++		{name: "one_final_lf", description: "# Charter\nExact text.\n"},
++		{name: "multiple_final_lfs", description: " \t\n# Charter \t\n\n\n"},
++		{name: "unicode", description: "\ufeffCafé 日本語 🧪\n"},
++		{name: "crlf_and_cr", description: "# Charter\r\nLine\rEnd\r\n"},
++		{name: "whitespace_only", description: " \t\n\n"},
++		{name: "large_77800_bytes", description: strings.Repeat("x", 77799) + "\n"},
++		{name: "empty", description: ""},
++		{name: "omitted", omit: true},
++		{name: "null", null: true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			ctx := context.Background()
++			if tt.omit || tt.null {
++				_, ok, err := fixture.request(ctx, "REST", map[string]interface{}{
++					"description": "Distinct existing description to retain",
++				})
++				if err != nil || !ok {
++					t.Fatalf("seed description failed: accepted=%v err=%v", ok, err)
++				}
++			}
++			prior, err := fixture.gate.Repository.GetTask(ctx, "protocol-fields")
++			if err != nil {
++				t.Fatal(err)
++			}
++			payload := map[string]interface{}{"title": "  Kept title  "}
++			want := tt.description
++			switch {
++			case tt.omit:
++				want = prior.Description
++			case tt.null:
++				payload["description"] = nil
++				want = prior.Description
++			default:
++				payload["description"] = tt.description
++			}
++			response, ok, err := fixture.request(ctx, "REST", payload)
++			if err != nil || !ok {
++				t.Fatalf("HTTP update failed: accepted=%v err=%v", ok, err)
++			}
++			stored, err := fixture.gate.Repository.GetTask(ctx, "protocol-fields")
++			if err != nil {
++				t.Fatal(err)
++			}
++			for name, got := range map[string]string{
++				"HTTP response":  response["description"].(string),
++				"persisted task": stored.Description,
++			} {
++				if got != want {
++					t.Errorf("%s bytes=%d sha256=%x; want bytes=%d sha256=%x",
++						name, len(got), sha256.Sum256([]byte(got)), len(want), sha256.Sum256([]byte(want)))
++				}
++			}
++			if stored.Title != "Kept title" || response["title"] != "Kept title" {
++				t.Fatal("title normalization changed")
++			}
++		})
++	}
++}
+diff --git a/apps/backend/internal/task/handlers/task_http_handlers.go b/apps/backend/internal/task/handlers/task_http_handlers.go
+index 162ce11944..187b89525f 100644
+--- a/apps/backend/internal/task/handlers/task_http_handlers.go
++++ b/apps/backend/internal/task/handlers/task_http_handlers.go
+@@ -2030,17 +2030,13 @@ func (h *TaskHandlers) httpUpdateTask(c *gin.Context) {
+ 		}
+ 	}
+ 
+-	// Trim strings like the controller did
++	// Normalize titles while preserving description text exactly.
+ 	var title *string
+ 	if body.Title != nil {
+ 		trimmed := strings.TrimSpace(*body.Title)
+ 		title = &trimmed
+ 	}
+-	var description *string
+-	if body.Description != nil {
+-		trimmed := strings.TrimSpace(*body.Description)
+-		description = &trimmed
+-	}
++	description := body.Description
+ 
+ 	task, err := h.service.UpdateTaskAsHuman(c.Request.Context(), c.Param("id"), &service.UpdateTaskRequest{
+ 		Title:          title,

@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 27,
+  "delivery_bytes": 574,
+  "delivery_sha256": "962e1a0db162219000d66c6eed054aa7ceb919312055b47f335cb4a4f5d3a2d5",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 7390,
+  "manifest_sha256": "442600b8c62f766e8ccba0bb87d6fba81d91e9100517fe392e54b322ac337ff2",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 742624,
+  "request_id": "03a65ae7-9ed1-4719-9b79-53126e0d6ff7",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-human-approved-03a65ae7",
+  "uid": 1000
+}

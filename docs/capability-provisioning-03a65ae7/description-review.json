@@ -1,0 +1,29 @@
+{
+  "reviewer": "/root/description_transport_review",
+  "capacity": "independent advisory source review, not native Kandev Review role",
+  "verdict": "SOURCE_GO",
+  "broker_commit": "89c8cee4b51dfe02543175a505638970da803e0f",
+  "canonical_base": "94e35cd2234608185643c91e9f1aeebf1f1956ca",
+  "findings_resolved": [
+    "omitted/null regression now seeds distinct nonempty existing description through real synthetic HTTP fixture"
+  ],
+  "scope": "description normalization only; existing fixed route, UpdateTaskAsHuman/service authorization, nil/present semantics and title trimming retained",
+  "source_files": {
+    "broker": {
+      "bytes": 139629,
+      "sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a"
+    },
+    "broker_tests": {
+      "bytes": 6906,
+      "sha256": "cee4633e559a21d6cc454937a83b3bbfa0a764750109e13855844e8443ac6415"
+    },
+    "http_handlers": {
+      "bytes": 124018,
+      "sha256": "1ad0412c11f262469e9424004eb47101d938824d91736c76e758e12b0eee76a2"
+    },
+    "http_tests": {
+      "bytes": 2428,
+      "sha256": "29216a324b4cd3dd48c89c4e6ad7b1a57bcca494212b2d8221e996cac3db7d5d"
+    }
+  }
+}

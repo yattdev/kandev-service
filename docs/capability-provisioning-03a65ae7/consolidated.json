@@ -1,0 +1,96 @@
+{
+  "request_id": "03a65ae7-9ed1-4719-9b79-53126e0d6ff7",
+  "created_at": "2026-11-12T15:11:49.629141+00:00",
+  "overall_status": "PARTIAL_TECHNICAL_BLOCKED",
+  "human_permission_missing": false,
+  "approval_source": "approval-source.json",
+  "A_deployment": {
+    "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+    "session_id": "af32a1d0-da84-453d-94ab-cb9769725719",
+    "root": "/data/tasks/8353-co-up-and-inatr_jobh9tr5",
+    "historical_approval": "UNKNOWN, not reconstructed",
+    "historical_namespace_chain": "UNKNOWN, not reconstructed",
+    "current_launch_binding": "NOT_ESTABLISHED",
+    "missing_supported_operation": "authenticated exact deployment caller current execution/launch/pidfd/namespace chain export; retained applied-identity lacks execution ID or PID; reviewed worker collector requires an exact execution tuple and is not a namespace-map export",
+    "new_capability": "NOT_PROVISIONED; no supersession recorded",
+    "old_capability": "preserved; remains unusable",
+    "source_heads": "requester owner/Review attest staging a5274a6e4fd70fff061dc9092acd89b423ad7c40 and prod d073a5998cd577d1444506ebdaa671d45b217288; no fresh Support binding or source read",
+    "syntax_or_host_invocations": 0
+  },
+  "B_worker": {
+    "state": "INSTALLED_AND_ACTIVATED_BY_EXISTING_CANONICAL_OPERATOR; independently pin-verified by Support; original caller qualification pending",
+    "protocol_generation": 6,
+    "metadata_scope": "selected-closure-v2",
+    "operation_id": "8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7",
+    "maintenance_thread": "01a1c739-a14c-7922-a1b7-9d92ee9b579f as established in delivered canonical contract",
+    "operator_host_uid": 1000,
+    "original_session": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+    "current_execution_in_installed_receipt": "8b50332f-2e4c-46a0-8f24-0dfce32785b4",
+    "request_proposal_historical_execution": "042cfd33-1419-4bbb-bcfc-d4e1e8e23939",
+    "execution_note": "Same original MAIN session/incarnation/environment/generation; current execution8b differs from historical042. No execution was created or replaced by this Support work. Owner must verify actual native binding; do not rewrite identity to match.",
+    "native_caller_qualified": false,
+    "supported_first_acceptance": "docker kandev testcontainers probe",
+    "probe_required_fields": {
+      "caller_authenticated": true,
+      "launch_bound": true,
+      "ready": true,
+      "selected_source_activated": true,
+      "protocol_generation": 6,
+      "selected_metadata_scope": "selected-closure-v2"
+    },
+    "public_contract": "worker/selected-closure-v2.md",
+    "limits": {
+      "entries": 100000,
+      "path_bytes": 16777216,
+      "selected_content_bytes": 1073741824
+    },
+    "semantic_coverage_qualified": false,
+    "omitted_subtree_assurance": "UNKNOWN",
+    "whole_task_metadata_verified": false,
+    "worker_or_product_operations_by_this_support": 0,
+    "readback_tool_chunk": "017303",
+    "installation_replayed": false,
+    "actual_runner_image": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+    "historical_runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+    "runner_identity_note": "Canonical review reports missing historical9fd artifact and independently verifies recovered3dcc OCI packaging. Declared guest payload/package locks/entry/artifact scripts/manifests match retained sources; not whole-rootfs equivalence or identical OCI identity. Public runtime QA is retained in canonical review, not rerun here. Exact caller qualification and effective runner/source/image receipts remain required; no claim of original9fd restoration.",
+    "required_product_images": [
+      "mysql:8.4.11",
+      "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+      "testcontainers/ryuk:0.12.0",
+      "alpine:3.17"
+    ]
+  },
+  "C_description": {
+    "broker_source_commit": "89c8cee4b51dfe02543175a505638970da803e0f",
+    "broker_source_sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a",
+    "http_candidate_base": "94e35cd2234608185643c91e9f1aeebf1f1956ca",
+    "http_candidate_worktree": "/tmp/kandev-description-03a65ae7",
+    "http_candidate_patch": "description-http.patch.txt",
+    "http_candidate_commit": "NOT_CREATED; existing pre-commit hook requires unavailable pre-commit executable; no hook bypass",
+    "golangci_lint": "NOT_RUN; executable unavailable; no host package installation",
+    "independent_review": "description-review.json",
+    "regression": {
+      "red": "real synthetic REST/service/temp-SQLite persisted 77800 bytes as77799 before correction; tool chunk d53241",
+      "green_final_command": "/usr/local/go/bin/go test -trimpath -race ./internal/task/handlers -run '^(TestHTTPUpdateTaskPreservesDescriptionBytes|TestTaskFieldUpdatesRegisteredProtocols|TestHTTPUpdateTask)' -count=1",
+      "exit": 0,
+      "new_cases": 10,
+      "tool_chunk": "d57bef",
+      "fixtures": "temporary synthetic databases, no live backend/task metadata"
+    },
+    "installed": false,
+    "activated": false,
+    "technical_blocker": "Existing broker is long-lived and dispatches workspace commands before dynamic plugin loading; HTTP normalization is compiled into backend. No reviewed preserving hot-load/install operation for these exact changes exists in the inspected route. No service restart or binary overlay was attempted.",
+    "reserved_acceptance": "docker kandev workspace description-update PROMPT.md",
+    "root_acceptance": "NOT_RUN"
+  },
+  "preservation": {
+    "old_capability_modified": false,
+    "old_control_invocations": 0,
+    "new_syntax_invocations": 0,
+    "product_test_or_probe_invocations": 0,
+    "credentials_minted_or_disclosed": 0,
+    "session_queue_or_runtime_changes": 0,
+    "service_restarts_or_deployments": 0,
+    "unrelated_dirty_files_preserved": true
+  }
+}

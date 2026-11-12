@@ -1,0 +1,29 @@
+{
+  "request_id": "03a65ae7-9ed1-4719-9b79-53126e0d6ff7",
+  "kind": "new delegated approval; historical approvals remain UNKNOWN",
+  "source_envelope": {
+    "message_id": "fc3116d1-4cd6-5020-a0bd-0038505dc306",
+    "created_at": "2026-11-12T14:58:27.459032632Z",
+    "author_type": "user",
+    "task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+    "session_id": "e0b0c7f4-3894-426e-a43b-f1d93393012a",
+    "turn_id": "53ef3e1c-bbc5-472f-ac90-0289c1093c35"
+  },
+  "approving_principal": "native Human user as attributed by requesting Root; no personal name supplied",
+  "provenance": "supplied in the authenticated Support broker request; Root attests complete originating-message read; Support did not retrieve the conversation or independently authenticate a historical actor",
+  "accepted_scopes": [
+    "new audited SAME deployment task/session zero-host syntax capability after authentic current launch/runtime binding and independent review",
+    "selected-closure-v2 worker implementation, independent review and guarded installation/activation within retained quotas and original MAIN",
+    "reviewed exact UTF-8 description transport installation/activation through an existing supported preserving mechanism"
+  ],
+  "execution_exclusions": [
+    "Support product tests or probes",
+    "Ansible syntax or host checks",
+    "Root description update by proxy",
+    "caller replacement",
+    "unreviewed lifecycle changes",
+    "new ad-hoc credentials or raw SQL"
+  ],
+  "human_permission_missing": false,
+  "recorded_at": "2026-11-12T15:11:49.612834+00:00"
+}
