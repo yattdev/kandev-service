@@ -1,0 +1,116 @@
+{
+  "A": {
+    "complete_current_namespace_chain": "UNKNOWN",
+    "denied_capture_repeated": false,
+    "historical_attestation": "UNKNOWN",
+    "original_caller_acceptance": "NOT_RUN",
+    "state": "REVIEWED_SOURCE_NOT_INSTALLED",
+    "still_missing": [
+      "authentic protected host-origin anchor publication",
+      "complete immediate-parent-coordinate UID/GID witnesses through authenticated retained handles",
+      "preserving public routing without changing existing generation6 pins"
+    ]
+  },
+  "B": {
+    "broker_fix_commit": "89c8cee4b51dfe02543175a505638970da803e0f",
+    "exact_unsatisfied_predicate": "Replacing the compiled HTTP backend changes its executable content/inode or process identity, while existing generation6 acceptance requires the unchanged original backend identity and this request forbids renewal/replacement/restart. No owner-provided preserving in-process loaded-code/atomic broker handover exists.",
+    "live_preserving_handover": "UNAVAILABLE",
+    "root_description_acceptance": "NOT_RUN",
+    "source_input_custody": "qualified by prior sealed assessmentc3542314; not repeated",
+    "source_tooling_hold": "CLEARED_FOR_LOCAL_SOURCE_COMMIT",
+    "state": "HTTP_SOURCE_COMMITTED_NOT_INSTALLED_NOT_ACTIVATED"
+  },
+  "canonical_remote": "https://github.com/kdlbs/kandev.git",
+  "earlier_hold_correction": "Project-pinned pre-commit4.6.0 existed; its executable was absent from prior command PATH. Existing hook fallback now resolves that pinned installation. No hook was changed/bypassed.",
+  "effects": {
+    "Ansible_product_or_host_checks": 0,
+    "caller_or_registration_changes": 0,
+    "installed_changes": 0,
+    "isolated_public_tooling_setup": true,
+    "metadata_or_description_writes": 0,
+    "namespace_or_process_discovery": 0,
+    "new_capabilities_or_supersession": 0,
+    "private_isolated_tooling_setup": false,
+    "signals_restarts_deployments": 0,
+    "source_commit": true,
+    "worker6_unchanged": true,
+    "worker_probes_manifests_jobs": 0
+  },
+  "existing_owner_route": "canonical maintenance/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f; not a verified Kandev task UUID or newly assigned actor",
+  "human_approval_missing": false,
+  "normal_commit_hooks": {
+    "applicable_passes": [
+      "Harness file lint",
+      "Architecture lint and compatibility expiry",
+      "gofmt backend",
+      "Go lint changed packages",
+      "Public copy em-dash guard",
+      "Validate commit message Conventional Commits"
+    ],
+    "commit_exit": 0,
+    "hook_configuration_changed": false,
+    "hook_impl_replaced": false,
+    "unrelated_file_filtered_hooks": "ordinary pre-commit no-files-to-check skips; no skip override or hook bypass"
+  },
+  "recorded_at_utc": "2026-11-12T16:44:01.391048+00:00",
+  "remote_push_merge_release_performed": false,
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "schema": "fe41-audit2-source-publication-v1",
+  "smallest_remaining_technical_action": "Canonical owner supplies authentic fixed-handle namespace witness publication and a reviewed preserving integration/handover satisfying unchanged original process/executable and generation6/FIFO/resource predicates; current boundary has no such operation. Do not repeat denied captures or attempt an ad-hoc restart.",
+  "source_branch": "support/description-exact-03a65ae7",
+  "source_bytes_changed_from_prior_review": false,
+  "source_commit": "5e4e2b63b25ca25f0993cd008ea9c982485282e0",
+  "source_files": {
+    "http/description-http.patch.txt": {
+      "bytes": 3740,
+      "sha256": "3b735fba222afa13dc0ed25eb4d8d8c6761e5d293050c53bac635cbf7f1d6401"
+    },
+    "http/task_http_description_bytes_test.go.txt": {
+      "bytes": 2428,
+      "sha256": "29216a324b4cd3dd48c89c4e6ad7b1a57bcca494212b2d8221e996cac3db7d5d",
+      "terminal_lf": true
+    },
+    "http/task_http_handlers.go.txt": {
+      "bytes": 124018,
+      "sha256": "1ad0412c11f262469e9424004eb47101d938824d91736c76e758e12b0eee76a2",
+      "terminal_lf": true
+    },
+    "tooling/mise.toml.txt": {
+      "bytes": 367,
+      "sha256": "7dd350c61ebe21103a4786ed8b952cb4feb8ed9fa330e30e278532af240a2e19",
+      "terminal_lf": true
+    },
+    "tooling/pre-commit-config.yaml.txt": {
+      "bytes": 4359,
+      "sha256": "daa90d3b0d673759a914d95a8dae237ca1e61941bb3c3e2286115581c8c5ca46",
+      "terminal_lf": true
+    }
+  },
+  "source_parent": "94e35cd2234608185643c91e9f1aeebf1f1956ca",
+  "source_test_evidence": {
+    "A_B_prior_review_pass_retained": true,
+    "A_B_synthetic_cases": 36,
+    "broader_suite": "known138/140 USER/LOGNAME failures retained; no all-green or broader publication claim",
+    "http_bytes_unchanged": true,
+    "new_runtime_tests_claimed": false,
+    "prior_http_race_cases": 10,
+    "prior_http_race_pass_retained": true
+  },
+  "source_worktree_clean": true,
+  "tooling": {
+    "build_cache": "new isolated request-scoped /tmp/kandev-fe41-audit2-tooling/go-build",
+    "dependency_packages": 1168,
+    "go": "1.26.0",
+    "golangci_lint": "2.9.0",
+    "host_global_package_install": false,
+    "identity_variables_normalized": false,
+    "module_cache": "new isolated request-scoped /tmp/kandev-fe41-audit2-tooling/go-mod",
+    "node": "24.18.0 (project major24)",
+    "normal_frozen_dependency_install_exit": 0,
+    "npm_user_global_configs_used": false,
+    "package_store": "new isolated request-scoped /tmp/kandev-fe41-audit2-tooling/pnpm-store",
+    "pnpm": "9.15.9",
+    "pre_commit": "4.6.0",
+    "storage_note": "Public source dependencies/build caches only; new tooling root and caches observed0775, uid1000/gid1000. Existing permissions were not normalized. No task data or credentials stored. These caches are not protected installation inputs or a trust attestation."
+  }
+}

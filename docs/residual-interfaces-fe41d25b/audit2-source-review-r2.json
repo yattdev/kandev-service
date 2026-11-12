@@ -1,0 +1,118 @@
+{
+  "activated": false,
+  "assessment": [
+    "The earlier missing-tool publication prerequisite is corrected: the source-only HTTP repair is now a real local commit through the normal project pipeline, not just an unapplied patch.",
+    "This does not mean upstream publication, compiled-backend replacement, installed/loaded LF transport, broker handover or original-caller acceptance.",
+    "A and B source pins remain exactly those independently reviewed before this audit. No new namespace witness, host-origin anchor, capability or preserving lifecycle adapter is introduced by source publication.",
+    "Generation6 still binds current backend executable inode/content and process lineage; a new source commit cannot transfer or renew that acceptance.",
+    "Previously consumed EPERM/map-observer records were not retried. Full immediate-parent-coordinate namespace evidence and authentic host-anchor publication remain absent technical predicates, not missing Human consent.",
+    "Broader retained138/140 USER/LOGNAME failures remain failures; this correction makes no all-green suite or runtime-success claim."
+  ],
+  "cache_custody_distinction": {
+    "new_audit_evidence": "Separate new private evidence directories and copied files; their source bytes are independently pinned above.",
+    "prior_sealed_review_bundle": "Prior audit1 protected source-input capture remains qualified and untouched; no assessment/capture replay.",
+    "public_tooling_caches": "Operator reports request-scoped public dependency/build caches0775. No private-input or trust qualification is inferred from these caches; no credential or task-content census performed by reviewer."
+  },
+  "canonical_source_publication": {
+    "commit": "5e4e2b63b25ca25f0993cd008ea9c982485282e0",
+    "commit_files": {
+      "apps/backend/internal/task/handlers/task_http_description_bytes_test.go": {
+        "bytes": 2428,
+        "sha256": "29216a324b4cd3dd48c89c4e6ad7b1a57bcca494212b2d8221e996cac3db7d5d"
+      },
+      "apps/backend/internal/task/handlers/task_http_handlers.go": {
+        "bytes": 124018,
+        "sha256": "1ad0412c11f262469e9424004eb47101d938824d91736c76e758e12b0eee76a2"
+      }
+    },
+    "exported_copies_verified": {
+      "complete_two_file_commit_diff_matches_export": true,
+      "copied_source_data_scope": "complete public platform handler/test/patch and committed mise/pre-commit configuration; no application task source/data",
+      "independent_static_output_chunk": "6d48fb",
+      "source_and_tooling_blobs_match_exact_commit": 4
+    },
+    "independent_static_readback_output_chunk": "ed1588",
+    "only_expected_two_files_changed": true,
+    "operator_reported_pipeline": {
+      "applicable_unchanged_hooks": "PASS; harness, architecture, gofmt, changed-Go lint, commit-message validation and public-copy checks",
+      "commit_exit": 0,
+      "tooling": "Existing project-pinned precommit4.6.0, Go1.26.0, Node24.18.0, pnpm9.15.9 and golangci2.9; corrected command PATH and frozen project dependency install. Request-scoped PUBLIC dependency/build caches observed0775 uid1000/gid1000; no existing permissions normalized, hooks bypassed or host-global package installed. They are not protected installation inputs or namespace/ownership attestation."
+    },
+    "pipeline_evidence_classification": "Actual completed execution and toolchain details are parent/operator retained-tool-result evidence. This reviewer independently verified the local commit, exact committed/current bytes, intended two-file scope, clean worktree and unchanged hook configuration; hooks were not rerun.",
+    "pre_commit_configuration_unchanged_from_parent": true,
+    "repository": "https://github.com/kdlbs/kandev.git",
+    "same_bytes_as_previously_reviewed_and_race_tested": true,
+    "upstream_push_or_merge_performed": false,
+    "verified_parent": "94e35cd2234608185643c91e9f1aeebf1f1956ca",
+    "worktree": "/tmp/kandev-description-03a65ae7",
+    "worktree_clean": true
+  },
+  "corrects_prior_local_review": {
+    "correction": "Earlier parent-reported private-cache wording is superseded. Tool dependency/build caches are PUBLIC request-scoped observed0775, not protected installation inputs. Earlier review remains immutable; source/commit verdict is unchanged.",
+    "file": "docs/residual-interfaces-fe41d25b/audit2-source-review.json",
+    "sha256": "d7bee9926c705b2c55fe41c5aa747eb4d1997ceac043e30b4fd8bb9e90e99463"
+  },
+  "escalation_pass": 2,
+  "human_reapproval_missing": false,
+  "installation_go": false,
+  "installed": false,
+  "native_acceptance": "NOT_RUN",
+  "preservation": "R1 and all earlier review, journal, source packet, existing capability and shared worker records remain untouched. Only this separate R2 review is written; R2 is operative for cache precision and new exported-copy pins.",
+  "remaining_installation_state": "HELD: qualified host-origin/intermediate namespace witnesses and preservation-safe loaded-code integration retaining original sessions, queues, registrar handles, resources and generation6 bindings are not supplied.",
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "review_revision": 2,
+  "reviewed_at_utc": "2026-11-12T16:46:17.438806+00:00",
+  "reviewed_files": {
+    "docs/residual-interfaces-fe41d25b/audit2/README.md": {
+      "bytes": 4581,
+      "sha256": "940c2186cf204478b449eb31f96d94426b8e7d2a14b7b223cbcb4bcc49ba3a23"
+    },
+    "docs/residual-interfaces-fe41d25b/audit2/http/description-http.patch.txt": {
+      "bytes": 3740,
+      "sha256": "3b735fba222afa13dc0ed25eb4d8d8c6761e5d293050c53bac635cbf7f1d6401"
+    },
+    "docs/residual-interfaces-fe41d25b/audit2/http/task_http_description_bytes_test.go.txt": {
+      "bytes": 2428,
+      "sha256": "29216a324b4cd3dd48c89c4e6ad7b1a57bcca494212b2d8221e996cac3db7d5d"
+    },
+    "docs/residual-interfaces-fe41d25b/audit2/http/task_http_handlers.go.txt": {
+      "bytes": 124018,
+      "sha256": "1ad0412c11f262469e9424004eb47101d938824d91736c76e758e12b0eee76a2"
+    },
+    "docs/residual-interfaces-fe41d25b/audit2/result.json": {
+      "bytes": 5736,
+      "sha256": "6b9748f1929e274ea3c97f6da6410c9183d4cd3b665cae705b46acd7f2cdb52b"
+    },
+    "docs/residual-interfaces-fe41d25b/audit2/tooling/mise.toml.txt": {
+      "bytes": 367,
+      "sha256": "7dd350c61ebe21103a4786ed8b952cb4feb8ed9fa330e30e278532af240a2e19"
+    },
+    "docs/residual-interfaces-fe41d25b/audit2/tooling/pre-commit-config.yaml.txt": {
+      "bytes": 4359,
+      "sha256": "daa90d3b0d673759a914d95a8dae237ca1e61941bb3c3e2286115581c8c5ca46"
+    },
+    "scripts/kandev-caller-attestation.py": {
+      "bytes": 15010,
+      "sha256": "75b4f93aa81b554350d6454263a3fc94be70fdaed6f01107eb1991522b37ddad"
+    },
+    "scripts/kandev-description-preserving-activation.py": {
+      "bytes": 17455,
+      "sha256": "f710d77ef0c384b4cfc25e137464b2d959b083af3aaa0498e11c47927c24462d"
+    }
+  },
+  "reviewer_capacity": "distinct independent advisory static source/publication review; no native Kandev Review or operator role assigned",
+  "reviewer_effects": {
+    "credentials_accessed": 0,
+    "installs_or_lifecycle_operations": 0,
+    "live_calls_or_assessment_retries": 0,
+    "namespace_or_process_observations": 0,
+    "new_review_json_only": true,
+    "prior_review_edits": 0,
+    "shared_worker_changes": 0,
+    "source_edits": 0,
+    "task_or_sql_reads": 0,
+    "tests_or_hooks_rerun": 0
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "verdict": "LOCAL_SOURCE_COMMIT_PREREQUISITE_CLEARED_INSTALLATION_REMAINS_HELD"
+}

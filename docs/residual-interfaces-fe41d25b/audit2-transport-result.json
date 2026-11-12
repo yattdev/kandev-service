@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 16,
+  "delivery_bytes": 586,
+  "delivery_sha256": "7b7ef3db587b61d92544cbff1c41c1abb51bf64a0d03329a7d58b443d3ed789c",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 4667,
+  "manifest_sha256": "1b58eed0dbd3172f0f0194f9f09c35013195299a3e79b61bf5d0dfb82e47b258",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 470479,
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-residual-interfaces-fe41d25b-audit2",
+  "uid": 1000
+}

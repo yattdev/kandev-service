@@ -1,0 +1,45 @@
+"""Closed inert own-artifact delivery; no install/acceptance authority."""
+import ast,base64,hashlib,json,os,stat,subprocess
+from pathlib import Path
+ROOT=Path('/home/ayattara/Code/kandev');EVIDENCE=ROOT/'docs/residual-interfaces-fe41d25b'
+DESTINATION='/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-residual-interfaces-fe41d25b-audit2'
+def capture(p):
+ assert p.resolve(strict=True)==p
+ fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+ with os.fdopen(fd,'rb') as f:
+  s=os.fstat(f.fileno());assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=1024*1024
+  raw=f.read(1024*1024+1);fp=lambda v:(v.st_dev,v.st_ino,v.st_uid,v.st_gid,v.st_mode,v.st_nlink,v.st_size,v.st_mtime_ns,v.st_ctime_ns)
+  assert len(raw)==s.st_size and fp(s)==fp(os.fstat(f.fileno()))==fp(p.lstat())
+ raw.decode('utf-8')
+ return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'terminal_lf':raw.endswith(b'\n'),'base64':base64.b64encode(raw).decode()}
+def main():
+ previous=Path('/tmp/support-03a65ae7-deliver.py').read_bytes()
+ assert len(previous)==7799 and hashlib.sha256(previous).hexdigest()=='c3072bedcdf5d80348253a56ef6516d7c71ffabf403d1a46863cecb7464047d8'
+ tree=ast.parse(previous);writer=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='WRITER' for t in n.targets))
+ writer=writer.replace('03a65ae7-9ed1-4719-9b79-53126e0d6ff7','fe41d25b-25dc-4f88-bca5-69d0f8fafcdd').replace('support-human-approved-03a65ae7','support-residual-interfaces-fe41d25b-audit2')
+ review=json.loads((EVIDENCE/'audit2-source-review-r2.json').read_bytes())
+ for name,pin in review['reviewed_files'].items():
+  entry=capture(ROOT/name);assert entry['bytes']==pin['bytes'] and entry['sha256']==pin['sha256']
+ files={}
+ for p in sorted((EVIDENCE/'audit2').rglob('*')):
+  if p.is_file():files[str(p.relative_to(EVIDENCE/'audit2'))]=capture(p)
+ for name in ['audit2-source-review.json','audit2-source-review-r2.json']:files[name]=capture(EVIDENCE/name)
+ for name in ['kandev-caller-attestation.py','kandev-description-preserving-activation.py','kandev-test-worker.py']:files['interface/source/'+name+'.txt']=capture(ROOT/'scripts'/name)
+ for name in ['test_caller_attestation.py','test_description_preserving_activation.py','test_test_worker.py']:files['interface/tests/'+name+'.txt']=capture(ROOT/'tests'/name)
+ dependencies={
+  'interface/source/kandev-caller-attestation.py.txt':'75b4f93aa81b554350d6454263a3fc94be70fdaed6f01107eb1991522b37ddad',
+  'interface/source/kandev-description-preserving-activation.py.txt':'f710d77ef0c384b4cfc25e137464b2d959b083af3aaa0498e11c47927c24462d',
+  'interface/source/kandev-test-worker.py.txt':'aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4',
+  'interface/tests/test_caller_attestation.py.txt':'4233013093860a0ceca67f4859465e2aed5c7593080d7c6168b2dbd823dbfbe0',
+  'interface/tests/test_description_preserving_activation.py.txt':'b1c2b722ac6df2af0288a41e1c5b3abfa9854f7a8d36e52d3ce2e1f4d3e111e1',
+  'interface/tests/test_test_worker.py.txt':'ce964ac924dcfee66e59cc11888a0a7d183564cdd53f0d799f18b98c9b3845b3'}
+ for name,pin in dependencies.items():assert files[name]['sha256']==pin
+ files['delivery-source.py.txt']=capture(Path(__file__))
+ assert len(files)<=40 and sum(v['bytes'] for v in files.values())<=4*1024*1024
+ payload={'request_id':'fe41d25b-25dc-4f88-bca5-69d0f8fafcdd','target':DESTINATION,'files':files}
+ p=subprocess.run(['docker','exec','--user','kandev','-i','kandev','/usr/bin/python3','-I','-B','-c',writer],input=json.dumps(payload).encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+ if p.returncode:raise RuntimeError('inert delivery failed/unknown; retain outcome; no replay')
+ receipt=json.loads(p.stdout)
+ with (EVIDENCE/'audit2-transport-result.json').open('x') as f:f.write(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+ print(json.dumps(receipt,sort_keys=True))
+if __name__=='__main__':main()

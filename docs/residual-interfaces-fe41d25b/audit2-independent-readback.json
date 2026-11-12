@@ -1,0 +1,11 @@
+{
+  "directories": 6,
+  "directory_mode": "0700",
+  "file_mode": "0400",
+  "independent_readback": "ALL_EQUAL",
+  "observer_gid": 999,
+  "observer_uid": 1000,
+  "original_caller_namespace_equivalence": false,
+  "payload_bytes": 470479,
+  "payload_files": 16
+}
