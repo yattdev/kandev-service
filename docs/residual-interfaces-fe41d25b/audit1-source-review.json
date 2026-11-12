@@ -1,0 +1,78 @@
+{
+  "delta_review": [
+    "Only the two fixed reviewed commit:path Git blobs can be captured; exact SHA256 and size bounds must match before acceptance.",
+    "Git uses fixed /usr/bin/git cat-file arguments, explicit closed environment, no system/global config, replacement objects, lazy fetch or allowed network protocols; no shell, filter/textconv or hook-bearing command path. DEVNULL, close_fds and timeout10 are explicit.",
+    "The capture creates only new private evidence directories0700/files0400 plus manifest; verifies sealed files with bounded no-follow custody reads; fsyncs files, all new parent directories and the sealed parent. Existing checkout permissions and inputs are untouched.",
+    "The journal now accurately discloses its additional private evidence bundle in committed mode. Existing exclusive journal/no-replay behavior remains.",
+    "The changed source-input route can clear only the review-input custody gate. Assessment still returns HELD for the missing preserving lifecycle operation and generation6 backend content/inode conflict.",
+    "Attestation source/test pins are unchanged from final-review-r2. No map observer, caller operation or host-anchor publication is added or retried."
+  ],
+  "independent_tests": {
+    "activation_cases": 16,
+    "attestation_cases": 20,
+    "combined_cases": 36,
+    "errors": 0,
+    "failures": 0,
+    "final_frozen_source_test_output_chunk": "0f9958",
+    "forbidden_live_attempts": 0,
+    "source_unchanged_during_final_tests": true
+  },
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "reviewed_at_utc": "2026-11-12T16:12:54.198146+00:00",
+  "reviewed_files": {
+    "docs/residual-interfaces-fe41d25b/audit1.md": {
+      "bytes": 5065,
+      "sha256": "47f8c274e45c7c53c337c590e15170da5c310fdc17a6258beda6832e0ddbcaf9"
+    },
+    "scripts/kandev-caller-attestation.py": {
+      "bytes": 15010,
+      "sha256": "75b4f93aa81b554350d6454263a3fc94be70fdaed6f01107eb1991522b37ddad"
+    },
+    "scripts/kandev-description-preserving-activation.py": {
+      "bytes": 17455,
+      "sha256": "f710d77ef0c384b4cfc25e137464b2d959b083af3aaa0498e11c47927c24462d"
+    },
+    "tests/test_caller_attestation.py": {
+      "bytes": 18569,
+      "sha256": "4233013093860a0ceca67f4859465e2aed5c7593080d7c6168b2dbd823dbfbe0"
+    },
+    "tests/test_description_preserving_activation.py": {
+      "bytes": 12283,
+      "sha256": "b1c2b722ac6df2af0288a41e1c5b3abfa9854f7a8d36e52d3ce2e1f4d3e111e1"
+    }
+  },
+  "reviewed_operation_scope": {
+    "acceptance_transfer_approved": false,
+    "activated": false,
+    "allowed_effects": "fixed eight installed file hash/stat readback; two exact local Git blob reads; new private reviewed-input evidence and assessment journal only",
+    "installed": false,
+    "operation": "operator-only assess --committed-review-inputs with one NEW exclusive journal",
+    "required_result": "HELD / PRESERVING_LIFECYCLE_OPERATION_UNAVAILABLE when all fixed source/installed pins qualify; otherwise retain precise failure/unknown and stop without replay",
+    "safe_restart_approved": false,
+    "source_go_is_not_security_or_operator_authority": true,
+    "technical_go": true
+  },
+  "reviewer_capacity": "independent advisory source and synthetic review; no native Kandev Review or operator role assigned",
+  "reviewer_effects": {
+    "credential_access": 0,
+    "installed_controls_invoked": 0,
+    "installs": 0,
+    "lifecycle_operations": 0,
+    "live_assessments": 0,
+    "live_diagnostics": 0,
+    "live_git_capture": 0,
+    "new_review_json_only": true,
+    "product_tests": 0,
+    "source_edits": 0,
+    "task_or_sql_reads": 0
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "scope_limit": "No live capture/readback result, prior EPERM authenticity, installed-build activation, historical namespace/approval or native caller acceptance is attested by this review.",
+  "unmet_installation_prerequisites": [
+    "Authentic host-origin anchor plus all missing immediate-parent-coordinate namespace witnesses",
+    "Owner-provided preserving integration/handover retaining original callers, queues, registrar handles and resources",
+    "Explicitly satisfied generation6 backend/control identity preservation without silent transfer/renewal",
+    "Actual original-owner qualification and Root admission after genuinely installed controls"
+  ],
+  "verdict": "SOURCE_GO_FOR_BOUNDED_OPERATOR_ASSESSMENT_ONLY"
+}

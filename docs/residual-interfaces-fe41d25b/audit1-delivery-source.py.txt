@@ -1,0 +1,81 @@
+"""Closed inert delivery using the existing bounded Support artifact writer."""
+import ast
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+
+ROOT = Path('/home/ayattara/Code/kandev')
+EVIDENCE = ROOT/'docs/residual-interfaces-fe41d25b'
+DESTINATION = '/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-residual-interfaces-fe41d25b-audit1'
+
+
+def capture(path):
+    if path.resolve(strict=True) != path:
+        raise RuntimeError('inert source alias rejected')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    with os.fdopen(fd, 'rb') as stream:
+        before = os.fstat(stream.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > 1024*1024:
+            raise RuntimeError('inert source type/size rejected')
+        raw = stream.read(1024*1024+1)
+        after = os.fstat(stream.fileno())
+        key = lambda s: (s.st_dev,s.st_ino,s.st_uid,s.st_gid,s.st_mode,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+        if len(raw) != before.st_size or key(before) != key(after) or key(path.lstat()) != key(before):
+            raise RuntimeError('inert source changed')
+    raw.decode('utf-8')
+    return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),
+            'terminal_lf':raw.endswith(b'\n'),'base64':base64.b64encode(raw).decode('ascii')}
+
+
+def main():
+    # Read the previously reviewed transport source as data; import/invoke none
+    # of its old operations. Only request and exclusive destination change.
+    prior_source = Path('/tmp/support-03a65ae7-deliver.py').read_bytes()
+    if (len(prior_source) != 7799 or hashlib.sha256(prior_source).hexdigest()
+            != 'c3072bedcdf5d80348253a56ef6516d7c71ffabf403d1a46863cecb7464047d8'):
+        raise RuntimeError('accepted transport source drift')
+    tree = ast.parse(prior_source)
+    writer = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
+                  and any(isinstance(t,ast.Name) and t.id=='WRITER' for t in n.targets))
+    writer = writer.replace('03a65ae7-9ed1-4719-9b79-53126e0d6ff7',
+                            'fe41d25b-25dc-4f88-bca5-69d0f8fafcdd').replace(
+        'support-human-approved-03a65ae7','support-residual-interfaces-fe41d25b-audit1')
+    review = json.loads((EVIDENCE/'audit1-source-review.json').read_bytes())
+    for name,pin in review['reviewed_files'].items():
+        value = capture(ROOT/name)
+        if value['bytes']!=pin['bytes'] or value['sha256']!=pin['sha256']:
+            raise RuntimeError('reviewed artifact drift')
+    names = ['audit1.md','audit1-source-review.json','activation-assessment-sealed.jsonl',
+             'audit1-result.json','audit1-assessment-review.json',
+             'audit1-reviewed-inputs-manifest.json']
+    files = {name:capture(EVIDENCE/name) for name in names}
+    files['source/kandev-description-preserving-activation.py.txt'] = capture(
+        ROOT/'scripts/kandev-description-preserving-activation.py')
+    files['tests/test_description_preserving_activation.py.txt'] = capture(
+        ROOT/'tests/test_description_preserving_activation.py')
+    record=json.loads((EVIDENCE/'activation-assessment-sealed.jsonl').read_bytes().splitlines()[-1])
+    sealed=Path(record['reviewed_capture']['bundle'])
+    if sealed.parent!=Path('/tmp') or not sealed.name.startswith('kandev-description-review-fe41-'):
+        raise RuntimeError('closed source-evidence path mismatch')
+    for name in ('scripts/kandev-agent-docker-broker',
+        'docs/capability-provisioning-03a65ae7/description-http.patch.txt','manifest.json'):
+        files['reviewed-inputs/'+name+'.txt'] = capture(sealed/name)
+    files['delivery-source.py.txt'] = capture(Path(__file__))
+    payload = {'request_id':'fe41d25b-25dc-4f88-bca5-69d0f8fafcdd',
+               'target':DESTINATION,'files':files}
+    completed = subprocess.run(['docker','exec','--user','kandev','-i','kandev',
+        '/usr/bin/python3','-I','-B','-c',writer],input=json.dumps(payload).encode(),
+        stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,timeout=30)
+    if completed.returncode:
+        raise RuntimeError('inert delivery failed/unknown; preserve partial outcome; do not replay')
+    receipt = json.loads(completed.stdout)
+    (EVIDENCE/'audit1-transport-result.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+    print(json.dumps(receipt,sort_keys=True))
+
+
+if __name__=='__main__':
+    main()

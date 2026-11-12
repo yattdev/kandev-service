@@ -1,0 +1,28 @@
+import json,subprocess
+READBACK=r'''
+import hashlib,json,os,pathlib,stat
+root=pathlib.Path('/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-residual-interfaces-fe41d25b-audit1')
+assert root.resolve(strict=True)==root
+raw=(root/'manifest.json').read_bytes()
+assert len(raw)==3872 and hashlib.sha256(raw).hexdigest()=='b768ed8db902bac254c8e97a968f947e202f522058172e7d63505262982e0330'
+manifest=json.loads(raw)
+assert len(manifest['files'])==12
+payload=0
+for name,entry in manifest['files'].items():
+ rel=pathlib.PurePosixPath(name);assert not rel.is_absolute() and '..' not in rel.parts
+ p=root/name;assert p.resolve(strict=True)==p
+ s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o400 and (s.st_uid,s.st_gid)==(1000,999)
+ assert 0<=s.st_size<=1024*1024
+ raw=p.read_bytes();assert len(raw)==entry['bytes'] and hashlib.sha256(raw).hexdigest()==entry['sha256'] and raw.endswith(b'\n')==entry['terminal_lf']
+ payload+=len(raw)
+for name in manifest['directories']:
+ p=root/name;s=p.lstat();assert p.resolve(strict=True)==p and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and (s.st_uid,s.st_gid)==(1000,999)
+for name in ['manifest.json','delivery.json']:
+ s=(root/name).lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o400 and (s.st_uid,s.st_gid)==(1000,999)
+raw=(root/'delivery.json').read_bytes();assert len(raw)==586 and hashlib.sha256(raw).hexdigest()=='d9733c077d42cd0af78ee6483c2ffb5610e4543326ee07553f1764dcc5057bd1'
+assert payload==208802
+print(json.dumps({'independent_readback':'ALL_EQUAL','payload_files':12,'payload_bytes':payload,'directories':len(manifest['directories']),'file_mode':'0400','directory_mode':'0700','observer_uid':os.getuid(),'observer_gid':os.getgid(),'original_caller_namespace_equivalence':False}))
+'''
+r=subprocess.run(['docker','exec','--user','kandev','-i','kandev','/usr/bin/python3','-I','-B','-c',READBACK],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+if r.returncode:raise RuntimeError('inert exact delivery verification failed')
+print(r.stdout.decode(),end='')

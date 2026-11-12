@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import stat
 import subprocess
+import tempfile
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,12 @@ SOURCE = {
     'docs/capability-provisioning-03a65ae7/description-http.patch.txt':
         '3b735fba222afa13dc0ed25eb4d8d8c6761e5d293050c53bac635cbf7f1d6401',
 }
+SOURCE_COMMITS = {
+    'scripts/kandev-agent-docker-broker': '89c8cee4b51dfe02543175a505638970da803e0f',
+    'docs/capability-provisioning-03a65ae7/description-http.patch.txt':
+        'f325bb9018de12fd35317474dfb5ea3cb74f5f36',
+}
+SEALED_PARENT = Path('/tmp')
 
 READBACK = r'''
 import hashlib,json,os,pathlib,stat
@@ -117,12 +124,13 @@ def capture_installed():
     return json.loads(completed.stdout)
 
 
-def source_hash(name):
+def source_hash(name, source_root=None):
     if name not in SOURCE:
         raise RuntimeError('source is outside the closed reviewed set')
-    path = ROOT / name
+    source_root = ROOT if source_root is None else source_root
+    path = source_root / name
     parents = [path.parent, *path.parent.parents]
-    parents = parents[:parents.index(ROOT)+1]
+    parents = parents[:parents.index(source_root)+1]
     def parent_identity(parent):
         info = parent.lstat()
         if (not stat.S_ISDIR(info.st_mode) or info.st_uid not in (0, os.getuid())
@@ -149,7 +157,75 @@ def source_hash(name):
     return hashlib.sha256(raw).hexdigest()
 
 
-def journal_assessment(path, collect=capture_installed):
+def capture_committed_sources():
+    """Capture only two exact reviewed Git blobs into NEW private evidence.
+
+    Never reads mutable checkout contents, normalizes permissions, installs a
+    control or publishes a host trust anchor. Missing local objects fail closed;
+    Git is forbidden to fetch. Incomplete evidence is retained on failure.
+    """
+    parent_info = SEALED_PARENT.lstat()
+    if (SEALED_PARENT.resolve(strict=True) != SEALED_PARENT
+            or not stat.S_ISDIR(parent_info.st_mode)
+            or (parent_info.st_mode & 0o022
+                and not (parent_info.st_uid == 0 and parent_info.st_mode & stat.S_ISVTX))):
+        raise RuntimeError('sealed evidence parent custody unavailable')
+    bundle = Path(tempfile.mkdtemp(prefix='kandev-description-review-fe41-', dir=SEALED_PARENT))
+    environment = {'PATH': '/usr/bin:/bin', 'GIT_CONFIG_NOSYSTEM': '1',
+        'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_NO_REPLACE_OBJECTS': '1',
+        'GIT_NO_LAZY_FETCH': '1', 'GIT_ALLOW_PROTOCOL': '', 'GIT_TERMINAL_PROMPT': '0'}
+    entries = []
+    for name, expected in SOURCE.items():
+        object_name = SOURCE_COMMITS[name] + ':' + name
+        command = ['/usr/bin/git', '--no-optional-locks', '--git-dir=' + str(ROOT/'.git'), 'cat-file']
+        def git(argument):
+            result = subprocess.run(command + [argument, object_name], env=environment,
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                check=False, timeout=10, close_fds=True)
+            if result.returncode:
+                raise RuntimeError('exact local reviewed object unavailable; no fetch or retry')
+            return result.stdout
+        size_text = git('-s')
+        if not re.fullmatch(rb'[0-9]{1,7}\n?', size_text):
+            raise RuntimeError('reviewed object size unavailable')
+        size = int(size_text)
+        if size > 1024 * 1024:
+            raise RuntimeError('reviewed object exceeds bound')
+        raw = git('blob')
+        if len(raw) != size or hashlib.sha256(raw).hexdigest() != expected:
+            raise RuntimeError('reviewed object pin mismatch')
+        path = bundle/name
+        directory = bundle
+        for part in Path(name).parts[:-1]:
+            directory /= part
+            directory.mkdir(mode=0o700, exist_ok=True)
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o400)
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+        if source_hash(name, bundle) != expected:
+            raise RuntimeError('sealed reviewed object changed')
+        entries.append({'path': name, 'source_commit': SOURCE_COMMITS[name], 'bytes': size,
+                        'sha256': expected, 'mode': '0400'})
+    manifest = {'schema': 'description-reviewed-inputs-v1', 'entries': entries,
+        'observer_uid': os.getuid(), 'observer_gid': os.getgid(),
+        'historical_attestation': False, 'installation': False}
+    raw = (json.dumps(manifest, sort_keys=True, indent=2)+'\n').encode()
+    fd = os.open(bundle/'manifest.json', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o400)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+    # Publish a durable source-evidence receipt before the assessment continues.
+    for directory in sorted({bundle, *(p.parent for p in bundle.rglob('*'))}, reverse=True):
+        fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try: os.fsync(fd)
+        finally: os.close(fd)
+    fd = os.open(SEALED_PARENT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+    return {'source_pins': {name: source_hash(name, bundle) for name in SOURCE},
+            'bundle': str(bundle), 'manifest_sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def journal_assessment(path, collect=capture_installed, *, committed=False):
     path = Path(path)
     # The operator CLI may publish only its own new repository evidence record.
     parent = ROOT / 'docs' / 'residual-interfaces-fe41d25b'
@@ -172,15 +248,22 @@ def journal_assessment(path, collect=capture_installed):
         record = {'request_id': 'fe41d25b-25dc-4f88-bca5-69d0f8fafcdd',
             'operation_id': operation, 'state': 'ASSESSMENT_PREPARED',
             'created_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            'operator_uid': os.getuid(), 'effects': 'new assessment journal only; zero installed/runtime changes',
-            'human_approval_missing': False}
+            'operator_uid': os.getuid(),
+            'effects': ('new assessment journal and private reviewed-input evidence bundle only; zero installed/runtime changes'
+                        if committed else 'new assessment journal only; zero installed/runtime changes'),
+            'human_approval_missing': False,
+            'review_input_mode': 'committed-sealed-v1' if committed else 'protected-checkout-v1'}
         save(record)
         try:
             observed = collect()
             record.update(observed=observed, state='INSTALLED_READBACK_COMPLETE')
             save(record)
             try:
-                source = {name: source_hash(name) for name in SOURCE}
+                if committed:
+                    record['reviewed_capture'] = capture_committed_sources()
+                    source = record['reviewed_capture']['source_pins']
+                else:
+                    source = {name: source_hash(name) for name in SOURCE}
             except (OSError, RuntimeError):
                 record.update(state='HELD', source_capture='REJECTED_CUSTODY_OR_STABILITY',
                     assessment={'state': 'HELD', 'reason': 'REVIEW_SOURCE_CUSTODY_UNQUALIFIED',
@@ -219,8 +302,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation', choices=['assess'])
     parser.add_argument('--evidence', type=Path, required=True)
+    parser.add_argument('--committed-review-inputs', action='store_true',
+                        help='capture only the two exact local reviewed commits into new private evidence')
     args = parser.parse_args()
-    record = journal_assessment(args.evidence)
+    record = journal_assessment(args.evidence, committed=args.committed_review_inputs)
     print(json.dumps({'state': record['state'], 'operation_id': record['operation_id'],
                       'installed': False, 'activated': False, 'evidence': str(args.evidence)}))
     return 78

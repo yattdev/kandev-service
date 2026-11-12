@@ -161,6 +161,60 @@ class ActivationTests(base.OfflineCase):
             exec(compile(activation.READBACK, '<synthetic-readback>', 'exec'), {})
         self.assertEqual(stream.read.call_count, 1)
 
+    def test_committed_capture_reads_only_fixed_local_objects_without_hooks_or_network(self):
+        root, source, _ = self.fixture()
+        bodies = {name: (root/name).read_bytes() for name in source}
+        calls = []
+        def git(args, **kwargs):
+            calls.append((args, kwargs))
+            name = args[-1].split(':', 1)[1]
+            return types.SimpleNamespace(returncode=0, stdout=(str(len(bodies[name])).encode()
+                if args[-2] == '-s' else bodies[name]))
+        with mock.patch.object(activation, 'SOURCE', source), \
+             mock.patch.object(activation, 'SEALED_PARENT', self.base), \
+             mock.patch.object(activation.subprocess, 'run', side_effect=git):
+            result = activation.capture_committed_sources()
+        self.assertEqual(result['source_pins'], source)
+        bundle = Path(result['bundle'])
+        self.assertEqual(stat.S_IMODE(bundle.stat().st_mode), 0o700)
+        for name in source:
+            self.assertEqual((bundle/name).read_bytes(), bodies[name])
+            self.assertEqual(stat.S_IMODE((bundle/name).stat().st_mode), 0o400)
+        self.assertEqual(len(calls), 4)
+        for args, kwargs in calls:
+            self.assertEqual(args[0], '/usr/bin/git')
+            self.assertEqual(kwargs['timeout'], 10)
+            self.assertEqual(kwargs['env']['GIT_NO_LAZY_FETCH'], '1')
+            self.assertEqual(kwargs['env']['GIT_ALLOW_PROTOCOL'], '')
+            self.assertNotIn('core.hooksPath', ' '.join(args))
+            self.assertNotIn('HOME', kwargs['env'])
+        self.assertEqual((root/'scripts').stat().st_mode & 0o777, 0o700)
+
+    def test_committed_capture_rejects_wrong_hash_size_and_git_failure(self):
+        for fault in ('hash', 'oversize', 'failure'):
+            def git(args, **kwargs):
+                if fault == 'failure': return types.SimpleNamespace(returncode=1, stdout=b'')
+                return types.SimpleNamespace(returncode=0, stdout=(b'1048577'
+                    if fault == 'oversize' else b'8' if args[-2] == '-s' else b'incorrect'))
+            with mock.patch.object(activation, 'SEALED_PARENT', self.base), \
+                 mock.patch.object(activation.subprocess, 'run', side_effect=git), \
+                 self.assertRaises(RuntimeError):
+                activation.capture_committed_sources()
+
+    def test_sealed_sources_clear_custody_only_never_the_lifecycle_gate(self):
+        root, source, path = self.fixture()
+        (root/'scripts').chmod(0o775)
+        sealed = {'source_pins': source, 'bundle': '/synthetic/private/bundle',
+                  'manifest_sha256': '1'*64}
+        with mock.patch.object(activation, 'ROOT', root), mock.patch.object(activation, 'SOURCE', source), \
+             mock.patch.object(activation, 'capture_committed_sources', return_value=sealed) as capture:
+            record = activation.journal_assessment(path, self.observed, committed=True)
+        capture.assert_called_once_with()
+        self.assertEqual(record['assessment']['reason'], 'PRESERVING_LIFECYCLE_OPERATION_UNAVAILABLE')
+        self.assertFalse(record['assessment']['installed'])
+        self.assertEqual(record['reviewed_capture'], sealed)
+        self.assertEqual(stat.S_IMODE((root/'scripts').stat().st_mode), 0o775)
+
 
 if __name__ == '__main__':
     unittest.main()

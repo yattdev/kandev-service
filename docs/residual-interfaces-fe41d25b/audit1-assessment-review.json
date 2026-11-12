@@ -1,0 +1,83 @@
+{
+  "activated": false,
+  "conclusions": [
+    "The review-source custody predicate is satisfied by this newly sealed evidence, without modifying existing group-writable checkout permissions. It is no longer the decisive missing gate for this operation.",
+    "Final HELD/PRESERVING_LIFECYCLE_OPERATION_UNAVAILABLE is retained, not activation success. No installed/activated/rollback true field is present.",
+    "Generation6 conflict is independently confirmed in unchanged worker source: native_binding_snapshot includes backend process/executable inode identity and native_backend_custody content SHA/fingerprint; acceptance requires exact snapshot equality. A replaced backend path, changed content or different process cannot silently retain that binding.",
+    "The read-only assessor supplies no preserving broker/backend lifecycle handover, complete session/FIFO/resource snapshot, admission fence/drain or acceptance-transfer operation. Source custody cannot satisfy those separate predicates.",
+    "No additional Human approval is identified as missing by this assessment. Existing permission does not create absent technical preservation/namespace mechanisms."
+  ],
+  "exit_status_evidence": "parent reports exit78; command was not rerun by reviewer",
+  "generation6_static_source": {
+    "checked_methods": [
+      "native_backend_custody",
+      "native_binding_snapshot",
+      "AcceptedNativeLaunches.bind"
+    ],
+    "evidence_kind": "static exact-pinned source; no new installed/live readback",
+    "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+  },
+  "installation_go": false,
+  "installed": false,
+  "journal": {
+    "bytes": 6545,
+    "complete_terminal_lf": true,
+    "mode": "0o600",
+    "path": "docs/residual-interfaces-fe41d25b/activation-assessment-sealed.jsonl",
+    "sha256": "974d4003a29af8cb2f308764c90d40354b0b194ccd8e1aff4e7ac4f4f8ffe23c",
+    "states": [
+      "ASSESSMENT_PREPARED",
+      "INSTALLED_READBACK_COMPLETE",
+      "HELD"
+    ]
+  },
+  "native_acceptance": "NOT_RUN",
+  "operation_id": "c3542314-ac3c-4dd2-9b6f-da49d960fec1",
+  "preservation": "All earlier review/journal/delivery/worker evidence left unchanged; only this new review JSON written.",
+  "recorded_creation_time_utc": "2026-11-12T16:13:12.775016+00:00",
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "reviewed_at_utc": "2026-11-12T16:14:16.950292+00:00",
+  "reviewer_capacity": "independent advisory static assessment/evidence review; no native Kandev Review or operator role assigned",
+  "reviewer_effects": {
+    "credentials": 0,
+    "git_capture": 0,
+    "installed_controls_invoked": 0,
+    "installs": 0,
+    "lifecycle_operations": 0,
+    "live_assessment_retries": 0,
+    "live_diagnostics": 0,
+    "namespace_observation": 0,
+    "new_review_json_only": true,
+    "source_edits": 0,
+    "task_or_sql_reads": 0
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "source_capture": {
+    "bundle": "/tmp/kandev-description-review-fe41-s4otnrj9",
+    "commit_binding_scope": "sealed contents independently match already-reviewed exact source byte pins; no Git command or historical approval reconstruction by reviewer",
+    "directories_checked": 4,
+    "directory_modes": "0700",
+    "file_modes": "0400",
+    "files": [
+      {
+        "bytes": 139629,
+        "mode": "0400",
+        "path": "scripts/kandev-agent-docker-broker",
+        "sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a",
+        "source_commit": "89c8cee4b51dfe02543175a505638970da803e0f"
+      },
+      {
+        "bytes": 3740,
+        "mode": "0400",
+        "path": "docs/capability-provisioning-03a65ae7/description-http.patch.txt",
+        "sha256": "3b735fba222afa13dc0ed25eb4d8d8c6761e5d293050c53bac635cbf7f1d6401",
+        "source_commit": "f325bb9018de12fd35317474dfb5ea3cb74f5f36"
+      }
+    ],
+    "manifest_bytes": 724,
+    "manifest_sha256": "229fe00a87b4a0f9b498f6e0fb8f5e84658a0ee703624cdac87b7fa09bc3751e",
+    "observer": "reviewer current filesystem namespace; no original-caller ownership equivalence claimed",
+    "result": "PASS"
+  },
+  "verdict": "ASSESSMENT_EVIDENCE_GO_WITH_LIFECYCLE_HELD"
+}

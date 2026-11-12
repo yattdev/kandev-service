@@ -1,0 +1,217 @@
+{
+  "A": {
+    "actual_original_caller_acceptance": "NOT_RUN",
+    "canonical_existing_evidence_read": "prepared nonsecret maintenance result/post-review only; prior EPERM capture was not repeated",
+    "historical_approval_and_chain": "UNKNOWN",
+    "no_application_task_lookup_or_live_capture": true,
+    "remaining": [
+      "authentic host-origin anchor publication and complete immediate-parent-coordinate namespace-map witnesses",
+      "preserving public routing without changing generation6 pinned control bytes or renewing acceptance"
+    ],
+    "source": {
+      "bytes": 15010,
+      "sha256": "75b4f93aa81b554350d6454263a3fc94be70fdaed6f01107eb1991522b37ddad",
+      "terminal_lf": true
+    },
+    "source_changed_this_audit": false,
+    "status": "SOURCE_GO_WITH_UNKNOWN_FOR_MISSING_WITNESSES; NOT_INSTALLED"
+  },
+  "B": {
+    "actual_root_description_acceptance": "NOT_RUN",
+    "assessment": {
+      "activated": false,
+      "conflict": "Generation6 binds the running backend inode/content. Replacing the compiled HTTP backend changes that identity; current runtime acceptance cannot silently transfer.",
+      "installed": false,
+      "proposed_transaction": [
+        "Verify exact review/source/candidate/core provenance; create exclusive operation journal.",
+        "Obtain owner-authenticated preservation vector and compare-and-swap revision.",
+        "Fence/drain admissions through the existing lifecycle owner without acknowledging or disposing work.",
+        "Retain immutable exact binary/control backups before any effect.",
+        "Use only a separately implemented preserving owner handover; publish both corrections atomically.",
+        "Reconcile original identities, sessions, FIFOs, resources, worker6 pins and exact loaded revisions.",
+        "Record committed outcome; only then admit original-caller byte acceptance.",
+        "On unknown effects: keep fence/journal, stop and reconcile exact operation; never replay.",
+        "Rollback only through the same owner operation after preservation revalidation; never blind copy/restart."
+      ],
+      "reason": "PRESERVING_LIFECYCLE_OPERATION_UNAVAILABLE",
+      "rollback_invoked": false,
+      "state": "HELD",
+      "unsatisfied_predicates": [
+        "authoritative installed-core source/hotfix provenance and tested candidate-binary superset",
+        "authenticated complete all-live-session, FIFO, unread/in-flight and resource preservation snapshot",
+        "atomic broker admission fence and drain retaining original registrar/pidfds and queued work",
+        "compiled HTTP activation preserving all existing backend process/executable identities",
+        "unchanged generation6 backend content/inode binding without acceptance renewal or worker change",
+        "existing owner-provided journaled handover/rollback/reconciliation operation"
+      ]
+    },
+    "assessment_created_at_utc": "2026-11-12T16:13:12.775016+00:00",
+    "assessment_exit": 78,
+    "assessment_operation_id": "c3542314-ac3c-4dd2-9b6f-da49d960fec1",
+    "assessment_state": "HELD",
+    "installed_observations": {
+      "activation6": {
+        "bytes": 261,
+        "device": 64512,
+        "gid": 0,
+        "inode": 187569081,
+        "mode": 292,
+        "sha256": "19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7",
+        "uid": 0
+      },
+      "agentctl": {
+        "bytes": 50806104,
+        "device": 70,
+        "gid": 0,
+        "inode": 21642447,
+        "mode": 493,
+        "sha256": "933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917",
+        "uid": 0
+      },
+      "backend": {
+        "bytes": 215459608,
+        "device": 70,
+        "gid": 999,
+        "inode": 21642466,
+        "mode": 493,
+        "sha256": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+        "uid": 1000
+      },
+      "base_policy": {
+        "bytes": 1147,
+        "device": 70,
+        "gid": 0,
+        "inode": 21900952,
+        "mode": 292,
+        "sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+        "uid": 0
+      },
+      "broker": {
+        "bytes": 139481,
+        "device": 70,
+        "gid": 0,
+        "inode": 21895021,
+        "mode": 365,
+        "sha256": "27b2cf41d0843a97cc50d7bbb34b234b7f4b1b603c6c9cd5a7c5f5983a5a8a20",
+        "uid": 0
+      },
+      "client6": {
+        "bytes": 10272,
+        "device": 70,
+        "gid": 0,
+        "inode": 21900951,
+        "mode": 365,
+        "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+        "uid": 0
+      },
+      "transport6": {
+        "bytes": 56222,
+        "device": 70,
+        "gid": 0,
+        "inode": 21900950,
+        "mode": 365,
+        "sha256": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec",
+        "uid": 0
+      },
+      "worker6": {
+        "bytes": 126681,
+        "device": 70,
+        "gid": 0,
+        "inode": 21900953,
+        "mode": 365,
+        "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+        "uid": 0
+      }
+    },
+    "journal": {
+      "bytes": 6545,
+      "sha256": "974d4003a29af8cb2f308764c90d40354b0b194ccd8e1aff4e7ac4f4f8ffe23c",
+      "terminal_lf": true
+    },
+    "new_source_custody": "QUALIFIED_FOR_EXACT_TWO_COMMITTED_INPUTS_ONLY",
+    "sealed_capture": {
+      "bundle": "/tmp/kandev-description-review-fe41-s4otnrj9",
+      "manifest_sha256": "229fe00a87b4a0f9b498f6e0fb8f5e84658a0ee703624cdac87b7fa09bc3751e",
+      "source_pins": {
+        "docs/capability-provisioning-03a65ae7/description-http.patch.txt": "3b735fba222afa13dc0ed25eb4d8d8c6761e5d293050c53bac635cbf7f1d6401",
+        "scripts/kandev-agent-docker-broker": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a"
+      }
+    },
+    "source": {
+      "bytes": 17455,
+      "sha256": "f710d77ef0c384b4cfc25e137464b2d959b083af3aaa0498e11c47927c24462d",
+      "terminal_lf": true
+    },
+    "source_publication_hold": "canonical HTTP patch retained; staged isolated-worktree commit still blocked by missing project-pinned pre-commit; hooks not bypassed",
+    "tests": {
+      "bytes": 12283,
+      "sha256": "b1c2b722ac6df2af0288a41e1c5b3abfa9854f7a8d36e52d3ce2e1f4d3e111e1",
+      "terminal_lf": true
+    }
+  },
+  "approval_source": {
+    "author_type": "user",
+    "created_at_utc": "2026-11-12T14:58:27.459032632Z",
+    "evidence": "Root-attested originating native message envelope retained in prior complete Support delivery; no new conversation or approval query",
+    "historical_attestation": false,
+    "native_message_id": "fc3116d1-4cd6-5020-a0bd-0038505dc306"
+  },
+  "effects": {
+    "application_or_Ansible_checks": 0,
+    "credential_or_registration_operations": 0,
+    "existing_permissions_normalized": false,
+    "fresh_private_review_evidence": true,
+    "installed_runtime_changes": 0,
+    "namespace_entry_attempts": 0,
+    "new_capability_provisioned": false,
+    "new_exclusive_assessment_journal": true,
+    "process_or_proc_discovery": 0,
+    "signals_restarts_or_deployments": 0,
+    "supersession_claimed": false,
+    "task_or_metadata_operations": 0,
+    "worker_actions": 0
+  },
+  "human_approval_missing": false,
+  "overall": "TECHNICALLY_BLOCKED_NOT_INSTALLED",
+  "preserved": {
+    "prior_approval_packet_manifest_sha256": "442600b8c62f766e8ccba0bb87d6fba81d91e9100517fe392e54b322ac337ff2",
+    "prior_immutable_root_packet_manifest_sha256": "123cba892991e4c1c602f142fd8caceb4e1670726698c42ac53db8a48b0ed872",
+    "prior_operation": "83eccd24-0010-4d65-98a0-6efeb1e453d4",
+    "prior_source_commit": "5a1d1ba429d21d6b4403ebf1b0af2472df920e99",
+    "source_index_dirty_untracked_preserved_except_exact_own_audit_files": true,
+    "worker6_installation": "8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7",
+    "worker6_unchanged": true
+  },
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "schema": "residual-interfaces-audit1-v1",
+  "smallest_remaining_technical_action": "Canonical owner must supply reviewed authentic fixed-handle namespace-witness publication and a preserving loaded-code/routing handover retaining original process/executable identities, queued work and unchanged worker6 pins. Existing no-restart/no-renewal boundary has no such operation; do not activate or repeat denied captures.",
+  "source_owner_route": {
+    "executing_support_observer_gid": 1000,
+    "executing_support_observer_uid": 1000,
+    "meaning": "existing canonical host maintenance/operator route, not an authenticated Kandev task UUID",
+    "namespace_equivalence_claimed": false,
+    "thread": "01a1c739-a14c-7922-a1b7-9d92ee9b579f"
+  },
+  "unsupported_acceptance": {
+    "caller_attestation_command": "docker kandev caller-attestation inspect",
+    "root_description_command": "docker kandev workspace description-update PROMPT.md",
+    "root_description_status": "RESERVED_UNTIL_GENUINE_BROKER_AND_HTTP_ACTIVATION",
+    "status": "PROSPECTIVE_UNINSTALLED_NOT_CALLABLE"
+  },
+  "verification": {
+    "A_cases": 20,
+    "B_cases": 16,
+    "broader_suite": "known138/140 USER/LOGNAME failures retained; not rerun or claimed green",
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_attempts": 0,
+    "independent_advisory_reviewer": "/root/description_transport_review",
+    "scope": "source/assessment review only, not installed/native caller acceptance",
+    "source_review": {
+      "bytes": 4425,
+      "sha256": "6c3acd124f55021f9cdf5302d912830eb3a361926261b2bee6759487afc7b76d",
+      "terminal_lf": true
+    },
+    "synthetic_cases": 36
+  }
+}
