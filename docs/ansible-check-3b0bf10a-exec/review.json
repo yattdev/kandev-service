@@ -1,0 +1,171 @@
+{
+  "config_sha256": "03207b1c03b1d9e43fd3b6d537b30ec231194f1cfee5112c260cbb75c95939be",
+  "control_sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0",
+  "controlled_foreign_negative": {
+    "expected_code": "CALLER_IDENTITY_REJECTED",
+    "expected_control_sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0",
+    "expected_exit": 64,
+    "expected_mode": "NO_EXTRA_INPUTS_EXACT_CHECK_V1",
+    "go": true,
+    "meaning": "Loaded-entry foreign denial only, before validate/engine/host paths. Loading the pinned inactive guard as a Python library is not invoking legacy syntax/metadata CLIs. Original-caller acceptance and host authentication remain NOT_RUN.",
+    "vector": "One invocation of only the NEW public --contract entry, from the exact registered staging repository, under actual foreign Support caller through userkandev with no identity environment injection."
+  },
+  "decisions": {
+    "actual_host_checks": "NOT_RUN",
+    "additional_Human_permission_missing": false,
+    "complete_deployment_data_is_not_an_admission_prerequisite": true,
+    "deployment_readiness": "NOT_ESTABLISHED",
+    "exact_route": "Only the existing eight repo/cwd/target/playbook --check vectors plus read-only --contract. No extra-vars, private JSON profile, legacy group/host variables or invented values.",
+    "new_directory": "Separate .support-ansible-check-exec-af32a1d0-3b0bf10a; preserve the prior inactive37file capability and all legacy controls.",
+    "operator_provision_only": "The exact five-file reviewed payload may be provisioned through the fixed new-target writer under existing approval. This permits no Support Ansible/SSH/project-host invocation.",
+    "original_caller_native_acceptance": "NOT_RUN"
+  },
+  "execution_surface_provision_go": true,
+  "files": {
+    "docs/ansible-check-3b0bf10a-exec/README.md": {
+      "bytes": 3324,
+      "sha256": "a651b068f96c4dfbeb440d426e6c38320d2bf183e9619b910bf3f1a4fb0e8d78"
+    },
+    "docs/ansible-check-3b0bf10a-exec/configuration-source-pins.json": {
+      "bytes": 508,
+      "sha256": "0b7aee689e67214b071d531dce8753cbcc017d12cb95496efa0d96b97a0a32b4"
+    },
+    "docs/ansible-check-3b0bf10a-exec/controlled-negative-source.py.txt": {
+      "bytes": 2059,
+      "sha256": "582e7bbcfe48dd45230b19a79ab2619eb74861911ec1a05bb30ec3bae7abb0af"
+    },
+    "docs/ansible-check-3b0bf10a-exec/current-source-custody.json": {
+      "bytes": 5666,
+      "sha256": "6e9e26a076aa528b60016148a2b8655d716ffe1ab4cf9102d388f0d27f79c8d7"
+    },
+    "docs/ansible-check-3b0bf10a-exec/delivery-source.py.txt": {
+      "bytes": 3221,
+      "sha256": "7c8ae8ff872ae73a2d2278f2175a6dce299680ea7cffc8c7b9be7a061d2483f4"
+    },
+    "docs/ansible-check-3b0bf10a-exec/pinned-ansible-config-base.yml.txt": {
+      "bytes": 90305,
+      "sha256": "b5b1dbd7a6c7d137528667a9a22f76c89922906305872602c7ff61871c1cf709"
+    },
+    "docs/ansible-check-3b0bf10a-exec/pinned-ansible-play-iterator.py.txt": {
+      "bytes": 32464,
+      "sha256": "e93e2732f78b847dedbf0e95b95381a32cdcf8223a3ff5c14f945882635b5795"
+    },
+    "docs/ansible-check-3b0bf10a-exec/preservation-before.json": {
+      "bytes": 2796,
+      "sha256": "790e32e68f13041f405d2429fe380ed6a02e3dbc3482530507ccf7a13681bafd"
+    },
+    "docs/ansible-check-3b0bf10a-exec/readback-source.py.txt": {
+      "bytes": 4556,
+      "sha256": "02a5ebdadcda0083b40420ee640ce5aa61eb2375fdf550f3f34dd5fee076166f"
+    },
+    "docs/ansible-check-3b0bf10a-exec/staging-before-output-custody-fix.json": {
+      "bytes": 1310,
+      "sha256": "f55f1876d27c269edcd4e0587b8c0a79628573b0697a2d4a86a1b36aeaacdcd7"
+    },
+    "docs/ansible-check-3b0bf10a-exec/staging-before-review-fixes.json": {
+      "bytes": 1310,
+      "sha256": "10e4c29dd69504ddbc6c321d3ec9b7dde74e18d69e909a3c784ac3505cf66179"
+    },
+    "docs/ansible-check-3b0bf10a-exec/staging.json": {
+      "bytes": 1311,
+      "sha256": "1fa79e127bfe4f1da8a4e3b25ada468b47525ac0d25f5e7604ab14858dde4716"
+    },
+    "docs/ansible-check-3b0bf10a-exec/test-receipt.json": {
+      "bytes": 2278,
+      "sha256": "27d803c8df6b15806dce0ea23d64031d12cff7692de94bb6a759bbf65325b158"
+    },
+    "scripts/kandev-ansible-check.py": {
+      "bytes": 17040,
+      "sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae"
+    },
+    "scripts/kandev-ansible-exact-check.py": {
+      "bytes": 10182,
+      "sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0"
+    },
+    "scripts/provision-ansible-check.py": {
+      "bytes": 22032,
+      "sha256": "d780e1cd63ace4b90998eb7c19232c755837acae03ee17696b79312b055d47eb"
+    },
+    "scripts/provision-ansible-exact-check.py": {
+      "bytes": 9792,
+      "sha256": "197972ed6685ee48c2a3ea51846076e7e7d1dc7bf8e96599b19540d194fb850f"
+    },
+    "tests/test_ansible_exact_check.py": {
+      "bytes": 13534,
+      "sha256": "12513756eebada5f624821093c64914d175f6bcd86ce64c817ced7e0b1a94645"
+    }
+  },
+  "independent_source_assessment": [
+    "The new entry pins the prior202ce20f guard and a5e544b0 inactive policy, verifies their complete retained graph/runtime/inventory/capability checks, enforces exact view directory membership and checks both old/new plugin directories are canonical, owner-controlled0500 and actually empty. It does not call the inactive input-profile loader or enable/mutate its policy.",
+    "Exact engine argv contains only the pinned Ansible executable, fixed isolated inventory, fixed staging10/prod17 limit, pinned absolute current playbook and --check. User extra arguments and cross-environment or traversal substitutions are rejected by the retained closed grammar.",
+    "Check-mode safety does not depend on an expected first assertion failure: retained exact public graph safety rejects forced mode overrides, local/delegated/controller execution, lookups and unqualified actions; state-changing actions remain behind literal not ansible_check_mode conditions and secret slurp/comparisons require effective literal no_log.",
+    "Explicit fact gathering is disabled in both synthesized environment and config; every play is separately rejected if it requests facts. Exact copied runtime base.yml recognizes all20 path settings, and its play_iterator explicit branch requires the play fact request. This avoids implicit setup/local-fact execution without altering product source.",
+    "All20 external plugin/role/collection path settings resolve to the new verified empty directory; existing trusted core builtins remain the intended engine implementation. Closed environment supplies no opaque native values and explicitly disables debug/verbosity/argument display. Exact SSH config, fixed known-host trust and existing key path are retained; no key contents or new trust/credentials are introduced.",
+    "Run output is descriptor-contained: no-follow retained cap/runs/run directories,700owner custody and named inode/canonical-path checks precede requested state and executor; children and create-exclusive journals are created via retained descriptors. No symlink output-parent redirection or permission normalization is allowed.",
+    "A finite1800second child timeout, dispatch errors and post-dispatch custody drift preserve requested/unknown evidence without automatic retry. Real nonzero engine exits are retained after successful source/output rechecks. Incomplete completion journaling never becomes a successful replay grant.",
+    "The producer derives a fixed five-file writer from the pinned prior provisioner and only changes the new name, exact schema/mode/dependency checks and active-surface receipt flag. It does not modify existing controls or grant a general shell/engine API."
+  ],
+  "independent_verification": {
+    "all5_payload_lengths_hashes_and_policy_pins_match_source": true,
+    "all_exact_own_roots_absent": true,
+    "config_external_path_keys_verified": 20,
+    "errors": 0,
+    "exact_own_fixture_roots": 27,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_attempts": [],
+    "pinned_public_runtime_sources_verified": 2,
+    "recorded_current_head_and28source_pins_match_prior_public_view": true,
+    "scope": "Own synthetic fixtures, mocked old integrity and fake executor only. No actual engine/plugin initialization, Jinja rendering, SSH, host invocation, original caller or namespace authentication is proved.",
+    "skips": 0,
+    "test_receipt": "docs/ansible-check-3b0bf10a-exec/test-receipt.json",
+    "tests": 27
+  },
+  "limitations": [
+    "This is cooperative admission layered on the existing outer guard, not new OS isolation or a historical approval/namespace/UID-GID attestation.",
+    "Reviewer verified exported public runtime source hashes and semantics. Their baseline-runtime provenance and current source/index observations are operator records; actual complete runtime/current graph checks still occur in original-caller validate before and after execution.",
+    "Existing key-reference metadata is not proof of key content identity, server authentication, become or private remote path availability. Those remain actual original-owner outcomes without credential disclosure.",
+    "The readback source independently checks exact five files/directories, the existing six original controls and two indices. The immutable37file dependency is retained unchanged by the writer surface and is fully revalidated at every native entry; no original task files were read by this reviewer.",
+    "Local modes and byte readbacks are observed custody, not permanent immutability against their owner. No namespace equivalence or execution result is inferred.",
+    "Source provision approval is not an execution instruction to Support, nor a claim of installed/native acceptance. Those require actual separate receipts."
+  ],
+  "original_owner_acceptance": {
+    "caller": "SAME original af32a1d0-da84-453d-94ab-cb9769725719 after Root review/handoff; no replacement or impersonation.",
+    "check_argv_example": [
+      "../.support-ansible-check-exec-af32a1d0-3b0bf10a/bin/ansible-playbook",
+      "-i",
+      "inventory",
+      "-l",
+      "staging10",
+      "coup-docker-staging.yml",
+      "--check"
+    ],
+    "contract_argv": [
+      "../.support-ansible-check-exec-af32a1d0-3b0bf10a/bin/ansible-playbook",
+      "--contract"
+    ],
+    "cwd": "exact registered inno-staging or inno-prod",
+    "other_vectors": "Exact corresponding backend/frontend/ingress staging vectors and four prod vectors with prod17, only under Root existing bounded grants.",
+    "outcome_semantics": "Missing key readability is a precondition error. Actual Ansible may return missing-input, SSH/become or other nonzero outcome; that is neither parser64 nor host success. With implicit facts disabled, early controller assertions can fail before any SSH, so an engine invocation alone proves no server authentication. Unknown state is never automatically replayed."
+  },
+  "payload_bytes": 16108,
+  "payload_files": 5,
+  "payload_sha256": "f54a1db026cc3ac2494b8145f59217964a326e62bc27c83a8cb734806d97faec",
+  "policy_sha256": "5d700e7ef95714e7da201935ced588ac6f427dede755ef845b0897dff487cd53",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "reviewed_at_utc": "2026-11-12T22:01:23.492865+00:00",
+  "reviewer_capacity": "Distinct advisory Codex child source reviewer, not original caller, native Kandev Review assignee, historical approver or host-check operator.",
+  "reviewer_effects": {
+    "actual_Ansible_Jinja_SSH_engine_Docker_or_host_invocation": false,
+    "implementation_modified": false,
+    "producer_stage_install_readback_or_controlled_negative_run": false,
+    "task_product_private_input_key_process_SQL_or_environment_values_read": false,
+    "writes": [
+      "new test-receipt.json and this exclusive review.json only"
+    ]
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "ansible-exact-check-execution-surface-independent-review-v1",
+  "support_project_host_execution_go": false,
+  "verdict": "EXECUTION_SURFACE_PROVISION_GO_FOR_EXACT_NO_EXTRA_INPUTS_CHECK_ROUTE"
+}

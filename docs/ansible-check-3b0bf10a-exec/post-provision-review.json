@@ -1,0 +1,147 @@
+{
+  "files": {
+    "docs/ansible-check-3b0bf10a-exec/controlled-negative-source.py.txt": {
+      "bytes": 2059,
+      "sha256": "582e7bbcfe48dd45230b19a79ab2619eb74861911ec1a05bb30ec3bae7abb0af"
+    },
+    "docs/ansible-check-3b0bf10a-exec/controlled-negative.json": {
+      "bytes": 1126,
+      "sha256": "103d5c8820f4a77b4d783e27d8c62aefdb0953d469e8587815d30fc32d8d11f9"
+    },
+    "docs/ansible-check-3b0bf10a-exec/delivery-source.py.txt": {
+      "bytes": 3221,
+      "sha256": "7c8ae8ff872ae73a2d2278f2175a6dce299680ea7cffc8c7b9be7a061d2483f4"
+    },
+    "docs/ansible-check-3b0bf10a-exec/installation.json": {
+      "bytes": 837,
+      "sha256": "b52cc4fb6b35477b505a47bf3e5464e31c7461535b8f93752e73fce02eaf5e61"
+    },
+    "docs/ansible-check-3b0bf10a-exec/preservation-before.json": {
+      "bytes": 2796,
+      "sha256": "790e32e68f13041f405d2429fe380ed6a02e3dbc3482530507ccf7a13681bafd"
+    },
+    "docs/ansible-check-3b0bf10a-exec/readback-source.py.txt": {
+      "bytes": 4556,
+      "sha256": "02a5ebdadcda0083b40420ee640ce5aa61eb2375fdf550f3f34dd5fee076166f"
+    },
+    "docs/ansible-check-3b0bf10a-exec/readback.json": {
+      "bytes": 4389,
+      "sha256": "bfca45a4c776b9672e1e30815ad59ee8dc66feff6f0020da429a21a2c7bd45e7"
+    },
+    "docs/ansible-check-3b0bf10a-exec/result.json": {
+      "bytes": 6544,
+      "sha256": "732a2e2db3b70af11689521ddbfa324b3ab56ee069289ecb8abe5ec4770a4827"
+    },
+    "docs/ansible-check-3b0bf10a-exec/review.json": {
+      "bytes": 12045,
+      "sha256": "611965e0632c56ff7e69a1eae3bf6cf855bdee1522d73b5d069b33b5f5feac39"
+    },
+    "docs/ansible-check-3b0bf10a-exec/root-delivery-readback.json": {
+      "bytes": 484,
+      "sha256": "ed1594d70bcdd899171f44a2eb3a54812eaacbef81c8647e291ee8a4d8c959ba"
+    },
+    "docs/ansible-check-3b0bf10a-exec/staging.json": {
+      "bytes": 1311,
+      "sha256": "1fa79e127bfe4f1da8a4e3b25ada468b47525ac0d25f5e7604ab14858dde4716"
+    },
+    "docs/ansible-check-3b0bf10a-exec/test-receipt.json": {
+      "bytes": 2278,
+      "sha256": "27d803c8df6b15806dce0ea23d64031d12cff7692de94bb6a759bbf65325b158"
+    },
+    "docs/ansible-check-3b0bf10a-exec/transport-result.json": {
+      "bytes": 692,
+      "sha256": "03f85b744fdb43652bffb6cd4274c5c1591ef0ddd763ee045c892d603807767d"
+    },
+    "scripts/kandev-ansible-exact-check.py": {
+      "bytes": 10182,
+      "sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0"
+    },
+    "scripts/provision-ansible-exact-check.py": {
+      "bytes": 9792,
+      "sha256": "197972ed6685ee48c2a3ea51846076e7e7d1dc7bf8e96599b19540d194fb850f"
+    },
+    "tests/test_ansible_exact_check.py": {
+      "bytes": 13534,
+      "sha256": "12513756eebada5f624821093c64914d175f6bcd86ce64c817ced7e0b1a94645"
+    }
+  },
+  "independent_reconciliation": {
+    "all5_file_lengths_hashes_modes_match_reviewed_stage": true,
+    "all_prior_18_source_review_pins_unchanged": true,
+    "both_repository_index_hashes_lengths_equal_before": true,
+    "directory_modes_match700_root_runs_500_bin_empty": true,
+    "exact_directory_closure": 4,
+    "exact_payload_sha256": "f54a1db026cc3ac2494b8145f59217964a326e62bc27c83a8cb734806d97faec",
+    "foreign_negative": {
+      "code": "CALLER_IDENTITY_REJECTED",
+      "complete_observed_JSON_serialization_matches_reported_stderr_hash": true,
+      "exit": 64,
+      "host_dispatch": false,
+      "identity_environment_injected": false,
+      "loaded_guard_sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0",
+      "meaning": "Exact new entry loaded and rejected the real foreign Support invocation before validate/engine/host dispatch. This is not original-caller, launch/namespace, SSH, become or host-check acceptance.",
+      "mode": "NO_EXTRA_INPUTS_EXACT_CHECK_V1",
+      "state": "ACTUAL_FOREIGN_CALLER_DENIED_AT_LOADED_NEW_ENTRY",
+      "stderr_bytes": 317,
+      "stdout_bytes": 0
+    },
+    "installation_state": "EXACT_NO_EXTRA_INPUTS_EXECUTION_ENTRY_PROVISIONED",
+    "old6_control_descriptors_equal_before": true,
+    "payload_bytes": 16108,
+    "payload_files": 5,
+    "preserved_inactive_dependency_37files": "Additional operator verification is recorded as37 unchanged in result.json. The new packet does not include a second37-entry post-provision descriptor map; this reviewer did not re-read that task filesystem. Fixed producer source writes only the new directory, and native validate rechecks the full dependency before/after execution.",
+    "provision_receipt": {
+      "bytes": 1163,
+      "installation_and_readback_hashes_equal": true,
+      "method": "Direct pinned receipt-hash comparison. No reconstruction from observer-relative UID/GID fields or namespace equivalence.",
+      "sha256": "1bd8eb23766686b278e966bd7ee3761667f1a46b032f2e6c2edef4d3bdc429bb"
+    },
+    "result_record": "Exact installation and foreign-negative objects agree with their standalone receipts; original native/host acceptance remains NOT_RUN. No successful host result or fabricated deployment input is claimed."
+  },
+  "mismatches": [],
+  "next_steps_owned_by_Root_and_original_MAIN": [
+    "Root independently consumes the delivered complete immutable evidence and hands only the new public --contract read to SAME original sessionaf32a1d0-da84-453d-94ab-cb9769725719.",
+    "Original MAIN uses only Root-admitted exact eight --check vectors through the new public entry. No profile or extra variable data is supplied by this mode; actual missing-input/SSH/become errors remain real nonzero Ansible outcomes, not parser64 or successful checks.",
+    "Preserve actual stdout/stderr/exit and prepared/requested/completed/unknown journals. A timeout, post-dispatch drift or unknown outcome never grants automatic retry. Further private-input handling requires its own precise source review; this route never fabricates data.",
+    "The prior eight syntax successes and unrelated runtime/application work are retained untouched; Source provisioning performs no host tests or deployments."
+  ],
+  "ownership_limit": "Modes/UID/GID are retained in their observing process namespace. No host/task GID equivalence, complete namespace chain, historical approval recovery or fresh launch attestation is inferred.",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "reviewed_at_utc": "2026-11-12T22:05:22.767416+00:00",
+  "reviewer_capacity": "Distinct advisory Codex child reviewer of own canonical source/operator receipts. Not the provisioning operator, original deployment caller, Root acceptance principal or native Kandev Review assignee.",
+  "reviewer_effects": {
+    "Ansible_SSH_engine_Docker_or_project_host_operation": false,
+    "Root_task_product_private_key_process_SQL_or_environment_values_read": false,
+    "live_reader_control_or_provisioner_invoked": false,
+    "prior_sources_or_receipts_changed": false,
+    "tests_repeated": "No; exact prior27passing synthetic cases retained.",
+    "writes": [
+      "this exclusive new post-provision-review.json only"
+    ]
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "root_nonsecret_delivery": {
+    "manifest_bytes": 5006,
+    "manifest_sha256": "bb89606d4f5c70847d18be7b7446679a4cdaa988ba67c428c58d1d4f6680cfef",
+    "meaning": "Consistent supported-delivery operator receipts, reconciled against exact own source-file list and byte totals. Root complete-byte reading/acceptance and original-owner consumption remain separate.",
+    "own_delivery_source_filelist_count_and_total_bytes_match": true,
+    "payload_bytes": 207498,
+    "payload_files": 20,
+    "reported_directory_mode": "0700",
+    "reported_file_modes": "0400",
+    "reviewer_read_Root_or_deployment_task_filesystem": false,
+    "target": ".kandev/support-ansible-check-exec-3b0bf10a in requesting Coordinator worktree",
+    "this_new_post_review_in_prior20file_packet": false,
+    "transport_and_independent_readback_records_agree": true
+  },
+  "schema": "ansible-exact-check-execution-post-provision-advisory-review-v1",
+  "scope": {
+    "actual_original_owner_host_checks": "NOT_RUN",
+    "additional_Human_consent_missing": false,
+    "allowlist_and_no_extra_input_execution_surface_repair": "IMPLEMENTED_REVIEWED_PROVISIONED_AND_BYTE_READ_BACK_AS_RECORDED",
+    "full_deployment_or_host_success": "NOT_ESTABLISHED",
+    "original_caller_native_acceptance": "NOT_RUN",
+    "support_project_host_execution_go": false
+  },
+  "verdict": "EXACT_REVIEWED_EXECUTION_SURFACE_PROVISION_AND_DELIVERY_RECEIPTS_CONSISTENT"
+}

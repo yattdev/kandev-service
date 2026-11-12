@@ -1,0 +1,156 @@
+{
+  "directories": {
+    ".": {
+      "gid": 65534,
+      "mode": "0o700",
+      "uid": 1000
+    },
+    "bin": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "empty": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "runs": {
+      "gid": 65534,
+      "mode": "0o700",
+      "uid": 1000
+    }
+  },
+  "file_count": 5,
+  "files": {
+    "PUBLIC-CONTRACT.md": {
+      "bytes": 2253,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304961,
+      "mode": "0o400",
+      "sha256": "5592277f302b4eca5fd8255df6972e1720e46c0e91ff5227d66647126a912b3c",
+      "uid": 1000
+    },
+    "ansible.cfg": {
+      "bytes": 2671,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304962,
+      "mode": "0o400",
+      "sha256": "03207b1c03b1d9e43fd3b6d537b30ec231194f1cfee5112c260cbb75c95939be",
+      "uid": 1000
+    },
+    "bin/ansible-playbook": {
+      "bytes": 220,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304964,
+      "mode": "0o500",
+      "sha256": "c5cd0da398c2f2ebe8ae39c3e09fdb06bceb00cb91b7efa8b6d2bf6e283d16ae",
+      "uid": 1000
+    },
+    "guard.py": {
+      "bytes": 10182,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304965,
+      "mode": "0o400",
+      "sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0",
+      "uid": 1000
+    },
+    "policy.json": {
+      "bytes": 782,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304966,
+      "mode": "0o400",
+      "sha256": "5d700e7ef95714e7da201935ced588ac6f427dede755ef845b0897dff487cd53",
+      "uid": 1000
+    }
+  },
+  "host_contact": false,
+  "host_dispatch_authorized": true,
+  "namespace_or_gid_equivalence_claimed": false,
+  "native_original_caller_acceptance": "NOT_RUN",
+  "old_public_controls_unchanged": {
+    ".support-ansible-af32a1d0-80b089ff/bin/ansible-playbook": {
+      "bytes": 226,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197293813,
+      "mode": "0o700",
+      "sha256": "0f5fd648d8f3c9a274014f1a6ed85257bbeaf718cee19d522a1deb1e554a003b",
+      "uid": 1000
+    },
+    ".support-ansible-af32a1d0-80b089ff/launcher.py": {
+      "bytes": 1869,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197286385,
+      "mode": "0o600",
+      "sha256": "1667ccf7d86036fe288fa3b64d58641913c7015e7571af8f8d6d9d1106bd2518",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/admission.json": {
+      "bytes": 3990031,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301157,
+      "mode": "0o400",
+      "sha256": "09d992140fce6dff3ea1a4b5b7598cbc98020ea1a963be2dbadd362ac67d8186",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/bin/syntax-check": {
+      "bytes": 213,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301205,
+      "mode": "0o500",
+      "sha256": "bb48c80d80595ac50c2a9af33f8cd2271e4d9024930d6ef5f74f00bad4d19aa7",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/guard.py": {
+      "bytes": 21556,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301160,
+      "mode": "0o400",
+      "sha256": "021ff796c523a14234dc8aeb8cb24e1475208243d71b82c91199973409bc51bf",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/state/owner-scope-confirmation.json": {
+      "bytes": 365,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301175,
+      "mode": "0o400",
+      "sha256": "24ebdf5a2b91c3dabdeed2be8dd0c1933f52eb60d86b4276ae9734b33b300b92",
+      "uid": 1000
+    }
+  },
+  "payload_bytes": 16108,
+  "provision_receipt": {
+    "bytes": 1163,
+    "device": 64512,
+    "gid": 65534,
+    "inode": 197304969,
+    "mode": "0o400",
+    "sha256": "1bd8eb23766686b278e966bd7ee3761667f1a46b032f2e6c2edef4d3bdc429bb",
+    "uid": 1000
+  },
+  "repository_indices_unchanged": {
+    "inno-prod": {
+      "index_bytes": 14185,
+      "index_sha256": "6eae6a41ce82dd92e6e6ed9e04e4ab9c17a15f47a5d96d36611682c5b053688f"
+    },
+    "inno-staging": {
+      "index_bytes": 12776,
+      "index_sha256": "92f732bdb4a86163e9c85cf67fd93ecfb949cb739cf12e79f1c826588123b5ee"
+    }
+  },
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "source_writes": 0,
+  "state": "NEW_EXECUTION_ENTRY_BYTES_AND_MODES_VERIFIED",
+  "target": "/home/ayattara/.local/share/kandev/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-exec-af32a1d0-3b0bf10a"
+}

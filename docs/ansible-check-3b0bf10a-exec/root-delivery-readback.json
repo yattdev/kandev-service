@@ -1,0 +1,14 @@
+{
+  "all_file_bytes_hashes_modes_membership_independently_verified": true,
+  "directory_mode": "0700",
+  "file_modes": "0400",
+  "manifest_bytes": 5006,
+  "manifest_sha256": "bb89606d4f5c70847d18be7b7446679a4cdaa988ba67c428c58d1d4f6680cfef",
+  "namespace_equivalence_claimed": false,
+  "observed_gid": 999,
+  "observed_uid": 1000,
+  "original_caller_qualification": "NOT_RUN",
+  "payload_bytes": 207498,
+  "payload_files": 20,
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6"
+}

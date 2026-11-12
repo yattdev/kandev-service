@@ -1,0 +1,37 @@
+{
+  "dependency_guard_sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae",
+  "dependency_policy_sha256": "a5e544b05e838b98ed3e396ccb2fead8df3aef48ad501aa88d82c4130cad5707",
+  "files": {
+    "PUBLIC-CONTRACT.md": {
+      "bytes": 2253,
+      "mode": 256,
+      "sha256": "5592277f302b4eca5fd8255df6972e1720e46c0e91ff5227d66647126a912b3c"
+    },
+    "ansible.cfg": {
+      "bytes": 2671,
+      "mode": 256,
+      "sha256": "03207b1c03b1d9e43fd3b6d537b30ec231194f1cfee5112c260cbb75c95939be"
+    },
+    "bin/ansible-playbook": {
+      "bytes": 220,
+      "mode": 320,
+      "sha256": "c5cd0da398c2f2ebe8ae39c3e09fdb06bceb00cb91b7efa8b6d2bf6e283d16ae"
+    },
+    "guard.py": {
+      "bytes": 8298,
+      "mode": 256,
+      "sha256": "69470d26e988c86200b3ac22ffdd96b44f94ed8ece436389ea0386c93a8c2e4e"
+    },
+    "policy.json": {
+      "bytes": 782,
+      "mode": 256,
+      "sha256": "229f4ecb45ff8f01e8030fa2513e9fda1840924a148a861c81419425a26f5164"
+    }
+  },
+  "mode": "NO_EXTRA_INPUTS_EXACT_CHECK_V1",
+  "native_acceptance": "NOT_RUN",
+  "payload_sha256": "12e347d5e2d29e4aa3ecc12bd7adf6d5dc723001dede678a3379a326684c49fa",
+  "private_staging": "/tmp/kandev-ansible-exact-check-3b0bf10a-arbaw3a3",
+  "project_host_contact": false,
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6"
+}

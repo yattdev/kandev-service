@@ -1,0 +1,79 @@
+{
+  "old_public_controls": {
+    ".support-ansible-af32a1d0-80b089ff/bin/ansible-playbook": {
+      "bytes": 226,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197293813,
+      "mode": "0o700",
+      "sha256": "0f5fd648d8f3c9a274014f1a6ed85257bbeaf718cee19d522a1deb1e554a003b",
+      "uid": 1000
+    },
+    ".support-ansible-af32a1d0-80b089ff/launcher.py": {
+      "bytes": 1869,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197286385,
+      "mode": "0o600",
+      "sha256": "1667ccf7d86036fe288fa3b64d58641913c7015e7571af8f8d6d9d1106bd2518",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/admission.json": {
+      "bytes": 3990031,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301157,
+      "mode": "0o400",
+      "sha256": "09d992140fce6dff3ea1a4b5b7598cbc98020ea1a963be2dbadd362ac67d8186",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/bin/syntax-check": {
+      "bytes": 213,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301205,
+      "mode": "0o500",
+      "sha256": "bb48c80d80595ac50c2a9af33f8cd2271e4d9024930d6ef5f74f00bad4d19aa7",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/guard.py": {
+      "bytes": 21556,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301160,
+      "mode": "0o400",
+      "sha256": "021ff796c523a14234dc8aeb8cb24e1475208243d71b82c91199973409bc51bf",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/state/owner-scope-confirmation.json": {
+      "bytes": 365,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301175,
+      "mode": "0o400",
+      "sha256": "24ebdf5a2b91c3dabdeed2be8dd0c1933f52eb60d86b4276ae9734b33b300b92",
+      "uid": 1000
+    }
+  },
+  "recorded_at_utc": "2026-11-12T21:33:22.687490+00:00",
+  "repository_custody": {
+    "inno-prod": {
+      "head": "d073a5998cd577d1444506ebdaa671d45b217288",
+      "index_bytes": 14185,
+      "index_sha256": "6eae6a41ce82dd92e6e6ed9e04e4ab9c17a15f47a5d96d36611682c5b053688f",
+      "selected_public_files_pinned": true,
+      "source_write_operations": 0,
+      "untracked_paths_modified": false
+    },
+    "inno-staging": {
+      "head": "a5274a6e4fd70fff061dc9092acd89b423ad7c40",
+      "index_bytes": 12776,
+      "index_sha256": "92f732bdb4a86163e9c85cf67fd93ecfb949cb739cf12e79f1c826588123b5ee",
+      "selected_public_files_pinned": true,
+      "source_write_operations": 0,
+      "untracked_paths_modified": false
+    }
+  },
+  "schema": "ansible-check-preservation-before-v1",
+  "scope": "Exact controls and selected source/index metadata; no source or old run/counter/plan/session mutation. No Git status result is asserted; custody uses exact HEAD/index pins and a zero-source-write provisioning surface. No private key was read."
+}

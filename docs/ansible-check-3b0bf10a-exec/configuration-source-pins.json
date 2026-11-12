@@ -1,0 +1,12 @@
+{
+  "pinned-ansible-config-base.yml.txt": {
+    "baseline_runtime_relative_path": "venv/lib/python3.13/site-packages/ansible/config/base.yml",
+    "bytes": 90305,
+    "sha256": "b5b1dbd7a6c7d137528667a9a22f76c89922906305872602c7ff61871c1cf709"
+  },
+  "pinned-ansible-play-iterator.py.txt": {
+    "baseline_runtime_relative_path": "venv/lib/python3.13/site-packages/ansible/executor/play_iterator.py",
+    "bytes": 32464,
+    "sha256": "e93e2732f78b847dedbf0e95b95381a32cdcf8223a3ff5c14f945882635b5795"
+  }
+}

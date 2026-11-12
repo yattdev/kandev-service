@@ -1,0 +1,49 @@
+{
+  "actual_original_caller_or_host_execution": "NOT_RUN",
+  "additional_static_checks": {
+    "all20_plugin_path_INI_keys_match_exported_pinned_base_source": true,
+    "all5_staged_bytepins_and_policy_control_pins_match": true,
+    "explicit_gathering_branch_verified_in_pinned_iterator_source": true,
+    "recorded28_source_pins_match_preserved_view": true
+  },
+  "all_exact_own_fixture_roots_absent": true,
+  "errors": 0,
+  "exact_own_fixture_roots": 27,
+  "exit": 0,
+  "failures": 0,
+  "fixtures_do_not_establish": "Real caller/kernel/namespace authentication, host access, product results or native acceptance. Only test copies substitute temporary paths/UID comparisons/dependency policy hash; no production source or identity is altered.",
+  "forbidden_live_attempts": [],
+  "method": "Independent unittest discovery of test_ansible_exact_check.py with live socket/network/subprocess/process-open audit denials and exact TemporaryDirectory tracking. Stub executor only, no Ansible/SSH engine or hosts.",
+  "payload_bytes": 16108,
+  "payload_files": 5,
+  "payload_sha256": "f54a1db026cc3ac2494b8145f59217964a326e62bc27c83a8cb734806d97faec",
+  "recorded_at_utc": "2026-11-12T22:00:22.793716+00:00",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "ansible-exact-check-independent-synthetic-verification-v1",
+  "skips": 0,
+  "source_files": {
+    "scripts/kandev-ansible-check.py": {
+      "bytes": 17040,
+      "sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae"
+    },
+    "scripts/kandev-ansible-exact-check.py": {
+      "bytes": 10182,
+      "sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0"
+    },
+    "scripts/provision-ansible-check.py": {
+      "bytes": 22032,
+      "sha256": "d780e1cd63ace4b90998eb7c19232c755837acae03ee17696b79312b055d47eb"
+    },
+    "scripts/provision-ansible-exact-check.py": {
+      "bytes": 9792,
+      "sha256": "197972ed6685ee48c2a3ea51846076e7e7d1dc7bf8e96599b19540d194fb850f"
+    },
+    "tests/test_ansible_exact_check.py": {
+      "bytes": 13534,
+      "sha256": "12513756eebada5f624821093c64914d175f6bcd86ce64c817ced7e0b1a94645"
+    }
+  },
+  "support_project_host_execution_go": false,
+  "tests": 27
+}

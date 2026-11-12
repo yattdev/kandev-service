@@ -1,0 +1,131 @@
+{
+  "application_task_or_product_tests": "Untouched; no probe/job/test performed",
+  "deployment_data_invented_or_copied": false,
+  "execution_mode": "NO_EXTRA_INPUTS_EXACT_CHECK_V1",
+  "external_plugins": "All20configuredpaths use verifiedempty directory; pinnedcorebuiltins remain.",
+  "first_pass_gate_corrected": "Complete deployment data need not gate fixed read-only command admission. Missing data is now a genuine Ansible outcome, not an artificial preflight denial.",
+  "implicit_fact_gathering": false,
+  "independent_readback": {
+    "bytes": 16108,
+    "files": 5,
+    "receipt": {
+      "bytes": 1163,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304969,
+      "mode": "0o400",
+      "sha256": "1bd8eb23766686b278e966bd7ee3761667f1a46b032f2e6c2edef4d3bdc429bb",
+      "uid": 1000
+    }
+  },
+  "independent_tests": {
+    "errors": 0,
+    "failures": 0,
+    "new_synthetic_tests": 27,
+    "own_fixture_roots_removed": 27,
+    "prior50tests_preserved": "Prior pass receipt retained; old source unchanged; not represented as freshly repeated.",
+    "skips": 0
+  },
+  "loaded_revision_and_binding": {
+    "binding_boundary": "Preserved existing outer identity/filesystem guard plus exact task/session/workspace/cwd/registeredroot and source pins; no new credential or registration.",
+    "foreign_negative_is_original_caller_proof": false,
+    "fresh_kernel_namespace_or_launch_attestation": "NOT_CREATED",
+    "observed_loaded_new_entry": {
+      "actor": "Actual host Support invocation through user kandev; not original MAIN",
+      "argv": [
+        "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-exec-af32a1d0-3b0bf10a/bin/ansible-playbook",
+        "--contract"
+      ],
+      "cwd": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/inno-staging",
+      "exit": 64,
+      "host_dispatch": false,
+      "identity_environment_injected": false,
+      "observed": {
+        "automatic_retry": false,
+        "code": "CALLER_IDENTITY_REJECTED",
+        "component": "ansible-exact-check-execution-v1",
+        "control_sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0",
+        "host_effect": "consult any requested/unknown/completed journal; no replay",
+        "mode": "NO_EXTRA_INPUTS_EXACT_CHECK_V1"
+      },
+      "original_caller_acceptance": "NOT_RUN",
+      "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+      "state": "ACTUAL_FOREIGN_CALLER_DENIED_AT_LOADED_NEW_ENTRY",
+      "stderr_bytes": 317,
+      "stderr_sha256": "59c865ce148c87b941e4e5da1cb669ba8c9418ca65e78f1eccf2e15510cf6bd0",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_native_acceptance": "NOT_RUN",
+    "policy_session_id": "af32a1d0-da84-453d-94ab-cb9769725719",
+    "policy_task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9"
+  },
+  "original_MAIN_next": {
+    "contract_argv": [
+      "../.support-ansible-check-exec-af32a1d0-3b0bf10a/bin/ansible-playbook",
+      "--contract"
+    ],
+    "cwd": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/inno-staging",
+    "exact_already_approved_staging_argv": [
+      "../.support-ansible-check-exec-af32a1d0-3b0bf10a/bin/ansible-playbook",
+      "-i",
+      "inventory",
+      "-l",
+      "staging10",
+      "coup-docker-staging.yml",
+      "--check"
+    ],
+    "owner_of_actual_command": "SAME original MAIN under Root existing bounded grants; Support has not impersonated it or performed command.",
+    "results": "Keep actual stdout/stderr/exit and private run journals; uncertain requested/unknown results are not replayed."
+  },
+  "preservation": {
+    "earlier_inactive_capability_payloads_unchanged": 37,
+    "old_metadata_and_syntax_controls_unchanged": 6,
+    "repository_indices_unchanged": 2,
+    "source_private_state_plan_counter_queue_session_model_or_runtime_mutations": false
+  },
+  "private_profiles_loaded": false,
+  "provision": {
+    "automatic_retry": false,
+    "payload_sha256": "f54a1db026cc3ac2494b8145f59217964a326e62bc27c83a8cb734806d97faec",
+    "project_host_contact": false,
+    "receipt": {
+      "bytes": 16108,
+      "existing_files_modified": false,
+      "files": 5,
+      "host_dispatch_authorized": true,
+      "manifest_sha256": "1bd8eb23766686b278e966bd7ee3761667f1a46b032f2e6c2edef4d3bdc429bb",
+      "native_incarnation_or_namespace_attestation_created": false,
+      "original_caller_acceptance": "NOT_RUN",
+      "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+      "same_supplied_task_session_and_existing_admission_bound": true,
+      "target": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-exec-af32a1d0-3b0bf10a"
+    },
+    "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+    "state": "EXACT_NO_EXTRA_INPUTS_EXECUTION_ENTRY_PROVISIONED"
+  },
+  "public_documentation": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-exec-af32a1d0-3b0bf10a/PUBLIC-CONTRACT.md",
+  "public_entry": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-exec-af32a1d0-3b0bf10a/bin/ansible-playbook",
+  "qualification_limits": {
+    "SSH_trust": "Existing fixed host keys selected/pinned; no new trust acceptance or credential issuance.",
+    "deployment_data": "Not supplied. Real Ansible missing-input failure is expected and is not a successful check.",
+    "native_SSH_reference_readability": "Contract reports current-native metadata; not attested by foreign invocation.",
+    "no_extra_Human_permission_required": true,
+    "original_owner_host_checks": "NOT_RUN",
+    "server_authentication_become_and_remote_private_reference_availability": "NOT_TESTED; actual owner outcomes.",
+    "support_Ansible_engine_or_project_host_execution": "NOT_RUN"
+  },
+  "recorded_at_utc": "2026-11-12T22:02:42.338384+00:00",
+  "repair_scope": "Exact current-playbook public --check admission and preserving provision; actual original-owner/host qualification is a separate admitted owner step.",
+  "reported_prior_eight_syntax_passes": "Accepted; not repeated",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "scope_result": "EXECUTABLE_ROUTE_IMPLEMENTED_REVIEWED_PROVISIONED_AND_READ_BACK",
+  "source_controls": {
+    "current_source_receipt": "current-source-custody.json",
+    "guard_sha256": "18c606bd3cfba9a0e69fbc1ee4d77b8fc2e7c6a9e56f544e3b5ecc9117b306c0",
+    "heads": "Both supplied heads freshlymatched",
+    "policy_sha256": "5d700e7ef95714e7da201935ced588ac6f427dede755ef845b0897dff487cd53",
+    "selected_public_files": 28,
+    "source_index_files_matched": true
+  }
+}

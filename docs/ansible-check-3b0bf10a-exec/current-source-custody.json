@@ -1,0 +1,134 @@
+{
+  "current_public_source_custody": {
+    "inno-prod": {
+      "files": {
+        "inno-prod/coup-docker-prod.yml": {
+          "bytes": 843,
+          "sha256": "5b99e4e4d4c2d3f53f26e531d48e071e1b131f05d5a5b78bd47a09e19ee0a5be"
+        },
+        "inno-prod/inatrace-backend-prod.yml": {
+          "bytes": 928,
+          "sha256": "c0f3bef910045b150c1cad6726fbcc646236dab1a28f0fad25ce6760dd1be9a2"
+        },
+        "inno-prod/inatrace-frontend-prod.yml": {
+          "bytes": 805,
+          "sha256": "fce8a2c4b887ebf5da569c457c7d885b995d587d187da5fbe09de14edb61b547"
+        },
+        "inno-prod/inatrace-ingress-prod.yml": {
+          "bytes": 375,
+          "sha256": "3dc6ee430aded438399cff7b01bceaf49331532797c53b7c1f5dbd172f35f10a"
+        },
+        "inno-prod/tasks/co-up-inatrace-deploy.yml": {
+          "bytes": 3376,
+          "sha256": "116a42dcc1a6b178dec734243f1e7de28272b88d76e24551ef94e282cedc5815"
+        },
+        "inno-prod/tasks/co-up-inatrace-preflight.yml": {
+          "bytes": 7461,
+          "sha256": "0324d7fe11f0be3079a1d71bf283845263660b6dca0200520fc622a855ff634f"
+        },
+        "inno-prod/tasks/inatrace-ingress-preflight.yml": {
+          "bytes": 2288,
+          "sha256": "69dd940d9c400bcfce897f5f5422a416b8fd3c2e833ef56adfed02bca4705b00"
+        },
+        "inno-prod/tasks/inatrace-ingress.yml": {
+          "bytes": 1062,
+          "sha256": "fec73a56927009bf86cc784f72854764678a92cef619c9c41acc9786d4938efd"
+        },
+        "inno-prod/tasks/inatrace-origin-preflight.yml": {
+          "bytes": 607,
+          "sha256": "2bb97f479be2a0b8f83db7e2393295b8bcfa3404d265d10e061db5c3427016aa"
+        },
+        "inno-prod/templates/co-up-inatrace/apache.conf.j2": {
+          "bytes": 1430,
+          "sha256": "558a99aa5e7bea744bf4e74af43700f3f79f5fd3adfbcab0fcd832555fe605d5"
+        },
+        "inno-prod/templates/co-up-inatrace/compose-backend.yml.j2": {
+          "bytes": 1304,
+          "sha256": "4cefc1eaa23bff47153375ab2fabcc18946028bea910b462aebd898c56ad6aa3"
+        },
+        "inno-prod/templates/co-up-inatrace/compose-co-up.yml.j2": {
+          "bytes": 958,
+          "sha256": "efff90c7ddb4832e8de53cab99ffe3ad1eefde14be577520cc07229fa7a2a080"
+        },
+        "inno-prod/templates/co-up-inatrace/compose-frontend.yml.j2": {
+          "bytes": 615,
+          "sha256": "ee3a07252270636a74459a138a9f58cbdd6900dc5f4a36e5bd938f72459fb09a"
+        },
+        "inno-prod/vars/co-up-inatrace.yml": {
+          "bytes": 393,
+          "sha256": "4ceded9cf7c8cfba708412fe10b1d6a3c3d17b477935845e9fec1a3acd022c58"
+        }
+      },
+      "head": "d073a5998cd577d1444506ebdaa671d45b217288",
+      "selected_source_matches_index": true
+    },
+    "inno-staging": {
+      "files": {
+        "inno-staging/coup-docker-staging.yml": {
+          "bytes": 849,
+          "sha256": "ca558bb9dce7ac3228143b0b6da3c2165b2f56046df826f3999a79afcc426198"
+        },
+        "inno-staging/inatrace-backend-staging.yml": {
+          "bytes": 934,
+          "sha256": "c54473369a0beb71ec2ad2c71784ccbcb460baffe8b5ee97fcf6bc9c284c54b6"
+        },
+        "inno-staging/inatrace-frontend-staging.yml": {
+          "bytes": 811,
+          "sha256": "a44dbb3bd289aeda532b61eef1833a86165b6761d82275697a6a4f66ab4df852"
+        },
+        "inno-staging/inatrace-ingress-staging.yml": {
+          "bytes": 381,
+          "sha256": "08891e4fad4401415459722efe357bb4ecd58a9ecc116885d5853531faf83dcf"
+        },
+        "inno-staging/tasks/co-up-inatrace-deploy.yml": {
+          "bytes": 3376,
+          "sha256": "116a42dcc1a6b178dec734243f1e7de28272b88d76e24551ef94e282cedc5815"
+        },
+        "inno-staging/tasks/co-up-inatrace-preflight.yml": {
+          "bytes": 7461,
+          "sha256": "0324d7fe11f0be3079a1d71bf283845263660b6dca0200520fc622a855ff634f"
+        },
+        "inno-staging/tasks/inatrace-ingress-preflight.yml": {
+          "bytes": 2288,
+          "sha256": "69dd940d9c400bcfce897f5f5422a416b8fd3c2e833ef56adfed02bca4705b00"
+        },
+        "inno-staging/tasks/inatrace-ingress.yml": {
+          "bytes": 1062,
+          "sha256": "fec73a56927009bf86cc784f72854764678a92cef619c9c41acc9786d4938efd"
+        },
+        "inno-staging/tasks/inatrace-origin-preflight.yml": {
+          "bytes": 607,
+          "sha256": "2bb97f479be2a0b8f83db7e2393295b8bcfa3404d265d10e061db5c3427016aa"
+        },
+        "inno-staging/templates/co-up-inatrace/apache.conf.j2": {
+          "bytes": 1430,
+          "sha256": "558a99aa5e7bea744bf4e74af43700f3f79f5fd3adfbcab0fcd832555fe605d5"
+        },
+        "inno-staging/templates/co-up-inatrace/compose-backend.yml.j2": {
+          "bytes": 1304,
+          "sha256": "4cefc1eaa23bff47153375ab2fabcc18946028bea910b462aebd898c56ad6aa3"
+        },
+        "inno-staging/templates/co-up-inatrace/compose-co-up.yml.j2": {
+          "bytes": 958,
+          "sha256": "efff90c7ddb4832e8de53cab99ffe3ad1eefde14be577520cc07229fa7a2a080"
+        },
+        "inno-staging/templates/co-up-inatrace/compose-frontend.yml.j2": {
+          "bytes": 615,
+          "sha256": "ee3a07252270636a74459a138a9f58cbdd6900dc5f4a36e5bd938f72459fb09a"
+        },
+        "inno-staging/vars/co-up-inatrace.yml": {
+          "bytes": 393,
+          "sha256": "4ceded9cf7c8cfba708412fe10b1d6a3c3d17b477935845e9fec1a3acd022c58"
+        }
+      },
+      "head": "a5274a6e4fd70fff061dc9092acd89b423ad7c40",
+      "selected_source_matches_index": true
+    }
+  },
+  "host_contact": false,
+  "native_original_caller_acceptance": "NOT_RUN",
+  "observed_at_utc": "2026-11-12T21:54:17.433918+00:00",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "source_writes": 0,
+  "syntax_execution": false
+}
