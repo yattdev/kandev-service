@@ -1,0 +1,121 @@
+{
+  "current_intake": {
+    "coordinator_task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+    "created_at": "2026-11-12T19:18:28.552509+00:00",
+    "id": "20e16746-41f2-47d9-bb3c-44ced310a881",
+    "processing_record_present": true,
+    "processing_source": {
+      "bytes": 6387,
+      "gid": 1000,
+      "mode": "0o600",
+      "sha256": "98820dba01f5cf3e9afc28252dde1cce69397664ad17578c496d19b586f3b6bb",
+      "uid": 1000
+    },
+    "repair_assignment_fields_present": [],
+    "source": {
+      "bytes": 6167,
+      "gid": 65534,
+      "mode": "0o600",
+      "sha256": "82b98757fce86bc09934a4709546ded647bf31fa1ebcdd3e8cb0a297bb0633a2",
+      "uid": 1000
+    },
+    "terminal_response_present": false,
+    "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+    "worktree": "/data/tasks/coordinator-long-liv_v2zo75ld"
+  },
+  "named_prior_intakes": [
+    {
+      "coordinator_task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+      "created_at": "2026-11-12T18:13:10.655849+00:00",
+      "id": "ea8931e5-68e4-4cf4-ac52-680f974c0d90",
+      "maintenance_assignment_fields_present": [],
+      "resolution_status": "blocked",
+      "response_source": {
+        "bytes": 17921,
+        "gid": 1000,
+        "mode": "0o600",
+        "sha256": "7d62e6675f007ae4cb1528e089b19a9526f0afd3fb0c71932f03679a9a483ca6",
+        "uid": 1000
+      },
+      "returncode": 75,
+      "source": {
+        "bytes": 6506,
+        "gid": 65534,
+        "mode": "0o600",
+        "sha256": "b2516aeb2b155f063e5c3bfa5a84523372fd0cfdb14e68aa4378d1ad93df3d35",
+        "uid": 1000
+      },
+      "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+      "worktree": "/data/tasks/coordinator-long-liv_v2zo75ld"
+    },
+    {
+      "coordinator_task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+      "created_at": "2026-11-12T15:25:57.892321+00:00",
+      "id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+      "maintenance_assignment_fields_present": [],
+      "resolution_status": "blocked",
+      "response_source": {
+        "bytes": 166288,
+        "gid": 1000,
+        "mode": "0o600",
+        "sha256": "b5ac662757eb978f9308c196c6b05b234a0cf30ebdbd77fb244137e2df4a1414",
+        "uid": 1000
+      },
+      "returncode": 75,
+      "source": {
+        "bytes": 8556,
+        "gid": 65534,
+        "mode": "0o600",
+        "sha256": "f2d80cc891eaf153f3c126741b933e5a393ac212afda8df5b1f00fa3f2421250",
+        "uid": 1000
+      },
+      "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+      "worktree": "/data/tasks/coordinator-long-liv_v2zo75ld"
+    },
+    {
+      "coordinator_task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+      "created_at": "2026-11-12T16:39:02.598605+00:00",
+      "id": "1cd67088-60c4-4300-87b3-7c4245164d2a",
+      "maintenance_assignment_fields_present": [],
+      "resolution_status": "blocked",
+      "response_source": {
+        "bytes": 32367,
+        "gid": 1000,
+        "mode": "0o600",
+        "sha256": "b186c8c173ecd0a8abe9b5673598edcb150eafe96272e9ba267c38c4f23ce1bb",
+        "uid": 1000
+      },
+      "returncode": 75,
+      "source": {
+        "bytes": 8609,
+        "gid": 65534,
+        "mode": "0o600",
+        "sha256": "bcadfdb80fa49a6e47087e60cf05e899ecb7bfcf72fd39048f55251229a6d1d1",
+        "uid": 1000
+      },
+      "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+      "worktree": "/data/tasks/coordinator-long-liv_v2zo75ld"
+    }
+  ],
+  "observed_at_utc": "2026-11-12T19:20:17.513139+00:00",
+  "queue_enumeration": false,
+  "read_only": true,
+  "repair_owner_admission_established": false,
+  "schema": "priority-maintenance-intake-scalar-readback-v1",
+  "support_intake_executor": {
+    "observing_host_uid": 1000,
+    "saved_support_thread_id": "01a1ce05-998f-7fc3-80ce-386591c939dd",
+    "saved_thread_is_documented_canonical_owner": false,
+    "scope": "Support-worker lifecycle identity only; not a repair-owner appointment or security decision",
+    "service_definition": "systemd/kandev-support.service",
+    "thread_state_source": {
+      "bytes": 87,
+      "gid": 1000,
+      "mode": "0o600",
+      "sha256": "ec03055e9bedd89ebbb51290a76819e59e2e4ed6f6511778679cf8a84a4873a2",
+      "uid": 1000
+    },
+    "worker_source": "scripts/kandev-support-worker"
+  },
+  "task_or_provider_record_lookup": false
+}

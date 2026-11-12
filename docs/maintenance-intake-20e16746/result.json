@@ -1,0 +1,68 @@
+{
+  "actions": {
+    "new_staffing_service_or_shadow_task": false,
+    "prior_pin_or_probe_audit_repeated": false,
+    "product_or_runtime_operation": false,
+    "queue_mutation_or_claim_created": false,
+    "repair_owner_self_appointment": false,
+    "source_or_service_changes": false,
+    "task_messages_or_provider_operations": false
+  },
+  "approval_missing": false,
+  "canonical_source_operator_route": "01a1c739-a14c-7922-a1b7-9d92ee9b579f; named source provenance, no appointment/callable staffing operation established",
+  "current_intake": {
+    "created_at": "2026-11-12T19:18:28.552509+00:00",
+    "id": "20e16746-41f2-47d9-bb3c-44ced310a881",
+    "intake_executor": "active running kandev-support.service, host UID1000",
+    "observed_processing_at": "2026-11-12T19:20:17.513139+00:00",
+    "saved_support_thread": "01a1ce05-998f-7fc3-80ce-386591c939dd",
+    "scope": "Actual intake handling only. Request UUID is not a separately accepted repair work order; no repair acceptance/start time or ETA is inferred."
+  },
+  "deduplication": {
+    "global_accepted_maintenance_index": "UNAVAILABLE_THROUGH_SUPPORTED_ROUTE",
+    "parallel_owner_or_new_repair_task_created": false,
+    "prior_records": "All three terminal BLOCKED/75; no assignment fields or accepted repair order established in these records",
+    "prior_requests_reopened": false,
+    "scope": "Only this own intake and three explicitly named same-Coordinator/same-workspace predecessor records/responses; no queue census or foreign task lookup"
+  },
+  "delivery": "Return proactively through this existing Support broker request to current Root primarydebfa972-497f-47ee-9d6c-afbc52f0f958; no new message relay performed.",
+  "eta_overall": "UNKNOWN",
+  "exact_missing_operation": "Authenticated canonical-maintainer assignment/dispatch with attributable acceptance/start and accepted-work-order/dedup linkage. Existing Support send/status/receive and automatic BLOCKED reprocessing do not provide it.",
+  "human_priority_source": "Root-attested native Human9d209d77-39de-479c-ba8d-d5995df7b25e at2026-11-12T19:14:57.816Z; no native conversation lookup performed here",
+  "repair_priorities": [
+    {
+      "accepted_repair_work_order": "NOT_ESTABLISHED",
+      "component": "Application selected-source combined-budget activation and original-owner public packet provision",
+      "eta": "UNKNOWN_NO_EXECUTING_OWNER_ADMISSION",
+      "executing_repair_owner": "NOT_ESTABLISHED",
+      "linked_terminal_requests": [
+        "ea8931e5-68e4-4cf4-ac52-680f974c0d90",
+        "1cd67088-60c4-4300-87b3-7c4245164d2a"
+      ],
+      "next_concrete_milestone": "Attributable existing canonical maintainer/operator acceptance of this exact prioritized output, with an executing person/service and work-order linkage. Technical repair then needs the already specified preserving bootstrap/handover, exact loaded-original-binding receipt and descriptor-rooted public provision.",
+      "original_main": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+      "original_task": "63034467-16d2-40bf-8bf4-404e06a60297",
+      "priority": 1,
+      "repair_acceptance_start_receipt": "UNAVAILABLE"
+    },
+    {
+      "accepted_repair_work_order": "NOT_ESTABLISHED",
+      "component": "Deployment current-launch namespace/UID/GID attestation and fresh SAME-caller capability provision",
+      "eta": "UNKNOWN_NO_EXECUTING_OWNER_ADMISSION",
+      "executing_repair_owner": "NOT_ESTABLISHED",
+      "linked_terminal_requests": [
+        "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd"
+      ],
+      "next_concrete_milestone": "Attributable existing canonical maintainer/operator acceptance of this exact second-priority output, with an executing person/service and work-order linkage. Later repair needs authenticated current launch/map provenance and reviewed SAME-caller capability supersession, preserving historical evidence.",
+      "original_main": "af32a1d0-da84-453d-94ab-cb9769725719",
+      "original_task": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+      "priority": 2,
+      "repair_acceptance_start_receipt": "UNAVAILABLE"
+    }
+  ],
+  "request_id": "20e16746-41f2-47d9-bb3c-44ced310a881",
+  "safe_scope_of_assignment": "Administrative staffing only; existing implementation/review/preserving-activation/binding/provision predicates remain mandatory. No tests, deployment, new caller, broad authority or lifecycle operation is implied.",
+  "schema": "priority-host-maintenance-intake-result-v1",
+  "smallest_instance_owner_action": "Assign an actual accountable person/service to the two outputs, in priority order, through the existing canonical host source/operator ownership. Link Support intake20e16746 and the existing terminal incidents to that owner's accepted work order; obtain owner acceptance/start, next milestone and ETA or explicit UNKNOWN. Do not merely name a thread or grant security permission again.",
+  "state": "BLOCKED_REPAIR_OWNER_ADMISSION_UNAVAILABLE"
+}

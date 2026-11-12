@@ -1,0 +1,16 @@
+{
+  "application_delivery": false,
+  "delivery_sha256": "66c77696bb1e3e77c18e301327b51da2bc45e5a86f2fbd6cfee65e094eae0bd1",
+  "independent_readback": true,
+  "live_controls_invoked": false,
+  "manifest_bytes": 1725,
+  "manifest_sha256": "86dfa830c398a74b27eaab164dfbf8f03b238c213a36b94c11efcb6251e125ae",
+  "mode_directories": "0700",
+  "mode_files": "0400",
+  "observed_gid": 999,
+  "observed_uid": 1000,
+  "original_caller_namespace_equivalence_claimed": false,
+  "payload_bytes": 19516,
+  "payload_files": 6,
+  "request_id": "20e16746-41f2-47d9-bb3c-44ced310a881"
+}

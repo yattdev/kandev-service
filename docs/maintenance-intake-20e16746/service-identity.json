@@ -1,0 +1,15 @@
+{
+  "method": "Read-only systemctl --user show of this exact service; six explicitly selected scalar properties only. No process enumeration, environment, command line, log or credential access.",
+  "properties": {
+    "ActiveState": "active",
+    "ExecMainStartTimestamp": "Thu 2026-11-05 13:19:42 +00",
+    "ExecMainStartTimestampMonotonic": 46215203,
+    "Id": "kandev-support.service",
+    "MainPID": 7387,
+    "SubState": "running"
+  },
+  "recorded_at_utc": "2026-11-12T19:22:15.775004+00:00",
+  "schema": "exact-support-unit-identity-readback-v1",
+  "scope": "Actual running Support intake service identity; its service start time is not repair acceptance/start and does not appoint a canonical repair owner.",
+  "unit": "kandev-support.service"
+}

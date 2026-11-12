@@ -1,0 +1,33 @@
+import json,subprocess
+from pathlib import Path
+READER=r'''
+import hashlib,json,os,pathlib,stat
+root=pathlib.Path('/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-maintenance-intake-20e16746')
+assert root.resolve(strict=True)==root
+assert stat.S_ISDIR(root.lstat().st_mode) and stat.S_IMODE(root.lstat().st_mode)==0o700
+assert (root.lstat().st_uid,root.lstat().st_gid)==(1000,999)
+def read(name,size,sha):
+ parts=pathlib.PurePosixPath(name).parts
+ assert name==str(pathlib.PurePosixPath(name)) and not name.startswith('/') and '..' not in parts
+ for n in range(1,len(parts)):
+  d=root.joinpath(*parts[:n]);s=d.lstat()
+  assert stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and (s.st_uid,s.st_gid)==(1000,999) and d.resolve()==d
+ path=root/name;fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ with os.fdopen(fd,'rb') as f:
+  s=os.fstat(f.fileno());key=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_nlink,x.st_size,x.st_uid,x.st_gid,x.st_mtime_ns,x.st_ctime_ns)
+  assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o400 and (s.st_uid,s.st_gid)==(1000,999) and s.st_size==size and size<=1024*1024
+  raw=f.read(size+1);assert len(raw)==size and hashlib.sha256(raw).hexdigest()==sha and key(s)==key(os.fstat(f.fileno()))==key(path.lstat())
+ return raw
+manifest=read('manifest.json',1725,'86dfa830c398a74b27eaab164dfbf8f03b238c213a36b94c11efcb6251e125ae')
+delivery=read('delivery.json',576,'66c77696bb1e3e77c18e301327b51da2bc45e5a86f2fbd6cfee65e094eae0bd1')
+m=json.loads(manifest);assert m['request_id']=='20e16746-41f2-47d9-bb3c-44ced310a881' and len(m['files'])==6
+for n,p in m['files'].items():read(n,p['bytes'],p['sha256'])
+assert sum(p['bytes'] for p in m['files'].values())==19516
+print(json.dumps({'request_id':m['request_id'],'independent_readback':True,'payload_files':6,'payload_bytes':19516,'manifest_bytes':1725,'manifest_sha256':hashlib.sha256(manifest).hexdigest(),'delivery_sha256':hashlib.sha256(delivery).hexdigest(),'mode_files':'0400','mode_directories':'0700','observed_uid':1000,'observed_gid':999,'application_delivery':False,'original_caller_namespace_equivalence_claimed':False,'live_controls_invoked':False},sort_keys=True))
+'''
+p=subprocess.run(['docker','exec','--user','kandev','-i','kandev','/usr/bin/python3','-I','-B','-c',READER],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+if p.returncode:raise RuntimeError('exact inert packet readback failed; preserve outcome')
+record=json.loads(p.stdout)
+path=Path('/home/ayattara/Code/kandev/docs/maintenance-intake-20e16746/independent-delivery-readback.json')
+with path.open('x') as f:f.write(json.dumps(record,indent=2,sort_keys=True)+'\n')
+print(json.dumps(record,sort_keys=True))

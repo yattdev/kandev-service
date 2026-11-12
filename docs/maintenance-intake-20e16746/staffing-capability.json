@@ -1,0 +1,65 @@
+{
+  "accepted_maintenance_work_order_lookup": "NOT_EXPOSED",
+  "canonical_operator_dispatch_operation": "NOT_EXPOSED",
+  "claim_or_assign_operation": "NOT_EXPOSED",
+  "documented_canonical_route": "01a1c739-a14c-7922-a1b7-9d92ee9b579f is documented host source/operator provenance, not a native Kandev task UUID or a callable staffing API.",
+  "existing_public_operations": [
+    "docker kandev support send <request.json>",
+    "docker kandev support status <request-id>",
+    "docker kandev support receive <request-id>"
+  ],
+  "generic_core_maintenance_not_eligible": "Agent install/update serialization and Office recovery scheduling do not appoint a host platform repair owner. Neither was invoked.",
+  "no_available_tool": "No callable Kandev/host-maintenance staffing/escalation operation was found in current tools.",
+  "priority_or_owner_assignment_operation": "NOT_EXPOSED",
+  "schema": "existing-host-support-staffing-capability-qualification-v1",
+  "selected_functions": {
+    "handle_coordinator_support": {
+      "ast_sha256": "db42a0c5df3e6129dbd7c5cb9fc51dcc61a4ce14f2f6a26f123773db83e01493",
+      "line": 2301
+    },
+    "main": {
+      "ast_sha256": "473a07c4794ec931ed00606ea3682572e32b0e9f4394c15fce5beffcbd09e1fd",
+      "line": 671
+    },
+    "process": {
+      "ast_sha256": "e7897db53957584bc255854343e55495700123da4d656367cdc4f8864d657a2d",
+      "line": 502
+    },
+    "run_support_turn": {
+      "ast_sha256": "9f3e3f93f4822be06b958a392dfb1dce9f06365b76eda19046a050c8e529c621",
+      "line": 131
+    },
+    "support_help": {
+      "ast_sha256": "e107a320b9abd5cfcaa870e1ed32b670b3eff718a730d13e17e4fe86c69a1cb5",
+      "line": 2225
+    },
+    "support_request_file": {
+      "ast_sha256": "fed8f14de145674b69e2537e1aeadc041a985d362bd27f71b4210d67d7a33cd3",
+      "line": 2234
+    },
+    "support_result": {
+      "ast_sha256": "45054d621dcbb296bb040cdc4da64c54fdc306a5c896748d4f5ccdc94a2bc620",
+      "line": 2274
+    }
+  },
+  "source_files": {
+    "docs/test-worker-evidence/inputs-v4-handoff.md": {
+      "bytes": 4768,
+      "sha256": "5728800634a388d02b655c42a7ab319e78f7fd4acb98a78f575d6105e2a2bfe7"
+    },
+    "scripts/kandev-agent-docker-broker": {
+      "bytes": 139629,
+      "sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a"
+    },
+    "scripts/kandev-support-worker": {
+      "bytes": 32634,
+      "sha256": "058dde5f1122eb4f299529fd94aeae477aa04bdbc82df2cd6770ec1a2b45dc30"
+    },
+    "systemd/kandev-support.service": {
+      "bytes": 373,
+      "sha256": "b4583f648bd69fdea240f976be4ea90a86f67f22c6db47013ff706b01cb727b6"
+    }
+  },
+  "source_only": "Source inspection qualifies available contract; no runtime module installation or staff creation occurred.",
+  "support_process_behavior": "Claims a Support request by moving pending to processing, invokes its own rotating Support Codex thread, then returns/notifies outcome. BLOCKED escalation retries that same Support processing path; it does not assign an independent canonical maintainer."
+}

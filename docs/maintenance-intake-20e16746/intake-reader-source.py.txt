@@ -1,0 +1,42 @@
+"""Bounded own-intake/dedup metadata only; no task/provider/database lookup."""
+import datetime,hashlib,json,os,stat
+from pathlib import Path
+QUEUE=Path('/home/ayattara/.local/share/kandev/support-broker')
+CURRENT='20e16746-41f2-47d9-bb3c-44ced310a881'
+PRIOR=('ea8931e5-68e4-4cf4-ac52-680f974c0d90','fe41d25b-25dc-4f88-bca5-69d0f8fafcdd','1cd67088-60c4-4300-87b3-7c4245164d2a')
+TASK='8ace1738-e080-47a8-85f4-f4d2e0f133db'
+def read_json(path):
+ if path.resolve(strict=True)!=path:raise RuntimeError('fixed intake path containment differs')
+ fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+ with os.fdopen(fd,'rb') as f:
+  s=os.fstat(f.fileno());finger=lambda x:(x.st_dev,x.st_ino,x.st_uid,x.st_gid,x.st_mode,x.st_nlink,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+  if not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or s.st_uid!=os.getuid() or s.st_mode&0o077 or s.st_size>2*1024*1024:raise RuntimeError('fixed intake custody differs')
+  raw=f.read(2*1024*1024+1)
+  if len(raw)!=s.st_size or finger(s)!=finger(os.fstat(f.fileno())) or finger(s)!=finger(path.lstat()):raise RuntimeError('fixed intake changed')
+ return json.loads(raw),{'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode))}
+def envelope(identifier):
+ data,pin=read_json(QUEUE/'records'/f'{identifier}.json')
+ if data.get('id')!=identifier or data.get('coordinator_task_id')!=TASK:raise RuntimeError('own intake binding differs')
+ return {'id':identifier,'created_at':data.get('created_at'),'coordinator_task_id':data['coordinator_task_id'],'workspace_id':data.get('workspace_id'),'worktree':data.get('worktree'),'source':pin}
+current=envelope(CURRENT)
+processing,pin=read_json(QUEUE/'processing'/f'{CURRENT}.json')
+if processing.get('id')!=CURRENT or processing.get('coordinator_task_id')!=TASK or processing.get('workspace_id')!=current['workspace_id']:raise RuntimeError('processing record binding differs')
+current['processing_record_present']=True;current['processing_source']=pin
+current['terminal_response_present']=(QUEUE/'responses'/f'{CURRENT}.json').exists()
+current['repair_assignment_fields_present']=[n for n in ('assigned_maintainer','maintenance_owner','accepted_work_order','repair_work_order','repair_started_at','repair_eta') if n in processing]
+previous=[]
+for identifier in PRIOR:
+ record=envelope(identifier)
+ if record['workspace_id']!=current['workspace_id']:raise RuntimeError('prior intake workspace differs')
+ response,rpin=read_json(QUEUE/'responses'/f'{identifier}.json')
+ record.update(resolution_status=response.get('resolution_status'),returncode=response.get('returncode'),response_source=rpin)
+ # Do not project response text, notification bodies or queue contents.
+ record['maintenance_assignment_fields_present']=[n for n in ('assigned_maintainer','maintenance_owner','accepted_work_order','repair_work_order','repair_started_at','repair_eta') if n in response]
+ previous.append(record)
+thread,tpin=read_json(QUEUE/'thread-state.json')
+thread_id=thread.get('thread_id')
+if not isinstance(thread_id,str) or not thread_id:raise RuntimeError('own Support thread identity unavailable')
+result={'schema':'priority-maintenance-intake-scalar-readback-v1','observed_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'current_intake':current,'named_prior_intakes':previous,'support_intake_executor':{'service_definition':'systemd/kandev-support.service','worker_source':'scripts/kandev-support-worker','observing_host_uid':os.getuid(),'saved_support_thread_id':thread_id,'saved_thread_is_documented_canonical_owner':thread_id=='01a1c739-a14c-7922-a1b7-9d92ee9b579f','thread_state_source':tpin,'scope':'Support-worker lifecycle identity only; not a repair-owner appointment or security decision'},'read_only':True,'queue_enumeration':False,'task_or_provider_record_lookup':False,'repair_owner_admission_established':False}
+path=Path('/home/ayattara/Code/kandev/docs/maintenance-intake-20e16746/intake-readback.json')
+with path.open('x') as f:f.write(json.dumps(result,indent=2,sort_keys=True)+'\n')
+print(json.dumps(result,sort_keys=True))
