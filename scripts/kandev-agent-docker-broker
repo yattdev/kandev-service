@@ -2377,7 +2377,9 @@ def coordinator_description_update(
     if size > MAX_DESCRIPTION_BYTES:
         raise BrokerError(f"description source exceeds {MAX_DESCRIPTION_BYTES} bytes")
     try:
-        description = source.read_text(encoding="utf-8").strip()
+        # The description is operator-managed text: preserve every UTF-8 byte,
+        # including terminal LFs and CRLFs (read_text normalizes newlines).
+        description = source.read_bytes().decode("utf-8")
     except UnicodeDecodeError as exc:
         raise BrokerError("description source must be UTF-8 text") from exc
     new_sha = hashlib.sha256(description.encode()).hexdigest()

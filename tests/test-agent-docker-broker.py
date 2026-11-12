@@ -847,7 +847,7 @@ def main() -> None:
         response = json.loads(result["stdout"])
         assert response["changed"] is True
         assert calls[-1][0] == "PATCH"
-        assert calls[-1][2] == {"description": "# Coordinator charter\n\nExact content."}
+        assert calls[-1][2] == {"description": "# Coordinator charter\n\nExact content.\n"}
         assert "broker-only-token" not in result["stdout"]
         expect_denied(
             lambda: broker.coordinator_description_update(
@@ -1257,3 +1257,4 @@ if __name__ == "__main__":
     main()
     import runpy
     runpy.run_path(str(Path(__file__).with_name('test-project-artifacts.py')), run_name='__main__')
+    runpy.run_path(str(Path(__file__).with_name('test-description-update.py')), run_name='__main__')

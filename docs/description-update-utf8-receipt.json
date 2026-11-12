@@ -1,0 +1,67 @@
+{
+  "activated": false,
+  "files": {
+    "docs/description-update-utf8.md": {
+      "bytes": 5798,
+      "sha256": "17b181273f59f46e7639accb1dbf25b8bc2cb4a9de15d56385b086ae0bab43ac"
+    },
+    "scripts/kandev-agent-docker-broker": {
+      "bytes": 139629,
+      "sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a"
+    },
+    "tests/test-agent-docker-broker.py": {
+      "bytes": 59143,
+      "sha256": "4acfd625d3bd5a5876aec16b698531992f9191a5308e0c422ff892842a82e7d9"
+    },
+    "tests/test-description-update.py": {
+      "bytes": 6906,
+      "sha256": "cee4633e559a21d6cc454937a83b3bbfa0a764750109e13855844e8443ac6415"
+    }
+  },
+  "image_builds_or_deployments": 0,
+  "incident": "CHARTER-DESCRIPTION-TERMINAL-LF-20261112",
+  "installed": false,
+  "installed_before": {
+    "bytes": 139481,
+    "description_reader_strips": true,
+    "gid": 0,
+    "image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+    "mode": 365,
+    "path": "/usr/local/bin/kandev-agent-docker-broker",
+    "sha256": "27b2cf41d0843a97cc50d7bbb34b234b7f4b1b603c6c9cd5a7c5f5983a5a8a20",
+    "uid": 0
+  },
+  "live_metadata_updates": 0,
+  "new_build": false,
+  "queue_or_session_changes": 0,
+  "real_charter_or_task_description_read": false,
+  "regression": {
+    "broker_policy_script": "PASS",
+    "description_cases": 11,
+    "exit": 0,
+    "final_command": "python3 -B tests/test-agent-docker-broker.py",
+    "initial_sandbox_attempt": "AF_UNIX sendall denied; identical fixture rerun through reviewed host escalation; no test weakened",
+    "large_fixture_bytes": 77800,
+    "live_backend": "NOT_TESTED; JSON round-trip and normalization failure are mocked",
+    "project_artifact_cases": 16,
+    "real_anonymous_unix_transport": "PASS"
+  },
+  "remaining": {
+    "backend_path": "inspected HTTP update source also trims Description; qualify/correct through canonical API maintenance before exact-byte acceptance",
+    "deployment_maintenance_owner": "existing deployment main operator, broker supervised by docker-entrypoint-local.sh",
+    "installation_authorization": "ordinary operator authorization to install/load the reviewed broker; no restart or recreate authorized by this incident",
+    "named_operator_or_backend_maintenance_assignment": "UNKNOWN; no new owner/thread assigned"
+  },
+  "request_id": "39f7b2cd-6b93-4830-900e-e924c7f649c8",
+  "reserved_acceptance_command": "docker kandev workspace description-update PROMPT.md",
+  "review": {
+    "independent_reviewer": "NOT_PERFORMED; separate review pending",
+    "method": "complete broker AST equality after the sole reader-expression substitution; unchanged authorization/token/API/audit/persistence checks"
+  },
+  "root_acceptance": "NOT_RUN",
+  "schema": 1,
+  "service_restarts": 0,
+  "source_base_commit": "f13895682dd89a4d8d5bafb2516af0be2eb840f2",
+  "status": "SOURCE_FIXED_INSTALLATION_AND_END_TO_END_ACCEPTANCE_BLOCKED",
+  "tokens_minted_or_disclosed": 0
+}
