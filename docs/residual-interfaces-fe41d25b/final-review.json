@@ -1,0 +1,83 @@
+{
+  "effects": {
+    "controls_invoked": 0,
+    "credential_access": 0,
+    "host_anchor_publications": 0,
+    "installs": 0,
+    "lifecycle_operations": 0,
+    "live_diagnostics": 0,
+    "new_review_file_only": true,
+    "product_tests": 0,
+    "source_edits": 0,
+    "task_or_sql_reads": 0
+  },
+  "independent_tests": {
+    "activation_cases": 13,
+    "attestation_cases": 19,
+    "combined_cases": 32,
+    "combined_output_chunk": "553a24",
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_attempts": 0,
+    "routing_patch_check_output_chunk": "875ac2",
+    "separate_verbose_output_chunk": "6d9be4"
+  },
+  "installation_go": false,
+  "native_caller_accepted": false,
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "resolved_review_findings": [
+    "Docker readback has timeout30 and cumulative size bounds; before/after fingerprints exclude atime",
+    "Reviewed source reads are bounded/no-follow with parent, owner, mode and stability rejection",
+    "Exclusive append-only journal fsyncs its file and parent before observation; partial checkpoints remain UNKNOWN",
+    "Public attestation entry tests deny missing SO_PEERPIDFD, foreign UID, wrong socket domain, extra arguments and numeric-PID fallback",
+    "Unavailable namespace/map I/O returns fixed UNKNOWN without private exception text"
+  ],
+  "reviewed_at_utc": "2026-11-12T15:51:20.848203+00:00",
+  "reviewed_files": {
+    "docs/residual-interfaces-fe41d25b/README.md": {
+      "bytes": 8213,
+      "sha256": "74a7468698741269bed96283417bb64131d0f1037b6efc9fad11a7bfec9602a0"
+    },
+    "docs/residual-interfaces-fe41d25b/caller-attestation-routing.patch.txt": {
+      "bytes": 2265,
+      "sha256": "4e3f0da7a10321aec4057cfe51bdde515f9f487340e944ae40a6ddc3f8633bc6"
+    },
+    "docs/residual-interfaces-fe41d25b/routing-pins.json": {
+      "bytes": 820,
+      "sha256": "851ae1ac677d51d6e0efd9fa9acc8c9f403b70ecad0d9e704f2979c2c65b606c"
+    },
+    "scripts/kandev-caller-attestation.py": {
+      "bytes": 14437,
+      "sha256": "65417c953a0cd4d8206b38149453b04f3cda66026289b2d2169408feb6cd0524"
+    },
+    "scripts/kandev-description-preserving-activation.py": {
+      "bytes": 12492,
+      "sha256": "4ea5ef3a7bd5a04812f3b5f6df2981d18c81e7f8e3f3f53a020a3f3588085642"
+    },
+    "tests/test_caller_attestation.py": {
+      "bytes": 17377,
+      "sha256": "d2001a8410469cf886d14eff7e74cf99975a3e3dd435f7daa916aa5cd0aad38e"
+    },
+    "tests/test_description_preserving_activation.py": {
+      "bytes": 9022,
+      "sha256": "42106cae0176d89fa3223e0b822230188a08352047164095d7bceb45bf1e67c5"
+    }
+  },
+  "reviewer_capacity": "independent advisory source and offline synthetic review; no native Kandev Review role or operator identity assigned",
+  "reviewer_identity": "/root/description_transport_review",
+  "scope_limit": "No installed-build, safe-restart, historical approval/namespace, actual assessment-journal execution or native acceptance attestation supplied by this reviewer.",
+  "source_assessment": [
+    "Attestation delegates to the original RegisteredLaunches/original registrar before and after scalar capture; it creates, renews, collects and revokes no original registrations",
+    "Namespace IDs/maps are kernel linked only for the directly observable parent edge; observer-composed intermediate maps are not mislabeled; missing host anchor or coordinate witness remains UNKNOWN",
+    "Unapplied routing patch preserves broker HMAC/root/cwd boundary and loads only exact pinned root-owned module bytes; patch applicability independently checked",
+    "Activation assessor remains HELD even when pins match; no apply/signal/restart/rollback/acceptance-transfer branch exists"
+  ],
+  "unmet_installation_prerequisites": [
+    "Separately qualified host-origin namespace anchor and preserving root-owned publication; no publisher or host proof was manufactured",
+    "Independent evidence for any intermediate mapping coordinates; source cannot recover absent historical namespace chain",
+    "Preserving integration/activation operation retaining live original session/registrar/pidfds/resources and worker6 backend/control acceptance bindings",
+    "Qualified immutable installation inputs; advisory digest review does not override preexisting group-writable source custody",
+    "Original owner qualification and Root execution/description acceptance after genuinely installed capability"
+  ],
+  "verdict": "SOURCE_GO_WITH_EXPLICIT_UNMET_INSTALLATION_PREREQUISITES"
+}

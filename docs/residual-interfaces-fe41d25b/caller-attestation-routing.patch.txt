@@ -1,0 +1,43 @@
+--- a/scripts/kandev-agent-docker-client
++++ b/scripts/kandev-agent-docker-client
+@@ -169,6 +169,8 @@
+ 
+ 
+ def broker_arguments(args: list[str], lease: str) -> list[str]:
++    if args[:2] == ['kandev', 'caller-attestation']:
++        return ['kandev-caller-attestation-v1', *args[2:]]
+     if args[:2] == ['kandev', 'testcontainers']:
+         return ['kandev-worker-v6-registered' if lease else 'kandev-worker-v6', *args[2:]]
+     return args
+--- a/scripts/kandev-agent-docker-operations.py
++++ b/scripts/kandev-agent-docker-operations.py
+@@ -902,7 +902,29 @@
+             os.close(peer_fd)
+ 
+ 
++def caller_attestation_v1(broker, root, cwd, args, stdin):
++    # Load only the two fixed root-owned reviewed modules; no arbitrary target.
++    try:
++        path = Path(__file__).with_name('kandev-caller-attestation.py')
++        source = native_module_bytes(path)
++        if hashlib.sha256(source).hexdigest() != '75b4f93aa81b554350d6454263a3fc94be70fdaed6f01107eb1991522b37ddad':
++            raise ValueError('attestation revision differs')
++        namespace = {'__file__': str(path), '__name__': 'kandev_caller_attestation_v1'}
++        exec(compile(source, str(path), 'exec'), namespace)
++        worker_path = path.with_name('kandev-test-worker.py')
++        worker_source = native_module_bytes(worker_path)
++        if hashlib.sha256(worker_source).hexdigest() != namespace['WORKER_SHA']:
++            raise ValueError('registered boundary revision differs')
++        worker = {'__file__': str(worker_path), '__name__': 'kandev_attestation_registered_boundary'}
++        exec(compile(worker_source, str(worker_path), 'exec'), worker)
++        return namespace['handle'](broker, worker, root, cwd, args, stdin)
++    except Exception:
++        raise broker.BrokerError('caller attestation unavailable; no fallback') from None
++
++
+ def handle(broker, root, cwd, args, stdin=None):
++    if args[:1] == ['kandev-caller-attestation-v1']:
++        return caller_attestation_v1(broker, root, cwd, args[1:], stdin)
+     if args[:1] in (['kandev-worker-v6'], ['kandev-worker-v6-registered']):
+         return native_worker(broker, root, cwd, args[1:], stdin, registered=args[0] == 'kandev-worker-v6-registered')
+     operations = Operations(broker, root, cwd, stdin)

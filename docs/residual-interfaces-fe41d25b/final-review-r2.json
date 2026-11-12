@@ -1,0 +1,74 @@
+{
+  "delta_review": "After original registrar bind/verify, exact root/task/session/workspace ceiling rejects other authenticated consumers before namespace observation. Constants are only a scope restriction, not proof of identity, current execution, incarnation or historical ownership. Existing before/after original registrar and kernel checks remain intact.",
+  "effects": {
+    "credential_access": 0,
+    "host_anchor_publications": 0,
+    "installed_controls_invoked": 0,
+    "installs": 0,
+    "lifecycle_operations": 0,
+    "live_diagnostics": 0,
+    "new_review_file_only": true,
+    "product_tests": 0,
+    "source_edits": 0,
+    "synthetic_candidate_tests_executed": 33,
+    "task_or_sql_reads": 0
+  },
+  "independent_tests": {
+    "activation_cases": 13,
+    "attestation_cases": 20,
+    "combined_cases": 33,
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_attempts": 0,
+    "routing_patch_check": "PASS in same tool output",
+    "tool_output_chunk": "e31c4e"
+  },
+  "installation_go": false,
+  "native_caller_accepted": false,
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "review_revision": 2,
+  "reviewed_at_utc": "2026-11-12T15:54:52.081605+00:00",
+  "reviewed_files": {
+    "docs/residual-interfaces-fe41d25b/README.md": {
+      "bytes": 8523,
+      "sha256": "6a193d064dc153b7b0880fc741972b1001e44243f8473c932fe9a3fa54df1d9f"
+    },
+    "docs/residual-interfaces-fe41d25b/caller-attestation-routing.patch.txt": {
+      "bytes": 2265,
+      "sha256": "506563b152aaa099265064e81fee803752659d4ce71ea1b05ec909a00a7c72d3"
+    },
+    "docs/residual-interfaces-fe41d25b/routing-pins.json": {
+      "bytes": 820,
+      "sha256": "e032ce274a4f09f5835c6fbaefc658a942ac9d918b5c9d55cf6555cab852b6f2"
+    },
+    "scripts/kandev-caller-attestation.py": {
+      "bytes": 15010,
+      "sha256": "75b4f93aa81b554350d6454263a3fc94be70fdaed6f01107eb1991522b37ddad"
+    },
+    "scripts/kandev-description-preserving-activation.py": {
+      "bytes": 12492,
+      "sha256": "4ea5ef3a7bd5a04812f3b5f6df2981d18c81e7f8e3f3f53a020a3f3588085642"
+    },
+    "tests/test_caller_attestation.py": {
+      "bytes": 18569,
+      "sha256": "4233013093860a0ceca67f4859465e2aed5c7593080d7c6168b2dbd823dbfbe0"
+    },
+    "tests/test_description_preserving_activation.py": {
+      "bytes": 9022,
+      "sha256": "42106cae0176d89fa3223e0b822230188a08352047164095d7bceb45bf1e67c5"
+    }
+  },
+  "reviewer_capacity": "independent advisory source and offline synthetic review; no native Kandev Review or operator role assigned",
+  "reviewer_identity": "/root/description_transport_review",
+  "scope_limit": "Candidate source GO only; no installed-build, safe-restart, actual assessment-journal execution, historical approval/namespace or native caller acceptance attestation.",
+  "supersedes_operative_source_pins_only": "final-review.json; original review/evidence remains preserved",
+  "unchanged_B": "Production source and regression hashes match prior reviewed B exactly. It remains a bounded read-only assessment/journal, always HELD without the actual lifecycle preservation contract; no install/apply/restart/rollback or acceptance transfer branch.",
+  "unmet_installation_prerequisites": [
+    "Qualified host-origin namespace anchor and preserving root-owned publication; no publisher or host proof manufactured",
+    "Immediate-parent-coordinate witnesses for every required edge; deeper observer-relative maps remain UNKNOWN",
+    "Preserving integration/activation operation retaining live original session/registrar/pidfds/resources and generation6 backend/control acceptance bindings",
+    "Qualified immutable installation inputs; source digest review does not waive group-writable custody",
+    "Original owner qualification and Root execution/mirror acceptance after genuinely installed controls"
+  ],
+  "verdict": "SOURCE_GO_WITH_EXPLICIT_UNMET_INSTALLATION_PREREQUISITES"
+}

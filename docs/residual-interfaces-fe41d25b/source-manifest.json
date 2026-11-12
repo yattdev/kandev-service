@@ -1,0 +1,81 @@
+{
+  "files": {
+    "docs/residual-interfaces-fe41d25b/README.md": {
+      "bytes": 8523,
+      "sha256": "6a193d064dc153b7b0880fc741972b1001e44243f8473c932fe9a3fa54df1d9f",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/activation-assessment.jsonl": {
+      "bytes": 4256,
+      "sha256": "697d0b1dec483c8acef6e4f49dd2fbc8eb15fbf945dd03d53cac98692f329bcf",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/caller-attestation-routing.patch.txt": {
+      "bytes": 2265,
+      "sha256": "506563b152aaa099265064e81fee803752659d4ce71ea1b05ec909a00a7c72d3",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/dependency-reuse.json": {
+      "bytes": 961,
+      "sha256": "02b81596814ac113fceae4e0972d8ce6083f1d6357e7aa7fdc83fe61ca9db021",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/final-review-r2.json": {
+      "bytes": 3890,
+      "sha256": "e514b895312cafc6f583e975027f78758542c4d358cc97dd040758c80b5f1be2",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/final-review.json": {
+      "bytes": 4470,
+      "sha256": "b295f43f134f36ef21b812d592d5d5e25fc978b23630fcc87b1a1a96b81ee6ef",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/history/attestation-before-scope.py.txt": {
+      "bytes": 14437,
+      "sha256": "65417c953a0cd4d8206b38149453b04f3cda66026289b2d2169408feb6cd0524",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/history/caller-attestation-routing.patch.txt": {
+      "bytes": 2265,
+      "sha256": "4e3f0da7a10321aec4057cfe51bdde515f9f487340e944ae40a6ddc3f8633bc6",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/history/routing-pins.json": {
+      "bytes": 820,
+      "sha256": "851ae1ac677d51d6e0efd9fa9acc8c9f403b70ecad0d9e704f2979c2c65b606c",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/implementation-result.json": {
+      "bytes": 5939,
+      "sha256": "4ca91d64c5f5e5ac94eb53b42631332af204734f1f2620b79ff9a07d79b9f344",
+      "terminal_lf": true
+    },
+    "docs/residual-interfaces-fe41d25b/routing-pins.json": {
+      "bytes": 820,
+      "sha256": "e032ce274a4f09f5835c6fbaefc658a942ac9d918b5c9d55cf6555cab852b6f2",
+      "terminal_lf": true
+    },
+    "scripts/kandev-caller-attestation.py": {
+      "bytes": 15010,
+      "sha256": "75b4f93aa81b554350d6454263a3fc94be70fdaed6f01107eb1991522b37ddad",
+      "terminal_lf": true
+    },
+    "scripts/kandev-description-preserving-activation.py": {
+      "bytes": 12492,
+      "sha256": "4ea5ef3a7bd5a04812f3b5f6df2981d18c81e7f8e3f3f53a020a3f3588085642",
+      "terminal_lf": true
+    },
+    "tests/test_caller_attestation.py": {
+      "bytes": 18569,
+      "sha256": "4233013093860a0ceca67f4859465e2aed5c7593080d7c6168b2dbd823dbfbe0",
+      "terminal_lf": true
+    },
+    "tests/test_description_preserving_activation.py": {
+      "bytes": 9022,
+      "sha256": "42106cae0176d89fa3223e0b822230188a08352047164095d7bceb45bf1e67c5",
+      "terminal_lf": true
+    }
+  },
+  "kind": "source/evidence inventory; not installed authority",
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd"
+}

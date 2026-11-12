@@ -1,0 +1,20 @@
+{
+  "installed": false,
+  "worker_generation6_modified": false,
+  "prospective_integration_only": {
+    "scripts/kandev-agent-docker-client": {
+      "base_sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+      "candidate_sha256": "0060bd14bc1d27600e1ac4f596d36b5795e8bf20955bea7210e751122028dea4",
+      "candidate_bytes": 10384
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "base_sha256": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec",
+      "candidate_sha256": "de36b7c9aaac050eb23a3dc33fe990931ff77b92fcd75af2b6f91eb4190f71fa",
+      "candidate_bytes": 57568
+    },
+    "scripts/kandev-caller-attestation.py": {
+      "candidate_sha256": "75b4f93aa81b554350d6454263a3fc94be70fdaed6f01107eb1991522b37ddad",
+      "candidate_bytes": 15010
+    }
+  }
+}

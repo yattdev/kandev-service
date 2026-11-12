@@ -1,0 +1,24 @@
+{
+  "files": {
+    "delivery-source.py.txt": {
+      "bytes": 7799,
+      "sha256": "c3072bedcdf5d80348253a56ef6516d7c71ffabf403d1a46863cecb7464047d8"
+    },
+    "description-http.patch.txt": {
+      "bytes": 3740,
+      "sha256": "3b735fba222afa13dc0ed25eb4d8d8c6761e5d293050c53bac635cbf7f1d6401"
+    },
+    "worker/controls/kandev-test-worker.py.txt": {
+      "bytes": 126681,
+      "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+    },
+    "worker/tests/test_test_worker.py.txt": {
+      "bytes": 119249,
+      "sha256": "ce964ac924dcfee66e59cc11888a0a7d183564cdd53f0d799f18b98c9b3845b3"
+    }
+  },
+  "native_or_product_execution_granted": false,
+  "prior_directory": ".kandev/support-human-approved-03a65ae7",
+  "prior_manifest_sha256": "442600b8c62f766e8ccba0bb87d6fba81d91e9100517fe392e54b322ac337ff2",
+  "status": "complete prior bytes independently accepted by Root; current source dependencies independently match pins"
+}

@@ -1,0 +1,122 @@
+{
+  "A": {
+    "argv_admission": "not currently callable/authorized; original deployment owner only after preserving installation and Root review/admission",
+    "current_target_binding": "NOT_OBSERVED",
+    "fresh_deployment_capability": "NOT_PROVISIONED",
+    "historical_namespace_or_approval": "UNKNOWN",
+    "implementation": "caller-attestation/v1 registered-only source candidate",
+    "installation_go": false,
+    "installed": false,
+    "live_caller_invocations": 0,
+    "missing_prerequisites": [
+      "qualified protected host-origin anchor publication with retained handle/provenance",
+      "complete immediate-parent map coordinates for any intermediate namespace; otherwise UNKNOWN",
+      "preserving shared-plugin integration without modifying/renewing worker6 acceptance"
+    ],
+    "reserved_public_argv": [
+      "docker",
+      "kandev",
+      "caller-attestation",
+      "inspect"
+    ],
+    "scope": "exact task8096dddf/originalsessionaf32a1d0/workspace25f/root; constants only ceiling after actual authentication",
+    "source_go": true,
+    "supersession": "NOT_RECORDED"
+  },
+  "B": {
+    "activated": false,
+    "assessment_checkpoints": [
+      "ASSESSMENT_PREPARED",
+      "INSTALLED_READBACK_COMPLETE",
+      "HELD"
+    ],
+    "assessment_command": [
+      "python3",
+      "-B",
+      "scripts/kandev-description-preserving-activation.py",
+      "assess",
+      "--evidence",
+      "/home/ayattara/Code/kandev/docs/residual-interfaces-fe41d25b/activation-assessment.jsonl"
+    ],
+    "assessment_exit": 78,
+    "assessment_operation_id": "83eccd24-0010-4d65-98a0-6efeb1e453d4",
+    "assessment_reason": "REVIEW_SOURCE_CUSTODY_UNQUALIFIED",
+    "assessment_source_sha256": "4ea5ef3a7bd5a04812f3b5f6df2981d18c81e7f8e3f3f53a020a3f3588085642",
+    "exact_lifecycle_conflict": "compiled HTTP replacement changes backend content/inode pinned by existing generation6; there is no preserving owner handover/CAS/session-FIFO-resource vector and no acceptance renewal is authorized",
+    "implementation": "finite bounded read-only activation assessment and proposed journaled transaction; no apply/lifecycle adapter",
+    "installation_go": false,
+    "installed": false,
+    "installed_build_hashes_match_expected": true,
+    "journal_bytes": 4256,
+    "journal_sha256": "697d0b1dec483c8acef6e4f49dd2fbc8eb15fbf945dd03d53cac98692f329bcf",
+    "mirror_admission": "Root only after qualified genuine activation; NOT_RUN",
+    "reserved_mirror_argv": [
+      "docker",
+      "kandev",
+      "workspace",
+      "description-update",
+      "PROMPT.md"
+    ],
+    "source_go": true,
+    "source_permissions": "preexisting775/664 preserved; no chmod/chown to force admission",
+    "source_publication_hold": "HTTP candidate remains staged on isolated canonical94e35cd223 worktree; missing project-pinned pre-commit not bypassed; no new core source/binary published"
+  },
+  "approval_provenance": {
+    "author_type": "user",
+    "created_at": "2026-11-12T14:58:27.459032632Z",
+    "human_message_id": "fc3116d1-4cd6-5020-a0bd-0038505dc306",
+    "root_session": "e0b0c7f4-3894-426e-a43b-f1d93393012a",
+    "root_task": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+    "source": "Root-attested complete originating message and current authenticated Support request; not independently retrieved or converted into historical proof"
+  },
+  "implementation_actor": "Support /root; no caller impersonation or native role assignment",
+  "independent_review": {
+    "capacity": "advisory independent source/synthetic reviewer, not native Kandev Review role",
+    "operative_file": "final-review-r2.json",
+    "prior_file": "final-review.json preserved as pre-ceiling historical review",
+    "reviewer": "/root/description_transport_review",
+    "verdict": "SOURCE_GO_WITH_EXPLICIT_UNMET_INSTALLATION_PREREQUISITES"
+  },
+  "new_human_approval_accepted": true,
+  "preservation": {
+    "ad_hoc_binary_overlay": false,
+    "ansible_syntax_or_host_checks": 0,
+    "consumer_or_queue_changes": 0,
+    "credentials_minted_or_disclosed": 0,
+    "installed_worker6_controls_changed": false,
+    "lifecycle_calls": 0,
+    "live_proc_scans": 0,
+    "namespace_entries": 0,
+    "previous_capability_or_evidence_modified": false,
+    "raw_backend_sql": 0,
+    "read_only_activation_assessments": 1,
+    "registrations_created_renewed_or_revoked": 0,
+    "root_metadata_description_writes": 0,
+    "source_or_namespace_provisioner_invocations": 0,
+    "worker6_probe_manifest_run_job": 0,
+    "worker6_reinstall_or_renewal": 0
+  },
+  "recorded_at_utc": "2026-11-12T15:57:08.389502+00:00",
+  "request_id": "fe41d25b-25dc-4f88-bca5-69d0f8fafcdd",
+  "reused_root_owned_material": {
+    "broker_correction_sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a",
+    "dependency_record": "dependency-reuse.json",
+    "directory": ".kandev/support-human-approved-03a65ae7",
+    "fixture_source_sha256": "ce964ac924dcfee66e59cc11888a0a7d183564cdd53f0d799f18b98c9b3845b3",
+    "http_patch_sha256": "3b735fba222afa13dc0ed25eb4d8d8c6761e5d293050c53bac635cbf7f1d6401",
+    "kind": "prior complete-byte material already independently accepted by Root; not new execution or historical approval",
+    "manifest_sha256": "442600b8c62f766e8ccba0bb87d6fba81d91e9100517fe392e54b322ac337ff2",
+    "worker6_source_sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+  },
+  "source_owner_route": "canonical deployment main; existing host thread01a1c739-a14c-7922-a1b7-9d92ee9b579f as named in delivered contract; no native Kandev task UUID inferred",
+  "verification": {
+    "broader_suite": "known requester-retained138/140 USER/LOGNAME failures; not rerun, waived or called green",
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_attempts": 0,
+    "independent_cases": 33,
+    "primary_activation_cases": 13,
+    "primary_attestation_cases": 20,
+    "routing_patch": "git apply --check PASS; patch unapplied"
+  }
+}
