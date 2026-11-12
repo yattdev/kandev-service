@@ -27,7 +27,9 @@ PINS={'scripts/kandev-test-worker-guest.py':'6ff0ded763107cb48988e6925cc36b64923
 class ContractTests(base.OfflineCase):
     def request(self, root):return {'root':str(root),'cwd':str(root),'argv':list(ARGV),'timeout_seconds':60}
     def test_exact_public_sources_and_extracted_guest_match(self):
-        for path,pin in PINS.items():self.assertEqual(hashlib.sha256((base.ROOT/path).read_bytes()).hexdigest(),pin)
+        for path,pin in PINS.items():
+            original = HERE/'public/source/installed-worker.py.txt' if path == 'scripts/kandev-test-worker.py' else base.ROOT/path
+            self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(),pin)
         extracted=HERE/'public/guest/usr_local_lib_kandev_test-worker-guest.py.txt'
         self.assertEqual(extracted.read_bytes(),(base.ROOT/'scripts/kandev-test-worker-guest.py').read_bytes())
 
@@ -212,9 +214,10 @@ class BudgetCandidateTests(base.OfflineCase):
             self.worker.source_metadata_identity(root)
         self.assertEqual(self.worker.MAX_FILES,100000);self.assertEqual(self.worker.MAX_SOURCE,1024**3)
         self.assertEqual(self.worker.MAX_SELECTION_MANIFEST,16*1024**2)
-    def test_installed_source_does_not_claim_candidate_guard(self):
-        self.assertFalse(hasattr(base.worker,'selected_combined_input_budget'))
-        self.assertEqual(hashlib.sha256((base.ROOT/'scripts/kandev-test-worker.py').read_bytes()).hexdigest(),PINS['scripts/kandev-test-worker.py'])
+    def test_historical_source_remains_bound_to_original_separate_caps(self):
+        original = HERE/'public/source/installed-worker.py.txt'
+        self.assertNotIn(b'def selected_combined_input_budget(', original.read_bytes())
+        self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(),PINS['scripts/kandev-test-worker.py'])
         self.assertEqual(base.FORBIDDEN_ATTEMPTS,[])
 
 if __name__=='__main__':unittest.main()

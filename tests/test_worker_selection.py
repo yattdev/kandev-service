@@ -43,7 +43,7 @@ class SelectionTests(base.OfflineCase):
             stream.truncate(worker.MAX_SOURCE + 1)
         selected = self.select()
         receipt = worker.seal_selected_source(self.root, self.archive, selected)
-        self.assertEqual(receipt['source_scope'], 'selected-files-v1')
+        self.assertEqual(receipt['source_scope'], 'selected-closure-v2')
         self.assertLess(receipt['source_bytes'], 1024)
         with tarfile.open(self.archive) as archive:
             names = archive.getnames()
@@ -51,7 +51,8 @@ class SelectionTests(base.OfflineCase):
             self.assertIn('.kandev-test-worker/maven-repository/synthetic.jar', names)
             self.assertNotIn('omitted-large-file', names)
             self.assertNotIn('selected-inputs.json', names)
-        self.assertEqual(receipt['whole_task_metadata_sha256'], worker.source_metadata_identity(self.root))
+        self.assertEqual(receipt['selected_metadata_sha256'], worker.selected_metadata_identity(self.root, selected))
+        self.assertFalse(receipt['whole_task_metadata_verified'])
 
     def test_owner_root_cwd_command_control_and_policy_are_exact(self):
         document = self.manifest()
@@ -93,11 +94,11 @@ class SelectionTests(base.OfflineCase):
             worker.seal_selected_source(self.root, self.archive, selected)
         self.assertFalse(self.archive.exists())
 
-    def test_unselected_candidate_drift_is_still_detectable(self):
+    def test_unselected_candidate_drift_is_outside_selected_assurance(self):
         selected = self.select()
         receipt = worker.seal_selected_source(self.root, self.archive, selected)
         (self.root / 'new-unselected-deliverable').write_text('new current candidate')
-        self.assertNotEqual(receipt['whole_task_metadata_sha256'], worker.source_metadata_identity(self.root))
+        self.assertEqual(receipt['selected_metadata_sha256'], worker.selected_metadata_identity(self.root, selected))
 
     def test_new_untracked_selected_child_invalidates_directory_membership(self):
         document = self.manifest()
@@ -175,6 +176,145 @@ class SelectionTests(base.OfflineCase):
         with self.assertRaises(FileExistsError):
             worker.seal_selected_source(self.root, self.archive, selected)
         self.assertEqual(self.archive.read_bytes(), b'existing unrelated archive')
+
+
+    def test_selected_sealing_never_calls_whole_workspace_census(self):
+        selected=self.select()
+        with mock.patch.object(worker,'source_metadata_identity',side_effect=AssertionError('unrelated census forbidden')):
+            result=worker.seal_selected_source(self.root,self.archive,selected)
+        self.assertEqual(result['metadata_scope'],'selected-closure-v2')
+        self.assertFalse(result['whole_task_metadata_verified'])
+        self.assertNotIn('whole_task_metadata_sha256',result)
+
+    def test_root_is_not_enumerated_and_omitted_paths_are_not_opened(self):
+        omitted=self.root/'unrelated';omitted.mkdir();(omitted/'private.env').write_text('synthetic secret sentinel')
+        original_scandir=os.scandir;original_open=os.open
+        def scandir(path):
+            actual=Path(os.readlink('/proc/self/fd/'+str(path))) if isinstance(path,int) else Path(path)
+            self.assertNotEqual(actual,self.root);self.assertFalse(actual.is_relative_to(omitted))
+            return original_scandir(path)
+        def open_(path,flags,*args,**kwargs):
+            if isinstance(path,(str,bytes,os.PathLike)):
+                value=os.fsdecode(path);self.assertNotIn('unrelated',value)
+            return original_open(path,flags,*args,**kwargs)
+        # No real /proc reads: fd paths are tracked by the test's synthetic opens.
+        directories={}
+        def tracked_open(path,flags,*args,**kwargs):
+            fd=open_(path,flags,*args,**kwargs)
+            parent=directories.get(kwargs.get('dir_fd'))
+            actual=Path(os.fsdecode(path))
+            directories[fd]=(parent/actual if parent and not actual.is_absolute() else actual)
+            return fd
+        dup=os.dup
+        def tracked_dup(fd):
+            result=dup(fd);directories[result]=directories[fd];return result
+        def tracked_scandir(fd):
+            actual=directories[fd];self.assertNotEqual(actual,self.root);self.assertFalse(actual.is_relative_to(omitted))
+            return original_scandir(fd)
+        with mock.patch.object(worker.os,'open',side_effect=tracked_open),mock.patch.object(worker.os,'dup',side_effect=tracked_dup),mock.patch.object(worker.os,'scandir',side_effect=tracked_scandir):
+            selected=self.select();worker.seal_selected_source(self.root,self.archive,selected)
+
+    def test_private_inputs_reject_before_open_even_from_forged_manifest(self):
+        private=self.root/'backend/.env';private.write_text('synthetic credential')
+        with self.assertRaises(worker.WorkerError):self.manifest(['backend/.env'])
+        with self.assertRaises(worker.WorkerError):self.manifest(['backend'])
+        document=self.manifest();document['files'][0]['path']='backend/.env'
+        with self.assertRaises(worker.WorkerError):self.select(document)
+
+    def test_unrelated_sibling_changes_do_not_invalidate_selected_scope(self):
+        selected=self.select();before=worker.selected_metadata_identity(self.root,selected)
+        (self.root/'omitted-dir').mkdir();(self.root/'backend/omitted-sibling').mkdir()
+        (self.root/'omitted-dir/file').write_text('unrelated')
+        self.assertEqual(worker.selected_metadata_identity(self.root,selected),before)
+        worker.seal_selected_source(self.root,self.archive,selected)
+        self.assertEqual(worker.selected_metadata_identity(self.root,selected),before)
+
+    def test_closure_budget_counts_root_ancestors_and_control_at_boundary(self):
+        document=self.manifest()
+        paths,_=worker.selected_layout(document,'selected-inputs.json')
+        required=len(paths);path_bytes=sum(len(os.fsencode(p)) for p in paths)
+        self.assertGreater(required,len(document['files'])+len(document['directories']))
+        with mock.patch.object(worker,'MAX_FILES',required),mock.patch.object(worker,'MAX_SELECTION_MANIFEST',path_bytes):
+            self.assertEqual(worker.selected_layout(document,'selected-inputs.json')[0],paths)
+        with mock.patch.object(worker,'MAX_FILES',required-1),self.assertRaises(worker.WorkerError):
+            worker.selected_layout(document,'selected-inputs.json')
+        with mock.patch.object(worker,'MAX_SELECTION_MANIFEST',path_bytes-1),self.assertRaises(worker.WorkerError):
+            worker.selected_layout(document,'selected-inputs.json')
+
+    def test_generation_budget_counts_transit_ancestors_before_opening_children(self):
+        opened=mock.Mock(wraps=worker.selection_open)
+        with mock.patch.object(worker,'MAX_FILES',3),mock.patch.object(worker,'selection_open',opened),self.assertRaises(worker.WorkerError):
+            self.manifest(['backend/src'])
+        self.assertEqual([call.args[1] for call in opened.call_args_list],['backend/src'])
+
+    def test_content_bytes_at_and_above_unchanged_quota(self):
+        document=self.manifest();size=sum(e['bytes'] for e in document['files'])
+        with mock.patch.object(worker,'MAX_SOURCE',size):self.manifest()
+        with mock.patch.object(worker,'MAX_SOURCE',size-1),self.assertRaises(worker.WorkerError):self.manifest()
+
+    def test_selected_ownership_mode_file_and_control_changes_reject(self):
+        for field in ('identity','mode','control'):
+            with self.subTest(field=field):
+                selected=self.select()
+                if field=='identity':selected['document']['files'][0]['identity'][-1]+=1
+                elif field=='mode':(self.root/'backend/pom.xml').chmod(0o600)
+                else:self.control.rename(self.root/'old-manifest');self.control.write_text('{}')
+                with self.assertRaises(worker.WorkerError):worker.selected_metadata_identity(self.root,selected)
+                (self.root/'backend/pom.xml').chmod(0o644)
+
+    def test_ancestor_replacement_and_forged_closure_are_denied(self):
+        document=self.manifest();document['ancestors'][0]['identity'][1]+=1
+        with self.assertRaises(worker.WorkerError):self.select(document)
+        document=self.manifest();document['ancestors'].append({'path':'unrelated','identity':[1]*5})
+        with self.assertRaises(worker.WorkerError):self.select(document)
+
+    def test_all_private_path_forms_deny_before_open(self):
+        for value in ('.git/config','backend/.env.production','.copilot/session','.ssh/id_rsa',
+                      '.kandev/task-instructions.env','.kandev-test-worker/private.json','.git-credentials',
+                      'src/.aws/credentials'):
+            with self.subTest(path=value),mock.patch.object(worker,'selection_open') as opened,self.assertRaises(worker.WorkerError):
+                self.manifest([value])
+            opened.assert_not_called()
+
+    def test_legacy_v1_preserves_its_whole_task_assurance(self):
+        document=worker._build_source_manifest_v1(self.root,self.cwd,self.owner,ARGV,
+            ['backend/pom.xml','backend/src'],PROVENANCE)
+        selected=self.select(document)
+        self.assertEqual(selected['document']['version'],1)
+        with mock.patch.object(worker,'source_metadata_identity',side_effect=worker.WorkerError('legacy whole-root quota')):
+            with self.assertRaisesRegex(worker.WorkerError,'legacy whole-root quota'):
+                worker.seal_selected_source(self.root,self.archive,selected)
+
+    def test_copy_checks_file_descriptor_identity_before_archiving(self):
+        selected=self.select();target=self.root/'backend/pom.xml'
+        original=tarfile.TarFile.addfile;copied=[];changed=False
+        def addfile(archive,record,fileobj=None):
+            nonlocal changed
+            if record.isdir() and not changed:
+                data=target.read_bytes();target.unlink();target.write_bytes(data);target.chmod(0o600);changed=True
+            if record.name=='backend/pom.xml':copied.append(record.name)
+            return original(archive,record,fileobj)
+        with mock.patch.object(tarfile.TarFile,'addfile',side_effect=addfile,autospec=True),self.assertRaisesRegex(worker.WorkerError,'identity changed before copy'):
+            worker.seal_selected_source(self.root,self.archive,selected)
+        self.assertEqual(copied,[]);self.assertFalse(self.archive.exists())
+
+    def test_copy_checks_transit_parent_identity_before_using_its_mode(self):
+        selected=self.select();target=self.root/'backend';original=worker.selection_open;changed=False
+        # Metadata preflight opens transit parents too; target the byte copier
+        # after its exclusive archive has been created.
+        def opened(fd,path):
+            nonlocal changed
+            if path=='backend' and self.archive.exists() and not changed:
+                target.chmod(0o700);changed=True
+            return original(fd,path)
+        with mock.patch.object(worker,'selection_open',side_effect=opened),self.assertRaisesRegex(worker.WorkerError,'ancestor changed before copy'):
+            worker.seal_selected_source(self.root,self.archive,selected)
+        self.assertFalse(self.archive.exists())
+
+    def test_worker_control_exception_is_only_an_unarchived_sibling(self):
+        worker.selected_path('.kandev-test-worker/source-manifest.json',control=True)
+        for path in ('.kandev-test-worker/maven-repository/private.json','.kandev-test-worker/hidden/manifest.json'):
+            with self.assertRaises(worker.WorkerError):worker.selected_path(path,control=True)
 
 
 if __name__ == '__main__':

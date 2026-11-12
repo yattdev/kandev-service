@@ -30,8 +30,8 @@ class FileDescriptor:
 
 
 def main() -> None:
-    assert client.broker_arguments(['kandev', 'testcontainers', 'probe'], '') == ['kandev-worker-v4', 'probe']
-    assert client.broker_arguments(['kandev', 'testcontainers', 'probe'], 'existing-lease') == ['kandev', 'testcontainers', 'probe']
+    assert client.broker_arguments(['kandev', 'testcontainers', 'probe'], '') == ['kandev-worker-v6', 'probe']
+    assert client.broker_arguments(['kandev', 'testcontainers', 'probe'], 'existing-lease') == ['kandev-worker-v6-registered', 'probe']
     assert client.broker_arguments(['compose', 'ps'], '') == ['compose', 'ps']
     assert client.audit_receipt(
         {"audit_id": "11111111-1111-1111-1111-111111111111", "resolved_project": "kd_fixture"}

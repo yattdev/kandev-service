@@ -3012,16 +3012,46 @@ def load_or_create_key() -> bytes:
     return KEY_PATH.read_text().strip().encode()
 
 
+def load_worker_control(path):
+    """Capture exact operator-owned source so loaded identity is reproducible."""
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, 'rb') as stream:
+        before = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(before.st_mode) or before.st_uid != 0
+                or before.st_mode & 0o022 or before.st_nlink != 1 or before.st_size > 1024 * 1024):
+            raise BrokerError('worker control custody differs')
+        source = stream.read(1024 * 1024 + 1)
+        fingerprint = lambda info: (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+        if (len(source) != before.st_size or fingerprint(before) != fingerprint(os.fstat(stream.fileno()))
+                or fingerprint(before) != fingerprint(os.stat(path, follow_symlinks=False))):
+            raise BrokerError('worker control changed while loading')
+    namespace = {'__file__': str(path), '__name__': 'kandev_worker_supervisor'}
+    exec(compile(source, str(path), 'exec'), namespace)
+    return namespace, hashlib.sha256(source).hexdigest()
+
+
+def configured_worker_service(path, database):
+    worker, loaded_hash = load_worker_control(path)
+    bootstrap = worker['installation_preflight']()
+    if not bootstrap['enabled']:
+        return None
+    if bootstrap['control_sha256'] != loaded_hash:
+        raise BrokerError('worker control changed before service construction')
+    candidate = worker['Service'](database)
+    candidate.control_hash = loaded_hash
+    return candidate
+
+
 def main() -> int:
     global TEST_WORKERS
     key = load_or_create_key()
     worker_module = Path(__file__).with_name('kandev-test-worker.py')
     if worker_module.is_file():
         try:
-            worker = runpy.run_path(str(worker_module))
-            candidate = worker['Service'](KANDEV_DB)
-            candidate.start()
-            TEST_WORKERS = candidate
+            candidate = configured_worker_service(worker_module, KANDEV_DB)
+            if candidate is not None:
+                candidate.start()
+                TEST_WORKERS = candidate
         except Exception:
             # This optional capability must fail closed without taking down
             # the existing guarded Compose/source broker. No private error text.

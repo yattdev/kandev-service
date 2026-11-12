@@ -824,12 +824,21 @@ def native_worker_error(error):
     # Only fixed literals may cross this boundary. Never reflect unknown
     # exception text, a rejected path/reference, process data or credentials.
     messages = {
+        'worker runner image is unavailable': 'TC_RUNNER_UNAVAILABLE: exact approved runner is unavailable; platform must restore it before a job is submitted',
+        'selected closure metadata budget exceeded': 'TC_INPUTS_QUOTA: selected closure including ancestors and control exceeds its entry or path budget',
+        'selected source contains a private path': 'TC_INPUTS_PRIVATE: selected input includes excluded private state; choose nonsecret build inputs',
+        'selected source contains private worker state': 'TC_INPUTS_PRIVATE: only the own Maven repository may be selected from worker state',
+        'selected source mode is not activated': 'TC_SELECTED_NOT_ACTIVATED: the platform operator must activate the reviewed selected-source revision',
+        'selected source manifest requires regeneration': 'TC_INPUTS_STALE: regenerate a selected-closure-v2 manifest for this installed revision',
+        'selected source activation changed during execution': 'TC_SELECTED_REVOKED: activation changed; preserve the exact job and do not retry automatically',
         'selection manifest binding differs': 'TC_INPUTS_STALE: regenerate the own-task manifest for this exact command and installed revision',
         'selected directory membership changed': 'TC_INPUTS_STALE: a selected directory changed; regenerate the own-task manifest',
         'selected source changed or digest differs': 'TC_INPUTS_STALE: selected bytes changed; regenerate the own-task manifest',
         'selected directory changed before copy': 'TC_INPUTS_STALE: a selected directory changed; regenerate the own-task manifest',
         'selection control changed before copy': 'TC_INPUTS_STALE: the manifest changed before copy; regenerate it',
         'selected source exceeds copy limit': 'TC_INPUTS_QUOTA: selected regular bytes exceed 1 GiB; select the required build inputs within the existing limit',
+        'selected combined input exceeds 1 GiB': 'TC_INPUTS_QUOTA: selected content plus serialized archive plus control exceeds 1073741824 bytes; select only required inputs within the existing limit',
+        'selected Maven command requires the task-owned Maven cache': 'TC_CACHE_REQUIRED: include and qualify the own .kandev-test-worker/maven-repository; shared or host caches are not mapped',
         'worker source byte limit exceeded': 'TC_INPUTS_QUOTA: whole-root copy exceeds 1 GiB; use an owner-qualified source manifest',
         'worker candidate exceeds source limits': 'TC_INPUTS_QUOTA: whole-root census exceeds its limits; use an owner-qualified source manifest',
         'candidate metadata inventory exceeds limit': 'TC_INPUTS_QUOTA: whole-task metadata exceeds 100000 entries or 16 MiB of paths; owner must reduce its own generated inventory',
@@ -843,7 +852,7 @@ def native_worker_error(error):
     return messages.get(str(error), 'native test worker admission failed; no automatic retry')
 
 
-def native_worker(broker, root, cwd, args, stdin):
+def native_worker(broker, root, cwd, args, stdin, registered=False):
     """Versioned compatibility dispatch through the existing authenticated socket."""
     peer_fd = None
     try:
@@ -864,25 +873,36 @@ def native_worker(broker, root, cwd, args, stdin):
         original = broker.TEST_WORKERS
         if original is None:
             raise ValueError('worker service unavailable')
+        cache_key = '_registered_admission_v6' if registered else '_native_admission_v6'
         path = Path(__file__).with_name('kandev-test-worker.py')
         try:
             source = native_module_bytes(path)
         except Exception:
             with original.lock:
-                adapter = getattr(original, '_native_admission_v4', None)
-                if adapter is not None:
+                adapters = {id(value): value for name, value in vars(original).items()
+                            if name == cache_key or name.startswith(cache_key + '_')}
+                for adapter in adapters.values():
                     adapter.reject(root, pid, peer_fd)
             raise
         digest = hashlib.sha256(source).hexdigest()
         with original.lock:
-            adapter = getattr(original, '_native_admission_v4', None)
+            adapter = getattr(original, cache_key, None)
+            # Revisions are distinct supported adapter slots over the SAME
+            # registrar/supervisor. Never clear or rewrite an existing adapter.
+            # In-flight old calls keep their own reference and fail closed on
+            # policy/control drift; no provider or caller identity is replaced.
+            revision_key = cache_key + '_' + digest
+            if adapter is None or adapter.control_hash != digest:
+                adapter = getattr(original, revision_key, None)
             if adapter is None:
-                module = {'__file__': str(path), '__name__': 'kandev_native_admission_v4'}
+                if sum(name.startswith(cache_key + '_') for name in vars(original)) >= 8:
+                    raise ValueError('worker revision retention limit reached')
+                module = {'__file__': str(path), '__name__': 'kandev_native_admission_v6'}
                 exec(compile(source, str(path), 'exec'), module)
-                adapter = module['ExistingNativeService'](original, broker.KANDEV_DB, digest, protocol_generation=4)
-                original._native_admission_v4 = adapter
+                module['load_selected_policy'](module['SELECTED_POLICY'], original.policy_path, digest)
+                adapter = module['ExistingRegisteredService' if registered else 'ExistingNativeService'](original, broker.KANDEV_DB, digest, protocol_generation=6)
+                setattr(original, revision_key, adapter)
             if adapter.control_hash != digest:
-                adapter.reject(root, pid, peer_fd)
                 raise ValueError('cached worker revision differs')
         return adapter.handle(root, cwd, args, pid, peer_fd)
     except Exception as error:
@@ -895,8 +915,8 @@ def native_worker(broker, root, cwd, args, stdin):
 
 
 def handle(broker, root, cwd, args, stdin=None):
-    if args[:1] == ['kandev-worker-v4']:
-        return native_worker(broker, root, cwd, args[1:], stdin)
+    if args[:1] in (['kandev-worker-v6'], ['kandev-worker-v6-registered']):
+        return native_worker(broker, root, cwd, args[1:], stdin, registered=args[0] == 'kandev-worker-v6-registered')
     operations = Operations(broker, root, cwd, stdin)
     operations.original_prefix = args[:1]
     return operations.handle(args)

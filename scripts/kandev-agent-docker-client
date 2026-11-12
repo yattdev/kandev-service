@@ -169,8 +169,8 @@ def transport_probe(args: list[str]) -> int:
 
 
 def broker_arguments(args: list[str], lease: str) -> list[str]:
-    if args[:2] == ['kandev', 'testcontainers'] and not lease:
-        return ['kandev-worker-v4', *args[2:]]
+    if args[:2] == ['kandev', 'testcontainers']:
+        return ['kandev-worker-v6-registered' if lease else 'kandev-worker-v6', *args[2:]]
     return args
 
 
