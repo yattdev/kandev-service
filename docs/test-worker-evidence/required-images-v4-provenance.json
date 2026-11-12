@@ -1,0 +1,24 @@
+[
+  {
+    "architecture": "amd64",
+    "config_digest": "sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc",
+    "config_digest_verified": true,
+    "declared_compressed_bytes": 239000036,
+    "index_digest": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+    "layers": 10,
+    "os": "linux",
+    "platform_digest": "sha256:f015b98a954d6bb92c370d93f354b85f4bcea15642d9fb2975f841a00d400b65",
+    "reference": "docker.io/library/mysql@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+  },
+  {
+    "architecture": "amd64",
+    "config_digest": "sha256:a926383422af308b62b39b3c3527fb4af09cb99fcae506e07c6b6429b513792d",
+    "config_digest_verified": true,
+    "declared_compressed_bytes": 11585902,
+    "index_digest": "sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298",
+    "layers": 3,
+    "os": "linux",
+    "platform_digest": "sha256:23bdf8a389b2f128e32e26f0f94681ac0a5cf4529212fc0ae7d77e3cdbdec4cf",
+    "reference": "docker.io/testcontainers/ryuk@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+  }
+]

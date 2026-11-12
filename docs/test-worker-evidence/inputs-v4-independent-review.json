@@ -1,0 +1,181 @@
+{
+  "base_revision": "fc5a086625dc06de3869fb5053293dd61941d29b",
+  "deployment_branch": "main",
+  "image_policy_review": "GO_EXACT_REVIEWED_ADDITIONS_ONLY",
+  "immutable_image_metadata": {
+    "index_platform_config_chains_independently_recomputed": true,
+    "mutable_mysql_tag_0f51_not_used": true,
+    "mysql_aliases_resolve_to": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+    "raw_packet_sha256": "3abcff8f06d99d0be55051ec3228adc52d8db5db468ee1efc48b37cfc9ba4545",
+    "ryuk_0_12_0_resolves_to": "sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+  },
+  "independent_offline_checks": [
+    {
+      "command": "python3 -B tests/test_test_worker.py",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "forbidden_live_network_process_reads_or_dispatch": 0,
+      "skips": 0,
+      "tests": 109
+    },
+    {
+      "command": "python3 -B tests/test_worker_selection.py",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 13
+    },
+    {
+      "command": "python3 -B tests/test_install_worker_inputs.py",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 7
+    },
+    {
+      "command": "python3 -B tests/test-agent-docker-client.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -B -m unittest tests.test_test_worker.NativePluginTransportTests.test_only_closed_input_errors_are_exposed_without_rejected_content",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 1
+    }
+  ],
+  "installation_condition": {
+    "require_exact_resource_cleanup_evidence": true,
+    "require_known_passing_selected_source_and_alias_dedup_public_runtime_result": true,
+    "status": "SATISFIED_BY_KNOWN_PASS_SELECTED_SOURCE_PUBLIC_RUNTIME_AND_EXACT_CLEANUP",
+    "unknown_or_failed_result_is_not_a_pass": true,
+    "worker_sha256": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82"
+  },
+  "installation_review": "GO_EXACT_SCOPED_LOCAL_CONTROLS_AND_FINITE_GENERATION4_ACCEPTANCE",
+  "installation_scope": "Reviewed deployment-local controls and exact existing MAIN generation4 receipt only. No core source/binary patch, provider/broker restart, native probe impersonation, product qualification or foreign-workspace grant.",
+  "installer_review": {
+    "changed_policy_prevents_old_snapshot_reacceptance": true,
+    "core_binaries_and_main_broker_conversation_queue_roles_not_mutated_by_installer": true,
+    "deterministic_backups_and_pre_effect_unknown_checkpoints": true,
+    "existing_unknown_journal_cannot_be_overwritten_or_replayed": true,
+    "generation4_wire_cache_required_constructor_and_separate_receipt": true,
+    "initial_journal_exclusive_nofollow_private_mode": true,
+    "journal_parent_directory_fsynced_before_effects": true,
+    "later_journal_stages_exclusive_private_atomic_replace": true,
+    "no_automatic_unknown_replay": true,
+    "observed_worker_jobs_is_not_atomic_pending_thread_quiescence_claim": true,
+    "old_receipt_and_successful_probe_preserved": true,
+    "pre_and_post_kernel_binding_identical_except_four_reviewed_control_policy_hashes": true,
+    "prior_policy_disabled_before_control_upgrade": true,
+    "read_only_existing_main_preflight_before_any_policy_or_control_mutation": true,
+    "shared_nonblocking_deployment_lock": true,
+    "single_captured_reviewed_artifact_bytes": true
+  },
+  "native_kandev_assignment_or_plan_approval_claimed": false,
+  "public_image_runtime_evidence_reviewed": {
+    "actual_mysql_version": "8.4.11",
+    "both_literal_mysql_spellings_exercised": true,
+    "errors": 0,
+    "exact_crash_container_network_volume_and_outer_cleanup": true,
+    "failures": 0,
+    "harness_exit": 0,
+    "initial_public_fixture_failure_retained": true,
+    "maven_exit": 0,
+    "path": "/tmp/kandev-required-images-qa-9aacc04f8ac14a49a3cad9279dd5bc1e/independent-image-runtime-qa.json",
+    "qualification_sha256": "f080bb8fed75689327c8352dc8ba74525d51aa1d449305432e70fad867202859",
+    "ryuk_0_12_0_actual_config_verified": true,
+    "scope": "public image lifecycle qualification on prior manager; not selected-source revision4 qualification",
+    "sha256": "535dbd7a9f8e268f69cedf47d4ca5ecf278e81fc21384cc6bb93ae3b34d8b1b4",
+    "skips": 0,
+    "tests": 3
+  },
+  "resource_authority_ast_audit_against_base": {
+    "all_other_runner_methods_identical": true,
+    "artifact_confinement_gate_identical": true,
+    "failure_handlers_identical": true,
+    "finally_cleanup_identical": true,
+    "vm_arguments_identical": true
+  },
+  "reviewed_artifacts": {
+    "install-test-worker-admission.py": "b152f6d5bc0802bab2812b393e48849476383e7f2bd1e72e1b069576cebf23c7",
+    "install-test-worker-inputs.py": "42145977b6d0c911002aaff050ea9fc8cacc0f59c76b18cf4ee6cc66b13441a4",
+    "kandev-agent-docker-client": "011fb218d0b4db580dd707ac1667dcaab4fb4061b581acf90f3627227833de12",
+    "kandev-agent-docker-operations.py": "c593c376acb2810ce670e706f06201d5130cf0e81d51da32d8bedb24283c0f04",
+    "kandev-test-worker.py": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82",
+    "test-worker-v4-policy.json": "8c09e5043cc516fc383cbe5feeab8d46536ccf591488e121c94726ba6b06cd3f"
+  },
+  "reviewed_manifest": "docs/test-worker-evidence/inputs-v4-reviewed-manifest.json",
+  "reviewed_manifest_sha256": "1f113363a1d4f59edba41d03d5023ec3c4798ca6fa62529542427d2bfbd230f1",
+  "reviewer": "Codex advisory source/security reviewer /root/native_admission_review",
+  "reviewer_live_actions": {
+    "cleanup": false,
+    "image_execution": false,
+    "installation": false,
+    "native_probe": false,
+    "policy_change": false,
+    "private_product_source_or_foreign_sessions_read": false
+  },
+  "schema_version": 1,
+  "selected_source_public_runtime_evidence_reviewed": {
+    "actual_mysql_8_4_11_both_spellings_and_ryuk_0_12_0_verified": true,
+    "candidate_coverage_qualified": false,
+    "errors": 0,
+    "exact_instance_no_leftovers": true,
+    "failures": 0,
+    "full_packet_sha256": "ffd37a9bb52b048f7305fa5009fd178fa82edfc390251c49c53e340c8b44e17d",
+    "harness_exit": 0,
+    "historical_failed_or_unknown_attempts_retained": true,
+    "job_id": "37f096d3-f0fb-4399-9448-fb475a393f28",
+    "maven_exit": 0,
+    "omitted_synthetic_bytes": 1073741825,
+    "omitted_synthetic_file_absent_in_guest": true,
+    "original_runner_instance_preserved": true,
+    "path": "docs/test-worker-evidence/required-images-v4-public/selected-runtime-qa.json",
+    "public_artifacts_independently_hash_verified": 18,
+    "public_file_hashes_path": "docs/test-worker-evidence/required-images-v4-public/file-hashes.json",
+    "public_file_hashes_sha256": "5f7390334a61132a8387c5b133b979dae8b63cd1e222865bed6c075de65253ae",
+    "requested_image_references": 4,
+    "same_instance_unbound_new_run_and_prepare": true,
+    "scope": "Public synthetic selected-source and exact immutable image lifecycle qualification; no native caller or private product qualification.",
+    "selected_bytes": 104763937,
+    "selected_bytes_verified": true,
+    "sha256": "548c6152017dc7bcfc7d15017f5da7bed40b15c9ad82c0a858065847e1c0cc01",
+    "skips": 0,
+    "tests": 3,
+    "unique_prepared_images": 3,
+    "untracked_public_fixture_present_in_guest": true,
+    "whole_task_metadata_unchanged": true,
+    "worker_sha256": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82"
+  },
+  "separate_remaining_states": {
+    "full_post_install_deployment_suite": "REQUIRED_AFTER_INSTALLATION",
+    "private_product_candidate_or_tests_qualified": false,
+    "revision4_activated": "NOT_CLAIMED_BY_REVIEW",
+    "revision4_installed": "NOT_CLAIMED_BY_REVIEW",
+    "revision4_native_caller_qualified": false,
+    "selected_source_public_runtime_qualification": "PASS_EXACT_REVIEWED_WORKER_PUBLIC_FIXTURE; historical failed or unknown attempts retained"
+  },
+  "source_contract_review": {
+    "closed_bounded_duplicate_rejecting_manifest": true,
+    "fixed_nonsecret_error_allowlist": true,
+    "fixed_nonsecret_image_acquisition_error_allowlist_addition_reviewed": true,
+    "manifest_data_never_executed": true,
+    "native_owner_root_cwd_argv_control_policy_bound": true,
+    "nofollow_parent_chain_and_regular_single_link_files": true,
+    "selected_bytes_vs_whole_task_metadata_vs_owner_coverage_distinguished": true,
+    "selected_copy_and_archive_quotas_retained": true,
+    "selected_directory_membership_and_inode_pins": true,
+    "streamed_bounded_enumeration_and_incremental_parent_budget": true
+  },
+  "source_review": "GO_NO_UNRESOLVED_SOURCE_FINDING"
+}

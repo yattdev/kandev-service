@@ -977,7 +977,7 @@ else
   fail "installed worker trust anchors or pinned broker interpreter/pidfd support are invalid"
 fi
 
-for worker_suite in test_test_worker.py test_install_worker_admission.py test-test-worker-guest.py test-test-worker-artifacts.py; do
+for worker_suite in test_test_worker.py test_worker_selection.py test_install_worker_admission.py test_install_worker_inputs.py test-test-worker-guest.py test-test-worker-artifacts.py; do
   if PYTHONDONTWRITEBYTECODE=1 python3 "$COMPOSE_DIR/tests/$worker_suite" >/dev/null 2>&1; then
     ok "isolated worker offline suite passes ($worker_suite)"
   else

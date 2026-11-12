@@ -1,0 +1,228 @@
+{
+  "authorization": "New changed synthetic invocation/binding explicitly authorized by parent after manual exact cleanup reconciliation; distinct operation/job.",
+  "elapsed_seconds": 80.777,
+  "errors": 0,
+  "exact_instance_no_leftovers": true,
+  "extension_sha256": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82",
+  "failures": 0,
+  "fixture_file_sha256": {
+    "pom.xml": "556209c20897ebf38b709d27f131383c6adfb106cf18a9a68f5005b5d93a0558",
+    "src/test/java/qa/MySQLLifecycleTest.java": "ed5da56d7641aadee62c48dbbaf0b4e112adade9fbc1efff4a4ea4a24efd735c",
+    "src/test/java/qa/RequiredImageSubstitutor.java": "f3a1eea7a5cc19aa12ddea28f34918f006bc0233c32c42271048671ab07cb2a5",
+    "src/test/java/qa/RyukCrashCleanupTest.java": "50e3597abaf33bb98e37d95dfbf72ea0a90b26bb9afe9b484b5b3dd1e4b52276",
+    "src/test/java/qa/RyukOrphanChild.java": "3733484feb7192269560bb8de93da2c5a24d39689faae13e03f67e3ba605e2db",
+    "src/test/java/qa/UntrackedSelectedFixture.java": "6545d6df2213249dbc0c7270466ec688166156cd71052102ff1e2793cd86eb64",
+    "src/test/resources/testcontainers.properties": "db7f09dad7d6258298204ff5f9e0507065151a55555cbac96e38951c5a0333a4"
+  },
+  "full_packet_reference": "/tmp/kandev-required-images-qa-9aacc04f8ac14a49a3cad9279dd5bc1e/selected-qualification.json",
+  "full_packet_sha256": "ffd37a9bb52b048f7305fa5009fd178fa82edfc390251c49c53e340c8b44e17d",
+  "harness_exit": 0,
+  "job_id": "37f096d3-f0fb-4399-9448-fb475a393f28",
+  "job_resources": [
+    {
+      "artifact_containment": {
+        "devices": [],
+        "effective_process_gate": "required before acquisition",
+        "host_socket": false,
+        "network": "bridge",
+        "privileged": false,
+        "published_ports": 0,
+        "task_source_mounts": 0
+      },
+      "cleaned": true,
+      "containers": {
+        "artifacts": {
+          "id": "741a2b4689572c210c87c6a0694ac9c69c8f01a40167dd8d11d6ae222d28215d",
+          "name": "kandev-tw-artifacts-37f096d3-f0fb-4399-9448-fb475a393f28",
+          "removed": true
+        },
+        "init-assets": {
+          "id": "2920f2d531882c663bb091ec3b8a55c7c3f59985141ca6df9ae8ef82431c4fba",
+          "name": "kandev-tw-init-assets-37f096d3-f0fb-4399-9448-fb475a393f28",
+          "removed": true
+        },
+        "init-work": {
+          "id": "f28fa800cd1ebd5e97fddc236be157bd9f85814ee900e40157f44f1595c707ea",
+          "name": "kandev-tw-init-work-37f096d3-f0fb-4399-9448-fb475a393f28",
+          "removed": true
+        },
+        "vm": {
+          "id": "09fb8d1492a6549777dfed8c2cb248e3cd3e090985cb153264548c8d654f8e1f",
+          "name": "kandev-tw-vm-37f096d3-f0fb-4399-9448-fb475a393f28",
+          "removed": true
+        }
+      },
+      "containment": {
+        "devices": [
+          "/dev/kvm"
+        ],
+        "host_mounts": 0,
+        "host_socket": false,
+        "memory_bytes": 4294967296,
+        "nano_cpus": 2000000000,
+        "network": "none",
+        "pids": 128,
+        "privileged": false,
+        "published_ports": 0,
+        "read_only_root": true
+      },
+      "id": "37f096d3-f0fb-4399-9448-fb475a393f28",
+      "instance": "52cc1a33-5c69-4215-9479-4695096b4a7d",
+      "nonce": "7951bee3d95e0ea3a9f770fbc30510a43ea867ff9fb73be29892f0165845c1bc",
+      "state": "SUCCEEDED",
+      "volumes": {
+        "assets": {
+          "created_at": "2026-11-11T23:39:41-05:00",
+          "name": "kandev-tw-assets-37f096d3-f0fb-4399-9448-fb475a393f28",
+          "removed": true
+        },
+        "work": {
+          "created_at": "2026-11-11T23:39:41-05:00",
+          "name": "kandev-tw-work-37f096d3-f0fb-4399-9448-fb475a393f28",
+          "removed": true
+        }
+      }
+    }
+  ],
+  "kind": "independent-public-selected-source-original-runner-runtime-qa",
+  "live_policy_changed": false,
+  "manager_old_sha256": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498",
+  "maven_argv": [
+    "mvn",
+    "-B",
+    "--no-transfer-progress",
+    "test"
+  ],
+  "maven_exit": 0,
+  "native_caller_qualified": false,
+  "native_probe_run": false,
+  "native_product_qualified": false,
+  "omitted_synthetic_bytes": 1073741825,
+  "omitted_synthetic_file_absent_in_guest": true,
+  "original_command": "python3 /tmp/kandev-required-images-qa-9aacc04f8ac14a49a3cad9279dd5bc1e/selected-final-runtime-qa.py",
+  "original_harness_sha256": "ee5eee5d72f56a759762a985deb66ed2b7812319666c277901cfeed9eae2329b",
+  "original_runner_instance_preserved": true,
+  "private_product_source_read": false,
+  "public_cache": {
+    "bytes": 104753533,
+    "files": 2287,
+    "inventory_sha256": "81e51ba87939e877d218fda4279c14184979ed18898438eb41f2c12ed72f59fd"
+  },
+  "retained_unknowns": {
+    "acquisition_failure": "d743d0a7-8879-412e-b5c8-f99f051becf0",
+    "automatically_replayed": false,
+    "harness_root_failure": "5d7ffad1-c22a-4038-a3d2-ea6ee9a9728a",
+    "journals_preserved": true
+  },
+  "runtime_image_assertions": {
+    "both_literal_mysql_names": true,
+    "crashed_child_exact_container_network_volume_cleanup": true,
+    "explicit_mysql_container_stop_removes_id": true,
+    "mysql_actual_config": "sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc",
+    "mysql_version": "8.4.11",
+    "ryuk_actual_config": "sha256:a926383422af308b62b39b3c3527fb4af09cb99fcae506e07c6b6429b513792d"
+  },
+  "same_instance_unbound_new_run_and_prepare": true,
+  "selected_bytes": 104763937,
+  "selected_file_count": 2294,
+  "selected_source_manifest_sha256": "0692155a9eb17a8996f3ec773a46b677d6d800c6ae1d1822adc23ae20ae24470",
+  "skips": 0,
+  "stderr_sha256": "38ea46769d7120542a7e42587ce2d319730f63d6271f08a6b48ee9b2bacc5379",
+  "stdout_sha256": "22f43b9295d1be498c55880daa7b3cafafd3c0e2e77af7a89a46234120159245",
+  "tests": 3,
+  "untracked_public_fixture_present_in_guest": true,
+  "version": 1,
+  "worker_receipt": {
+    "assets": {
+      "disk_bytes": 1603272704,
+      "disk_sha256": "5d274ecb63a7b54a6f7bcea5a6a70773771e6d255619e5ba7f43aacf79f2b795",
+      "images": [
+        {
+          "canonical_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+          "digest_lookup": "offline-registry",
+          "image_id": "sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc",
+          "reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+          "selected_manifest_digest": "sha256:f015b98a954d6bb92c370d93f354b85f4bcea15642d9fb2975f841a00d400b65",
+          "source_digest": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+        },
+        {
+          "canonical_reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298",
+          "digest_lookup": "offline-registry",
+          "image_id": "sha256:a926383422af308b62b39b3c3527fb4af09cb99fcae506e07c6b6429b513792d",
+          "reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298",
+          "selected_manifest_digest": "sha256:23bdf8a389b2f128e32e26f0f94681ac0a5cf4529212fc0ae7d77e3cdbdec4cf",
+          "source_digest": "sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+        },
+        {
+          "canonical_reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+          "digest_lookup": "offline-registry",
+          "image_id": "sha256:775f483016a7d128be2a6c6978785619990f9ac24abb5ff1868222020118b279",
+          "reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+          "selected_manifest_digest": "sha256:920690a8d840be3c20bf5205001bc913be3a4d8c39ea191bbdaf8e187ffcb180",
+          "source_digest": "sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+        }
+      ],
+      "kind": "kandev-offline-assets",
+      "manifest_sha256": "5da048ef176535e8d08be11f9666cdee737ec9539bf22c4442058a73be6ee735",
+      "recipe_sha256": "03b4a05028fd423b1645e353a191f9b0082c8bc8756b33170da3962be82dc89b",
+      "registry_sha256": "13f7bae09d18b584cafaea8b8b94656ce90ea667532bc49f6b6940d85957176f",
+      "version": 1
+    },
+    "assurance": "isolated process result; not cryptographic execution attestation",
+    "candidate_coverage_qualified": false,
+    "cleanup_verified": true,
+    "command_returncode": 0,
+    "containment": {
+      "devices": [
+        "/dev/kvm"
+      ],
+      "host_mounts": 0,
+      "host_socket": false,
+      "memory_bytes": 4294967296,
+      "nano_cpus": 2000000000,
+      "network": "none",
+      "pids": 128,
+      "privileged": false,
+      "published_ports": 0,
+      "read_only_root": true
+    },
+    "job_id": "37f096d3-f0fb-4399-9448-fb475a393f28",
+    "requested_image_resolutions": [
+      {
+        "canonical_reference": "docker.io/library/mysql:8.4.11",
+        "requested": "mysql:8.4.11",
+        "resolved_immutable_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+      },
+      {
+        "canonical_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+        "requested": "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+        "resolved_immutable_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+      },
+      {
+        "canonical_reference": "docker.io/testcontainers/ryuk:0.12.0",
+        "requested": "testcontainers/ryuk:0.12.0",
+        "resolved_immutable_reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+      },
+      {
+        "canonical_reference": "docker.io/library/alpine:3.17",
+        "requested": "alpine:3.17",
+        "resolved_immutable_reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+      }
+    ],
+    "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+    "selected_bytes_verified": true,
+    "source": {
+      "assurance": "selected byte hashes plus whole-task metadata equality; owner coverage qualification required",
+      "bytes": 108636160,
+      "files": 3317,
+      "identity_sha256": "cc5d889715970509c60148c483041b73c0dd42d807d1fdc2f16259badc2d287c",
+      "selection_manifest_sha256": "0692155a9eb17a8996f3ec773a46b677d6d800c6ae1d1822adc23ae20ae24470",
+      "sha256": "a9d403845ca7277e11f42bfb741a1193eedda6471b4331e0662d9c1c63dfa70a",
+      "source_bytes": 104763937,
+      "source_scope": "selected-files-v1",
+      "whole_task_metadata_sha256": "cc5d889715970509c60148c483041b73c0dd42d807d1fdc2f16259badc2d287c"
+    },
+    "source_scope": "selected-files-v1",
+    "whole_task_metadata_unchanged": true
+  }
+}

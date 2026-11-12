@@ -1,0 +1,38 @@
+{
+  "b39292b8fa76e54d3cb08143c01b628a0d4e0379164869794b120adae16d3aeb.json": {
+    "mode": "0o444",
+    "nlink": 1,
+    "sha256": "6fa6853b8e6c2ecf0654d7d89bd05bcdff2bf2ffc4713b41ed3fc8833cd67f4d",
+    "uid": 0
+  },
+  "b39292b8fa76e54d3cb08143c01b628a0d4e0379164869794b120adae16d3aeb.v4.json": {
+    "mode": "0o444",
+    "nlink": 1,
+    "sha256": "95b6cce339a45d9c827b84b94b8ad79e901913059208820260d19da5961ac98f",
+    "uid": 0
+  },
+  "kandev-agent-docker-client": {
+    "mode": "0o555",
+    "nlink": 1,
+    "sha256": "011fb218d0b4db580dd707ac1667dcaab4fb4061b581acf90f3627227833de12",
+    "uid": 0
+  },
+  "kandev-agent-docker-operations.py": {
+    "mode": "0o555",
+    "nlink": 1,
+    "sha256": "c593c376acb2810ce670e706f06201d5130cf0e81d51da32d8bedb24283c0f04",
+    "uid": 0
+  },
+  "kandev-test-worker.py": {
+    "mode": "0o555",
+    "nlink": 1,
+    "sha256": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82",
+    "uid": 0
+  },
+  "test-workers.json": {
+    "mode": "0o444",
+    "nlink": 1,
+    "sha256": "8c09e5043cc516fc383cbe5feeab8d46536ccf591488e121c94726ba6b06cd3f",
+    "uid": 0
+  }
+}

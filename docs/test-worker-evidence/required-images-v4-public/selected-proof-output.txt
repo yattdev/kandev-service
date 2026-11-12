@@ -1,0 +1,11 @@
+RYUK_CRASH_CLEANUP_PASS exact_container_network_volume
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.54 s -- in qa.RyukCrashCleanupTest
+SELECTED_SOURCE_PASS omitted_large_absent untracked_fixture_present
+MYSQL_IMAGE_PASS mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d config=sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc
+MYSQL_VERSION_PASS 8.4.11
+SELECTED_SOURCE_PASS omitted_large_absent untracked_fixture_present
+MYSQL_IMAGE_PASS mysql:8.4.11 config=sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc
+MYSQL_VERSION_PASS 8.4.11
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.80 s -- in qa.MySQLLifecycleTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

@@ -1,0 +1,71 @@
+{
+  "boundary": {
+    "global_maven_cache_read": false,
+    "live_control_installed": false,
+    "live_policy_changed": false,
+    "native_caller_qualified": false,
+    "native_probe_run": false,
+    "native_product_qualified": false,
+    "private_product_source_read": false
+  },
+  "files": {
+    "corrected-runtime-qa.py": "bdff0416b04c95a21495938e9901d8877a1564c25782b56af4cb2e45bdd22b00",
+    "exact-resource-readback.json": "6d63e9b05e974b92db14f337b0602f53cefcdacac5953ecfddc100de7091321d",
+    "first-known-failure/result.json": "a58731eb3f539bf789f6cba045cc00f545a794122f46fd8f16845224dec64d6b",
+    "fixture-preparation.json": "18893ba4c6fc78877f9a1cb90dd2acf32b13a75352bab1ed04aadd34e4e962cf",
+    "offline-wiring.log": "0df728975547bcd1478d0563578f8063326e4970a87ab158ccb08c82e5564848",
+    "qualification.json": "f080bb8fed75689327c8352dc8ba74525d51aa1d449305432e70fad867202859",
+    "source-inventory.json": "58c6134272a0cbab4c6a28ffd07df3a2a1ca66ae971260148151b400363a8108",
+    "synthetic-policy.json": "41e041b9bcea4feeb3544e200b9d34e636fc45adb6ab808f22a914b09f82ecb7"
+  },
+  "final": {
+    "actual_mysql_config": "sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc",
+    "actual_ryuk_config": "sha256:a926383422af308b62b39b3c3527fb4af09cb99fcae506e07c6b6429b513792d",
+    "both_literal_mysql_spellings_tested": true,
+    "elapsed_seconds": 85.997,
+    "errors": 0,
+    "exact_crash_orphan_container_network_volume_removed": true,
+    "failures": 0,
+    "harness_exit": 0,
+    "job_id": "8092cc8d-1949-4a76-b240-ca097183592b",
+    "maven_argv": [
+      "mvn",
+      "-B",
+      "--no-transfer-progress",
+      "test"
+    ],
+    "maven_exit": 0,
+    "outer_cleanup_verified": true,
+    "real_mysql_version": "8.4.11",
+    "skips": 0,
+    "source_unchanged": true,
+    "tests": 3
+  },
+  "first_known_failure": {
+    "cause": [
+      "Public fixture old Testcontainers1.20.4 ignored deprecated Ryuk override and requested0.11 absent from this unique-image recipe",
+      "Old Testcontainers1.20.4 parser needed explicit MySQL compatibility metadata for combined tag@digest"
+    ],
+    "cleanup_verified": true,
+    "corrective_fixture_only": [
+      "Supported exact ImageNameSubstitutor for requested Ryuk0.12 in test and child JVM",
+      "Explicit MySQL compatible metadata preserves exact combined image string",
+      "Retained SQL/version/image-config/port/lifecycle/crash-cleanup assertions"
+    ],
+    "errors": 2,
+    "failures": 1,
+    "job_id": "5353284d-5242-4bef-a82f-a39b6f07003b",
+    "maven_exit": 1,
+    "skips": 0,
+    "tests": 3
+  },
+  "identity": {
+    "fixture_inventory_sha256": "0e600262e0d4a3b49ac9c47e67f0ff23bd2787e19d34f7ab3a5acc028dee191a",
+    "manager_sha256": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498",
+    "manager_source_commit": "fc5a086625dc06de3869fb5053293dd61941d29b",
+    "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+    "runner_manifest_sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102"
+  },
+  "scope": "independent public synthetic image/runtime QA only",
+  "version": 1
+}

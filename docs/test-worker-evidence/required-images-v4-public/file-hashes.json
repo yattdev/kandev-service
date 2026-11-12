@@ -1,0 +1,74 @@
+{
+  "README.md": {
+    "bytes": 6963,
+    "sha256": "f0ec7847a8a9b4f8b07a114861e9c54f3d34743b14cdd229005e1eead5b1c9d4"
+  },
+  "final-helper-diagnostic.json": {
+    "bytes": 2545,
+    "sha256": "04586c65aa83e6d88747a66c61aad7072d4f116964ca62c3ddbae1184e0703cd"
+  },
+  "fixture/pom.xml": {
+    "bytes": 1971,
+    "sha256": "556209c20897ebf38b709d27f131383c6adfb106cf18a9a68f5005b5d93a0558"
+  },
+  "fixture/src/test/java/qa/MySQLLifecycleTest.java": {
+    "bytes": 3497,
+    "sha256": "ed5da56d7641aadee62c48dbbaf0b4e112adade9fbc1efff4a4ea4a24efd735c"
+  },
+  "fixture/src/test/java/qa/RequiredImageSubstitutor.java": {
+    "bytes": 860,
+    "sha256": "f3a1eea7a5cc19aa12ddea28f34918f006bc0233c32c42271048671ab07cb2a5"
+  },
+  "fixture/src/test/java/qa/RyukCrashCleanupTest.java": {
+    "bytes": 2303,
+    "sha256": "50e3597abaf33bb98e37d95dfbf72ea0a90b26bb9afe9b484b5b3dd1e4b52276"
+  },
+  "fixture/src/test/java/qa/RyukOrphanChild.java": {
+    "bytes": 1217,
+    "sha256": "3733484feb7192269560bb8de93da2c5a24d39689faae13e03f67e3ba605e2db"
+  },
+  "fixture/src/test/java/qa/UntrackedSelectedFixture.java": {
+    "bytes": 510,
+    "sha256": "6545d6df2213249dbc0c7270466ec688166156cd71052102ff1e2793cd86eb64"
+  },
+  "fixture/src/test/resources/testcontainers.properties": {
+    "bytes": 46,
+    "sha256": "db7f09dad7d6258298204ff5f9e0507065151a55555cbac96e38951c5a0333a4"
+  },
+  "helper-diagnostic.json": {
+    "bytes": 2545,
+    "sha256": "24c7c83929afddb7acc9a306b5615ec45352da99fe3c499b6e316c65a1a1f6c1"
+  },
+  "image-runtime-qa.json": {
+    "bytes": 3145,
+    "sha256": "535dbd7a9f8e268f69cedf47d4ca5ecf278e81fc21384cc6bb93ae3b34d8b1b4"
+  },
+  "reproduce.py": {
+    "bytes": 5043,
+    "sha256": "5d6bbee835a705e83826aff4703f276d51f1d8a4b6a3c789b4be940aa998db8a"
+  },
+  "selected-acquisition-failure.json": {
+    "bytes": 3601,
+    "sha256": "88af66e0396cf825a0fb58fb96c62b814d80e53942291b7b046bf4ab9e030a3c"
+  },
+  "selected-harness-root-failure.json": {
+    "bytes": 1263,
+    "sha256": "a7562e46cb5da8502c38c471906e78ccf2826031a1e37f05ba588e96aa23691f"
+  },
+  "selected-header-preflight.json": {
+    "bytes": 597,
+    "sha256": "dd15ba7880473be2bb6721ed408cea7d143bcb6172968487a09da8df97bd481e"
+  },
+  "selected-proof-output.txt": {
+    "bytes": 826,
+    "sha256": "943de6c393c11c5d5b6006e7707a2ae37bed88617d92ab524b09c6100e3907c8"
+  },
+  "selected-runtime-qa.json": {
+    "bytes": 10962,
+    "sha256": "548c6152017dc7bcfc7d15017f5da7bed40b15c9ad82c0a858065847e1c0cc01"
+  },
+  "synthetic-policy.json": {
+    "bytes": 1147,
+    "sha256": "41e041b9bcea4feeb3544e200b9d34e636fc45adb6ab808f22a914b09f82ecb7"
+  }
+}

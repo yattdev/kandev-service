@@ -1,0 +1,107 @@
+{
+  "acceptance_expires_at_utc": "2026-11-13T04:45:00.324615Z",
+  "base_source_commit": "fc5a086625dc06de3869fb5053293dd61941d29b",
+  "core": {
+    "agentctl_sha256": "c11380c778843df5c1f1052a59ebcaba371c7a68b2f33e1d51e5a9e363b8fa26",
+    "backend_sha256": "142d4d43eb1e82f6748fe1a8f62bffa9d81d563ae7006e701a52d7abb50a0d75",
+    "bytes_and_ownership_unchanged": true,
+    "container_restarted": false,
+    "http_status": 200,
+    "initial_sandboxed_loopback_attempt": "exit7; approved read-only loopback check then returnedHTTP200",
+    "provider_or_broker_restarted": false,
+    "source_patched": false,
+    "source_revision": "58cf68ddd2ea411df98e012e5a2e406393e78cbf"
+  },
+  "deployment_suite": {
+    "attempts_this_revision": 1,
+    "checks": 138,
+    "command": "bash test.sh",
+    "exit_code": 0,
+    "failures": 0,
+    "log": "inputs-v4-deployment-suite.log",
+    "log_sha256": "3569ab25622394d3e8b668e488f88a048df894a5de58e67a44f6ae0fad526232",
+    "private_raw_log": "/tmp/kandev-inputs-v4-test.log",
+    "publication_redactions": [
+      "host user",
+      "Git name/email",
+      "SSH identity filename"
+    ],
+    "raw_log_sha256": "ce84a2273d7039f08d2097466e911c7ba864d4eae53ce6ddff97523d9816e117",
+    "state": "PASSED"
+  },
+  "host_installation_operator_uid": 1000,
+  "host_maintenance_owner_thread": "01a1c739-a14c-7922-a1b7-9d92ee9b579f",
+  "implementation_revision": "local-inputs-v4",
+  "independent_advisory_security_reviewer": "/root/native_admission_review",
+  "independent_public_runtime_qa": "/root/required_images_runtime_qa",
+  "installed_operation_id": "04fb575d-2611-40f3-8184-0a2193544fb5",
+  "manifest": {
+    "files": {
+      "install-test-worker-admission.py": "b152f6d5bc0802bab2812b393e48849476383e7f2bd1e72e1b069576cebf23c7",
+      "install-test-worker-inputs.py": "42145977b6d0c911002aaff050ea9fc8cacc0f59c76b18cf4ee6cc66b13441a4",
+      "kandev-agent-docker-client": "011fb218d0b4db580dd707ac1667dcaab4fb4061b581acf90f3627227833de12",
+      "kandev-agent-docker-operations.py": "c593c376acb2810ce670e706f06201d5130cf0e81d51da32d8bedb24283c0f04",
+      "kandev-test-worker.py": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82",
+      "test-worker-v4-policy.json": "8c09e5043cc516fc383cbe5feeab8d46536ccf591488e121c94726ba6b06cd3f"
+    },
+    "version": 4
+  },
+  "native_maintenance_role_ids_verified": false,
+  "native_plan_versions": null,
+  "next_executable_action": "Original MAIN qualifies genuinely changed revision4 once with docker kandev testcontainers probe, then prepares own cache/selected manifest and executes the unchanged five test selectors through run; retain native counts/exits/cleanup.",
+  "offline": {
+    "client_regression": "passed",
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_network_dispatch_or_process_reads": 0,
+    "new_installer_tests": 7,
+    "prior_installer_tests": 4,
+    "selection_tests": 13,
+    "skips": 0,
+    "worker_tests": 109
+  },
+  "prior_revision3_receipt_byte_identical": true,
+  "public_runtime": {
+    "historical_failed_or_unknown_attempts_retained": true,
+    "required_images": {
+      "cleanup_verified": true,
+      "errors": 0,
+      "failures": 0,
+      "harness_exit": 0,
+      "maven_exit": 0,
+      "skips": 0,
+      "tests": 3
+    },
+    "scope": "Public synthetic fixtures only; neither run is the private product qualification",
+    "selected_source": {
+      "candidate_coverage_qualified": false,
+      "cleanup_verified": true,
+      "errors": 0,
+      "failures": 0,
+      "harness_exit": 0,
+      "maven_exit": 0,
+      "selected_bytes_verified": true,
+      "skips": 0,
+      "tests": 3,
+      "whole_task_metadata_unchanged": true
+    }
+  },
+  "recorded_at_utc": "2026-11-12T04:48:13.220750+00:00",
+  "review_sha256": "8b420e04b2ff72f6b001fd22651a2e5b60ef9e60470c08961ba37343dff2eff4",
+  "runtime_artifact_sha256": {
+    "inputs-v4-installed-readback.json": "72564ec2eccc34fc294aadaa494dccd843a7e926b6afaf85ff94e461a67802ba",
+    "inputs-v4-installed.json": "ded6f81b66adf775f2fb510c0a527df9861cc310b9cea99e1d7f944df0816a77",
+    "required-images-v4-public/image-runtime-qa.json": "535dbd7a9f8e268f69cedf47d4ca5ecf278e81fc21384cc6bb93ae3b34d8b1b4",
+    "required-images-v4-public/selected-runtime-qa.json": "548c6152017dc7bcfc7d15017f5da7bed40b15c9ad82c0a858065847e1c0cc01"
+  },
+  "states": {
+    "activated_exact_existing_main": true,
+    "implemented": true,
+    "independently_reviewed": true,
+    "installed": true,
+    "native_revision4_caller_qualified": false,
+    "private_product_test_counts": null,
+    "private_product_tests_run_by_maintenance": false
+  },
+  "version": 4
+}

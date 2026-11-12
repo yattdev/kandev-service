@@ -1,0 +1,9 @@
+{
+  "host_selection_root": "/tmp/kandev-required-images-qa-9aacc04f8ac14a49a3cad9279dd5bc1e/selected-public-source",
+  "mapped_guest_root": "/data/tasks/required-selected-public-qa",
+  "mapped_header_valid": true,
+  "old_tmp_header_rejected": "invalid_source_root",
+  "operator_decision": "Parent explicitly authorized a new public qualification operation with corrected guest binding after exact cleanup reconciliation. Earlier UNKNOWN journals remain preserved, not replayed.",
+  "pinned_guest_source_sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc",
+  "version": 1
+}

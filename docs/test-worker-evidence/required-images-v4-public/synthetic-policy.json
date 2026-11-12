@@ -1,0 +1,19 @@
+{
+  "approved_images": {
+    "docker.io/library/alpine:3.17": "sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+    "docker.io/library/mysql:8.0.41": "sha256:bf577825b52ab281d6281fb281eabbfdc73507eda8f2c2745790251533ef0306",
+    "docker.io/library/mysql:8.4.11": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+    "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+    "docker.io/testcontainers/ryuk:0.11.0": "sha256:2eaec4fc2cf1f67eb6624d4463467ea8aac999a01b2ff74b5973e9a563b7c2b5",
+    "docker.io/testcontainers/ryuk:0.12.0": "sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+  },
+  "artifact_fetch_enabled": true,
+  "enabled": true,
+  "max_workers": 1,
+  "network": "none",
+  "retention_seconds": 86400,
+  "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+  "runner_manifest_sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102",
+  "timeout_seconds": 1200,
+  "version": 1
+}

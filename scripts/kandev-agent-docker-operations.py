@@ -820,6 +820,29 @@ def native_module_bytes(path):
     return source
 
 
+def native_worker_error(error):
+    # Only fixed literals may cross this boundary. Never reflect unknown
+    # exception text, a rejected path/reference, process data or credentials.
+    messages = {
+        'selection manifest binding differs': 'TC_INPUTS_STALE: regenerate the own-task manifest for this exact command and installed revision',
+        'selected directory membership changed': 'TC_INPUTS_STALE: a selected directory changed; regenerate the own-task manifest',
+        'selected source changed or digest differs': 'TC_INPUTS_STALE: selected bytes changed; regenerate the own-task manifest',
+        'selected directory changed before copy': 'TC_INPUTS_STALE: a selected directory changed; regenerate the own-task manifest',
+        'selection control changed before copy': 'TC_INPUTS_STALE: the manifest changed before copy; regenerate it',
+        'selected source exceeds copy limit': 'TC_INPUTS_QUOTA: selected regular bytes exceed 1 GiB; select the required build inputs within the existing limit',
+        'worker source byte limit exceeded': 'TC_INPUTS_QUOTA: whole-root copy exceeds 1 GiB; use an owner-qualified source manifest',
+        'worker candidate exceeds source limits': 'TC_INPUTS_QUOTA: whole-root census exceeds its limits; use an owner-qualified source manifest',
+        'candidate metadata inventory exceeds limit': 'TC_INPUTS_QUOTA: whole-task metadata exceeds 100000 entries or 16 MiB of paths; owner must reduce its own generated inventory',
+        'selected source inventory exceeds limit': 'TC_INPUTS_QUOTA: selected inventory exceeds its member or path budget',
+        'selected archive member limit exceeded': 'TC_INPUTS_QUOTA: selected files and parent directories exceed the member or path budget',
+        'selected directory identity or control scope differs': 'TC_INPUTS_INVALID: keep the manifest outside the selected directories and regenerate it',
+        'image pin is absent from operator-reviewed policy': 'TC_IMAGE_UNAPPROVED: an exact requested image is absent from the reviewed catalogue',
+        'approved image artifact preparation failed': 'TC_IMAGE_ACQUISITION_FAILED: approved-image preparation failed; retain the exact worker journal for maintenance; no test pass or automatic retry',
+        'worker resource reconciliation is not complete': 'TC_RECOVERY_PENDING: worker resource reconciliation is incomplete; do not retry a job',
+    }
+    return messages.get(str(error), 'native test worker admission failed; no automatic retry')
+
+
 def native_worker(broker, root, cwd, args, stdin):
     """Versioned compatibility dispatch through the existing authenticated socket."""
     peer_fd = None
@@ -846,33 +869,33 @@ def native_worker(broker, root, cwd, args, stdin):
             source = native_module_bytes(path)
         except Exception:
             with original.lock:
-                adapter = getattr(original, '_native_admission_v3', None)
+                adapter = getattr(original, '_native_admission_v4', None)
                 if adapter is not None:
                     adapter.reject(root, pid, peer_fd)
             raise
         digest = hashlib.sha256(source).hexdigest()
         with original.lock:
-            adapter = getattr(original, '_native_admission_v3', None)
+            adapter = getattr(original, '_native_admission_v4', None)
             if adapter is None:
-                module = {'__file__': str(path), '__name__': 'kandev_native_admission_v3'}
+                module = {'__file__': str(path), '__name__': 'kandev_native_admission_v4'}
                 exec(compile(source, str(path), 'exec'), module)
-                adapter = module['ExistingNativeService'](original, broker.KANDEV_DB, digest, protocol_generation=3)
-                original._native_admission_v3 = adapter
+                adapter = module['ExistingNativeService'](original, broker.KANDEV_DB, digest, protocol_generation=4)
+                original._native_admission_v4 = adapter
             if adapter.control_hash != digest:
                 adapter.reject(root, pid, peer_fd)
                 raise ValueError('cached worker revision differs')
         return adapter.handle(root, cwd, args, pid, peer_fd)
-    except Exception:
+    except Exception as error:
         # Never reflect process environments, source paths, socket details or
         # rejected record content. No failed/unknown job is retried here.
-        raise broker.BrokerError('native test worker admission failed; no automatic retry') from None
+        raise broker.BrokerError(native_worker_error(error)) from None
     finally:
         if peer_fd is not None:
             os.close(peer_fd)
 
 
 def handle(broker, root, cwd, args, stdin=None):
-    if args[:1] == ['kandev-worker-v3']:
+    if args[:1] == ['kandev-worker-v4']:
         return native_worker(broker, root, cwd, args[1:], stdin)
     operations = Operations(broker, root, cwd, stdin)
     operations.original_prefix = args[:1]

@@ -1,0 +1,24 @@
+{
+  "acquisition_helper_returncode": 0,
+  "all_exact_container_ids_absent": [
+    "c7b7451efa281ec57f7661d27653c832bcbe35a4bf6952623a38d05a967e012c",
+    "047623a1426cf7ceae2b607a79d8eeb0e1853d4555dcf0ef3048aa5196a6ec90",
+    "67b4b342871bae059f4bbbb3bfec6a535e225122c5877afb3a6407bc91700ba1",
+    "31648e7891afd68e6f8f3432b94def43730bcafe063e8dd23a174a7e53436399"
+  ],
+  "all_exact_volume_names_absent": [
+    "kandev-tw-assets-5d7ffad1-c22a-4038-a3d2-ea6ee9a9728a",
+    "kandev-tw-work-5d7ffad1-c22a-4038-a3d2-ea6ee9a9728a"
+  ],
+  "application_completion": "UNKNOWN; no accepted command result",
+  "cleanup_verified": true,
+  "harness_error": "Used /tmp public copy as guest root. Pinned guest validates root to /data/tasks/<one-root> before source extraction or execution. Correct public harness needs explicit guest_root mapping, as the prior passing image run used. No production source change required.",
+  "helper_stderr_empty": true,
+  "job_id": "5d7ffad1-c22a-4038-a3d2-ea6ee9a9728a",
+  "preserved_not_replayed": true,
+  "qualification": false,
+  "recovery_action": "Preserve UNKNOWN; parent must make explicit new diagnostic/qualification decision. No automatic successor.",
+  "terminal_ledger_state": "UNKNOWN",
+  "version": 1,
+  "vm_dispatch": true
+}

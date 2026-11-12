@@ -1,0 +1,69 @@
+{
+  "application_dispatch": false,
+  "cleanup_verified": true,
+  "distinct_diagnostic_decision": "Parent explicitly authorized a distinct diagnostic acquisition/selected-source job after this no-VM/no-application and complete cleanup proof. No replay of this UNKNOWN job.",
+  "exact_container_ids_absent": [
+    "ddc4a9f4cce58dfc52ae97baa7a16247d3a898e583f9d2879611c70d531dbc05",
+    "87f2ecf7e5a522bb00e714800800f73bae5eb0b83f40b43194615f93d08556a8",
+    "0f659e2df498e12cf14e7477f4c172d00a41a457de56967b953080b26c9498d3"
+  ],
+  "exact_volume_names_absent": [
+    "kandev-tw-assets-d743d0a7-8879-412e-b5c8-f99f051becf0",
+    "kandev-tw-work-d743d0a7-8879-412e-b5c8-f99f051becf0"
+  ],
+  "helper_exit": "nonzero; exact numeric exit not retained by generic production error",
+  "instance": "cd4bf97a-00ce-43b8-8d7a-95a360c30007",
+  "job_id": "d743d0a7-8879-412e-b5c8-f99f051becf0",
+  "prior_ledger_preserved": true,
+  "recipe_matches_previously_passing_required_images_job": true,
+  "recipe_sha256": "03b4a05028fd423b1645e353a191f9b0082c8bc8756b33170da3962be82dc89b",
+  "requested_image_resolutions": [
+    {
+      "canonical_reference": "docker.io/library/mysql:8.4.11",
+      "requested": "mysql:8.4.11",
+      "resolved_immutable_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+    },
+    {
+      "canonical_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+      "requested": "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+      "resolved_immutable_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+    },
+    {
+      "canonical_reference": "docker.io/testcontainers/ryuk:0.12.0",
+      "requested": "testcontainers/ryuk:0.12.0",
+      "resolved_immutable_reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+    },
+    {
+      "canonical_reference": "docker.io/library/alpine:3.17",
+      "requested": "alpine:3.17",
+      "resolved_immutable_reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+    }
+  ],
+  "requested_images": [
+    "mysql:8.4.11",
+    "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+    "testcontainers/ryuk:0.12.0",
+    "alpine:3.17"
+  ],
+  "selected_seal": {
+    "assurance": "selected byte hashes plus whole-task metadata equality; owner coverage qualification required",
+    "bytes": 108636160,
+    "files": 3317,
+    "identity_sha256": "9066eb3a2d67617a0d798da924d0bb512db2163ef75dc4ec32918669e18d7a89",
+    "selection_manifest_sha256": "04e386fd9ced74d24be1c6492a4ddf98bd8e34fd876631a6fcec7cc77fb1839e",
+    "sha256": "a9d403845ca7277e11f42bfb741a1193eedda6471b4331e0662d9c1c63dfa70a",
+    "source_bytes": 104763937,
+    "source_scope": "selected-files-v1",
+    "whole_task_metadata_sha256": "9066eb3a2d67617a0d798da924d0bb512db2163ef75dc4ec32918669e18d7a89"
+  },
+  "terminal_ledger_state": "UNKNOWN",
+  "tests_run": 0,
+  "unique_pinned_images": [
+    "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+    "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298",
+    "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+  ],
+  "version": 1,
+  "vm_dispatch": false,
+  "vm_role_absent": true
+}

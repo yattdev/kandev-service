@@ -386,6 +386,17 @@ class NativeBackendCustodyTests(OfflineCase):
 
 
 class NativePluginTransportTests(OfflineCase):
+    def test_only_closed_input_errors_are_exposed_without_rejected_content(self):
+        module = runpy.run_path(str(ROOT / 'scripts/kandev-agent-docker-operations.py'))
+        for message, code in [('selection manifest binding differs', 'TC_INPUTS_STALE'),
+                              ('selected source exceeds copy limit', 'TC_INPUTS_QUOTA'),
+                              ('image pin is absent from operator-reviewed policy', 'TC_IMAGE_UNAPPROVED'),
+                              ('approved image artifact preparation failed', 'TC_IMAGE_ACQUISITION_FAILED')]:
+            self.assertTrue(module['native_worker_error'](worker.WorkerError(message)).startswith(code + ':'))
+        secret = 'synthetic-rejected-secret /foreign/private/path'
+        self.assertEqual(module['native_worker_error'](ValueError(secret)),
+                         'native test worker admission failed; no automatic retry')
+
     def test_actual_unix_socket_peer_is_forwarded_and_duplicate_fd_closed(self):
         module = runpy.run_path(str(ROOT / 'scripts/kandev-agent-docker-operations.py'))
         original = types.SimpleNamespace(lock=threading.RLock())
@@ -419,20 +430,20 @@ class NativePluginTransportTests(OfflineCase):
                  mock.patch.object(module['socket'], 'fromfd', side_effect=duplicate):
                 stdin = types.SimpleNamespace(stream=stream)
                 for _ in range(2):
-                    self.assertEqual(module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin),
+                    self.assertEqual(module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v4', 'probe'], stdin),
                                      {'returncode': 0})
-                factory.assert_called_once_with(original, 'fixture.db', digest, protocol_generation=3)
+                factory.assert_called_once_with(original, 'fixture.db', digest, protocol_generation=4)
                 self.assertEqual(adapter.handle.call_args.args[:4], (TASK_ROOT, TASK_ROOT, ['probe'], os.getpid()))
                 self.assertIsInstance(adapter.handle.call_args.args[4], int)
                 self.assertTrue(all(peer.fileno() == -1 for peer in duplicated))
                 with mock.patch.object(module['select'], 'select', return_value=([123], [], [])):
                     with self.assertRaises(worker.WorkerError):
-                        module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                        module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v4', 'probe'], stdin)
                 self.assertEqual(adapter.handle.call_count, 2)
                 adapter.reject = mock.Mock()
                 adapter.control_hash = 'b' * 64
                 with self.assertRaises(worker.WorkerError):
-                    module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                    module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v4', 'probe'], stdin)
                 self.assertEqual(adapter.reject.call_args.args[:2], (TASK_ROOT, os.getpid()))
                 self.assertIsInstance(adapter.reject.call_args.args[2], int)
                 self.assertEqual(adapter.handle.call_count, 2)
@@ -441,7 +452,7 @@ class NativePluginTransportTests(OfflineCase):
                 with mock.patch.dict(module['native_worker'].__globals__, {
                         'native_module_bytes': mock.Mock(side_effect=OSError('synthetic-secret'))}):
                     with self.assertRaises(worker.WorkerError):
-                        module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                        module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v4', 'probe'], stdin)
                 self.assertEqual(adapter.reject.call_args.args[:2], (TASK_ROOT, os.getpid()))
                 self.assertEqual(adapter.handle.call_count, 2)
         finally:
@@ -454,7 +465,7 @@ class NativePluginTransportTests(OfflineCase):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as connection:
             stdin = types.SimpleNamespace(stream=connection)
             with self.assertRaises(worker.WorkerError):
-                module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v4', 'probe'], stdin)
 
     def test_non_socket_missing_stream_and_partial_module_upgrade_fail_with_fixed_error(self):
         module = runpy.run_path(str(ROOT / 'scripts/kandev-agent-docker-operations.py'))
@@ -462,7 +473,7 @@ class NativePluginTransportTests(OfflineCase):
         with tempfile.TemporaryFile() as regular:
             for stdin in (None, types.SimpleNamespace(stream=io.BytesIO()), types.SimpleNamespace(stream=regular)):
                 with self.subTest(stdin=type(stdin)), self.assertRaises(worker.WorkerError) as caught:
-                    module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v3', 'probe'], stdin)
+                    module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v4', 'probe'], stdin)
                 self.assertEqual(str(caught.exception), 'native test worker admission failed; no automatic retry')
 
 
@@ -479,9 +490,9 @@ class AcceptedNativeBindingTests(OfflineCase):
                    'anchor': worker.native_process_identity(anchor), 'control_sha256': 'a' * 64,
                    'incarnation_fixture': INCARNATION, 'generation_fixture': 1,
                    'policy_fixture': 'b' * 64, 'workspace_fixture': [1, 2]}
-        record = {'version': 3, 'acceptance_id': EXECUTION, 'accepted': True,
+        record = {'version': 4, 'acceptance_id': EXECUTION, 'accepted': True,
                   'accepted_at': 1000, 'expires_at': 2000, 'binding': copy.deepcopy(binding)}
-        path = protected / (hashlib.sha256(os.fsencode(str(TASK_ROOT))).hexdigest() + '.json')
+        path = protected / (hashlib.sha256(os.fsencode(str(TASK_ROOT))).hexdigest() + '.v4.json')
         def save(value):
             temporary = protected / 'staged'
             temporary.write_text(json.dumps(value))
@@ -622,7 +633,7 @@ class AcceptedNativeBindingTests(OfflineCase):
             worker.ExistingNativeService(original, 'fixture.db', 'a' * 64)
         with self.assertRaises(worker.WorkerError):
             worker.ExistingNativeService(original, 'fixture.db', 'a' * 64, protocol_generation=2)
-        adapter = worker.ExistingNativeService(original, 'fixture.db', 'a' * 64, protocol_generation=3)
+        adapter = worker.ExistingNativeService(original, 'fixture.db', 'a' * 64, protocol_generation=4)
         self.assertEqual(adapter.runner(), 'original-runner')
         self.assertFalse(adapter.recovered)
         original.recovered = True
@@ -1326,8 +1337,10 @@ class RunnerProofTests(OfflineCase):
         self.docker.command.assert_not_called()
 
     def test_approved_aliases_generate_content_pinned_recipe_and_preserve_native_tag(self):
-        for requested in ('mysql:8.0.41', 'library/mysql:8.0.41',
-                          'docker.io/library/mysql:8.0.41'):
+        exact = 'mysql:8.0.41@sha256:' + 'b' * 64
+        self.runner.policy['approved_images'][worker.canonical_image(exact)] = 'sha256:' + 'b' * 64
+        for requests in (['mysql:8.0.41'], ['library/mysql:8.0.41'],
+                         ['docker.io/library/mysql:8.0.41'], ['mysql:8.0.41', exact]):
             arguments, recipes = [], []
             def create(job, role, values):
                 arguments.extend(values)
@@ -1350,14 +1363,17 @@ class RunnerProofTests(OfflineCase):
                 return 0, json.dumps({'version': 1, 'recipe_sha256': expected,
                                       'disk_bytes': 4096, 'disk_sha256': 'd' * 64,
                                       'manifest_sha256': 'e' * 64}).encode(), b''
-            with self.subTest(reference=requested), \
+            with self.subTest(references=requests), \
                  mock.patch.object(self.runner, 'create', side_effect=create), \
                  mock.patch.object(self.runner, 'prove_artifacts') as proof:
                 self.docker.exchange.side_effect = exchange
-                result = self.runner.prepare(self.job, 'private-assets', [requested], mock.Mock())
+                result = self.runner.prepare(self.job, 'private-assets', requests, mock.Mock())
             self.assertEqual(json.loads(recipes[0])['images'],
                              ['docker.io/library/mysql:8.0.41@sha256:' + 'b' * 64])
-            self.assertEqual(self.job['requested_images'], [requested])
+            self.assertEqual(self.job['requested_images'], requests)
+            self.assertEqual([r['requested'] for r in self.job['requested_image_resolutions']], requests)
+            self.assertEqual({r['resolved_immutable_reference'] for r in self.job['requested_image_resolutions']},
+                             {'docker.io/library/mysql:8.0.41@sha256:' + 'b' * 64})
             self.assertEqual(result['disk_bytes'], 4096)
             proof.assert_called_once()
 
@@ -1723,6 +1739,59 @@ class ServiceTests(OfflineCase):
                                ['run', '--', *command], 30)
             arguments = runner.run.call_args.args
             self.assertEqual(arguments[:4], (OWNER, TASK_ROOT, cwd, command))
+
+    def test_selected_manifest_and_run_preserve_exact_owner_command_and_images(self):
+        with self.service() as (service, docker, _verify, _closed):
+            runner = mock.Mock()
+            runner.run.return_value = {'returncode': 0, 'stdout': '', 'stderr': ''}
+            command = ['mvn', '-B', '--no-transfer-progress', '-Dtest=SyntheticLifecycleTest', 'test']
+            provenance = {'control_sha256': 'a' * 64, 'policy_sha256': 'a' * 64}
+            document, selected = {'closed': 'fixture'}, {'parsed': 'fixture'}
+            with mock.patch.object(worker, 'native_file_hash', return_value='a' * 64), \
+                 mock.patch.object(worker, 'build_source_manifest', return_value=document) as build, \
+                 mock.patch.object(worker, 'load_source_manifest', return_value=selected) as load, \
+                 mock.patch.object(service, 'runner', return_value=runner):
+                result = service.handle({'test_worker_lease': OTHER}, TASK_ROOT, TASK_ROOT / 'backend',
+                    ['manifest', '--include', 'backend/src', '--', *command], 30)
+                self.assertEqual(json.loads(result['stdout']), document)
+                build.assert_called_once_with(TASK_ROOT, TASK_ROOT / 'backend', OWNER, command,
+                                              ['backend/src'], provenance)
+                service.handle({'test_worker_lease': OTHER}, TASK_ROOT, TASK_ROOT / 'backend',
+                    ['run', '--source-manifest', 'selection.json', '--image', 'mysql:8.4.11', '--', *command], 30)
+                load.assert_called_once_with(TASK_ROOT, 'selection.json', TASK_ROOT / 'backend', OWNER,
+                                             command, provenance)
+                self.assertEqual(runner.run.call_args.args[:4], (OWNER, TASK_ROOT, TASK_ROOT / 'backend', command))
+                self.assertEqual(runner.run.call_args.args[5], ['mysql:8.4.11'])
+                self.assertEqual(runner.run.call_args.kwargs, {'selection': selected})
+                runner.run.reset_mock(); load.side_effect = worker.WorkerError('selection manifest binding differs')
+                with self.assertRaises(worker.WorkerError):
+                    service.handle({'test_worker_lease': OTHER}, TASK_ROOT, TASK_ROOT / 'backend',
+                        ['run', '--source-manifest', 'selection.json', '--', *command], 30)
+                runner.run.assert_not_called()
+                docker.command.assert_not_called()
+
+    def test_native_selected_extension_uses_original_runner_object(self):
+        runner = object()
+        original = types.SimpleNamespace(directory=self.base, policy_path=self.base / 'policy',
+                                         runner=mock.Mock(return_value=runner))
+        adapter = worker.ExistingNativeService(original, 'fixture.db', 'a' * 64, protocol_generation=4)
+        with mock.patch.object(worker.Runner, 'run', return_value='fixture-result') as run:
+            result = adapter.run_worker(runner, OWNER, TASK_ROOT, TASK_ROOT / 'backend', ['mvn', 'test'],
+                                        'valid', ['mysql:8.4.11'], {'selected': True})
+        self.assertEqual(result, 'fixture-result')
+        self.assertIs(run.call_args.args[0], runner)
+        self.assertEqual(run.call_args.kwargs, {'selection': {'selected': True}})
+        with mock.patch.object(worker.Runner, 'prepare', return_value='prepared') as prepare:
+            self.assertEqual(run.call_args.args[-1]('job', 'volume', ['mysql:8.4.11'], 'valid'), 'prepared')
+        prepare.assert_called_once_with(runner, 'job', 'volume', ['mysql:8.4.11'], 'valid')
+
+    def test_help_is_generic_and_dispatch_free(self):
+        with self.service() as (service, docker, verify, _closed):
+            result = service.handle({}, TASK_ROOT, TASK_ROOT, ['--help'], 30)
+            self.assertEqual(result['returncode'], 0)
+            self.assertIn('--source-manifest TASK_RELATIVE_JSON', result['stdout'])
+            self.assertNotIn(str(OWNER), result['stdout'])
+            docker.command.assert_not_called(); verify.assert_not_called()
 
 
 

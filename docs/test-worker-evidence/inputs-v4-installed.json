@@ -1,0 +1,227 @@
+{
+  "acceptance": {
+    "acceptance_id": "b0f8c800-b57a-42f5-af07-c79dbc70ed8c",
+    "expires_at": 1794545100.3246155,
+    "native_caller_qualified": false,
+    "receipt_sha256": "95b6cce339a45d9c827b84b94b8ad79e901913059208820260d19da5961ac98f"
+  },
+  "controls_backup": "/data/test-workers/control-backups/04fb575d-2611-40f3-8184-0a2193544fb5",
+  "controls_disposition": "CONFIRMED_INSTALLED",
+  "core_unchanged": true,
+  "deployment_lock": "/run/user/1000/kandev-safe-deploy.lock",
+  "installation": {
+    "installed": {
+      "kandev-agent-docker-client": "011fb218d0b4db580dd707ac1667dcaab4fb4061b581acf90f3627227833de12",
+      "kandev-agent-docker-operations.py": "c593c376acb2810ce670e706f06201d5130cf0e81d51da32d8bedb24283c0f04",
+      "kandev-test-worker.py": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82"
+    },
+    "operation_id": "04fb575d-2611-40f3-8184-0a2193544fb5",
+    "previous": {
+      "kandev-agent-docker-client": {
+        "mode": 365,
+        "sha256": "6f1a00436979facd740646d68b3df70e75d2b078d5f4c30f9c6c53b6f7bb25e9"
+      },
+      "kandev-agent-docker-operations.py": {
+        "mode": 365,
+        "sha256": "61581e7816a6c24ae10495a000dd2c2949b818cbcf98102fb2f79416a2860755"
+      },
+      "kandev-test-worker.py": {
+        "mode": 365,
+        "sha256": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498"
+      }
+    }
+  },
+  "main_or_broker_restarted": false,
+  "manifest": {
+    "files": {
+      "install-test-worker-admission.py": "b152f6d5bc0802bab2812b393e48849476383e7f2bd1e72e1b069576cebf23c7",
+      "install-test-worker-inputs.py": "42145977b6d0c911002aaff050ea9fc8cacc0f59c76b18cf4ee6cc66b13441a4",
+      "kandev-agent-docker-client": "011fb218d0b4db580dd707ac1667dcaab4fb4061b581acf90f3627227833de12",
+      "kandev-agent-docker-operations.py": "c593c376acb2810ce670e706f06201d5130cf0e81d51da32d8bedb24283c0f04",
+      "kandev-test-worker.py": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82",
+      "test-worker-v4-policy.json": "8c09e5043cc516fc383cbe5feeab8d46536ccf591488e121c94726ba6b06cd3f"
+    },
+    "version": 4
+  },
+  "native_probe_run": false,
+  "native_product_tests_run": false,
+  "operation_id": "04fb575d-2611-40f3-8184-0a2193544fb5",
+  "operator_host_uid": 1000,
+  "policy_backup": "/data/test-workers/policy-upgrades/04fb575d-2611-40f3-8184-0a2193544fb5/before.json",
+  "policy_disposition": "CONFIRMED_ENABLED",
+  "policy_enable": {
+    "enabled_policy_sha256": "8c09e5043cc516fc383cbe5feeab8d46536ccf591488e121c94726ba6b06cd3f"
+  },
+  "policy_gate": {
+    "backup": "/data/test-workers/policy-upgrades/04fb575d-2611-40f3-8184-0a2193544fb5",
+    "disabled_policy_sha256": "276ff2d5fbc9e78e121a0be34e85cbff1490581420bd3de33ecb15446bfb53db",
+    "previous_policy_sha256": "fa6e4dbf6a5475b9086d44dcdac5d22b39422684ef00414945710d928cb15ce9"
+  },
+  "pre_upgrade_structural_evidence": {
+    "binding": {
+      "anchor": {
+        "exe_device": 70,
+        "exe_inode": 17981257,
+        "mnt": "mnt:[4026533685]",
+        "pid": 36298,
+        "pidns": "pid:[4026533690]",
+        "start": 54671896,
+        "userns": "user:[4026531837]"
+      },
+      "backend": {
+        "custody": {
+          "fingerprint": [
+            70,
+            17827719,
+            1000,
+            33261,
+            1,
+            214002296,
+            1794186947000000000,
+            1794213018942295527
+          ],
+          "sha256": "142d4d43eb1e82f6748fe1a8f62bffa9d81d563ae7006e701a52d7abb50a0d75"
+        },
+        "exe_device": 70,
+        "exe_inode": 17827719,
+        "mnt": "mnt:[4026533685]",
+        "pid": 67,
+        "pidns": "pid:[4026533690]",
+        "start": 54542836,
+        "userns": "user:[4026531837]"
+      },
+      "boot_id": "3d9b21e8-3233-40ed-8681-645e83561797",
+      "broker": {
+        "exe_device": 70,
+        "exe_inode": 17730533,
+        "mnt": "mnt:[4026533685]",
+        "pid": 41,
+        "pidns": "pid:[4026533690]",
+        "start": 54542821,
+        "userns": "user:[4026531837]"
+      },
+      "client_sha256": "6f1a00436979facd740646d68b3df70e75d2b078d5f4c30f9c6c53b6f7bb25e9",
+      "control_sha256": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498",
+      "controller": {
+        "exe_device": 70,
+        "exe_inode": 17827700,
+        "mnt": "mnt:[4026533685]",
+        "pid": 267,
+        "pidns": "pid:[4026533690]",
+        "start": 54543065,
+        "userns": "user:[4026531837]"
+      },
+      "owner": {
+        "environment_id": "49a07aec-5455-47e5-9ade-e68defa546f8",
+        "execution_id": "042cfd33-1419-4bbb-bcfc-d4e1e8e23939",
+        "execution_workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88",
+        "incarnation": "ba808b3e-6ef1-49f3-82b8-65028919fe87",
+        "ownership_generation": 1,
+        "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+        "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+        "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd"
+      },
+      "policy_sha256": "fa6e4dbf6a5475b9086d44dcdac5d22b39422684ef00414945710d928cb15ce9",
+      "root": "/data/tasks/8353-establish-the-i_lmgwxk88",
+      "root_identity": [
+        64512,
+        196913054
+      ],
+      "transport_sha256": "61581e7816a6c24ae10495a000dd2c2949b818cbcf98102fb2f79416a2860755",
+      "version": 2,
+      "workspace_identity": [
+        64512,
+        196913054
+      ]
+    },
+    "guard_state_hidden": true,
+    "native_probe_run": false
+  },
+  "prior_successful_probe": "broker report843c560b at2026-11-12T00:28:13Z; preserved, not replayed",
+  "state": "INSTALLED_ACTIVATED_NATIVE_REVISION4_QUALIFICATION_PENDING",
+  "structural_evidence": {
+    "binding": {
+      "anchor": {
+        "exe_device": 70,
+        "exe_inode": 17981257,
+        "mnt": "mnt:[4026533685]",
+        "pid": 36298,
+        "pidns": "pid:[4026533690]",
+        "start": 54671896,
+        "userns": "user:[4026531837]"
+      },
+      "backend": {
+        "custody": {
+          "fingerprint": [
+            70,
+            17827719,
+            1000,
+            33261,
+            1,
+            214002296,
+            1794186947000000000,
+            1794213018942295527
+          ],
+          "sha256": "142d4d43eb1e82f6748fe1a8f62bffa9d81d563ae7006e701a52d7abb50a0d75"
+        },
+        "exe_device": 70,
+        "exe_inode": 17827719,
+        "mnt": "mnt:[4026533685]",
+        "pid": 67,
+        "pidns": "pid:[4026533690]",
+        "start": 54542836,
+        "userns": "user:[4026531837]"
+      },
+      "boot_id": "3d9b21e8-3233-40ed-8681-645e83561797",
+      "broker": {
+        "exe_device": 70,
+        "exe_inode": 17730533,
+        "mnt": "mnt:[4026533685]",
+        "pid": 41,
+        "pidns": "pid:[4026533690]",
+        "start": 54542821,
+        "userns": "user:[4026531837]"
+      },
+      "client_sha256": "011fb218d0b4db580dd707ac1667dcaab4fb4061b581acf90f3627227833de12",
+      "control_sha256": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82",
+      "controller": {
+        "exe_device": 70,
+        "exe_inode": 17827700,
+        "mnt": "mnt:[4026533685]",
+        "pid": 267,
+        "pidns": "pid:[4026533690]",
+        "start": 54543065,
+        "userns": "user:[4026531837]"
+      },
+      "owner": {
+        "environment_id": "49a07aec-5455-47e5-9ade-e68defa546f8",
+        "execution_id": "042cfd33-1419-4bbb-bcfc-d4e1e8e23939",
+        "execution_workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88",
+        "incarnation": "ba808b3e-6ef1-49f3-82b8-65028919fe87",
+        "ownership_generation": 1,
+        "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+        "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+        "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd"
+      },
+      "policy_sha256": "8c09e5043cc516fc383cbe5feeab8d46536ccf591488e121c94726ba6b06cd3f",
+      "root": "/data/tasks/8353-establish-the-i_lmgwxk88",
+      "root_identity": [
+        64512,
+        196913054
+      ],
+      "transport_sha256": "c593c376acb2810ce670e706f06201d5130cf0e81d51da32d8bedb24283c0f04",
+      "version": 2,
+      "workspace_identity": [
+        64512,
+        196913054
+      ]
+    },
+    "guard_state_hidden": true,
+    "native_probe_run": false
+  },
+  "version": 4,
+  "worker_observation": {
+    "atomic_admission_quiescence_claimed": false,
+    "observed_noncleaned_jobs": []
+  }
+}

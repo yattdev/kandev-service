@@ -395,7 +395,7 @@ class AcceptedNativeLaunches:
         try:
             info = os.fstat(fd)
             require(info.st_uid == 0 and not info.st_mode & 0o022, 'native acceptance directory is not protected')
-            name = hashlib.sha256(os.fsencode(str(root))).hexdigest() + '.json'
+            name = hashlib.sha256(os.fsencode(str(root))).hexdigest() + '.v4.json'
             record_fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
             with os.fdopen(record_fd, 'rb') as stream:
                 info = os.fstat(stream.fileno())
@@ -410,7 +410,7 @@ class AcceptedNativeLaunches:
         require(isinstance(record, dict) and set(record) == {
             'version', 'acceptance_id', 'accepted', 'accepted_at', 'expires_at', 'binding'},
             'native acceptance schema differs')
-        require(record['version'] == 3 and type(record['accepted']) is bool
+        require(record['version'] == 4 and type(record['accepted']) is bool
                 and isinstance(record['acceptance_id'], str) and ID.fullmatch(record['acceptance_id'])
                 and type(record['accepted_at']) in (int, float) and type(record['expires_at']) in (int, float)
                 and 0 < record['expires_at'] - record['accepted_at'] <= 86400,
@@ -508,7 +508,7 @@ class AcceptedNativeLaunches:
 class ExistingNativeService:
     """Use the original supervisor, runner and ledger without restarting it."""
     def __init__(self, original, database, control_hash, *, protocol_generation):
-        require(type(protocol_generation) is int and protocol_generation == 3, 'native protocol generation differs')
+        require(type(protocol_generation) is int and protocol_generation == 4, 'native protocol generation differs')
         self.original, self.control_hash = original, control_hash
         self.directory, self.policy_path = original.directory, original.policy_path
         self.launches = AcceptedNativeLaunches(database, self.directory, control_hash)
@@ -520,12 +520,21 @@ class ExistingNativeService:
     def runner(self):
         return self.original.runner()
 
+    def run_worker(self, runner, owner, root, cwd, command, valid, images, selection):
+        # Execute the reviewed extension on the original supervisor's runner
+        # object; reservation, locks, ledger, Docker and cleanup remain original.
+        return Runner.run(runner, owner, root, cwd, command, valid, images,
+                          lambda *args: Runner.prepare(runner, *args), selection=selection)
+
     def reject(self, root, peer_pid, original_peer_fd):
         self.launches.revoke_owned(root, peer_pid, original_peer_fd)
 
     def handle(self, root, cwd, args, peer_pid, original_peer_fd):
-        require(args and args[0] in ('probe', 'run', 'status', 'receive'), 'invalid native worker operation')
         require(original_peer_fd is not None, 'native socket peer identity is unavailable')
+        require(not select.select([original_peer_fd], [], [], 0)[0], 'native socket peer exited')
+        if args in (['--help'], ['help']):
+            return worker_help()
+        require(args and args[0] in ('probe', 'manifest', 'run', 'status', 'receive'), 'invalid native worker operation')
         lease_id = self.launches.bind(root, peer_pid, original_peer_fd)
         return Service.handle(self, {'test_worker_lease': lease_id}, root, cwd, args, peer_pid, original_peer_fd)
 
@@ -751,6 +760,298 @@ def source_identity(root):
         return hashlib.sha256(json.dumps(inventory, sort_keys=True).encode()).hexdigest()
     finally:
         os.close(fd)
+
+
+MAX_SELECTION_MANIFEST = 16 * 1024 * 1024
+
+
+def selection_path(value):
+    require(isinstance(value, str) and value and len(os.fsencode(value)) <= 4096
+            and not value.startswith('/') and '\\' not in value
+            and not any(ord(c) < 32 for c in value), 'invalid selected source path')
+    parts = value.split('/')
+    require(len(parts) <= 64 and all(p and p not in ('.', '..') for p in parts),
+            'invalid selected source path')
+    return parts
+
+
+def selection_stat(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_size,
+            info.st_mtime_ns, info.st_ctime_ns, info.st_nlink)
+
+
+def selection_open(root_fd, relative):
+    parts = selection_path(relative)
+    parent = os.dup(root_fd)
+    try:
+        for part in parts[:-1]:
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+            os.close(parent)
+            parent = child
+        return os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+    except OSError:
+        raise WorkerError('selected source is unavailable') from None
+    finally:
+        os.close(parent)
+
+
+def selection_hash(fd, size):
+    before = os.fstat(fd)
+    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size == size,
+            'selected source file differs')
+    digest, count = hashlib.sha256(), 0
+    while True:
+        data = os.read(fd, min(65536, size - count + 1))
+        if not data:
+            break
+        count += len(data)
+        require(count <= size, 'selected source grew while reading')
+        digest.update(data)
+    require(count == size and selection_stat(os.fstat(fd)) == selection_stat(before),
+            'selected source changed while reading')
+    return digest.hexdigest(), selection_stat(before)
+
+
+def source_metadata_identity(root):
+    """Bounded whole-task METADATA equality, not a content/coverage claim."""
+    inventory, path_bytes = {}, 0
+    root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        root_before = selection_stat(os.fstat(root_fd)); inventory[''] = root_before
+        pending = ['']
+        while pending:
+            relative = pending.pop()
+            fd = os.dup(root_fd) if not relative else selection_open(root_fd, relative)
+            try:
+                before = selection_stat(os.fstat(fd))
+                require(stat.S_ISDIR(os.fstat(fd).st_mode), 'candidate metadata directory differs')
+                require(before == inventory[relative], 'candidate metadata directory changed before census')
+                with os.scandir(fd) as entries:
+                    for entry in entries:
+                        path = relative + '/' + entry.name if relative else entry.name
+                        selection_path(path)
+                        path_bytes += len(os.fsencode(path))
+                        require(len(inventory) < MAX_FILES and path_bytes <= MAX_SELECTION_MANIFEST,
+                                'candidate metadata inventory exceeds limit')
+                        info = entry.stat(follow_symlinks=False)
+                        inventory[path] = selection_stat(info)
+                        if stat.S_ISDIR(info.st_mode): pending.append(path)
+                require(selection_stat(os.fstat(fd)) == before, 'candidate directory changed during census')
+            finally: os.close(fd)
+        require(selection_stat(os.fstat(root_fd)) == root_before
+                and selection_stat(Path(root).stat(follow_symlinks=False)) == root_before,
+                'candidate root changed during metadata census')
+        return hashlib.sha256(json.dumps(inventory, sort_keys=True).encode()).hexdigest()
+    finally: os.close(root_fd)
+
+
+def selection_parents(files, directories=()):
+    parents, path_bytes = set(), 0
+    def add(path):
+        nonlocal path_bytes
+        if path in parents:
+            return
+        encoded = len(os.fsencode(path))
+        require(len(parents) + len(files) < MAX_FILES
+                and path_bytes + encoded <= MAX_SELECTION_MANIFEST, 'selected archive member limit exceeded')
+        parents.add(path); path_bytes += encoded
+    for entry in [*files, *directories]:
+        parts = selection_path(entry['path'])
+        for i in range(1, len(parts)): add('/'.join(parts[:i]))
+    for entry in directories: add(entry['path'])
+    require(not parents.intersection(entry['path'] for entry in files), 'selected file is also a directory')
+    require(len(parents) + len(files) <= MAX_FILES, 'selected archive member limit exceeded')
+    return parents
+
+
+def build_source_manifest(root, cwd, owner, argv, includes, provenance):
+    require(isinstance(includes, list) and 1 <= len(includes) <= 256,
+            'selected source includes exceed limit')
+    require(isinstance(argv, list) and argv and all(isinstance(v, str) and '\0' not in v for v in argv)
+            and len(json.dumps(argv).encode()) <= MAX_COMMAND, 'invalid selection command')
+    files, directories, seen, total, path_bytes = [], [], set(), 0, 0
+    root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        root_before = selection_stat(os.fstat(root_fd))
+        def visit(relative):
+            nonlocal total, path_bytes
+            require(relative not in seen, 'selected source overlaps or repeats')
+            seen.add(relative); path_bytes += len(os.fsencode(relative))
+            require(len(seen) <= MAX_FILES and path_bytes <= MAX_SELECTION_MANIFEST, 'selected source inventory exceeds limit')
+            fd = selection_open(root_fd, relative)
+            try:
+                info = os.fstat(fd)
+                if stat.S_ISDIR(info.st_mode):
+                    with os.scandir(fd) as entries:
+                        for entry in entries:
+                            child = relative + '/' + entry.name
+                            selection_path(child)
+                            visit(child)
+                    require(selection_stat(os.fstat(fd)) == selection_stat(info), 'selected directory changed')
+                    directories.append({'path': relative, 'identity': list(selection_stat(info))})
+                    return
+                require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
+                        'selected source must contain only regular files and directories')
+                total += info.st_size
+                require(len(files) < MAX_FILES and total <= MAX_SOURCE, 'selected source exceeds copy limit')
+                digest, _ = selection_hash(fd, info.st_size)
+                files.append({'path': relative, 'bytes': info.st_size, 'sha256': digest})
+            finally:
+                os.close(fd)
+        for include in includes:
+            selection_path(include)
+            visit(include)
+        require(files and selection_stat(os.fstat(root_fd)) == root_before
+                and selection_stat(Path(root).stat(follow_symlinks=False)) == root_before,
+                'selected source root changed')
+        files.sort(key=lambda value: value['path'])
+        parents = selection_parents(files, directories)
+        relative_cwd = os.path.relpath(cwd, root)
+        relative_cwd = '' if relative_cwd == '.' else relative_cwd
+        require(not relative_cwd or relative_cwd in parents, 'selected input does not cover the working directory')
+        document = {'version': 1, 'owner': dict(owner), 'root': str(root), 'cwd': relative_cwd,
+                    'argv_sha256': hashlib.sha256(json.dumps(argv).encode()).hexdigest(),
+                    **provenance, 'files': files, 'directories': sorted(directories, key=lambda value: value['path'])}
+        require(len(json.dumps(document).encode()) <= MAX_SELECTION_MANIFEST, 'selection manifest exceeds limit')
+        return document
+    finally:
+        os.close(root_fd)
+
+
+def load_source_manifest(root, relative, cwd, owner, argv, provenance):
+    root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fd = selection_open(root_fd, relative)
+        with os.fdopen(fd, 'rb') as stream:
+            info = os.fstat(stream.fileno())
+            require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                    and info.st_size <= MAX_SELECTION_MANIFEST, 'invalid selection control')
+            raw = stream.read(MAX_SELECTION_MANIFEST + 1)
+            require(len(raw) <= MAX_SELECTION_MANIFEST
+                    and selection_stat(os.fstat(stream.fileno())) == selection_stat(info),
+                    'selection control changed')
+        document = decode(raw)
+        require(isinstance(document, dict) and set(document) == {
+            'version', 'owner', 'root', 'cwd', 'argv_sha256', 'control_sha256', 'policy_sha256', 'files', 'directories'},
+            'selection manifest schema differs')
+        require(type(document['version']) is int and document['version'] == 1
+                and isinstance(document['owner'], dict)
+                and json.dumps(document['owner'], sort_keys=True) == json.dumps(owner, sort_keys=True)
+                and document['root'] == str(root)
+                and document['cwd'] == ('' if cwd == root else str(cwd.relative_to(root)))
+                and document['argv_sha256'] == hashlib.sha256(json.dumps(argv).encode()).hexdigest()
+                and all(document[key] == value for key, value in provenance.items()),
+                'selection manifest binding differs')
+        files, seen, total = document['files'], set(), 0
+        require(isinstance(files, list) and 1 <= len(files) <= MAX_FILES, 'invalid selected file count')
+        for entry in files:
+            require(isinstance(entry, dict) and set(entry) == {'path', 'bytes', 'sha256'},
+                    'selected file schema differs')
+            selection_path(entry['path'])
+            require(entry['path'] not in seen and entry['path'] != relative,
+                    'selected source repeats or includes its control')
+            seen.add(entry['path'])
+            require(type(entry['bytes']) is int and entry['bytes'] >= 0
+                    and isinstance(entry['sha256'], str) and re.fullmatch('[0-9a-f]{64}', entry['sha256']),
+                    'selected file proof differs')
+            total += entry['bytes']
+            require(total <= MAX_SOURCE, 'selected source exceeds copy limit')
+        directories = document['directories']
+        require(isinstance(directories, list) and len(directories) + len(files) <= MAX_FILES,
+                'invalid selected directory count')
+        dir_seen = set()
+        for entry in directories:
+            require(isinstance(entry, dict) and set(entry) == {'path', 'identity'}, 'selected directory schema differs')
+            selection_path(entry['path'])
+            require(entry['path'] not in dir_seen and isinstance(entry['identity'], list)
+                    and len(entry['identity']) == 7 and all(type(value) is int for value in entry['identity'])
+                    and not (relative == entry['path'] or relative.startswith(entry['path'] + '/')),
+                    'selected directory identity or control scope differs')
+            dir_seen.add(entry['path'])
+            directory_fd = selection_open(root_fd, entry['path'])
+            try:
+                require(stat.S_ISDIR(os.fstat(directory_fd).st_mode)
+                        and selection_stat(os.fstat(directory_fd)) == tuple(entry['identity']),
+                        'selected directory membership changed')
+            finally: os.close(directory_fd)
+        parents = selection_parents(files, directories)
+        require(not document['cwd'] or document['cwd'] in parents, 'selection working directory is not covered')
+        return {'document': document, 'path': relative, 'identity': selection_stat(info),
+                'sha256': hashlib.sha256(raw).hexdigest()}
+    finally:
+        os.close(root_fd)
+
+
+def seal_selected_source(root, destination, selection):
+    root = Path(root)
+    before = source_metadata_identity(root)
+    root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    created = False
+    count, total = 0, 0
+    class Writer:
+        def __init__(self, stream):
+            self.stream, self.size, self.digest = stream, 0, hashlib.sha256()
+        def tell(self):
+            return self.size
+        def write(self, data):
+            require(self.size + len(data) <= MAX_ARCHIVE, 'selected archive exceeds limit')
+            written = self.stream.write(data)
+            require(written == len(data), 'selected archive write failed')
+            self.size += len(data); self.digest.update(data)
+            return written
+    try:
+        control = selection_open(root_fd, selection['path'])
+        try:
+            require(selection_stat(os.fstat(control)) == selection['identity'], 'selection control changed before copy')
+        finally:
+            os.close(control)
+        files = selection['document']['files']
+        directories = {entry['path']: tuple(entry['identity']) for entry in selection['document']['directories']}
+        parents = selection_parents(files, selection['document']['directories'])
+        fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        created = True
+        with os.fdopen(fd, 'wb') as output:
+            writer = Writer(output)
+            with tarfile.open(fileobj=writer, mode='w', format=tarfile.PAX_FORMAT) as archive:
+                for path in sorted(parents, key=lambda value: (value.count('/'), value)):
+                    parent_fd = selection_open(root_fd, path)
+                    try:
+                        info = os.fstat(parent_fd)
+                        require(stat.S_ISDIR(info.st_mode), 'selected parent is not a directory')
+                        require(path not in directories or selection_stat(info) == directories[path], 'selected directory changed before copy')
+                        record = tarfile.TarInfo(path); record.type = tarfile.DIRTYPE
+                        record.mode = stat.S_IMODE(info.st_mode) & 0o777; record.uid = record.gid = 1000
+                        archive.addfile(record); count += 1
+                    finally:
+                        os.close(parent_fd)
+                for entry in files:
+                    source_fd = selection_open(root_fd, entry['path'])
+                    with os.fdopen(source_fd, 'rb') as source:
+                        info = os.fstat(source.fileno())
+                        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                                and info.st_size == entry['bytes'], 'selected source file differs')
+                        class Reader:
+                            def __init__(self): self.digest = hashlib.sha256()
+                            def read(self, size):
+                                data = source.read(size); self.digest.update(data); return data
+                        reader = Reader()
+                        record = tarfile.TarInfo(entry['path']); record.size = info.st_size
+                        record.mode = stat.S_IMODE(info.st_mode) & 0o777; record.uid = record.gid = 1000
+                        archive.addfile(record, reader)
+                        require(reader.digest.hexdigest() == entry['sha256']
+                                and selection_stat(os.fstat(source.fileno())) == selection_stat(info),
+                                'selected source changed or digest differs')
+                        count += 1; total += info.st_size
+        require(source_metadata_identity(root) == before, 'whole candidate metadata changed during selected copy')
+        return {'bytes': writer.size, 'sha256': writer.digest.hexdigest(), 'files': count, 'source_bytes': total,
+                'identity_sha256': before, 'whole_task_metadata_sha256': before,
+                'source_scope': 'selected-files-v1', 'selection_manifest_sha256': selection['sha256'],
+                'assurance': 'selected byte hashes plus whole-task metadata equality; owner coverage qualification required'}
+    except BaseException:
+        if created: Path(destination).unlink(missing_ok=True)
+        raise
+    finally:
+        os.close(root_fd)
 
 
 class Ledger:
@@ -1126,7 +1427,7 @@ class Runner:
             self.save(job)
             return job
 
-    def run(self, owner, source, cwd, argv, valid, images=(), prepare=None, guest_root=None):
+    def run(self, owner, source, cwd, argv, valid, images=(), prepare=None, guest_root=None, selection=None):
         require(isinstance(argv, list) and argv and all(isinstance(v, str) and '\0' not in v for v in argv)
                 and len(json.dumps(argv).encode()) <= MAX_COMMAND, 'invalid isolated worker command')
         job = self.reserve(owner)
@@ -1136,7 +1437,8 @@ class Runner:
         result = None
         try:
             valid()
-            custody = seal_source(source, archive)
+            custody = (seal_selected_source(source, archive, selection) if selection is not None
+                       else seal_source(source, archive))
             job['source'] = custody
             job['argv_sha256'] = hashlib.sha256(json.dumps(argv).encode()).hexdigest()
             self.save(job, 'SEALED')
@@ -1199,7 +1501,8 @@ class Runner:
                     'worker response framing is invalid')
             require(response.get('source_sha256') == custody['sha256'], 'worker source receipt differs')
             valid()
-            unchanged = source_identity(source) == custody['identity_sha256']
+            unchanged = ((source_metadata_identity(source) if selection is not None else source_identity(source))
+                         == custody['identity_sha256'])
             out = body[:response['stdout_bytes']].decode('utf-8', errors='replace')
             err = body[response['stdout_bytes']:].decode('utf-8', errors='replace')
             result = {'returncode': response['returncode'], 'stdout': out, 'stderr': err,
@@ -1207,8 +1510,14 @@ class Runner:
                                          'runner_image': job['image'], 'containment': job['containment'],
                                          'command_returncode': response['returncode'],
                                          'candidate_unchanged': unchanged,
+                                         'requested_image_resolutions': job.get('requested_image_resolutions', []),
                                          'assets': job.get('assets'),
                                          'assurance': 'isolated process result; not cryptographic execution attestation'}}
+            if selection is not None:
+                result['worker_receipt'].pop('candidate_unchanged', None)
+                result['worker_receipt'].update({'whole_task_metadata_unchanged': unchanged,
+                    'selected_bytes_verified': True, 'candidate_coverage_qualified': False,
+                    'source_scope': 'selected-files-v1'})
             if not unchanged:
                 result['returncode'] = 78
                 result['stderr'] += '\nThe source candidate changed; this result does not qualify the current candidate.\n'
@@ -1247,15 +1556,20 @@ class Runner:
 
     def prepare(self, job, volume, images, valid):
         require(len(images) <= 4 and images, 'invalid approved image count')
-        pinned = []
+        pinned, resolutions = [], []
         approved = self.policy.get('approved_images', {})
         for requested in images:
             image = canonical_image(requested)
             digest = approved.get(image)
             require(isinstance(digest, str) and IMAGE.fullmatch(digest),
                     'image pin is absent from operator-reviewed policy')
-            pinned.append(image if '@' in image else image + '@' + digest)
+            resolved = image if '@' in image else image + '@' + digest
+            resolutions.append({'requested': requested, 'canonical_reference': image,
+                                'resolved_immutable_reference': resolved})
+            if resolved not in pinned:
+                pinned.append(resolved)
         job['requested_images'] = list(images)
+        job['requested_image_resolutions'] = resolutions
         self.save(job)
         recipe = json.dumps({'version': 1, 'architecture': 'amd64', 'images': pinned},
                             sort_keys=True, separators=(',', ':')).encode()
@@ -1340,6 +1654,16 @@ runpy.run_path(sys.argv[0],run_name='__main__')
         self.save(job)
 
 
+def worker_help():
+    return {'returncode': 0, 'stdout': (
+        'docker kandev testcontainers probe\n'
+        'docker kandev testcontainers manifest --include TASK_RELATIVE_PATH [--include PATH ...] -- COMMAND ...\n'
+        'docker kandev testcontainers run [--source-manifest TASK_RELATIVE_JSON] [--image EXACT_REFERENCE ...] -- COMMAND ...\n'
+        'docker kandev testcontainers status JOB_UUID\n'
+        'docker kandev testcontainers receive JOB_UUID\n'
+        'Selected inputs require exact owner, command, control/policy and file hashes; copy limit remains 1 GiB.\n'), 'stderr': ''}
+
+
 class Service:
     """One broker instance; all task-facing operations require a launch lease."""
     def __init__(self, database, directory=STATE, policy_path=POLICY, docker=None):
@@ -1356,6 +1680,9 @@ class Service:
     def runner(self):
         policy = load_policy(self.policy_path)
         return Runner(self.directory, policy, self.docker)
+
+    def run_worker(self, runner, owner, root, cwd, command, valid, images, selection):
+        return runner.run(owner, root, cwd, command, valid, images, runner.prepare, selection=selection)
 
     def start(self, path=CONTROL):
         service = self
@@ -1406,7 +1733,9 @@ class Service:
 
     def handle(self, request, root, cwd, args, peer_pid, original_peer_fd=None):
         require(peer_pid is not None, 'worker peer identity is unavailable')
-        require(args and args[0] in ('probe', 'run', 'status', 'receive'), 'invalid test worker operation')
+        if args in (['--help'], ['help']):
+            return worker_help()
+        require(args and args[0] in ('probe', 'manifest', 'run', 'status', 'receive'), 'invalid test worker operation')
         if args == ['probe']:
             try:
                 policy = load_policy(self.policy_path)
@@ -1446,6 +1775,17 @@ class Service:
                     'caller_authenticated': True, 'launch_bound': True,
                     'ready': self.recovered, 'owner': lease['owner'], 'runner_image': policy['runner_image'],
                     'network': 'none'}) + '\n', 'stderr': ''}
+            if args[0] == 'manifest':
+                includes, index = [], 1
+                while index < len(args) and args[index] != '--':
+                    require(args[index] == '--include' and index + 1 < len(args), 'invalid manifest include option')
+                    includes.append(args[index + 1]); index += 2
+                require(index < len(args) and args[index] == '--', 'manifest requires -- followed by the exact command')
+                provenance = {'control_sha256': self.control_hash if hasattr(self, 'control_hash') else native_file_hash(__file__),
+                              'policy_sha256': native_file_hash(self.policy_path)}
+                document = build_source_manifest(root, cwd, lease['owner'], args[index + 1:], includes, provenance)
+                valid()
+                return {'returncode': 0, 'stdout': json.dumps(document, sort_keys=True) + '\n', 'stderr': ''}
             runner = self.runner()
             require(self.recovered, 'worker resource reconciliation is not complete')
             if args[0] in ('status', 'receive'):
@@ -1460,14 +1800,25 @@ class Service:
                 result = read_record(result_path, MAX_OUTPUT * 6 + MAX_HEADER)
                 valid()
                 return result
-            images, index = [], 1
+            images, index, selected_path = [], 1, None
             while index < len(args) and args[index] != '--':
-                require(args[index] == '--image' and index + 1 < len(args), 'invalid worker run option')
-                images.append(args[index + 1])
+                require(index + 1 < len(args), 'invalid worker run option')
+                if args[index] == '--image':
+                    images.append(args[index + 1])
+                elif args[index] == '--source-manifest':
+                    require(selected_path is None, 'worker selection option repeats')
+                    selected_path = args[index + 1]
+                else:
+                    raise WorkerError('invalid worker run option')
                 index += 2
             require(index < len(args) and args[index] == '--', 'worker run requires -- followed by the native command')
             command = args[index + 1:]
-            result = runner.run(lease['owner'], root, cwd, command, valid, images, runner.prepare)
+            selection = None
+            if selected_path is not None:
+                provenance = {'control_sha256': self.control_hash if hasattr(self, 'control_hash') else native_file_hash(__file__),
+                              'policy_sha256': native_file_hash(self.policy_path)}
+                selection = load_source_manifest(root, selected_path, cwd, lease['owner'], command, provenance)
+            result = self.run_worker(runner, lease['owner'], root, cwd, command, valid, images, selection)
             valid()
             return result
         finally:
