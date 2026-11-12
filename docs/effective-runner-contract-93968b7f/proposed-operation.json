@@ -1,0 +1,25 @@
+{
+  "base_worker_sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+  "candidate_policy": "derive selected activation control_sha256 from exact reviewed candidate; preserve selected-closure-v2 and existing base policy; do not claim unchanged historical activation bytes",
+  "candidate_worker_sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d",
+  "guest_change_required": false,
+  "human_reapproval_missing": false,
+  "installation_authorized_by_this_request": false,
+  "no_executable_install_argv": "No concrete installation command certified in this source-only request; do not invent a switch/installer invocation or activate shared controls.",
+  "owner_route": "existing canonical source/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f; no new platform task or assignee invented",
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "root_decision_required": "Root decides this exact candidate/preserving activation under existing delegated authority; do not ask Human to repeat consent",
+  "runner_change_required": false,
+  "runner_oci_index": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+  "schema": "selected-combined-budget-proposed-operation-v1",
+  "state": "PROPOSED_NOT_EXECUTED",
+  "steps": [
+    "Verify aa base, exact diff/candidate/review/test pins and immutable staged root-owned controls; preserve unrelated dirty source.",
+    "Record exclusive operator operation ID, before/control/base/activation pins, original-caller finite binding and exact backup references; no queue/session/source mutation.",
+    "Require supported existing preserving install+activation/adapter-cache handover for the unchanged caller. Do not assume replacing worker file hotloads an adapter. No caller restart/replacement or registrar mint/renewal.",
+    "Separately authorize exact control/activation publication and any finite original-caller changed-revision qualification through existing canonical mechanism. If preservation cannot be proved, HOLD; no installation.",
+    "Atomically publish admitted pinned control/activation through that reviewed operator transaction; re-read effective pins, original binding and exact loaded revision; record installed and activated distinctly.",
+    "Unknown effects preserve journal and require exact reconciliation; no blind retry or rollback. Rollback must restore exact captured pins through the same preserving owner operation after revalidation.",
+    "Root and distinct existing QA consume complete contract/candidate receipts; original MAIN rebinds own current selection and actual control/archive size, then regenerates manifest and executes unchanged argv only after Root admission. No product/probe operation by Support."
+  ]
+}

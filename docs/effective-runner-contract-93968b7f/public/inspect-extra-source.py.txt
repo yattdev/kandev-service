@@ -1,0 +1,26 @@
+"""Second bounded read-only public-filesystem inventory, no guest execution."""
+import json,hashlib,subprocess
+from pathlib import Path
+base=Path('/tmp/kandev-effective-runner-93968b7f-3qarqo5n');disk=base/'public-root.ext4'
+# The original inspection verified this exact raw image digest.
+expected=json.loads((base/'inspection.json').read_bytes())['root_ext4_sha256']
+assert expected=='6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43'
+paths=['/etc/passwd','/usr/share/java/maven-3/lib/maven-core-3.9.9.jar',
+ '/usr/share/java/maven-3/lib/ext','/usr/share/java/maven-3/lib/ext/redisson',
+ '/usr/share/java/maven-3/lib/ext/hazelcast','/home/worker','/home/worker/.m2',
+ '/.mvn','/data/.mvn','/data/tasks/.mvn','/root/.m2',
+ '/usr/share/java/maven-3/conf/extensions.xml','/usr/share/java/maven-3/lib/maven-embedder-3.9.9.jar']
+report={}
+for p in paths:
+ cmd='ls -l '+p if p.endswith(('ext','redisson','hazelcast','/worker','/.m2','/.mvn')) else 'stat '+p
+ r=subprocess.run(['/usr/sbin/debugfs','-R',cmd,str(disk)],capture_output=True,timeout=10)
+ assert r.returncode==0 and len(r.stdout)<65536 and len(r.stderr)<65536
+ report[p]={'command':cmd,'stdout':r.stdout.decode(),'stderr':r.stderr.decode()}
+ if p=='/etc/passwd':
+  r=subprocess.run(['/usr/sbin/debugfs','-R','cat /etc/passwd',str(disk)],capture_output=True,timeout=10)
+  worker=[s for s in r.stdout.decode().splitlines() if s.startswith('worker:')];assert len(worker)==1
+  report[p]['worker_entry_only']=worker[0]
+report['mvn_symlink']=json.loads((base/'inspection.json').read_bytes())['guest_files']['/usr/bin/mvn']['stat']
+raw=(json.dumps(report,indent=2,sort_keys=True)+'\n').encode()
+with (base/'extra-inspection.json').open('xb') as f:f.write(raw)
+print(raw.decode())

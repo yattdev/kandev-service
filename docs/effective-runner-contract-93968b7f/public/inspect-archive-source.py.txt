@@ -1,0 +1,85 @@
+"""Read only the approved public runner archive; never boot/execute guest code."""
+import hashlib,json,os,resource,stat,subprocess,tarfile,tempfile
+from pathlib import Path
+ARCHIVE=Path('/home/ayattara/.local/share/kandev/test-workers/runner-artifacts/3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397.tar')
+IMAGE='3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397'
+ARCHIVE_SHA='3ca1c163d670341ac0ddf61178b564b4d9174637f6bef38615473376e10eb863'
+PINS={'opt/kandev/appliance/base.qcow2':'b48909a8a006a1e55d26198f834c579d0bf920ef8a859a4cbdf197ae4ddc246b',
+ 'opt/kandev/appliance/manifest.json':'efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102',
+ 'opt/kandev/appliance/appliance-manifest.json':'9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a',
+ 'opt/kandev/appliance/apk-installed.lock':'75767deb9c485745fd323a08656c91cc40a24174156e61c7823663de610e9297',
+ 'usr/local/bin/kandev-test-worker-entry.py':'29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243'}
+BASE=Path(tempfile.mkdtemp(prefix='kandev-effective-runner-93968b7f-',dir='/tmp'))
+def sha(stream):
+ h=hashlib.sha256()
+ for chunk in iter(lambda:stream.read(4*1024*1024),b''):h.update(chunk)
+ return h.hexdigest()
+def save(name,value):
+ p=BASE/name;p.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+ with p.open('xb') as f:f.write(value)
+ return p
+def command(args,limit=2*1024*1024,timeout=60):
+ r=subprocess.run(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
+ if len(r.stdout)>limit or len(r.stderr)>limit:raise RuntimeError('public inspector output bound')
+ if r.returncode:raise RuntimeError('public inspector utility failed')
+ return r.stdout,r.stderr
+with ARCHIVE.open('rb') as f:
+ before=os.fstat(f.fileno());assert before.st_size==782154240 and sha(f)==ARCHIVE_SHA
+ f.seek(0)
+ with tarfile.open(fileobj=f) as outer:
+  def blob(digest):
+   raw=outer.extractfile('blobs/sha256/'+digest).read()
+   assert hashlib.sha256(raw).hexdigest()==digest
+   return raw
+  index=json.loads(blob(IMAGE));manifest_id=next(x['digest'].split(':')[1] for x in index['manifests'] if x.get('platform')=={'architecture':'amd64','os':'linux'})
+  manifest=json.loads(blob(manifest_id));config_id=manifest['config']['digest'].split(':')[1];config=blob(config_id)
+  save('oci-config.json',config);save('oci-index.json',blob(IMAGE));save('oci-manifest.json',blob(manifest_id))
+  found={}
+  for descriptor in manifest['layers']:
+   digest=descriptor['digest'].split(':')[1];member=outer.getmember('blobs/sha256/'+digest)
+   assert member.size==descriptor['size'] and sha(outer.extractfile(member))==digest
+   with tarfile.open(fileobj=outer.extractfile(member),mode='r|*') as layer:
+    for item in layer:
+     name=item.name.removeprefix('./').rstrip('/')
+     if name not in PINS:continue
+     assert item.isfile() and item.size<1024**3
+     path=BASE/('artifact-'+name.replace('/','_'))
+     # Later layers repeat the same pinned public artifact with final modes.
+     h=hashlib.sha256();count=0
+     fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_TRUNC|os.O_NOFOLLOW,0o600)
+     with os.fdopen(fd,'wb') as output,layer.extractfile(item) as source:
+      while chunk:=source.read(1024*1024):
+       count+=len(chunk);assert count<=item.size;h.update(chunk);output.write(chunk)
+     assert count==item.size and h.hexdigest()==PINS[name]
+     found[name]={'bytes':count,'sha256':h.hexdigest(),'mode':oct(item.mode),'uid':item.uid,'gid':item.gid,'path':str(path)}
+  assert set(found)==set(PINS)
+ assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==tuple(getattr(os.fstat(f.fileno()),n) for n in ('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns'))
+image=Path(found['opt/kandev/appliance/base.qcow2']['path'])
+qemu='/home/ayattara/Android/Sdk/emulator/qemu-img'
+info=json.loads(command([qemu,'info','--output=json','-f','qcow2',str(image)])[0])
+assert info['virtual-size']==12*1024**3 and not info.get('backing-filename')
+raw=BASE/'public-root.ext4'
+fd=os.open(raw,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.ftruncate(fd,12*1024**3);os.close(fd)
+command([qemu,'convert','-n','-f','qcow2','-O','raw',str(image),str(raw)],timeout=120)
+with raw.open('rb') as f:root_hash=sha(f)
+assert root_hash=='6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43'
+paths=['/usr/local/lib/kandev/test-worker-guest.py','/sbin/kandev-test-worker-init',
+ '/usr/lib/jvm/java-21-openjdk/release','/usr/share/java/maven-3/bin/mvn','/usr/bin/mvn',
+ '/usr/share/java/maven-3/conf/settings.xml','/etc/maven/settings.xml','/etc/mavenrc',
+ '/usr/local/etc/mavenrc','/home/worker/.mavenrc','/home/worker/.m2/settings.xml',
+ '/home/worker/.m2/toolchains.xml','/usr/share/java/maven-3/conf/toolchains.xml',
+ '/usr/share/java/maven-3/bin/m2.conf']
+observed={}
+for name in paths:
+ out,err=command(['/usr/sbin/debugfs','-R','stat '+name,str(raw)],limit=256*1024)
+ observed[name]={'stat':out.decode(),'diagnostic':err.decode()}
+ if b'Type: regular' in out:
+  content,_=command(['/usr/sbin/debugfs','-R','cat '+name,str(raw)],limit=1024*1024)
+  path=save('guest/'+name.lstrip('/').replace('/','_')+'.txt',content)
+  observed[name].update(bytes=len(content),sha256=hashlib.sha256(content).hexdigest(),source_copy=str(path))
+report={'archive_bytes':before.st_size,'archive_sha256':ARCHIVE_SHA,'runner_oci_index_sha256':IMAGE,
+ 'oci_amd64_manifest_sha256':manifest_id,'oci_config_sha256':config_id,'artifact_files':found,
+ 'root_ext4_sha256':root_hash,'guest_files':observed,'booted':False,'engine_called':False,
+ 'private_task_or_cache_read':False,'inspection_directory':str(BASE)}
+save('inspection.json',(json.dumps(report,indent=2,sort_keys=True)+'\n').encode())
+print(json.dumps({'inspection':str(BASE/'inspection.json'),'guest_paths':len(observed),'engine_called':False}))

@@ -1,0 +1,278 @@
+{
+  "combined_budget_assessment": {
+    "activated": false,
+    "candidate_behavior": "Exact PAX/header/payload/final-record padding plus actual manifest control and selected-content bytes are charged in one1GiB budget before reservation and again while streaming. V4 default behavior and existing private/ownership/link/TOCTOU/count/path guards are preserved.",
+    "candidate_exact_diff": "PASS: unified diff reproduces the full pinned candidate. Only _seal_selected_source_v1, load_source_manifest and seal_selected_source change; selected_combined_input_budget is the only added definition; globals/classes/other definitions are AST-identical.",
+    "candidate_sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d",
+    "installed": false,
+    "installed_behavior": "Exact aa source separately bounds content1GiB and archive1GiB+64MiB, with no combined sum. Do not claim the stricter requested combined predicate is installed.",
+    "shared_worker_sha256_unchanged": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+    "tested_boundaries": [
+      "exact1GiB and one-byte-over arithmetic",
+      "actual UTF8/PAX/control/archive accounting",
+      "denial before metadata copying/reservation",
+      "streaming denial with only new partial archive removed",
+      "invalid accounting types/sizes",
+      "unchanged v4 receipt/census rejection",
+      "shared installed-source pin unchanged"
+    ]
+  },
+  "contract_assessment": [
+    "Exact Runner source sends no environment map and leaves native argv unchanged. OCI entry forwards only the bounded control/archive to the guest; source has no guest NIC or host source/home/socket mount.",
+    "Exact guest source synthesizes the public HOME/JAVA_HOME/PATH/worker and guest-only Docker/Testcontainers values. Native Maven/Java/proxy/credential environment values are not imported through this route; Ryuk remains enabled.",
+    "Actual public JDK release is Alpine21.0.11+10-alpine-r0/musl, not copied native Temurin. Maven package/version metadata is3.9.9. Maven launcher, global settings, RC and extension inventory are delivered completely.",
+    "Active global settings contain no localRepository override, active profiles, servers or proxies; only default HTTP blocker. Global toolchains have no active entry. User settings/RC/toolchains and ext directories are absent in pristine image records.",
+    "Actual own-task-cache mapper links only the selected task-root Maven repository to guest HOME/.m2/repository, rejects link/ambiguity cases and leaves the original five-class argv unchanged. Sentinel is filesystem resolution proof only, not a Maven/JUnit provider test.",
+    "Java user.home/default repository is explicitly source-derived, not a measured product JVM property. Project POM/profile/.mvn/settings/toolchain/classifier coverage and offline provider completeness remain original owner/QA responsibilities."
+  ],
+  "decisions": {
+    "combined_budget_candidate": "SOURCE_GO_NOT_INSTALLED",
+    "human_reapproval_missing": false,
+    "installation_or_activation_go": false,
+    "installed_combined_content_archive_control_1GiB_guard": "UNSUPPORTED",
+    "product_or_native_caller_acceptance": "NOT_RUN",
+    "public_runner_default_contract": "SOURCE_GO"
+  },
+  "independent_artifact_verification": {
+    "amd64_manifest": "sha256:c939c6280791e40b64af75282db7b5bec17f729ba52ea54b3d28f98626d7f1a2",
+    "archive": {
+      "before_after_file_identity": "PASS",
+      "bytes": 782154240,
+      "sha256": "3ca1c163d670341ac0ddf61178b564b4d9174637f6bef38615473376e10eb863"
+    },
+    "base_qcow2_sha256": "b48909a8a006a1e55d26198f834c579d0bf920ef8a859a4cbdf197ae4ddc246b",
+    "config": "sha256:d8b6905c2ef484e4c267366b2f2f30609fe0814cda490ea5f17bec7cfabd6350",
+    "guest_vm_engine_or_image_code_executed": false,
+    "independent_fixed_path_rechecks": "Three earlier PATH mvn shadows are absent; JAVA_HOME/bin/java is regular0755/root-owned. No wildcard task or process scan.",
+    "independent_readonly_debugfs_reextraction": "Eight fixed complete guest files byte-match delivered copies: guest agent, init, Maven launcher, m2.conf, settings, toolchains, system RC and Java release.",
+    "independently_hashed_raw_disk": {
+      "bytes": 12884901888,
+      "sha256": "6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43"
+    },
+    "layer_sizes_and_hashes": "PASS; complete digests remain in delivered OCI manifest",
+    "oci_index": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+    "tool_output_chunks": [
+      "301e49",
+      "23a180",
+      "3dffef"
+    ],
+    "verified_layer_count": 6,
+    "whiteout_and_ancestor_replacement_assessment": "No relevant OCI whiteout/opaque-ancestor/replacement invalidates the five fixed final appliance/entry artifacts; final per-layer effective mapping matches expected pins."
+  },
+  "independent_synthetic_verification": {
+    "command": "python3 -B -m unittest discover -s tests -p test_effective_runner_contract.py",
+    "direct_entrypoint_output_chunk": "bedae4",
+    "direct_script_entrypoint_also_runs_all_19": true,
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_attempts": 0,
+    "own_fixture_roots_absent": true,
+    "own_fixture_roots_created": 19,
+    "skips": 0,
+    "tests": 19,
+    "tool_output_chunk": "b5d264"
+  },
+  "primary_source_reference_check": {
+    "scope": "Official versioned CLI/settings source confirms project Maven config/extensions and JVM-user.home-based user settings; this supports the stated qualification caveats, not application consumption.",
+    "urls": [
+      "https://maven.apache.org/ref/3.9.9/maven-embedder/xref/org/apache/maven/cli/MavenCli.html",
+      "https://maven.apache.org/ref/3.9.9/maven-embedder/xref/org/apache/maven/cli/configuration/SettingsXmlConfigurationProcessor.html"
+    ]
+  },
+  "remaining_gates": [
+    "Root decides the exact uninstalled tighter-budget candidate and existing preserving operator transaction; this request grants no installation or control/acceptance mutation.",
+    "Original owner and existing distinct QA qualify frozen nonprivate selected source/cache/project configuration and actual combined footprint.",
+    "Original MAIN alone performs any separately admitted manifest/run; no readiness replay, new caller, argv/property/settings injection or automatic retry."
+  ],
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "retained_limits_and_images": {
+    "metadata_records": 100000,
+    "metadata_scope": "selected-closure-v2",
+    "omitted_subtree_assurance": "UNKNOWN",
+    "path_bytes": 16777216,
+    "required_images_unchanged": [
+      "mysql:8.4.11",
+      "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+      "testcontainers/ryuk:0.12.0",
+      "alpine:3.17"
+    ],
+    "whole_task_metadata_verified": false
+  },
+  "reviewed_at_utc": "2026-11-12T16:31:43.818693+00:00",
+  "reviewed_files": {
+    "docs/effective-runner-contract-93968b7f/README.md": {
+      "bytes": 9316,
+      "sha256": "11dd42fc420f3108a1e079ef32ac2eb9708542cd620a685f3a544a45e8bc79b9"
+    },
+    "docs/effective-runner-contract-93968b7f/combined-budget-candidate.py.txt": {
+      "bytes": 129022,
+      "sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d"
+    },
+    "docs/effective-runner-contract-93968b7f/combined-budget.patch.txt": {
+      "bytes": 4776,
+      "sha256": "20f77696d9b8870bff429b103d79d14435b8710eb07ce1503f09b4fe87d39c14"
+    },
+    "docs/effective-runner-contract-93968b7f/contract.json": {
+      "bytes": 9462,
+      "sha256": "f9586e4f794c94bbbcdc773b7de57d6d5360c6208c8352255a6824fd1ab86fd8"
+    },
+    "docs/effective-runner-contract-93968b7f/proposed-operation.json": {
+      "bytes": 2768,
+      "sha256": "81564bfac06a2a4ec1f4332bd86eda36a87912524a97ca049a3867d732ca1a52"
+    },
+    "docs/effective-runner-contract-93968b7f/public/extra-inspection.json": {
+      "bytes": 5029,
+      "sha256": "ddf48cadc66c60416ce4438a08583087c617009647556a7cbacf15b02de3cd31"
+    },
+    "docs/effective-runner-contract-93968b7f/public/guest/etc_mavenrc.txt": {
+      "bytes": 34,
+      "sha256": "723b8e59c7cddef2e75cb50e60429f36bbf151af98f4504fa24696a7f4288498"
+    },
+    "docs/effective-runner-contract-93968b7f/public/guest/sbin_kandev-test-worker-init.txt": {
+      "bytes": 866,
+      "sha256": "5ec1f2bf336d863b0bdeb58c0865f69d3eacec28542f7ecf64b2b57c8ae94574"
+    },
+    "docs/effective-runner-contract-93968b7f/public/guest/usr_lib_jvm_java-21-openjdk_release.txt": {
+      "bytes": 1203,
+      "sha256": "adfe2da9241d692eff525e2437bafa215cd262ad59b938427320dd0f45488fb0"
+    },
+    "docs/effective-runner-contract-93968b7f/public/guest/usr_local_lib_kandev_test-worker-guest.py.txt": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "docs/effective-runner-contract-93968b7f/public/guest/usr_share_java_maven-3_bin_m2.conf.txt": {
+      "bytes": 327,
+      "sha256": "e336769bf93a902baa7a3e827ba55e4cef7de4af2ed1a9541a4261094d748ba9"
+    },
+    "docs/effective-runner-contract-93968b7f/public/guest/usr_share_java_maven-3_bin_mvn.txt": {
+      "bytes": 5917,
+      "sha256": "cefd49221acba7ebbbdc92b6f8af9395f3024019d1431b3ced7c88d222d0dc46"
+    },
+    "docs/effective-runner-contract-93968b7f/public/guest/usr_share_java_maven-3_conf_settings.xml.txt": {
+      "bytes": 10528,
+      "sha256": "2f552325aedd9a9c9268df520be22cfe3aa86260b76a0f830d2796d2f0e22bd4"
+    },
+    "docs/effective-runner-contract-93968b7f/public/guest/usr_share_java_maven-3_conf_toolchains.xml.txt": {
+      "bytes": 3645,
+      "sha256": "716a6e73e4b0131a72c7329cf7a9cbfb75afc3042ed732cd1862bdfcd89c1311"
+    },
+    "docs/effective-runner-contract-93968b7f/public/inspect-archive-source.py.txt": {
+      "bytes": 5849,
+      "sha256": "c208c8c3231050d2beae436bbca528a206824361cacbcba606ded7918c1c5032"
+    },
+    "docs/effective-runner-contract-93968b7f/public/inspect-extra-source.py.txt": {
+      "bytes": 1745,
+      "sha256": "4347cf58db583eaaa5966a274cd7aa632aadf2623a54e1a02be6410ce9515e6a"
+    },
+    "docs/effective-runner-contract-93968b7f/public/inspection.json": {
+      "bytes": 11124,
+      "sha256": "cb0bf81e46126b2fec684f1c3318b89d86d1569e5f8b969397965e48a2478d10"
+    },
+    "docs/effective-runner-contract-93968b7f/public/maven-version-verification.json": {
+      "bytes": 425,
+      "sha256": "5f7f723a915703a74858b8199b618f2a75c0514e53d57ac3aafd8b15fce012ba"
+    },
+    "docs/effective-runner-contract-93968b7f/public/oci/artifact-opt_kandev_appliance_apk-installed.lock.txt": {
+      "bytes": 2740,
+      "sha256": "75767deb9c485745fd323a08656c91cc40a24174156e61c7823663de610e9297"
+    },
+    "docs/effective-runner-contract-93968b7f/public/oci/artifact-opt_kandev_appliance_appliance-manifest.json.txt": {
+      "bytes": 1439,
+      "sha256": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a"
+    },
+    "docs/effective-runner-contract-93968b7f/public/oci/artifact-opt_kandev_appliance_manifest.json.txt": {
+      "bytes": 1512,
+      "sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102"
+    },
+    "docs/effective-runner-contract-93968b7f/public/oci/artifact-usr_local_bin_kandev-test-worker-entry.py.txt": {
+      "bytes": 7541,
+      "sha256": "29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243"
+    },
+    "docs/effective-runner-contract-93968b7f/public/oci/oci-config.json": {
+      "bytes": 2727,
+      "sha256": "d8b6905c2ef484e4c267366b2f2f30609fe0814cda490ea5f17bec7cfabd6350"
+    },
+    "docs/effective-runner-contract-93968b7f/public/oci/oci-index.json": {
+      "bytes": 856,
+      "sha256": "3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397"
+    },
+    "docs/effective-runner-contract-93968b7f/public/oci/oci-manifest.json": {
+      "bytes": 1440,
+      "sha256": "c939c6280791e40b64af75282db7b5bec17f729ba52ea54b3d28f98626d7f1a2"
+    },
+    "docs/effective-runner-contract-93968b7f/public/path-resolution.json": {
+      "bytes": 1121,
+      "sha256": "c68de808d06e1f545f47cd744ac572ec7c9a625208e993922cc1f8e9dba8800c"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/Dockerfile.test-worker-appliance.txt": {
+      "bytes": 1663,
+      "sha256": "4bee97b6abe5846717169a6e0cedd5b1baaceb8ab91c027d5d11633e150c4c05"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/Dockerfile.test-worker-runner.txt": {
+      "bytes": 958,
+      "sha256": "e3db668d1df99243b384a59a0d88729f4fe9c702b59d250e45154c1a31be9b87"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/activation-policy.json.txt": {
+      "bytes": 261,
+      "sha256": "19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/base-policy.json.txt": {
+      "bytes": 1147,
+      "sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/docs_test-worker-evidence_appliance-manifest.json.txt": {
+      "bytes": 1439,
+      "sha256": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/docs_test-worker-evidence_runner-manifest.json.txt": {
+      "bytes": 1512,
+      "sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/installed-worker.py.txt": {
+      "bytes": 126681,
+      "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/scripts_kandev-test-worker-entry.py.txt": {
+      "bytes": 7541,
+      "sha256": "29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/scripts_kandev-test-worker-guest.py.txt": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "docs/effective-runner-contract-93968b7f/public/source/test_test_worker.py.txt": {
+      "bytes": 119249,
+      "sha256": "ce964ac924dcfee66e59cc11888a0a7d183564cdd53f0d799f18b98c9b3845b3"
+    },
+    "docs/effective-runner-contract-93968b7f/source-findings.json": {
+      "bytes": 4862,
+      "sha256": "863508cc12d62453adc85be0fc195a93aa686f72cb0f668426fa6c6b28f2c528"
+    },
+    "docs/effective-runner-contract-93968b7f/test-receipt.json": {
+      "bytes": 1158,
+      "sha256": "dca37e4ccfae323ead6dbe4e01ec63d5b2bc85510c791810c1b7bbf881f63380"
+    },
+    "tests/test_effective_runner_contract.py": {
+      "bytes": 16266,
+      "sha256": "af138fe9dad395e96031c24a63c3b31c2b9a271867f7852d906e6a76e07a5883"
+    }
+  },
+  "reviewer_capacity": "distinct advisory source, public-artifact inspection and offline synthetic review; no native Kandev Review or operator assignment",
+  "reviewer_effects": {
+    "credentials_accessed": 0,
+    "disk_mounts_or_guest_boots": 0,
+    "global_cleanup": 0,
+    "installs_or_lifecycle_operations": 0,
+    "jobs_or_probes": 0,
+    "native_process_or_environment_reads": 0,
+    "new_final_review_json_only": true,
+    "public_archive_and_fixed_appliance_data_reads": true,
+    "source_or_installed_control_changes": 0,
+    "sql_reads": 0,
+    "task_or_private_cache_reads": 0,
+    "vm_docker_engine_or_product_execution": 0
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "scope_limit": "Source/default-contract and offline-candidate GO only. No original application input suitability, actual Maven resolver/JUnit/provider consumption, runtime success, current native qualification or installed stronger-budget enforcement is attested. Earlier source-findings.json remains retained partial history; this final review closes only its public extraction/default-contract questions.",
+  "verdict": "PUBLIC_DEFAULT_CONTRACT_SOURCE_GO_AND_UNINSTALLED_BUDGET_CANDIDATE_SOURCE_GO"
+}

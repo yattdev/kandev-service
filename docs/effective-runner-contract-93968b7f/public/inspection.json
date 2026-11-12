@@ -1,0 +1,136 @@
+{
+  "archive_bytes": 782154240,
+  "archive_sha256": "3ca1c163d670341ac0ddf61178b564b4d9174637f6bef38615473376e10eb863",
+  "artifact_files": {
+    "opt/kandev/appliance/apk-installed.lock": {
+      "bytes": 2740,
+      "gid": 0,
+      "mode": "0o444",
+      "path": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/artifact-opt_kandev_appliance_apk-installed.lock",
+      "sha256": "75767deb9c485745fd323a08656c91cc40a24174156e61c7823663de610e9297",
+      "uid": 0
+    },
+    "opt/kandev/appliance/appliance-manifest.json": {
+      "bytes": 1439,
+      "gid": 0,
+      "mode": "0o444",
+      "path": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/artifact-opt_kandev_appliance_appliance-manifest.json",
+      "sha256": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a",
+      "uid": 0
+    },
+    "opt/kandev/appliance/base.qcow2": {
+      "bytes": 347078656,
+      "gid": 0,
+      "mode": "0o444",
+      "path": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/artifact-opt_kandev_appliance_base.qcow2",
+      "sha256": "b48909a8a006a1e55d26198f834c579d0bf920ef8a859a4cbdf197ae4ddc246b",
+      "uid": 0
+    },
+    "opt/kandev/appliance/manifest.json": {
+      "bytes": 1512,
+      "gid": 0,
+      "mode": "0o444",
+      "path": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/artifact-opt_kandev_appliance_manifest.json",
+      "sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102",
+      "uid": 0
+    },
+    "usr/local/bin/kandev-test-worker-entry.py": {
+      "bytes": 7541,
+      "gid": 0,
+      "mode": "0o555",
+      "path": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/artifact-usr_local_bin_kandev-test-worker-entry.py",
+      "sha256": "29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243",
+      "uid": 0
+    }
+  },
+  "booted": false,
+  "engine_called": false,
+  "guest_files": {
+    "/etc/maven/settings.xml": {
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n/etc/maven/settings.xml: File not found by ext2_lookup \n",
+      "stat": ""
+    },
+    "/etc/mavenrc": {
+      "bytes": 34,
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "sha256": "723b8e59c7cddef2e75cb50e60429f36bbf151af98f4504fa24696a7f4288498",
+      "source_copy": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/guest/etc_mavenrc.txt",
+      "stat": "Inode: 151   Type: regular    Mode:  0644   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 34\nFile ACL: 0\nLinks: 1   Blockcount: 8\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6751af4f:00000000 -- Thu Dec  5 14:49:03 2024\ncrtime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\nSize of extra inode fields: 32\nInode checksum: 0x22e516d2\nEXTENTS:\n(0):16453\n"
+    },
+    "/home/worker/.m2/settings.xml": {
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n/home/worker/.m2/settings.xml: File not found by ext2_lookup \n",
+      "stat": ""
+    },
+    "/home/worker/.m2/toolchains.xml": {
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n/home/worker/.m2/toolchains.xml: File not found by ext2_lookup \n",
+      "stat": ""
+    },
+    "/home/worker/.mavenrc": {
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n/home/worker/.mavenrc: File not found by ext2_lookup \n",
+      "stat": ""
+    },
+    "/sbin/kandev-test-worker-init": {
+      "bytes": 866,
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "sha256": "5ec1f2bf336d863b0bdeb58c0865f69d3eacec28542f7ecf64b2b57c8ae94574",
+      "source_copy": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/guest/sbin_kandev-test-worker-init.txt",
+      "stat": "Inode: 1827   Type: regular    Mode:  0755   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 866\nFile ACL: 0\nLinks: 1   Blockcount: 8\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6af4d24a:00000000 -- Wed Nov 11 20:38:34 2026\ncrtime: 0x6af4d264:00000000 -- Wed Nov 11 20:39:00 2026\nSize of extra inode fields: 32\nInode checksum: 0xa33d3cba\nEXTENTS:\n(0):25418\n"
+    },
+    "/usr/bin/mvn": {
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "stat": "Inode: 2023   Type: symlink    Mode:  0777   Flags: 0x0\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 31\nFile ACL: 0\nLinks: 1   Blockcount: 0\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6af4cc9e:00000000 -- Wed Nov 11 20:14:22 2026\ncrtime: 0x6af4d264:00000000 -- Wed Nov 11 20:39:00 2026\nSize of extra inode fields: 32\nInode checksum: 0x74a4d23c\nFast link dest: \"/usr/share/java/maven-3/bin/mvn\"\n"
+    },
+    "/usr/lib/jvm/java-21-openjdk/release": {
+      "bytes": 1203,
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "sha256": "adfe2da9241d692eff525e2437bafa215cd262ad59b938427320dd0f45488fb0",
+      "source_copy": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/guest/usr_lib_jvm_java-21-openjdk_release.txt",
+      "stat": "Inode: 2691   Type: regular    Mode:  0644   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 1203\nFile ACL: 0\nLinks: 1   Blockcount: 8\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6a0bf1d6:00000000 -- Tue May 19 06:15:02 2026\ncrtime: 0x6af4d265:00000000 -- Wed Nov 11 20:39:01 2026\nSize of extra inode fields: 32\nInode checksum: 0x988779ac\nEXTENTS:\n(0):145586\n"
+    },
+    "/usr/local/etc/mavenrc": {
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n/usr/local/etc/mavenrc: File not found by ext2_lookup \n",
+      "stat": ""
+    },
+    "/usr/local/lib/kandev/test-worker-guest.py": {
+      "bytes": 24289,
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc",
+      "source_copy": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/guest/usr_local_lib_kandev_test-worker-guest.py.txt",
+      "stat": "Inode: 4697   Type: regular    Mode:  0700   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 24289\nFile ACL: 0\nLinks: 1   Blockcount: 48\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6af4d24a:00000000 -- Wed Nov 11 20:38:34 2026\ncrtime: 0x6af4d265:00000000 -- Wed Nov 11 20:39:01 2026\nSize of extra inode fields: 32\nInode checksum: 0xb0ace3d5\nEXTENTS:\n(0-5):181688-181693\n"
+    },
+    "/usr/share/java/maven-3/bin/m2.conf": {
+      "bytes": 327,
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "sha256": "e336769bf93a902baa7a3e827ba55e4cef7de4af2ed1a9541a4261094d748ba9",
+      "source_copy": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/guest/usr_share_java_maven-3_bin_m2.conf.txt",
+      "stat": "Inode: 5319   Type: regular    Mode:  0644   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 327\nFile ACL: 0\nLinks: 1   Blockcount: 8\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6751af4f:00000000 -- Thu Dec  5 14:49:03 2024\ncrtime: 0x6af4d265:00000000 -- Wed Nov 11 20:39:01 2026\nSize of extra inode fields: 32\nInode checksum: 0xaaee2a46\nEXTENTS:\n(0):182582\n"
+    },
+    "/usr/share/java/maven-3/bin/mvn": {
+      "bytes": 5917,
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "sha256": "cefd49221acba7ebbbdc92b6f8af9395f3024019d1431b3ced7c88d222d0dc46",
+      "source_copy": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/guest/usr_share_java_maven-3_bin_mvn.txt",
+      "stat": "Inode: 5320   Type: regular    Mode:  0755   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 5917\nFile ACL: 0\nLinks: 1   Blockcount: 16\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6751af4f:00000000 -- Thu Dec  5 14:49:03 2024\ncrtime: 0x6af4d265:00000000 -- Wed Nov 11 20:39:01 2026\nSize of extra inode fields: 32\nInode checksum: 0x245920f5\nEXTENTS:\n(0-1):182583-182584\n"
+    },
+    "/usr/share/java/maven-3/conf/settings.xml": {
+      "bytes": 10528,
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "sha256": "2f552325aedd9a9c9268df520be22cfe3aa86260b76a0f830d2796d2f0e22bd4",
+      "source_copy": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/guest/usr_share_java_maven-3_conf_settings.xml.txt",
+      "stat": "Inode: 5328   Type: regular    Mode:  0644   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 10528\nFile ACL: 0\nLinks: 1   Blockcount: 24\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6751af4f:00000000 -- Thu Dec  5 14:49:03 2024\ncrtime: 0x6af4d265:00000000 -- Wed Nov 11 20:39:01 2026\nSize of extra inode fields: 32\nInode checksum: 0xf8b5f2e7\nEXTENTS:\n(0-2):182605-182607\n"
+    },
+    "/usr/share/java/maven-3/conf/toolchains.xml": {
+      "bytes": 3645,
+      "diagnostic": "debugfs 1.47.0 (5-Feb-2023)\n",
+      "sha256": "716a6e73e4b0131a72c7329cf7a9cbfb75afc3042ed732cd1862bdfcd89c1311",
+      "source_copy": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n/guest/usr_share_java_maven-3_conf_toolchains.xml.txt",
+      "stat": "Inode: 5329   Type: regular    Mode:  0644   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 3645\nFile ACL: 0\nLinks: 1   Blockcount: 8\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6751af4f:00000000 -- Thu Dec  5 14:49:03 2024\ncrtime: 0x6af4d265:00000000 -- Wed Nov 11 20:39:01 2026\nSize of extra inode fields: 32\nInode checksum: 0xada04084\nEXTENTS:\n(0):182608\n"
+    }
+  },
+  "inspection_directory": "/tmp/kandev-effective-runner-93968b7f-3qarqo5n",
+  "oci_amd64_manifest_sha256": "c939c6280791e40b64af75282db7b5bec17f729ba52ea54b3d28f98626d7f1a2",
+  "oci_config_sha256": "d8b6905c2ef484e4c267366b2f2f30609fe0814cda490ea5f17bec7cfabd6350",
+  "private_task_or_cache_read": false,
+  "root_ext4_sha256": "6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43",
+  "runner_oci_index_sha256": "3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397"
+}

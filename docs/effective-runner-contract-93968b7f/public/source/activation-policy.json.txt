@@ -1,0 +1,7 @@
+{
+  "base_policy_sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+  "control_sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+  "enabled": true,
+  "metadata_scope": "selected-closure-v2",
+  "version": 1
+}

@@ -1,0 +1,95 @@
+{
+  "effects": {
+    "credentials": 0,
+    "new_source_findings_json_only": true,
+    "process_or_environment_reads": 0,
+    "product_probes_or_jobs": 0,
+    "source_or_installed_changes": 0,
+    "sql_reads": 0,
+    "task_or_cache_reads": 0,
+    "vm_or_docker_execution": 0
+  },
+  "remaining_unknown": [
+    "Actual Maven launcher-derived MAVEN_HOME/user.home/default localRepository until extraction review",
+    "Original task project .mvn/config/settings influence and semantic selected-input coverage",
+    "Original-owner offline Maven/Surefire/JUnit dependency completeness",
+    "Native caller consumption and any product runtime/test result"
+  ],
+  "request_id_prefix": "93968b7f",
+  "required_public_extraction": [
+    "Actual /usr/bin/mvn symlink/launcher target and any launcher RC scripts",
+    "Effective global Maven settings path/target; user settings/RC presence or verified absence in pristine worker home",
+    "Java21 release metadata and worker passwd home identity",
+    "Exact extracted Maven/JDK payload and source-to-appliance manifest binding"
+  ],
+  "reviewed_at_utc": "2026-11-12T16:18:45.256864+00:00",
+  "reviewed_files": {
+    "Dockerfile.test-worker-appliance": {
+      "bytes": 1663,
+      "sha256": "4bee97b6abe5846717169a6e0cedd5b1baaceb8ab91c027d5d11633e150c4c05"
+    },
+    "Dockerfile.test-worker-runner": {
+      "bytes": 958,
+      "sha256": "e3db668d1df99243b384a59a0d88729f4fe9c702b59d250e45154c1a31be9b87"
+    },
+    "docs/test-worker-evidence/appliance-manifest.json": {
+      "bytes": 1439,
+      "sha256": "9298e4c9e6dbd5795628382967e98dab53f5161b52a364a44955e6c6268b873a"
+    },
+    "docs/test-worker-evidence/runner-manifest.json": {
+      "bytes": 1512,
+      "sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102"
+    },
+    "scripts/kandev-test-worker-entry.py": {
+      "bytes": 7541,
+      "sha256": "29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243"
+    },
+    "scripts/kandev-test-worker-guest.py": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 126681,
+      "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+    }
+  },
+  "reviewer_capacity": "independent advisory static source review; no native Kandev Review or operator assignment",
+  "reviewer_identity": "/root/description_transport_review",
+  "source_bound_contract": {
+    "entry_role": "Exact QEMU launcher validates appliance payload; no Maven/settings environment translation. It forwards the archive/control stream into the isolated guest.",
+    "guest_defaults": {
+      "HOME": "/home/worker",
+      "JAVA_HOME": "/usr/lib/jvm/java-21-openjdk",
+      "LANG": "C.UTF-8",
+      "LOGNAME": "worker",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "USER": "worker"
+    },
+    "guest_environment_precedence": "Guest protocol allows an optional trusted-controller environment object; current public Runner omits it. HOME and guest Docker/Testcontainers endpoints are forcibly set after any such object; Docker context/TLS/cert variables are removed.",
+    "guest_identity": "Popen uses uid1000/gid1000 and guest docker supplemental group; cwd remains archive-root-contained. This says nothing about host/task namespace UID/GID equivalence.",
+    "native_environment_forwarding": "No environment map is emitted by Runner.run; native Maven/JAVA_HOME/HOME/settings are not inherited through this header.",
+    "package_pins": {
+      "distribution": "Alpine3.22 package pins; do not label the guest JDK Temurin from native-owner evidence.",
+      "maven": "3.9.9-r0",
+      "openjdk21-jdk": "21.0.11_p10-r0"
+    },
+    "runner_environment_field": false,
+    "runner_header_fields": [
+      "version",
+      "argv",
+      "root",
+      "cwd",
+      "source_bytes",
+      "source_sha256",
+      "timeout_seconds"
+    ],
+    "source_cache_mapping": {
+      "behavior": "A confined nonsymlink source cache directory is linked after archive extraction; the own task archive/source hashes bind copied cache bytes. A preexisting destination, including asset-preloaded Maven repository, rejects as ambiguous.",
+      "guest_link": "/home/worker/.m2/repository",
+      "settings_not_forwarded": "This cache link does not forward native user/global settings or prove effective Maven localRepository.",
+      "source": "<registered-task-root>/.kandev-test-worker/maven-repository"
+    }
+  },
+  "status": "SOURCE_CONTRACT_PARTIAL_APPLIANCE_EXTRACTION_PENDING",
+  "validation_boundary": "Offline source-bound tests and read-only extraction of exact public appliance artifacts are appropriate. A synthetic owner tuple or valid=lambda None must not be used to manufacture native authentication, current-caller qualification or job authority."
+}

@@ -1,0 +1,25 @@
+{
+  "actual_java_maven_vm_docker_product_execution": false,
+  "candidate_combined_guard": "source-only exact/PAX/control/boundary/streaming/old-v4 tests passed",
+  "cleanup": {
+    "docker_or_vm_resources_created": 0,
+    "exact_owned_temporary_roots_absent": true,
+    "global_cleanup_or_foreign_resource_query": false,
+    "owned_temporary_roots_created": 19
+  },
+  "command": "python3 -B -m unittest discover -s tests -p test_effective_runner_contract.py",
+  "errors": 0,
+  "exit": 0,
+  "failures": 0,
+  "forbidden_live_attempts": [],
+  "installed_combined_guard": false,
+  "native_caller_acceptance": "NOT_RUN",
+  "output": "...................\n----------------------------------------------------------------------\nRan 19 tests in 0.142s\n\nOK\n",
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "schema": "effective-runner-contract-offline-regression-v1",
+  "sentinel_scope": "actual guest mapping function and filesystem repository lookup only; not Maven resolver/provider consumption",
+  "skips": 0,
+  "test_source_bytes": 16266,
+  "test_source_sha256": "af138fe9dad395e96031c24a63c3b31c2b9a271867f7852d906e6a76e07a5883",
+  "tests": 19
+}

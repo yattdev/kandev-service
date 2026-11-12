@@ -1,0 +1,69 @@
+{
+  "/.mvn": {
+    "command": "ls -l /.mvn",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/.mvn: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/data/.mvn": {
+    "command": "ls -l /data/.mvn",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/data/.mvn: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/data/tasks/.mvn": {
+    "command": "ls -l /data/tasks/.mvn",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/data/tasks/.mvn: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/etc/passwd": {
+    "command": "stat /etc/passwd",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n",
+    "stdout": "Inode: 232   Type: regular    Mode:  0644   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 743\nFile ACL: 0\nLinks: 1   Blockcount: 8\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6af4cca2:00000000 -- Wed Nov 11 20:14:26 2026\ncrtime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\nSize of extra inode fields: 32\nInode checksum: 0x735d656e\nEXTENTS:\n(0):16532\n",
+    "worker_entry_only": "worker:x:1000:1000::/home/worker:/bin/sh"
+  },
+  "/home/worker": {
+    "command": "ls -l /home/worker",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n",
+    "stdout": "    576   40700 (2)   1000   1000    4096 11-Nov-2026 20:14 .\n    575   40755 (2)      0      0    4096 11-Nov-2026 20:14 ..\n\n"
+  },
+  "/home/worker/.m2": {
+    "command": "ls -l /home/worker/.m2",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/home/worker/.m2: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/root/.m2": {
+    "command": "ls -l /root/.m2",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/root/.m2: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/usr/share/java/maven-3/conf/extensions.xml": {
+    "command": "stat /usr/share/java/maven-3/conf/extensions.xml",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/usr/share/java/maven-3/conf/extensions.xml: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/usr/share/java/maven-3/lib/ext": {
+    "command": "ls -l /usr/share/java/maven-3/lib/ext",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/usr/share/java/maven-3/lib/ext: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/usr/share/java/maven-3/lib/ext/hazelcast": {
+    "command": "ls -l /usr/share/java/maven-3/lib/ext/hazelcast",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/usr/share/java/maven-3/lib/ext/hazelcast: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/usr/share/java/maven-3/lib/ext/redisson": {
+    "command": "ls -l /usr/share/java/maven-3/lib/ext/redisson",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n/usr/share/java/maven-3/lib/ext/redisson: File not found by ext2_lookup \n",
+    "stdout": ""
+  },
+  "/usr/share/java/maven-3/lib/maven-core-3.9.9.jar": {
+    "command": "stat /usr/share/java/maven-3/lib/maven-core-3.9.9.jar",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n",
+    "stdout": "Inode: 5346   Type: regular    Mode:  0644   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 705079\nFile ACL: 0\nLinks: 1   Blockcount: 1384\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6751af4f:00000000 -- Thu Dec  5 14:49:03 2024\ncrtime: 0x6af4d265:00000000 -- Wed Nov 11 20:39:01 2026\nSize of extra inode fields: 32\nInode checksum: 0x7c39893c\nEXTENTS:\n(0-172):184097-184269\n"
+  },
+  "/usr/share/java/maven-3/lib/maven-embedder-3.9.9.jar": {
+    "command": "stat /usr/share/java/maven-3/lib/maven-embedder-3.9.9.jar",
+    "stderr": "debugfs 1.47.0 (5-Feb-2023)\n",
+    "stdout": "Inode: 5347   Type: regular    Mode:  0644   Flags: 0x80000\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 117017\nFile ACL: 0\nLinks: 1   Blockcount: 232\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6751af4f:00000000 -- Thu Dec  5 14:49:03 2024\ncrtime: 0x6af4d265:00000000 -- Wed Nov 11 20:39:01 2026\nSize of extra inode fields: 32\nInode checksum: 0x49922340\nEXTENTS:\n(0-28):184270-184298\n"
+  },
+  "mvn_symlink": "Inode: 2023   Type: symlink    Mode:  0777   Flags: 0x0\nGeneration: 0    Version: 0x00000000:00000000\nUser:     0   Group:     0   Project:     0   Size: 31\nFile ACL: 0\nLinks: 1   Blockcount: 0\nFragment:  Address: 0    Number: 0    Size: 0\n ctime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n atime: 0x6af4d263:00000000 -- Wed Nov 11 20:38:59 2026\n mtime: 0x6af4cc9e:00000000 -- Wed Nov 11 20:14:22 2026\ncrtime: 0x6af4d264:00000000 -- Wed Nov 11 20:39:00 2026\nSize of extra inode fields: 32\nInode checksum: 0x74a4d23c\nFast link dest: \"/usr/share/java/maven-3/bin/mvn\"\n"
+}

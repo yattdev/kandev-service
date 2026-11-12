@@ -1,0 +1,82 @@
+--- a/scripts/kandev-test-worker.py
++++ b/scripts/kandev-test-worker.py
+@@ -1046,7 +1046,7 @@
+         os.close(root_fd)
+ 
+ 
+-def _seal_selected_source_v1(root, destination, selection, metadata=None, full_identity=selection_stat):
++def _seal_selected_source_v1(root, destination, selection, metadata=None, full_identity=selection_stat, combined_bytes=None):
+     metadata = source_metadata_identity if metadata is None else metadata
+     root = Path(root)
+     before = metadata(root)
+@@ -1060,6 +1060,9 @@
+             return self.size
+         def write(self, data):
+             require(self.size + len(data) <= MAX_ARCHIVE, 'selected archive exceeds limit')
++            if combined_bytes is not None:
++                require(combined_bytes + self.size + len(data) <= MAX_SOURCE,
++                        'selected combined input exceeds 1 GiB')
+             written = self.stream.write(data)
+             require(written == len(data), 'selected archive write failed')
+             self.size += len(data); self.digest.update(data)
+@@ -1336,6 +1339,7 @@
+         selection = {'document': document, 'path': relative, 'identity': selected_stat(info),
+                      'sha256': hashlib.sha256(raw).hexdigest(),
+                      'control_ancestors': {path: list(selected_directory(root_fd, path)) for path in extras}}
++        selected_combined_input_budget(document, info.st_size)
+         selected_metadata_identity(root, selection)
+         return selection
+     finally:
+@@ -1402,16 +1406,51 @@
+         os.close(root_fd)
+ 
+ 
++def selected_combined_input_budget(document, control_bytes):
++    """Exact PAX wire size plus selected bytes and actual manifest-control bytes.
++
++    This is a tightening candidate, not an installed generation6 assertion.
++    Called during manifest admission before any job reservation, and again at
++    sealing. One cumulative budget; no caller-provided accounting is trusted.
++    """
++    require(type(control_bytes) is int and 0 <= control_bytes <= MAX_SELECTION_MANIFEST,
++            'invalid selected control accounting')
++    total, archive = 0, 0
++    parents = selection_parents(document['files'], document['directories'])
++    for path in sorted(parents, key=lambda value: (value.count('/'), value)):
++        record = tarfile.TarInfo(path); record.type = tarfile.DIRTYPE
++        record.uid = record.gid = 1000
++        archive += len(record.tobuf(format=tarfile.PAX_FORMAT))
++    for entry in document['files']:
++        size = entry['bytes']
++        require(type(size) is int and size >= 0, 'invalid selected source accounting')
++        total += size
++        record = tarfile.TarInfo(entry['path']); record.size = size
++        record.uid = record.gid = 1000
++        archive += len(record.tobuf(format=tarfile.PAX_FORMAT))
++        archive += (size + tarfile.BLOCKSIZE - 1) // tarfile.BLOCKSIZE * tarfile.BLOCKSIZE
++    archive += 2 * tarfile.BLOCKSIZE
++    archive = (archive + tarfile.RECORDSIZE - 1) // tarfile.RECORDSIZE * tarfile.RECORDSIZE
++    combined = total + archive + control_bytes
++    require(combined <= MAX_SOURCE, 'selected combined input exceeds 1 GiB')
++    return {'content_bytes': total, 'archive_bytes': archive,
++            'control_bytes': control_bytes, 'combined_bytes': combined, 'limit_bytes': MAX_SOURCE}
++
++
+ def seal_selected_source(root, destination, selection):
+     if selection['document']['version'] == 1:
+         return _seal_selected_source_v1(root, destination, selection)
++    budget = selected_combined_input_budget(selection['document'], selection['identity'][3])
+     before = selected_metadata_identity(root, selection)
+     # Reuse the byte-copy implementation, with its census confined to the
+     # already validated closure via an explicit callback, never global mutation.
+     result = _seal_selected_source_v1(root, destination, selection,
+-        metadata=lambda _: selected_metadata_identity(root, selection), full_identity=selected_stat)
++        metadata=lambda _: selected_metadata_identity(root, selection), full_identity=selected_stat,
++        combined_bytes=budget['content_bytes'] + budget['control_bytes'])
+     require(result['identity_sha256'] == before, 'selected metadata changed during copy')
+     result.pop('whole_task_metadata_sha256', None)
++    result['combined_input_budget'] = dict(budget, archive_bytes=result['bytes'],
++        combined_bytes=budget['content_bytes'] + result['bytes'] + budget['control_bytes'])
+     result.update({'source_scope': SELECTED_SCOPE, 'metadata_scope': SELECTED_SCOPE,
+                    'selected_metadata_sha256': before, 'whole_task_metadata_verified': False,
+                    'assurance': 'selected byte hashes, declared directory membership and ancestor identity only; omitted subtrees unknown'})

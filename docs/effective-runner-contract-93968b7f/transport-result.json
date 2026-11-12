@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 36,
+  "delivery_bytes": 576,
+  "delivery_sha256": "fd233b40a7122d9913c45b130d4181210586c5c70d47c8b1db10b19122ca8ba1",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 9605,
+  "manifest_sha256": "c56f67d1f3888966e5c5ef705f1bf877e5f52268db05eb5beb524281b040ca6f",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 532219,
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-effective-runner-contract",
+  "uid": 1000
+}

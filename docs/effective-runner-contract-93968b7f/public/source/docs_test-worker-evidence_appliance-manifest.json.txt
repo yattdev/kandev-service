@@ -1,0 +1,23 @@
+{
+  "architecture": "x86_64",
+  "artifact_sha256": {
+    "apk-installed.lock": "75767deb9c485745fd323a08656c91cc40a24174156e61c7823663de610e9297",
+    "builder-image-id": "f8c259a7e54f540e5b3199b050eddad9d3d306c53edc1151fa833eedba0808be",
+    "guest-agent.sha256": "6d49f752beb4e1a1760826fd7b1b7377c5e3bbb9bfa0c6b4aefed72a5ee5aa52",
+    "initramfs": "f8adf636b615c2057e1c164ae31cadbe8139ba37afd9475bd16cc9d1bf761c95",
+    "kernel": "ef578de35dc292891d34fd05bf963c3bc540185c3a29e846992e8abd35f8c0d1",
+    "root.ext4": "6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43"
+  },
+  "base_image": "alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+  "docker_api_location": "guest-only Unix socket",
+  "kernel_append": "root=/dev/vda rw rootfstype=ext4 modules=virtio_pci,virtio_blk,ext4 console=ttyS0 init=/sbin/kandev-test-worker-init",
+  "kind": "kandev-kvm-test-worker",
+  "root_disk_bytes": 12884901888,
+  "source_sha256": {
+    "Dockerfile.test-worker-appliance": "4bee97b6abe5846717169a6e0cedd5b1baaceb8ab91c027d5d11633e150c4c05",
+    "scripts/build-test-worker-appliance": "16d7cc4a5e1870109910c6fd264fd8eb970bf68081e98303149975192c4929ac",
+    "scripts/kandev-test-worker-artifacts.py": "868765ac6208e4147b5ae4b4ae049d90eb94f7a4dd926ca09732a2f194e79ca4",
+    "scripts/kandev-test-worker-guest.py": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+  },
+  "version": 1
+}

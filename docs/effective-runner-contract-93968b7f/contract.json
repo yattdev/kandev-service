@@ -1,0 +1,162 @@
+{
+  "acceptance": "Root and existing owner/QA first read complete contract, qualify frozen own selection and resolve explicit installed combined-budget predicate; original MAIN alone performs separately admitted manifest/run. No readiness replay, -Dmaven.repo.local addition, settings/profile injection or automatic retry.",
+  "claims_not_made": [
+    "actual application source/cache/manifest/archive suitability",
+    "actual Maven/JUnit dependency or profile consumption",
+    "new native caller qualification",
+    "new worker/probe/job or installation",
+    "retroactive approval or namespace attestation"
+  ],
+  "contract": "effective-runner-contract-g6-3dcc-v1",
+  "created_at_utc": "2026-11-12T16:25:54.101747+00:00",
+  "environment": {
+    "inherited_native_names": [],
+    "launcher_name_semantics": "M2_HOME is a shell-local RC assignment; MAVEN_HOME is shell-derived and passed via -Dmaven.home. Only MAVEN_PROJECTBASEDIR and MAVEN_CMD_LINE_ARGS are explicitly exported by this launcher. Names here are not a native environment dump.",
+    "launcher_names": [
+      "M2_HOME",
+      "MAVEN_HOME",
+      "MAVEN_PROJECTBASEDIR",
+      "MAVEN_CMD_LINE_ARGS"
+    ],
+    "not_forwarded_examples": [
+      "MAVEN_OPTS",
+      "MAVEN_ARGS",
+      "MAVEN_CONFIG",
+      "MAVEN_SKIP_RC",
+      "JAVA_TOOL_OPTIONS",
+      "JDK_JAVA_OPTIONS",
+      "_JAVA_OPTIONS",
+      "CLASSPATH",
+      "HTTP_PROXY",
+      "HTTPS_PROXY",
+      "DOCKER_AUTH_CONFIG"
+    ],
+    "note": "Only public synthesized constants appear in supplied source. No native opaque environment values were read.",
+    "ryuk_disabled": "false",
+    "synthesized_names": [
+      "PATH",
+      "HOME",
+      "USER",
+      "LOGNAME",
+      "LANG",
+      "JAVA_HOME",
+      "DOCKER_HOST",
+      "TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE",
+      "TESTCONTAINERS_HOST_OVERRIDE",
+      "TESTCONTAINERS_RYUK_DISABLED"
+    ]
+  },
+  "extraction": {
+    "guest_nic": false,
+    "header_environment_field_present": false,
+    "host_docker_socket": false,
+    "host_source_mounts": 0,
+    "identity": "guest processuid1000/gid1000 plus guest docker group; not host/task namespace equivalence",
+    "selected_archive": "sealed PAX, streamed with length/SHA header through stdio/virtio control; extracted to fresh same absolute root in guest",
+    "source_preserves": "selected bytes, dirty/untracked files and directory membership; selected source symlinks/hardlinks/specials denied before archive",
+    "wire_cwd": "server-derived exact native cwd under root; restored unchanged inside guest",
+    "wire_root": "server-derived exact registered task root"
+  },
+  "installed": {
+    "base_policy_sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+    "client_sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "generation": 6,
+    "installation_operation": "8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7",
+    "observation_basis": "previous accepted installation and this request supplied successful original-MAIN readiness; not reinstalled or probed here",
+    "operations_sha256": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec",
+    "selected_activation_sha256": "19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7",
+    "worker_sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+  },
+  "limits": {
+    "candidate": "combined-budget.patch.txt and complete combined-budget-candidate.py.txt, not installed; exact PAX size/control accounting before reservation plus cumulative streaming guard",
+    "inner_guest_protocol_limits": "The inner guest accepts source tar up to2GiB and expanded4GiB; these are not public entitlements. Registered worker admission enforces its stricter source/metadata/archive guards. The stronger combined1GiB guard is an uninstalled candidate only.",
+    "installed_archive_limit": 1140850688,
+    "installed_combined_content_archive_control_guard": false,
+    "installed_content_limit": 1073741824,
+    "metadata_scope": "selected-closure-v2",
+    "omitted_subtree_assurance": "UNKNOWN",
+    "path_bytes": 16777216,
+    "records": 100000,
+    "requested_combined_limit": 1073741824,
+    "status": "STATIC_UNSUPPORTED_PREDICATE; no over-limit job attempted",
+    "whole_task_metadata_verified": false
+  },
+  "maven": {
+    "argv_rewritten": false,
+    "global_extensions": "m2.conf optional lib/ext patterns exist; ext/redisson/hazelcast directories absent",
+    "global_settings": "/usr/share/java/maven-3/conf/settings.xml",
+    "local_repository_default": "/home/worker/.m2/repository",
+    "mapping": "symlink to ONLY extracted <same-registered-root>/.kandev-test-worker/maven-repository",
+    "missing_task_cache": "guest mapper returns false; no completeness or sentinel guarantee; owner must include and qualify its cache",
+    "offline_flag_injected": false,
+    "preloaded_cache_conflict": "existing /home/worker/.m2/repository including operator asset-preloaded cache rejects, never merges/falls back",
+    "project_inputs_require_qualification": [
+      "POM parents/modules/profiles/resources/plugins and extensions",
+      "nearest selected .mvn/jvm.config",
+      "nearest selected .mvn/maven.config",
+      "selected .mvn/extensions.xml",
+      "relative settings/toolchain overrides and referenced selected files",
+      "vendor/JDK/OS/file/property activated profiles",
+      "offline Surefire/JUnit provider and native classifier completeness"
+    ],
+    "rc": "/etc/mavenrc only sets M2_HOME; /usr/local/etc/mavenrc and /home/worker/.mavenrc absent",
+    "settings_contents": "global localRepository override absent; zero settings profiles/activeProfiles/servers/proxies; default external-http blocker mirror present; comments are inert public Apache examples, not credentials",
+    "toolchains": "global toolchains.xml has no active toolchain; user toolchains.xml absent",
+    "user_settings": "/home/worker/.m2/settings.xml: absent in pristine appliance; mapping creates only repository link"
+  },
+  "private_input_policy": {
+    "no_cache_settings_import": "repository files are data under .m2/repository, not user/global settings or home dotfiles",
+    "no_unselected_host_state": "no host home/global cache/settings mounts or environment transport; guest contains public appliance plus selected archive and approved image assets only",
+    "only_cache": "known private path components, .env variants and private worker state rejected; .kandev-test-worker selection admits only maven-repository data subtree",
+    "semantic_limit": "path policy is not a content-secret scanner; original owner and distinct QA must qualify all selected project/cache bytes as nonprivate. Support did not inspect them.",
+    "source": "complete exact installed worker source plus selected_path denylist in packet"
+  },
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "required_images": [
+    "mysql:8.4.11",
+    "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+    "testcontainers/ryuk:0.12.0",
+    "alpine:3.17"
+  ],
+  "runner": {
+    "amd64_manifest_sha256": "c939c6280791e40b64af75282db7b5bec17f729ba52ea54b3d28f98626d7f1a2",
+    "base_qcow2_sha256": "b48909a8a006a1e55d26198f834c579d0bf920ef8a859a4cbdf197ae4ddc246b",
+    "config_sha256": "d8b6905c2ef484e4c267366b2f2f30609fe0814cda490ea5f17bec7cfabd6350",
+    "entry_sha256": "29dd7b3a4053d9f1005d06bb8b616febc79ec7e35ff6d1c49cf41eec9d129243",
+    "entrypoint": [
+      "python3",
+      "/usr/local/bin/kandev-test-worker-entry.py"
+    ],
+    "guest_sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc",
+    "oci_cwd": "/",
+    "oci_index_id": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+    "root_ext4_sha256": "6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43",
+    "runner_manifest_sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102"
+  },
+  "scope": "NONSECRET public immutable runner defaults and static/synthetic verification; no application candidate or native runtime qualification",
+  "source_owner_route": "existing canonical host maintenance/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f; not a Kandev task UUID or new assignment",
+  "source_references": [
+    "https://maven.apache.org/ref/3.9.9/maven-embedder/xref/org/apache/maven/cli/MavenCli.html",
+    "https://maven.apache.org/ref/3.9.9/maven-embedder/xref/org/apache/maven/cli/configuration/SettingsXmlConfigurationProcessor.html"
+  ],
+  "toolchain": {
+    "implementor": "Alpine",
+    "java_binary": "/usr/lib/jvm/java-21-openjdk/bin/java",
+    "java_home": "/usr/lib/jvm/java-21-openjdk",
+    "java_version": "21.0.11+10-alpine-r0",
+    "jdk_compatibility": "Java21 feature/runtime version and Maven3.9.9 match native preparation; vendor/libc/classifier/JNI/profile equivalence is NOT established and must be checked by owner/QA",
+    "libc": "musl",
+    "maven_executable": "/usr/bin/mvn -> /usr/share/java/maven-3/bin/mvn",
+    "maven_home": "/usr/share/java/maven-3",
+    "maven_version": "3.9.9",
+    "native_temurin_copied": false,
+    "user_home_default": "/home/worker from guest worker passwd entry; source-derived default, not measured product JVM consumption"
+  },
+  "unchanged_argv": [
+    "mvn",
+    "-B",
+    "--no-transfer-progress",
+    "-Dtest=FreshInstallMigrationTest,DatabaseUpgradeTest,LegacyUniqueIndexMigrationTest,FrenchLanguageMigrationTest,UserAuthApiTest",
+    "test"
+  ]
+}

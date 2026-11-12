@@ -1,0 +1,9 @@
+{
+  "bytes": 705079,
+  "guest_code_executed": false,
+  "guest_path": "/usr/share/java/maven-3/lib/maven-core-3.9.9.jar",
+  "metadata_entry": "META-INF/maven/org.apache.maven/maven-core/pom.properties",
+  "metadata_utf8": "artifactId=maven-core\ngroupId=org.apache.maven\nversion=3.9.9\n",
+  "sha256": "7fab37fc6044f20ae004376ab8414373636cf51e26ad0b1efa6b3f1cd2bec503",
+  "source": "exact pinned public appliance root.ext4"
+}
