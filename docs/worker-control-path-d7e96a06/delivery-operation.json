@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "files": 12,
+  "payload_sha256": "89b5f01fa6a4d0f1c9181cba32e10d8af697c01b3e795f0fb1446f6098183a1e",
+  "request_id": "d7e96a06-0ff8-4a9b-bf44-2f26ec845f3e",
+  "state": "REQUESTED_OUTCOME_UNKNOWN",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-worker-control-path-d7e96a06"
+}

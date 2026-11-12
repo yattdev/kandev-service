@@ -1,0 +1,18 @@
+{
+  "cache_content_bytes": 420421786,
+  "coverage_preservation": "Byte-exact raw control copy; no file/directory/ancestor/identity/hash/owner/provenance/cwd/command row changes. Selection semantic completeness and current bytes remain original owner/QA and realpreflight responsibilities.",
+  "manifest_bytes": 2444684,
+  "manifest_sha256": "94710b5669ea0742d015756c4548d374fc5cd29e93a352e392a5536fa30ab7ec",
+  "metadata_only": true,
+  "other_selected_file_rows": 0,
+  "source_content_bytes": 5486371,
+  "source_file_rows": 721,
+  "source_or_cache_content_reads": 0,
+  "task_owned_cache_file_rows": 5433,
+  "unchanged_row_digests": {
+    "ancestors": "2a5cc84a8f91435ccf2aeab1d61d187592b1a9e9eaad202175acc1f72fe17a6b",
+    "directories": "92b384d765549e44a87cdde94a08f0539b43afd3929081f1d37ea8011499e314",
+    "files": "85ca2533849781fedf8dc9011855622f8d85c7ba26c6c33de41ad2ab0ab29541",
+    "owner": "be0c8da838d4a6bcd7da3a08a5e312ac278d97f7938a1ad10bcb90d2fc0fc442"
+  }
+}

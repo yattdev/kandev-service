@@ -1,0 +1,43 @@
+{
+  "actual_original_owner_stage_and_changed_preflight": "NOT_RUN",
+  "all_exact_own_fixture_roots_absent": true,
+  "all_extracted_function_ASTs_equal_pinned_canonical_source": true,
+  "errors": 0,
+  "exact_own_fixture_roots": 19,
+  "exit": 0,
+  "failures": 0,
+  "forbidden_live_attempts": [],
+  "helper_source_and_owner_handoff_copy_equal": true,
+  "load_source_manifest_checks_control_path_before_open": true,
+  "method": "Independent unittest discovery of test_worker_control_recovery.py with audit-hook denial of socket/network/subprocess/process reads and exact TemporaryDirectory cleanup tracking. Canonical worker build/load functions run only on own fictitious fixtures; no real task admission/preflight/job invoked.",
+  "original_actual_manifest_source_or_cache_content_read": false,
+  "recorded_at_utc": "2026-11-12T23:52:20.129836+00:00",
+  "request_id": "d7e96a06-0ff8-4a9b-bf44-2f26ec845f3e",
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "worker-control-recovery-independent-synthetic-verification-v1",
+  "skips": 0,
+  "source_files": {
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-control-recovery.py": {
+      "bytes": 7712,
+      "sha256": "fa9b199b8d0207e9125097d0b0fc9e48dd7f43fe3186a921cd2708bf654704c4"
+    },
+    "tests/test_worker_control_recovery.py": {
+      "bytes": 9628,
+      "sha256": "6e49789e6c77e24726fa6ce364fefbb958e1bb7ddf25b8ccb73447e2165ce82d"
+    }
+  },
+  "synthetic_binding_warning": "Only own fixture root/digest/size/env arguments are substituted in tests. They do not attest actual task credentials, namespace, fresh owner binding or original manifest admission.",
+  "tests": 19,
+  "verified_extracted_worker_functions": [
+    "selection_path",
+    "selection_parents",
+    "selected_path",
+    "selected_budget",
+    "selected_layout",
+    "selected_combined_input_budget"
+  ]
+}

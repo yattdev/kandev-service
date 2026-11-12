@@ -1,0 +1,135 @@
+{
+  "evidence_limitations": [
+    "Installed-readback.json is a supplied fixed-platform operator readback, not a reviewer live read or current original-caller/loaded runtime attestation. The new original-owner preflight must establish effective admission.",
+    "Actual metadata classification totals and budget values remain attributed to supplied diagnosis. Correct path classification and quota arithmetic do not prove dependency completeness, JDK/provider compatibility, semantic coverage or test success.",
+    "Any partial staging/unknown state preserves both controls and needs exact inspection; no blind rerun, overwrite, mutation of original evidence or cleanup is authorized.",
+    "No kernel namespace equivalence, new caller, credential, standing private-content read, cap increase, worker patch/installation or service lifecycle operation is created."
+  ],
+  "exact_control_bytes": 2444684,
+  "exact_control_sha256": "94710b5669ea0742d015756c4548d374fc5cd29e93a352e392a5536fa30ab7ec",
+  "files": {
+    "docs/worker-control-path-d7e96a06/README.md": {
+      "bytes": 6100,
+      "sha256": "1d89528f4ed28804dcd5fce61266b82a50422c67dd6b1b789e004276ff86c0d5"
+    },
+    "docs/worker-control-path-d7e96a06/coverage-equivalence.json": {
+      "bytes": 973,
+      "sha256": "ea0302ca044cb9117329acda12ba9d8ec9c3e7c1293e6c8cf11bcf8f7ef8c423"
+    },
+    "docs/worker-control-path-d7e96a06/delivery-source.py.txt": {
+      "bytes": 2949,
+      "sha256": "b55b6d7844f115b80a447195b8bd0c9bc84e1ffedfd894a01c6d049977951f4d"
+    },
+    "docs/worker-control-path-d7e96a06/diagnosis.json": {
+      "bytes": 3195,
+      "sha256": "8cd508e37abd2c42b7c3d7c4d18516ff2e95d39f69111f832cc0a464b8837fb1"
+    },
+    "docs/worker-control-path-d7e96a06/installed-readback.json": {
+      "bytes": 1247,
+      "sha256": "8cad645bf20d1bfbea21d212e319b8f0681a44209105e06c9288abef026a8c2c"
+    },
+    "docs/worker-control-path-d7e96a06/owner-control-stage.py.txt": {
+      "bytes": 7712,
+      "sha256": "fa9b199b8d0207e9125097d0b0fc9e48dd7f43fe3186a921cd2708bf654704c4"
+    },
+    "docs/worker-control-path-d7e96a06/policy-rules.py.txt": {
+      "bytes": 5033,
+      "sha256": "12d05da9185b3f037c0aadefc951689237d8c2e78587488f40c4103ab14d7a70"
+    },
+    "docs/worker-control-path-d7e96a06/test-receipt.json": {
+      "bytes": 1984,
+      "sha256": "dea9348610999072ea197b919984430281d596783e7286b985d544632ca29de9"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-control-recovery.py": {
+      "bytes": 7712,
+      "sha256": "fa9b199b8d0207e9125097d0b0fc9e48dd7f43fe3186a921cd2708bf654704c4"
+    },
+    "tests/test_worker_control_recovery.py": {
+      "bytes": 9628,
+      "sha256": "6e49789e6c77e24726fa6ce364fefbb958e1bb7ddf25b8ccb73447e2165ce82d"
+    }
+  },
+  "findings": [
+    "The first statement of exact worker load_source_manifest calls selected_path(relative, control=True), before root/control open. selected_path rejects an exact .kandev component even for controls. Thus the reported control operand is definitively an early denial; it does not establish that all later admission predicates will pass.",
+    "All6 extracted pure path/layout/budget function ASTs exactly equal the canonical worker6a09 source. The documented new target satisfies the existing own worker-control exception, without exempting .kandev, source secrets, private worker state or foreign paths.",
+    "The helper reads only the single fixed-size/fixed-SHA metadata control, verifies original native task/session/optional-workspace/cwd/root owner and manifest root/cwd/task/session/argv/provenance, then creates exactly one supported new control outside every selected file/directory. It has no arbitrary-source/target CLI, worker invocation, parent creation, permission normalization, rename, overwrite, selected source/cache access or cleanup path.",
+    "The source artifact remains unchanged. The new control is byte-exact, so every selected source/untracked/cache row, identity, complete owner tuple, argv/cwd and provenance in that artifact remains identical. A different control pathname is the sole recipe change; this is not regenerated or relocated product input.",
+    "No-follow descriptor traversal and regular ownership/link/size/hash checks protect source and new target. Final named target identity and named original source parent/file identity are rechecked before receipt; replacement/drift fails with partial artifacts preserved, never an overwrite or automatic retry.",
+    "The helper is a cooperative owner-side filesystem recipe under the existing outer guard, not new authentication authority. The actual supported worker preflight still independently validates current server-derived owner, source/cache rows, all policy/control bindings, private exclusions, TOCTOU and quotas.",
+    "Root handoff gives the complete reviewed helper body to SAME original MAIN, rather than instructing it to access Coordinator-private evidence. The helper handoff copy exactly matches the versioned source. Existing native identity/stdin handling is not replaced by fabricated task credentials or a new executor."
+  ],
+  "independent_verification": {
+    "actual_manifest_or_selected_task_source_cache_read_by_reviewer": false,
+    "actual_owner_staging_preflight_job_or_product_tests": "NOT_RUN",
+    "actual_worker_functions_on_own_fixtures": "Old private control rejects before selection_open; byte-identical supported control loads complete selected fixture and selected Maven cache. Symlink/no-overwrite/caller/cwd/provenance/command/custody denials hold, newly added untracked selected children still deny, and reduced combined cap still denies.",
+    "all_exact_own_roots_absent": true,
+    "control_path_check_precedes_open": true,
+    "errors": 0,
+    "exact_own_fixture_roots": 19,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_attempts": [],
+    "helper_handoff_copy_bytes_equal": true,
+    "six_pure_rule_ASTs_match": true,
+    "skips": 0,
+    "test_receipt": "docs/worker-control-path-d7e96a06/test-receipt.json",
+    "tests": 19
+  },
+  "original_owner_acceptance": {
+    "actor": "SAME original MAIN a8f5343a-d7f8-49ec-a338-d7f76af2191e under Root existing grants",
+    "additional_Human_permission_missing": false,
+    "changed_preflight": "Exactly one supported preflight with only the source-manifest operand changed to .kandev-test-worker/source-manifest-d7e96a06.json and unchanged Maven argv, as README specifies. No repeated successful probe/manifest or original denied-path retry.",
+    "cwd": "/data/tasks/8353-establish-the-i_lmgwxk88/.kandev-release-candidates/fr-auth-20261112T213130Z/inatrace-backend",
+    "preflight_requirements": "Actual exit0 and error-free stderr, authenticated same owner, loaded_matches_installed, runner_contract_qualified, selected_maven_cache and ready true, with unchanged expected combined budget. Drift/failure is a real new outcome, never a retry grant.",
+    "product_job": "Remains separately conditional on existing Root/owner/QA predicates. Keep exact original MySQL8.4.11/digest0744ee5e..., Ryuk0.12.0/alpine3.17 and five-class Maven command; retain actual job/results/cleanup receipts. This review runs or grants no Support product job.",
+    "stage_success_requires": "Actual helper receipt BYTE_EXACT_CONTROL_STAGED_NOT_PREFLIGHTED, fixed2444684bytes/SHA, unchanged row counts, no overwrite and preserved old control.",
+    "state": "NOT_RUN"
+  },
+  "original_owner_staging_recipe_go": true,
+  "pinned_worker_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+  "private_path_exception_added": false,
+  "request_id": "d7e96a06-0ff8-4a9b-bf44-2f26ec845f3e",
+  "reviewed_at_utc": "2026-11-12T23:53:02.831425+00:00",
+  "reviewer_capacity": "Distinct advisory Codex child reviewer of canonical public source and own evidence/fixtures. Not original task caller, native Kandev reviewer/operator or live admission principal.",
+  "reviewer_effects": {
+    "Docker_VM_network_provider_or_lifecycle_operation": false,
+    "actual_control_helper_stage_or_project_probe_manifest_preflight_run_job": false,
+    "canonical_source_or_installed_controls_modified": false,
+    "selected_task_source_cache_private_state_credentials_SQL_process_or_environment_values_read": false,
+    "writes": [
+      "new test-receipt.json and this exclusive review.json only"
+    ]
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "worker-control-path-recovery-independent-review-v1",
+  "source_control": ".kandev/worker-c87351d-qualification-20261112T233000Z/source-manifest.json",
+  "source_or_cache_relocation_authorized": false,
+  "support_original_task_execution_go": false,
+  "target_control": ".kandev-test-worker/source-manifest-d7e96a06.json",
+  "unchanged_budget_and_coverage": {
+    "actual_metadata_counts_source": "Supplied Root/operator nonsecret diagnosis. Reviewer did not read actual task manifest rows or selected contents; independently verified exact rule extraction, fixture equivalence and arithmetic.",
+    "all_limits_unchanged": true,
+    "combined_limit_bytes": 1073741824,
+    "control_bytes": 2444684,
+    "omitted_subtree_assurance": "UNKNOWN",
+    "path_byte_limit": 16777216,
+    "record_limit": 100000,
+    "reported_PAX_archive_bytes": 436592640,
+    "reported_ancestor_rows": 5,
+    "reported_combined_bytes": 864945481,
+    "reported_content_bytes": 425908157,
+    "reported_directory_rows": 2572,
+    "reported_file_rows": 6154,
+    "reported_new_closure_path_bytes": 875753,
+    "reported_new_closure_records": 8732,
+    "semantic_coverage_and_embedded_secret_absence": "Not established by manifest-path classification or byte copying; existing owner/QA duties remain.",
+    "sum_arithmetic_matches": true,
+    "whole_task_metadata_verified": false
+  },
+  "verdict": "SOURCE_AND_RECIPE_GO_FOR_ORIGINAL_OWNER_BYTE_EXACT_CONTROL_STAGING",
+  "worker_policy_or_runtime_fix_required": false
+}

@@ -1,0 +1,103 @@
+"""Exact pure functions extracted from pinned installed worker; no I/O entrypoint."""
+import os, tarfile
+from pathlib import Path
+MAX_SOURCE=1073741824
+MAX_FILES=100000
+MAX_SELECTION_MANIFEST=16777216
+def require(ok,message):
+    if not ok:raise ValueError(message)
+
+def selection_path(value):
+    require(isinstance(value, str) and value and len(os.fsencode(value)) <= 4096
+            and not value.startswith('/') and '\\' not in value
+            and not any(ord(c) < 32 for c in value), 'invalid selected source path')
+    parts = value.split('/')
+    require(len(parts) <= 64 and all(p and p not in ('.', '..') for p in parts),
+            'invalid selected source path')
+    return parts
+
+def selection_parents(files, directories=()):
+    parents, path_bytes = set(), 0
+    def add(path):
+        nonlocal path_bytes
+        if path in parents:
+            return
+        encoded = len(os.fsencode(path))
+        require(len(parents) + len(files) < MAX_FILES
+                and path_bytes + encoded <= MAX_SELECTION_MANIFEST, 'selected archive member limit exceeded')
+        parents.add(path); path_bytes += encoded
+    for entry in [*files, *directories]:
+        parts = selection_path(entry['path'])
+        for i in range(1, len(parts)): add('/'.join(parts[:i]))
+    for entry in directories: add(entry['path'])
+    require(not parents.intersection(entry['path'] for entry in files), 'selected file is also a directory')
+    require(len(parents) + len(files) <= MAX_FILES, 'selected archive member limit exceeded')
+    return parents
+
+def selected_path(value, transit=False, control=False):
+    parts = selection_path(value)
+    private = {'.git', '.gitconfig', '.git-credentials', '.copilot', '.codex', '.claude',
+               '.agents', '.ssh', '.aws', '.azure', '.config', '.gnupg', '.kube', '.docker',
+               '.m2', '.netrc', '.npmrc', '.pypirc', '.kandev', 'settings-security.xml',
+               'id_rsa', 'id_dsa', 'id_ecdsa', 'id_ed25519'}
+    require(not any(p in private or p == '.env' or p.startswith('.env.')
+                    or p.startswith('.support-') for p in parts), 'selected source contains a private path')
+    if '.kandev-test-worker' in parts:
+        require(parts[0] == '.kandev-test-worker' and (
+            control and len(parts) == 2 and parts[1] != 'maven-repository'
+            or not control and parts[1:2] == ['maven-repository'] or transit and len(parts) == 1),
+            'selected source contains private worker state')
+    return parts
+
+def selected_budget(paths):
+    unique, size = set(), 0
+    for path in paths:
+        if path in unique:
+            continue
+        if path:
+            selection_path(path)
+        size += len(os.fsencode(path))
+        require(len(unique) < MAX_FILES and size <= MAX_SELECTION_MANIFEST,
+                'selected closure metadata budget exceeded')
+        unique.add(path)
+    return unique
+
+def selected_layout(document, control=None):
+    files, directories = document['files'], document['directories']
+    parents = selection_parents(files, directories)
+    paths = ['', *(entry['path'] for entry in files), *parents]
+    if control is not None:
+        parts = selection_path(control)
+        paths.extend('/'.join(parts[:n]) for n in range(1, len(parts) + 1))
+    if document.get('cwd'):
+        paths.append(document['cwd'])
+    return selected_budget(paths), parents
+
+def selected_combined_input_budget(document, control_bytes):
+    """Exact PAX wire size plus selected bytes and actual manifest-control bytes.
+
+    Called during manifest admission before any job reservation, and again at
+    sealing. One cumulative budget; no caller-provided accounting is trusted.
+    """
+    require(type(control_bytes) is int and 0 <= control_bytes <= MAX_SELECTION_MANIFEST,
+            'invalid selected control accounting')
+    total, archive = 0, 0
+    parents = selection_parents(document['files'], document['directories'])
+    for path in sorted(parents, key=lambda value: (value.count('/'), value)):
+        record = tarfile.TarInfo(path); record.type = tarfile.DIRTYPE
+        record.uid = record.gid = 1000
+        archive += len(record.tobuf(format=tarfile.PAX_FORMAT))
+    for entry in document['files']:
+        size = entry['bytes']
+        require(type(size) is int and size >= 0, 'invalid selected source accounting')
+        total += size
+        record = tarfile.TarInfo(entry['path']); record.size = size
+        record.uid = record.gid = 1000
+        archive += len(record.tobuf(format=tarfile.PAX_FORMAT))
+        archive += (size + tarfile.BLOCKSIZE - 1) // tarfile.BLOCKSIZE * tarfile.BLOCKSIZE
+    archive += 2 * tarfile.BLOCKSIZE
+    archive = (archive + tarfile.RECORDSIZE - 1) // tarfile.RECORDSIZE * tarfile.RECORDSIZE
+    combined = total + archive + control_bytes
+    require(combined <= MAX_SOURCE, 'selected combined input exceeds 1 GiB')
+    return {'content_bytes': total, 'archive_bytes': archive,
+            'control_bytes': control_bytes, 'combined_bytes': combined, 'limit_bytes': MAX_SOURCE}

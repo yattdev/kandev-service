@@ -1,0 +1,65 @@
+{
+  "cache_files": 5433,
+  "candidate_head": "87b881c3af71704d899c181b502a41c1bd976e11",
+  "candidate_tree": "8934ded6485cb0cb392a9b822a1accc58f33c967",
+  "cause": "PRE_OPEN_CONTROL_PATH_DENIAL",
+  "changed_control": ".kandev-test-worker/source-manifest-d7e96a06.json",
+  "closure_after_control_relocation": {
+    "path_byte_limit": 16777216,
+    "path_bytes": 875753,
+    "record_limit": 100000,
+    "records": 8732
+  },
+  "control_outside_all_selected_directories": true,
+  "coverage_equivalence": "Exact original manifest bytes, all6154file rows/2572directory rows/5ancestor rows/owner/root/cwd/argv/provenance retained; no inputs omitted, renamed, moved or copied.",
+  "cwd_rule_denials": 0,
+  "denied_rule": "reserved private task-state directory component .kandev applies also to control paths",
+  "error_mapping": "TC_INPUTS_PRIVATE: selected input includes excluded private state; choose nonsecret build inputs",
+  "exact_combined_budget": {
+    "archive_bytes": 436592640,
+    "combined_bytes": 864945481,
+    "content_bytes": 425908157,
+    "control_bytes": 2444684,
+    "limit_bytes": 1073741824
+  },
+  "implementation_or_installation_needed": false,
+  "installed_and_source_worker_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+  "manifest": {
+    "ancestors": 5,
+    "bytes": 2444684,
+    "directories": 2572,
+    "files": 6154,
+    "metadata_scope": "selected-closure-v2",
+    "sha256": "94710b5669ea0742d015756c4548d374fc5cd29e93a352e392a5536fa30ab7ec",
+    "version": 2
+  },
+  "missing_Human_permission": false,
+  "native_staging_and_changed_preflight": "NOT_RUN_BY_SUPPORT; original owner performs",
+  "original_cwd": "/data/tasks/8353-establish-the-i_lmgwxk88/.kandev-release-candidates/fr-auth-20261112T213130Z/inatrace-backend",
+  "owning_acceptance_actor": "SAME original MAIN a8f5343a-d7f8-49ec-a338-d7f76af2191e under Root existing grants",
+  "private_content_secret_scanning_or_semantic_coverage_proof": "Not performed; existing owner/QA responsibilities preserved.",
+  "private_exclusion_or_budget_policy_changed": false,
+  "project_probe_manifest_preflight_run_job_test_invocations": 0,
+  "raw_worker_message": "selected source contains a private path",
+  "read_scope": "Only exact supplied nonsecret control/recipe/operation receipts, public worker code and fixed installedcontrol hash/stat. No selected source/cache content, task DB, environment/credentials, process or Docker resource inventory.",
+  "recorded_at_utc": "2026-11-12T23:47:15.752559+00:00",
+  "request_id": "d7e96a06-0ff8-4a9b-bf44-2f26ec845f3e",
+  "safe_identified_operand": ".kandev/worker-c87351d-qualification-20261112T233000Z/source-manifest.json",
+  "selected_path_denial_counts": {
+    "ancestors": 0,
+    "directories": 0,
+    "files": 0
+  },
+  "source_cache_content_reads": 0,
+  "source_files": 721,
+  "supported_control_rule_accepted": true,
+  "task_control_file_writes": 0,
+  "unchanged_argv": [
+    "mvn",
+    "-B",
+    "--no-transfer-progress",
+    "-Dtest=FreshInstallMigrationTest,DatabaseUpgradeTest,LegacyUniqueIndexMigrationTest,FrenchLanguageMigrationTest,UserAuthApiTest",
+    "test"
+  ],
+  "worker_source_policy_and_other_consumers_preserved": true
+}

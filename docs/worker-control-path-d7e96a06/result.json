@@ -1,0 +1,89 @@
+{
+  "assurance": {
+    "omitted_subtrees": "UNKNOWN",
+    "private_state_path_rejection": "Unchanged; .kandev still rejected even for control. Own cache exception unchanged.",
+    "scope": "selected-closure-v2",
+    "semantic_input_coverage_or_embedded_secret_scan": "Not independently established by Support; owner/QA responsibility retained.",
+    "whole_task_metadata_verified": false
+  },
+  "budget": {
+    "archive_bytes": 436592640,
+    "combined_bytes": 864945481,
+    "content_bytes": 425908157,
+    "control_bytes": 2444684,
+    "limit_bytes": 1073741824
+  },
+  "denial_boundary": {
+    "offending_operand": ".kandev/worker-c87351d-qualification-20261112T233000Z/source-manifest.json",
+    "phase": "load_source_manifest first selected_path(control=True), before opening control or selected source/cache inputs",
+    "rule": "reserved private task-state component .kandev",
+    "selected_file_directory_ancestor_path_denials": {
+      "ancestors": 0,
+      "directories": 0,
+      "files": 0
+    }
+  },
+  "historical_counts": "Normal-route53MySQL/503backend/browser results preserved separately, not counted as changed-worker executions.",
+  "installation_and_activation": {
+    "needed": false,
+    "service_or_MAIN_lifecycle_actions": 0,
+    "source_copy_is_activation": false,
+    "worker_transport_client_policy_pins": "Unchanged; fixed installed-readback.json matches manifest provenance and canonical public worker source."
+  },
+  "metadata_budget": {
+    "path_byte_limit": 16777216,
+    "path_bytes": 875753,
+    "record_limit": 100000,
+    "records": 8732
+  },
+  "next_acceptance": {
+    "attempts": "One changed preflight after owner byte-exact staging. No passing probe/capabilities/manifest repetition. Preserve actual error/unknown effects, no blind retry.",
+    "changed_preflight_argv": [
+      "docker",
+      "kandev",
+      "testcontainers",
+      "preflight",
+      "--source-manifest",
+      ".kandev-test-worker/source-manifest-d7e96a06.json",
+      "--",
+      "mvn",
+      "-B",
+      "--no-transfer-progress",
+      "-Dtest=FreshInstallMigrationTest,DatabaseUpgradeTest,LegacyUniqueIndexMigrationTest,FrenchLanguageMigrationTest,UserAuthApiTest",
+      "test"
+    ],
+    "cwd": "/data/tasks/8353-establish-the-i_lmgwxk88/.kandev-release-candidates/fr-auth-20261112T213130Z/inatrace-backend",
+    "job": "Original MAIN alone performs already-conditionally-approved unchanged five-class job after actual preflight+coverage/private/dependency gates pass. Same control operand/image pins/Ryuk/runtime/budgets/owned cleanup.",
+    "new_Human_consent_required": false
+  },
+  "product_results": "NOT_RUN_BY_SUPPORT; all new five-class counts/exits/XML/cleanup await actual original-owner job.",
+  "recorded_at_utc": "2026-11-12T23:53:09.067935+00:00",
+  "recovery": {
+    "control_bytes": 2444684,
+    "control_sha256": "94710b5669ea0742d015756c4548d374fc5cd29e93a352e392a5536fa30ab7ec",
+    "control_staging": "NOT_RUN_BY_SUPPORT",
+    "existing_paths_overwritten": false,
+    "helper": "owner-control-stage.py.txt",
+    "helper_sha256": "fa9b199b8d0207e9125097d0b0fc9e48dd7f43fe3186a921cd2708bf654704c4",
+    "manifest_regeneration_required": false,
+    "new_control": ".kandev-test-worker/source-manifest-d7e96a06.json",
+    "own_cache_files_retained": 5433,
+    "selected_ancestor_rows_retained": 5,
+    "selected_directory_rows_retained": 2572,
+    "selected_file_rows_retained": 6154,
+    "selection_changes": 0,
+    "source_cache_relocation_or_pruning": false,
+    "source_files_retained": 721,
+    "staging_actor": "SAME original MAIN a8f5343a-d7f8-49ec-a338-d7f76af2191e under Root existing scoped grants"
+  },
+  "request_id": "d7e96a06-0ff8-4a9b-bf44-2f26ec845f3e",
+  "scope_result": "EXACT_DENIAL_IDENTIFIED_AND_SUPPORTED_BYTE_EXACT_CONTROL_STAGING_RECIPE_VERIFIED",
+  "support_effects": {
+    "application_task_control_or_source_or_cache_writes": 0,
+    "credential_environment_process_or_DB_reads": 0,
+    "only_synthetic_tests_and_new_Code_or_requesting_Root_public_evidence_writes": true,
+    "project_probe_manifest_preflight_run_job_Maven_container_or_test_invocations": 0,
+    "selected_source_or_cache_content_reads": 0,
+    "source_ref_index_task_session_registration_queue_or_runtime_changes": 0
+  }
+}
