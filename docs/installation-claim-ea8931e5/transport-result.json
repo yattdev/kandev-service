@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 10,
+  "delivery_bytes": 577,
+  "delivery_sha256": "058790ffb196fa7936737beacd197a8d3c83ffc13d81cd8fc6c12fa51985490f",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 2687,
+  "manifest_sha256": "6e96c47f65ad158b604daf9bd0d3892e4bb062507c72804daf1ecc3376f5f3b3",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 32009,
+  "request_id": "ea8931e5-68e4-4cf4-ac52-680f974c0d90",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-installation-claim-ea8931e5",
+  "uid": 1000
+}

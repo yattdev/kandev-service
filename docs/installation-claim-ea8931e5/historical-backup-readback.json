@@ -1,0 +1,39 @@
+{
+  "historical_operation_id": "8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7",
+  "new_installation_attested": false,
+  "read_only": true,
+  "records": {
+    "controls_before_manifest": {
+      "bytes": 371,
+      "gid": 0,
+      "mode": 420,
+      "projection": {
+        "kandev-agent-docker-client": {
+          "mode": 365,
+          "sha256": "767d2e4b103033210962bc5f4c68d8d7364e6d4132e062a10753023ecbfce9d4"
+        },
+        "kandev-agent-docker-operations.py": {
+          "mode": 365,
+          "sha256": "7e23825ebd4e30f2e8e1f12e540b32a1fa63bfbb42a7fc8defdeef638d59e342"
+        },
+        "kandev-test-worker.py": {
+          "mode": 365,
+          "sha256": "19cc1b22a465a3a90aafd4a28d1141310165dfaf652d83b9bf6b82e2b93d8321"
+        }
+      },
+      "sha256": "ecefc38d70b74a32b1c19c6a348f2e77ef77232845b78d2e70fa8e9b420cf4ce",
+      "uid": 0
+    },
+    "policy_before": {
+      "bytes": 1147,
+      "gid": 0,
+      "mode": 256,
+      "projection": {
+        "matches_historical_base_policy": true
+      },
+      "sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+      "uid": 0
+    }
+  },
+  "scope": "Two exact platform control backup records only; no queue/job/task/source/product/credential read"
+}

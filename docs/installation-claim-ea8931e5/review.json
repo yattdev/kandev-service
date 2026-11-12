@@ -1,0 +1,134 @@
+{
+  "decisions": {
+    "actual_public_capsule_delivery": "NOT_PROVISIONED_AS_OWNER_REPORTED",
+    "additional_Human_permission_missing": false,
+    "changed_revision_acceptance": "NOT_RUN",
+    "current_canonical_worker_file_is_exact_budget_candidate": false,
+    "effective_loaded_worker_and_combined_guard": "NOT_ATTESTED",
+    "fresh_fixed_file_records_match_historical_generation6_component": true,
+    "fresh_original_runtime_binding_by_Support": "NOT_ESTABLISHED",
+    "historical_generation6_component_record_consistent": true,
+    "new_18h08_probe": "ACCEPTED_AS_ROOT_REPORTED_NEW_SUBPROCESS",
+    "new_18h_notice_exact_operation": "UNATTRIBUTED_NOT_PROVEN_FALSE",
+    "new_interface_installation_or_activation_go": false
+  },
+  "findings": [
+    "The18:00 installation report is retained as a new Human report relayed by Root. The available notice supplies no new operator operation/journal identity or exact component. This review does not declare the notice false, assign it to the older8cde operation, or infer that no other action could exist.",
+    "The18:08 original-owner probe is accepted as Root-reported genuinely new native subprocess evidence with its supplied correlation/time/stdout hash. Identical prior stdout is not replay evidence. The reviewer did not retrieve actual tool stdout or run another probe. The reported readiness/binding fields do not attest a loaded control digest or the requested combined budget.",
+    "All9 source-file pins in the canonical projection match current own public files. The historical8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7 record concerns generation6 selected-closure-v2 controls/adapter/client and activation. Its historical installed control hashes match the fresh18:14 fixed-file operator records. Historical scope remains separate from the unassociated18:00 notice.",
+    "The two bounded root-owned historical backup readback projections agree with that recorded old operation: prior control modes/hashes match its installation.previous and policy_before hash matches its previous policy. These establish retained backup custody/record consistency, not current original-caller runtime attestation or a new18:00 transaction.",
+    "The fresh canonical worker-path record contains aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4 and selected activation19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7. Candidate1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d is absent from that particular observed worker file. This is a path-bound observation, not proof of global file absence or effective loaded-code identity.",
+    "All4 recorded budget-relevant function AST hashes match the exact canonical aa source. That source has separate1GiB content and1GiB+64MiB archive caps, not the requested single content+archive+control budget. Source applicability follows the observed file hash; actual loaded worker/guard remains NOT_ATTESTED.",
+    "The reviewed result distinguishes current fixed-file custody, historical operator records, Root-reported new native readiness, effective loaded revision and actual original-owner acceptance. No fresh loaded/binding receipt, completed combined-budget transaction or eligible exact-rootFD capsule writer was established in the available evidence.",
+    "The original-owner packet absence is explicitly owner-reported; Support and reviewer did not inspect the application path. No actual application capsule provision or unchanged probe replay is claimed."
+  ],
+  "remaining_exact_evidence": [
+    "Existing canonical source/operator route must bind the18:00 notice to its real component and operation/journal, without guessing historical attribution.",
+    "A combined-budget completion claim requires exact candidate/activation transaction provenance and an independently qualified loaded-revision/SAME-caller receipt plus eligible descriptor-rooted public provision evidence. Existing approval is accepted; this is an evidence/integration gap.",
+    "Root and original owner retain separate complete-byte delivery review and exact caller acceptance. This changed-claim qualification grants no installation, probe, job, replay or product operation."
+  ],
+  "request_id": "ea8931e5-68e4-4cf4-ac52-680f974c0d90",
+  "reviewed_at_utc": "2026-11-12T18:16:43.989462+00:00",
+  "reviewed_files": {
+    "docs/combined-budget-activation-1cd67088/audit1-review.json": {
+      "bytes": 9883,
+      "sha256": "4a46a74ffd116a4464b6848e6c077ab1baa6ba103515028e9a9886d0720d797d"
+    },
+    "docs/combined-budget-activation-1cd67088/operation.json": {
+      "bytes": 1584,
+      "sha256": "067346a177e70e91bfe844a1cde7347c464c6efd205e9ec7a59604049f3dfd7a"
+    },
+    "docs/effective-runner-contract-93968b7f/combined-budget-candidate.py.txt": {
+      "bytes": 129022,
+      "sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d"
+    },
+    "docs/effective-runner-contract-93968b7f/final-review.json": {
+      "bytes": 15968,
+      "sha256": "a00a21ff1c05602dcdd35df6be88e12d14214976fcfd087a8bcf8c3d5c23fd06"
+    },
+    "docs/installation-claim-ea8931e5/budget-source-qualification.json": {
+      "bytes": 1273,
+      "sha256": "0998728ff3fbb20911f507ab9e51e517f534d79ae897bafd3c304c2d7b87ad2b"
+    },
+    "docs/installation-claim-ea8931e5/canonical-record-projection.json": {
+      "bytes": 4139,
+      "sha256": "6bc8dff46ba14a3eacaed28f08a55bc23a537d7aa442578b2efae2e7d0275592"
+    },
+    "docs/installation-claim-ea8931e5/current-pins.json": {
+      "bytes": 2033,
+      "sha256": "1208eaa4ed366bf5d0b73f81e352cb5cf7dd07f659ba36fd412a0512db9ab55e"
+    },
+    "docs/installation-claim-ea8931e5/fixed-readback-source.py.txt": {
+      "bytes": 2510,
+      "sha256": "6abbeb1a612e646c8571aa04be1538fd5d52cb34237a6ac81418590aae35787b"
+    },
+    "docs/installation-claim-ea8931e5/historical-backup-readback-source.py.txt": {
+      "bytes": 2713,
+      "sha256": "095a79b8f523133474853c1ea14094dac36450c008174a0586c690ade3b3d0cc"
+    },
+    "docs/installation-claim-ea8931e5/historical-backup-readback.json": {
+      "bytes": 1234,
+      "sha256": "e55a3953bc46c833cb25f8b56cd606652c104c22d36c4e0146c7b8764268a62e"
+    },
+    "docs/installation-claim-ea8931e5/result.json": {
+      "bytes": 3910,
+      "sha256": "66565c9617ccd6e91ec3ab89cb43da85eee4b2e5a7750aab8c9e987359a37e12"
+    },
+    "docs/installation-claim-ea8931e5/root-attested-claim-and-probe.json": {
+      "bytes": 1997,
+      "sha256": "ca50a937e70cc01d01b06bd9e64074580cd68d4a499fd3c15053f4eca5671525"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-registered-installed.json": {
+      "bytes": 9505,
+      "sha256": "d2b15da528d01456afcdf6ed950a5f4b91e8f12968779d5b183be2281720f4d7"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-registered-readback.json": {
+      "bytes": 1327,
+      "sha256": "7c890bc234d596bb65881625bc75cd3baa4c5ad89e3506247734e346db5ce8ad"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-registered-review.json": {
+      "bytes": 10776,
+      "sha256": "d4bbf9f86d9ce6db89f6662f08723a16febd2cb523bdfb222a27acbac1ed6952"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-registered-reviewed-manifest.json": {
+      "bytes": 787,
+      "sha256": "4121406fb8fd3a976dbba96d041778123bc8d5ac9f40db1e0bb94c92eb894085"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-result.json": {
+      "bytes": 6903,
+      "sha256": "82846a4d89b24ca388282539155c01b93a76ad7e232ef25842c39c76b17351d1"
+    },
+    "scripts/install-test-worker-registered-closure.py": {
+      "bytes": 15181,
+      "sha256": "6f07b28ad4e76978e4b28876419c75cc4e3e2d7bd2d5778723b1354c33043f6a"
+    },
+    "scripts/kandev-agent-docker-broker": {
+      "bytes": 139629,
+      "sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 56222,
+      "sha256": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 126681,
+      "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+    }
+  },
+  "reviewer_capacity": "Distinct advisory Codex child reviewer of public canonical records and sources, not authenticated original runtime owner or native Kandev Review/operator.",
+  "reviewer_effects": {
+    "Maven_Java_VM_engine_or_product_code_run": false,
+    "installer_activation_registration_lifecycle_probe_job_or_real_writer_operation": false,
+    "live_platform_reader_invoked": false,
+    "other_sources_or_records_modified": false,
+    "task_product_cache_process_environment_SQL_API_or_credentials_read": false,
+    "writes": [
+      "this exclusive new review.json only"
+    ]
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "installation-claim-independent-advisory-review-v1",
+  "source_reader_assessment": "Only the supplied collection source text was reviewed. It fixes eight platform control paths and two historical control backup paths, bounds regular-file reads, hashes and compares descriptor/path stability, and projects nonsecret control metadata. The reviewer did not execute either reader or repeat any live readback.",
+  "verdict": "SOURCE_AND_RECORD_QUALIFICATION_GO_WITH_CURRENT_COMBINED_BUDGET_INSTALLATION_NOT_QUALIFIED",
+  "verification": "Static JSON/pin/AST consistency checks only; no executable fix was made and no product/runtime test was required or performed."
+}

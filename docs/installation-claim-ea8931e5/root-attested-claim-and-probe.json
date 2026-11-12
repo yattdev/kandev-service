@@ -1,0 +1,45 @@
+{
+  "authority": "Previously approved exact scope retained; no new consent requested and no widened operation inferred.",
+  "claim": "Human18:00:12 relays external Support selected-source repair IS INSTALLED; Root requests exact-component qualification",
+  "claim_source": "Current broker-authenticated Root request; complete originating external Support notice and new operation/journal identifier not supplied",
+  "coordinator_task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+  "original_owner_main": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+  "original_owner_task": "63034467-16d2-40bf-8bf4-404e06a60297",
+  "owner_packet_metadata_check": {
+    "Support_checked_application_path": false,
+    "directory": ".support-effective-runner-contract-93968b7f",
+    "state": "ABSENT_AS_REPORTED_BY_ORIGINAL_OWNER"
+  },
+  "probe": {
+    "Support_replayed": false,
+    "argv": [
+      "docker",
+      "kandev",
+      "testcontainers",
+      "probe"
+    ],
+    "caller_authenticated": true,
+    "caller_qualified": false,
+    "combined_budget_attested": false,
+    "finished_at": "2026-11-12T18:08:44.607779Z",
+    "identical_stdout_to_prior_probe_does_not_imply_replay": true,
+    "launch_bound": true,
+    "loaded_control_revision_attested": false,
+    "native": "405d85b4-6fdc-403d-984a-acca569e4ba2",
+    "new_native_subprocess_accepted_as_reported": true,
+    "protocol_generation": 6,
+    "ready": true,
+    "returncode": 0,
+    "selected_metadata_scope": "selected-closure-v2",
+    "selected_source_activated": true,
+    "started_at": "2026-11-12T18:08:44.527597Z",
+    "stderr_bytes": 0,
+    "stdout_bytes": 860,
+    "stdout_sha256": "00249dc87b00368b8f8619f75706e0380d31a655742c8e1d5f55bcd28fdedbd7",
+    "tool_call": "call_iUYFX5KLov6H8lHIgFr5UdQN",
+    "turn_id": "154a2b83-0129-4ff1-84c6-1e6e212384c9"
+  },
+  "receiving_primary": "debfa972-497f-47ee-9d6c-afbc52f0f958",
+  "request_id": "ea8931e5-68e4-4cf4-ac52-680f974c0d90",
+  "schema": "root-attested-installation-claim-and-native-probe-v1"
+}

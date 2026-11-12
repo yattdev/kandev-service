@@ -1,0 +1,79 @@
+{
+  "budget_candidate_in_installed_controls": false,
+  "claim_attribution": "Human18:00 installation notice relayed by Root; no new canonical operation/journal identifier supplied. Do not infer it refers to this older generation6 operation.",
+  "expected_budget_candidate_sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d",
+  "readback_at_utc": "2026-11-12T15:01:58.487915+00:00",
+  "recorded_acceptance_scope": "Historical generation6 receipt; not current caller binding or combined-budget candidate acceptance",
+  "recorded_activation": {
+    "enabled": true,
+    "metadata_scope": "selected-closure-v2",
+    "path": "/data/test-workers/activation/selected-source-v6.json",
+    "sha256": "19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7"
+  },
+  "recorded_at_utc": "2026-11-12T15:04:23.165944+00:00",
+  "recorded_backups": {
+    "controls": "/data/test-workers/control-backups/8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7",
+    "policy": "/data/test-workers/policy-upgrades/8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7/before.json"
+  },
+  "recorded_broker_restart": false,
+  "recorded_component": "generation6 selected-closure-v2 registered adapter/client/control and policy activation",
+  "recorded_controls": {
+    "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "kandev-agent-docker-operations.py": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec",
+    "kandev-test-worker.py": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+  },
+  "recorded_core_unchanged": true,
+  "recorded_operation_id": "8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7",
+  "recorded_operator": "host maintenance agent under instance-owner request, host UID 1000",
+  "recorded_owner": {
+    "environment_id": "49a07aec-5455-47e5-9ade-e68defa546f8",
+    "execution_id": "8b50332f-2e4c-46a0-8f24-0dfce32785b4",
+    "execution_workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88",
+    "incarnation": "ba808b3e-6ef1-49f3-82b8-65028919fe87",
+    "ownership_generation": 1,
+    "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+    "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+    "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd"
+  },
+  "recorded_state": "INSTALLED_ACTIVATED_NATIVE_REVISION6_QUALIFICATION_PENDING",
+  "schema": "canonical-worker-installation-record-projection-v1",
+  "source_files": {
+    "docs/combined-budget-activation-1cd67088/audit1-review.json": {
+      "bytes": 9883,
+      "sha256": "4a46a74ffd116a4464b6848e6c077ab1baa6ba103515028e9a9886d0720d797d"
+    },
+    "docs/combined-budget-activation-1cd67088/operation.json": {
+      "bytes": 1584,
+      "sha256": "067346a177e70e91bfe844a1cde7347c464c6efd205e9ec7a59604049f3dfd7a"
+    },
+    "docs/effective-runner-contract-93968b7f/combined-budget-candidate.py.txt": {
+      "bytes": 129022,
+      "sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d"
+    },
+    "docs/effective-runner-contract-93968b7f/final-review.json": {
+      "bytes": 15968,
+      "sha256": "a00a21ff1c05602dcdd35df6be88e12d14214976fcfd087a8bcf8c3d5c23fd06"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-registered-installed.json": {
+      "bytes": 9505,
+      "sha256": "d2b15da528d01456afcdf6ed950a5f4b91e8f12968779d5b183be2281720f4d7"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-registered-readback.json": {
+      "bytes": 1327,
+      "sha256": "7c890bc234d596bb65881625bc75cd3baa4c5ad89e3506247734e346db5ce8ad"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-registered-review.json": {
+      "bytes": 10776,
+      "sha256": "d4bbf9f86d9ce6db89f6662f08723a16febd2cb523bdfb222a27acbac1ed6952"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-registered-reviewed-manifest.json": {
+      "bytes": 787,
+      "sha256": "4121406fb8fd3a976dbba96d041778123bc8d5ac9f40db1e0bb94c92eb894085"
+    },
+    "docs/test-worker-evidence/selected-closure-v2-result.json": {
+      "bytes": 6903,
+      "sha256": "82846a4d89b24ca388282539155c01b93a76ad7e232ef25842c39c76b17351d1"
+    }
+  },
+  "source_only_not_new_runtime_attestation": true
+}

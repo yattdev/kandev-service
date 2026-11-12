@@ -1,0 +1,19 @@
+{
+  "archive_limit_bytes": 1140850688,
+  "content_limit_bytes": 1073741824,
+  "installed_file_hash_matches_source": true,
+  "manifest_control_limit_bytes": 16777216,
+  "relevant_function_ast_sha256": {
+    "_seal_selected_source_v1": "cec2f9cbc97f4ad3f931e0a96f55d2294ff48545fd5e32250d51b30cb29587c9",
+    "build_source_manifest": "33d236c6cae5b0023981b041357c032b98b06dd61e15653e7f9d5697c911b33a",
+    "load_source_manifest": "b67505af2e44f23db9aa787b69642b89e04fb2a422de8de61331c287739c2120",
+    "seal_selected_source": "254d6fe0be9d150842e0678d33ce4814c4a564039404f8cc076b7c10c7b12105"
+  },
+  "reviewed_budget_candidate_sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d",
+  "reviewed_patch_sha256": "20f77696d9b8870bff429b103d79d14435b8710eb07ce1503f09b4fe87d39c14",
+  "runtime_behavior": "UNKNOWN_NOT_ATTESTED; source-bound separate-cap behavior does not become proof of exact loaded guard.",
+  "schema": "on-disk-worker-budget-source-qualification-v1",
+  "scope": "Static source bound to current installed file hash. Not execution/loaded-module attestation or a test of any private candidate.",
+  "single_combined_budget_enforced_in_this_source": false,
+  "source_sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+}

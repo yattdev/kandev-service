@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "activation_attempts": 0,
+    "installer_attempts": 0,
+    "metadata_or_application_writes": 0,
+    "new_credentials": 0,
+    "probe_attempts": 0,
+    "product_operations": 0,
+    "registration_mutations": 0,
+    "runtime_or_lifecycle_actions": 0,
+    "unknown_mutating_effects": false
+  },
+  "budget_component": {
+    "approved_candidate_at_canonical_installed_path": false,
+    "approved_candidate_sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d",
+    "canonical_installed_file_sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+    "effective_combined_guard": "NOT_ATTESTED",
+    "file_copy_is_not_activation": true,
+    "installed_selected_activation_sha256": "19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7",
+    "loaded_worker_revision": "NOT_ATTESTED",
+    "on_disk_source_combined_guard": false
+  },
+  "missing_operator_primitive": "Authenticated retained-supervisor globally fenced handover/finalization, loaded-revision/SAME-caller receipt and exact root-descriptor public provision lease with a reviewed preserving bootstrap. No new mechanism was established by the installation notice.",
+  "new_18h_report": {
+    "eligible_new_bootstrap_or_transaction": "NOT_SUPPLIED_OR_FOUND_IN_AVAILABLE_CANONICAL_SOURCE_AND_TOOLS",
+    "exact_component": "UNATTRIBUTED; do not assume it means the combined-budget candidate or assume it refers to the15:04 operation",
+    "new_combined_guard_receipt": "UNAVAILABLE",
+    "new_loaded_revision_receipt": "UNAVAILABLE",
+    "operation_id": "NOT_SUPPLIED_OR_ESTABLISHED"
+  },
+  "original_binding": {
+    "fresh_Support_loaded_revision_and_binding_attestation": "NOT_AVAILABLE",
+    "fresh_native_binding_readiness": "Accepted Root-reported original-owner native probe18:08:44; new subprocess, not replay",
+    "historical_operator_record_matches_requested_tuple": true,
+    "no_replacement_or_impersonation": true
+  },
+  "original_owner_changed_revision_acceptance": "NOT_RUN_NO_CERTIFIED_NEW_INTERFACE",
+  "permission_missing": false,
+  "prior_evidence_and_publication_hold": "Preserved; known138/140 USER/LOGNAME suite failures unchanged.",
+  "public_packet": {
+    "eligible_existing_descriptor_root_writer": "UNAVAILABLE",
+    "no_task_path_access_performed": true,
+    "owner_reported_absence_accepted": true,
+    "reason": "Existing project-artifact API targets a different metadata-bound inbox; proposed descriptor helper remains an uninstalled library, not authenticated live authority.",
+    "state": "NOT_PROVISIONED"
+  },
+  "request_id": "ea8931e5-68e4-4cf4-ac52-680f974c0d90",
+  "responsible_existing_route": "canonical host source/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f; not an invented native Kandev task or assignee",
+  "schema": "installation-claim-discrepancy-qualification-v1",
+  "smallest_next_canonical_action": "Bind the18:00 notice to its actual operator operation/journal and component. If it was only the already recorded generation6 installation, correct its scope. A combined-budget completion claim requires the exact1e2c transaction and independent loaded-original-binding receipt plus eligible provision writer; otherwise retain technical BLOCKED without retrying old bootstrap.",
+  "state": "BLOCKED_NEW_COMBINED_BUDGET_INSTALLATION_NOT_QUALIFIED",
+  "supported_existing_component": {
+    "component": "generation6 selected-closure-v2 worker/adapter/client and selected activation",
+    "current_fixed_pins_match_record": true,
+    "operation_id": "8cde0e11-b0d5-4bd5-a3ad-bd87d73c59e7",
+    "operator": "host maintenance agent under instance-owner request, host UID 1000",
+    "recorded_at_utc": "2026-11-12T15:04:23.165944+00:00",
+    "root_owned_historical_backups_match_record": true,
+    "source": "canonical local operator journal/result plus fresh fixed platform readbacks; no historical runtime collection repeated"
+  }
+}
