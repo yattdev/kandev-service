@@ -1,0 +1,191 @@
+{
+  "decisions": {
+    "actual_application_capsule_delivery": "NOT_PROVISIONED",
+    "actual_root_owned_staging_or_backup": "NOT_RUN",
+    "additional_Human_permission_missing": false,
+    "authenticated_original_caller_binding": "NOT_OBSERVED",
+    "effective_loaded_revision": "NOT_OBSERVED",
+    "existing_safe_runtime_route_found": false,
+    "installation_go": false,
+    "native_acceptance": "NOT_RUN",
+    "prior_library_conditional_SOURCE_GO": "UNCHANGED_ONLY_FOR_UNINSTALLED_PROPOSAL",
+    "supported_operation_go": false
+  },
+  "deployed_file_source_applicability": {
+    "all_recorded_AST_hashes_match": true,
+    "blob_bytes": 139481,
+    "blob_sha256": "27b2cf41d0843a97cc50d7bbb34b234b7f4b1b603c6c9cd5a7c5f5983a5a8a20",
+    "current_source_sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a",
+    "independent_exact_AST_matches": [
+      "artifact_delivery",
+      "expected_token",
+      "handle_coordinator_source",
+      "handle_request",
+      "main"
+    ],
+    "independent_local_git_blob": "89c8cee4b51dfe02543175a505638970da803e0f^:scripts/kandev-agent-docker-broker",
+    "meaning": "Exact canonical Git/source and retained operator fixed-file evidence establish applicability of these source findings; they are not introspection of the live loaded adapter or an authenticated original-caller binding.",
+    "operator_fixed_file_records_match_initial_records": true,
+    "reviewer_live_installed_readback_performed": false
+  },
+  "findings": [
+    {
+      "conclusion": "Task root/cwd validation and task-HMAC verification precede dynamic runpy loading. BrokerHandler supplies kernel peer identity from its actual connection. Existing dispatch is an authenticated task request boundary, not a host-operator maintenance entry. No live key/token was read or supplied.",
+      "functions": [
+        "broker.expected_token",
+        "broker.handle_request",
+        "broker.BrokerHandler.handle"
+      ]
+    },
+    {
+      "conclusion": "Only the two v6 prefixes select native_worker. It requires actual AF_UNIX/SOCK_STREAM SO_PEERCRED and SO_PEERPIDFD, retains the original Service object, creates/reads its cached adapter under original.lock, rejects digest change and calls adapter.handle after releasing the cache lock. That lock cannot prove whole-handler quiescence or fence prior retained references.",
+      "functions": [
+        "operations.handle",
+        "operations.native_worker"
+      ]
+    },
+    {
+      "conclusion": "Registered admission preserves original registrar checks and binds control/selected-activation pins. New shared source/policy publication can invalidate old calls. There is no in-place preserving control/cache/fence transaction in these methods.",
+      "functions": [
+        "worker.RegisteredLaunches.check_peer",
+        "worker.RegisteredLaunches.verify",
+        "worker.ExistingRegisteredService.handle",
+        "worker.Service.handle"
+      ]
+    },
+    {
+      "conclusion": "The broker creates the retained Service at startup; the control Handler accepts only trusted launch registration. It is not a status, global fence, loaded revision or public-provision operation. Calling registration would create/renew authority and is excluded. Separate source execution does not obtain the already-retained Service object.",
+      "functions": [
+        "broker.main",
+        "worker.Service.start.Handler.handle",
+        "worker.Launches.register"
+      ]
+    },
+    {
+      "conclusion": "Registered artifact delivery authenticates Coordinator and project/target metadata, creates a distinct inbox and writes0600files. It has neither the requested original-session rootFD provision lease nor the specified new0400capsule operation. Changing metadata selection or target path is not an allowed fallback.",
+      "functions": [
+        "broker.handle_coordinator_source",
+        "broker.artifact_task",
+        "broker.artifact_discovery",
+        "broker.artifact_delivery",
+        "broker.artifact_write"
+      ]
+    },
+    {
+      "conclusion": "The historical installer remains ineligible: it discovers processes/uses operational SQL, creates a finite native acceptance and observes a non-atomic ledger. It supplies no preserving live-admission gateway.",
+      "functions": [
+        "registered_installer.install",
+        "base_installer.COLLECT",
+        "base_installer.ACCEPT",
+        "registered_installer.OBSERVE"
+      ]
+    }
+  ],
+  "independent_tests": {
+    "all_exact_fixture_roots_absent": true,
+    "errors": 0,
+    "exact_fixture_roots": 8,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_attempts": [],
+    "method": "AST-extracted exact public functions with wholly synthetic HMAC key, peer/socket return values, retained Service and adapter. No full broker execution or real kernel authentication.",
+    "prior_56_cases": "Retained unchanged; not rerun as new evidence in this finite escalation audit.",
+    "skips": 0,
+    "source": "tests/test_budget_route_audit.py",
+    "tests": 8
+  },
+  "missing_technical_contract": {
+    "next_action": "Canonical runtime owner must supply and independently qualify that integration. Source authorization is accepted; unavailable runtime mechanics are not another Human consent gate.",
+    "not_a_supported_bootstrap": [
+      "publishing a new shared operations handler",
+      "deleting or swapping cached attributes without a global fence",
+      "borrowing task credentials or impersonating original caller",
+      "new registrar acceptance",
+      "process injection",
+      "broker/core restart",
+      "SQL/process discovery"
+    ],
+    "operation": "Authenticated in-process retained-supervisor operator entry, all-handler/runner/retention fence, durable default-retain finalize/reconcile, exact loaded revision/SAME-caller readback and exact-rootFD provision lease, with an independently qualified preserving bootstrap.",
+    "owner_route": "Existing canonical host source/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f; no new maintainer/task assigned."
+  },
+  "qualification": "BLOCKED_NO_SAFE_EXISTING_PRESERVING_RUNTIME_GATEWAY_FOUND",
+  "request_id": "1cd67088-60c4-4300-87b3-7c4245164d2a",
+  "reviewed_at_utc": "2026-11-12T17:23:19.333752+00:00",
+  "reviewed_files": {
+    "docs/combined-budget-activation-1cd67088/audit1-deployed-source-binding.json": {
+      "bytes": 1500,
+      "sha256": "1b9aa9c9d53a3dc9471741d99dc419118907d32fa30fcfb5a8afd45b6bb64306"
+    },
+    "docs/combined-budget-activation-1cd67088/audit1-fixed-pins.json": {
+      "bytes": 1990,
+      "sha256": "8a769a09290431a10bccca114aecc004b6da13199e90f798f44d5ada9f8338d2"
+    },
+    "docs/combined-budget-activation-1cd67088/audit1-fixed-readback-source.py.txt": {
+      "bytes": 1037,
+      "sha256": "a4729784db8801e3b3019aeec82fdaa71d118a1e64966681f3683bf6b77b0b59"
+    },
+    "docs/combined-budget-activation-1cd67088/audit1-result.json": {
+      "bytes": 3892,
+      "sha256": "896193dc9de091e0fe0d64ccd23ee204ffc450c5d14b22de8d9a9b038be5c105"
+    },
+    "docs/combined-budget-activation-1cd67088/audit1-test-receipt.json": {
+      "bytes": 704,
+      "sha256": "f2d11983cf4fbc60fa39fc0aab8337e62bf196e6182b41765765aafce9cdda36"
+    },
+    "docs/combined-budget-activation-1cd67088/review-r2.json": {
+      "bytes": 12542,
+      "sha256": "30827e1b86d862e80ceb20474de6e0c2f11f0ef908b8c58c915d90986a2a4b87"
+    },
+    "docs/effective-runner-contract-93968b7f/combined-budget-candidate.py.txt": {
+      "bytes": 129022,
+      "sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d"
+    },
+    "scripts/install-test-worker-admission.py": {
+      "bytes": 12937,
+      "sha256": "b152f6d5bc0802bab2812b393e48849476383e7f2bd1e72e1b069576cebf23c7"
+    },
+    "scripts/install-test-worker-registered-closure.py": {
+      "bytes": 15181,
+      "sha256": "6f07b28ad4e76978e4b28876419c75cc4e3e2d7bd2d5778723b1354c33043f6a"
+    },
+    "scripts/kandev-agent-docker-broker": {
+      "bytes": 139629,
+      "sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 56222,
+      "sha256": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec"
+    },
+    "scripts/kandev-budget-handover.py": {
+      "bytes": 13566,
+      "sha256": "f5fdc3f69e6c599972551594960d2da92eca834ddb4276a3e12f465630e69e4b"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 126681,
+      "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+    },
+    "tests/test_budget_handover.py": {
+      "bytes": 12473,
+      "sha256": "23638b47b3174ba52f2025348d438558d42a4875264771486cd965b8a00c2e21"
+    },
+    "tests/test_budget_route_audit.py": {
+      "bytes": 6278,
+      "sha256": "b70b81c426a88bfb0eca4ac9681a83660526d270bf24c67ab2a7c1cd69d8adf1"
+    }
+  },
+  "reviewer_capacity": "Distinct advisory Codex child reviewer, not a native Kandev reviewer/maintainer/operator or authenticated original application caller.",
+  "reviewer_effects": {
+    "canonical_source_changed": false,
+    "live_broker_socket_or_credentials_read": false,
+    "local_static_git_read": "One fixed already-local canonical public blob, closed no-network Git environment; no fetch or source/index mutation.",
+    "process_environment_or_SQL_diagnostics": false,
+    "registrar_worker_probe_job_install_activate_provision_or_lifecycle_operation": false,
+    "task_product_cache_or_metadata_read": false,
+    "writes": [
+      "this exclusive new audit1-review.json only"
+    ]
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "combined-budget-escalation-route-advisory-review-v1",
+  "scope": "Finite audit of the previously unexamined normal dynamic operations entry, control registration handler and registered artifact delivery eligibility. No operation/install approval is inferred from source review."
+}

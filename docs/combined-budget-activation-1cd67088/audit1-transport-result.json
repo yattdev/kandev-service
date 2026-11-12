@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 8,
+  "delivery_bytes": 582,
+  "delivery_sha256": "6ac0ea655f1baeef1234968c7a676e409e02f33758ec2e451784dedc2cdcb023",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 2305,
+  "manifest_sha256": "a2149ad977b20eecaebf826f7a818394641eb231cea0f526572ef39eaa165a65",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 28077,
+  "request_id": "1cd67088-60c4-4300-87b3-7c4245164d2a",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-combined-budget-activation-audit1",
+  "uid": 1000
+}

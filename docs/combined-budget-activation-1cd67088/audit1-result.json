@@ -1,0 +1,37 @@
+{
+  "activation": false,
+  "application_public_packet_delivery": "NOT_PROVISIONED_NO_SUPPORTED_WRITER",
+  "audit_route": "Existing normal per-request operations loader and retained worker service/control registration handler; existing project artifact delivery writer. No prior installer/probe/admission invocation replayed.",
+  "authenticated_current_binding": "NOT_OBSERVED",
+  "authority_interpretation": "Reviewed Support read-only host diagnostics used again. This is not a denial based on agent-facing socket/filesystem restrictions.",
+  "bootstrap_boundary": "Publishing a new operations handler changes a shared control and does not cover old handlers already in flight. No existing installed entry can acquire the required fence. Separate Python cannot reach retained objects; arbitrary injection, cache deletion, task credential use/impersonation and broker restart are excluded. No such fallback was attempted.",
+  "broader_suite": "Prior138/140 USER/LOGNAME failures remain recorded;8newoffline cases do not change that qualification.",
+  "canonical_checkouts_inspected": [
+    "/home/ayattara/Code/kandev",
+    "/home/ayattara/Code/kandev-source"
+  ],
+  "created_at_utc": "2026-11-12T17:22:19.775369+00:00",
+  "effective_loaded_revision": "NOT_OBSERVED",
+  "exact_missing_owner_contract": "An authenticated in-process retained-supervisor operator entry with broker-wide all-handler/runner/retention admission fencing, immutable exact revision/backup journal, durable default-retain finalization/reconciliation and loaded-revision/SAME-caller readback; plus exact rootFD public provision lease.",
+  "existing_reviewed_source": "Retained unchanged; source-level hypothetical handover deliberately holds fence and cannot self-authenticate or finalize.",
+  "installed_budget_candidate": false,
+  "live_installed_control_records_unchanged": true,
+  "live_operator_transaction_attempts": 0,
+  "native_original_caller_acceptance": "NOT_RUN_NO_CERTIFIED_CHANGED_REVISION_ARGV",
+  "new_findings": [
+    "The on-disk installed broker27b2 matches exact canonical Git blob89c8cee^; five relevant authentication/dispatch/start/artifact functions are AST-identical to current reviewed source740e. This qualifies static source applicability, not effective loaded introspection.",
+    "Task authentication precedes dynamic operations loading. The loader exposes retained objects only inside an already authenticated task request; it is not a standalone host-maintenance invocation.",
+    "Synthetic calls prove cached-adapter lock ends before handler execution and changed hash is rejected without handover. Concurrent old request references are not fenced by the loader or cache lock.",
+    "The original registration socket only registers launches. It is not a read-only admission/fence channel; using it would create/renew forbidden authority.",
+    "Existing artifact inbox delivery is Coordinator/project-metadata-bound and writes a different inbox with0600 files. It cannot satisfy the exact SAME-session rootFD0400public capsule contract."
+  ],
+  "permission_missing": false,
+  "prior_root_packet": "Preserved byte-for-byte; appendendum is a new sibling directory rather than an overwrite.",
+  "prior_source_commit": "b706ada5a10f4fa6f3e1c78df8100de1b9681754",
+  "request_id": "1cd67088-60c4-4300-87b3-7c4245164d2a",
+  "result": "HELD_NO_EXISTING_PRESERVING_RUNTIME_GATEWAY",
+  "root_owned_staging_backups": "NOT_RUN_GATE_UNMET",
+  "schema": "combined-budget-activation-escalation-audit1-v1",
+  "smallest_existing_owner_action": "Canonical source/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f must implement and independently qualify this gateway in the real retained supervisor, including an eligible preserving bootstrap. The current library is not that integration. No new task, Human relay or repeat candidate permission request is required.",
+  "unknown_live_effects": false
+}

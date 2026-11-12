@@ -1,0 +1,14 @@
+{
+  "command": "PYTHONPATH=tests python3 -B -m unittest -q test_budget_route_audit",
+  "errors": 0,
+  "exit": 0,
+  "failures": 0,
+  "fixture_roots_removed": 8,
+  "forbidden_live_attempts": [],
+  "schema": "combined-budget-escalation-route-negative-tests-v1",
+  "scope": "AST-only extracted public platform functions and fictitious key/socket/adapter fixtures. No live token, caller/kernel authority, source/cache, socket, process, SQL, worker/probe/job or install/provision operation. Existing56focused regressions retained unchanged, not rerun as new evidence.",
+  "skips": 0,
+  "source_bytes": 6278,
+  "source_sha256": "b70b81c426a88bfb0eca4ac9681a83660526d270bf24c67ab2a7c1cd69d8adf1",
+  "tests": 8
+}

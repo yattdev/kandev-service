@@ -1,0 +1,30 @@
+{
+  "installed_broker_sha256": "27b2cf41d0843a97cc50d7bbb34b234b7f4b1b603c6c9cd5a7c5f5983a5a8a20",
+  "relevant_functions": {
+    "artifact_delivery": {
+      "ast_sha256": "0994f64f33e79b319f7557581eacefbd5385fa27868e3383eb6dac16c1a8f8ca",
+      "identical_to_installed_hash_matched_revision": true
+    },
+    "expected_token": {
+      "ast_sha256": "ad597d88980d12e31bb5019d92827ccb57e47eba0b5eb857cfff2f9c79f85737",
+      "identical_to_installed_hash_matched_revision": true
+    },
+    "handle_coordinator_source": {
+      "ast_sha256": "c6de8a929c16ae0f2fd877d67513fbbe5917e4193dec5ad7cc128ccd3ff4437a",
+      "identical_to_installed_hash_matched_revision": true
+    },
+    "handle_request": {
+      "ast_sha256": "5f164a6bb124fc5e8951e6651d86673269fc9bfd5ce2f0e7a03be75388c7f587",
+      "identical_to_installed_hash_matched_revision": true
+    },
+    "main": {
+      "ast_sha256": "bba7ca5564d21e52d4f6979275dd5dd5b73706595a32b82f59b1542d9002b744",
+      "identical_to_installed_hash_matched_revision": true
+    }
+  },
+  "schema": "combined-budget-dispatch-deployed-source-binding-v1",
+  "scope": "Exact static deployed-file byte/source binding for these functions, not authenticated live loaded introspection or original caller attestation",
+  "source_and_core_checkouts_inspected": true,
+  "source_broker_sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a",
+  "source_of_installed_bytes": "89c8cee4b51dfe02543175a505638970da803e0f^:scripts/kandev-agent-docker-broker"
+}

@@ -1,0 +1,35 @@
+"""Existing reviewed Root-only inert addendum writer; no app delivery or activation."""
+import ast,base64,hashlib,json,os,stat,subprocess
+from pathlib import Path
+ROOT=Path('/home/ayattara/Code/kandev')
+EVIDENCE=ROOT/'docs/combined-budget-activation-1cd67088'
+TARGET='/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-combined-budget-activation-audit1'
+REQUEST='1cd67088-60c4-4300-87b3-7c4245164d2a'
+def capture(path):
+ assert path.resolve(strict=True)==path
+ fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+ with os.fdopen(fd,'rb') as f:
+  s=os.fstat(f.fileno());assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=1024*1024
+  raw=f.read(1024*1024+1);key=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_uid,x.st_gid,x.st_nlink,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+  assert len(raw)==s.st_size and key(s)==key(os.fstat(f.fileno()))==key(path.lstat())
+ raw.decode('utf-8')
+ return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'terminal_lf':raw.endswith(b'\n'),'base64':base64.b64encode(raw).decode()}
+def main():
+ prior=Path('/tmp/support-03a65ae7-deliver.py').read_bytes()
+ assert len(prior)==7799 and hashlib.sha256(prior).hexdigest()=='c3072bedcdf5d80348253a56ef6516d7c71ffabf403d1a46863cecb7464047d8'
+ tree=ast.parse(prior);writer=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='WRITER' for t in n.targets))
+ writer=writer.replace('03a65ae7-9ed1-4719-9b79-53126e0d6ff7',REQUEST).replace('support-human-approved-03a65ae7','support-combined-budget-activation-audit1')
+ review=json.loads((EVIDENCE/'audit1-review.json').read_bytes())
+ for name,pin in review['reviewed_files'].items():
+  entry=capture(ROOT/name);assert entry['bytes']==pin['bytes'] and entry['sha256']==pin['sha256']
+ names=('audit1-result.json','audit1-fixed-pins.json','audit1-fixed-readback-source.py.txt','audit1-deployed-source-binding.json','audit1-test-receipt.json','audit1-review.json')
+ files={name:capture(EVIDENCE/name) for name in names}
+ files['tests/test_budget_route_audit.py.txt']=capture(ROOT/'tests/test_budget_route_audit.py')
+ files['delivery-source.py.txt']=capture(Path(__file__))
+ payload={'request_id':REQUEST,'target':TARGET,'files':files}
+ p=subprocess.run(['docker','exec','--user','kandev','-i','kandev','/usr/bin/python3','-I','-B','-c',writer],input=json.dumps(payload).encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+ if p.returncode:raise RuntimeError('inert delivery failed or unknown; preserve outcome; no automatic replay')
+ receipt=json.loads(p.stdout)
+ with (EVIDENCE/'audit1-transport-result.json').open('x') as f:f.write(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+ print(json.dumps(receipt,sort_keys=True))
+if __name__=='__main__':main()
