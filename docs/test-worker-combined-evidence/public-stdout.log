@@ -1,0 +1,50 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------< org.kandev.publicqa:isolated-mysql-fixture >-------------
+[INFO] Building isolated-mysql-fixture 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ isolated-mysql-fixture ---
+[INFO] skip non existing resourceDirectory /data/tasks/selected-closure-v2-public-qa/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ isolated-mysql-fixture ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ isolated-mysql-fixture ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ isolated-mysql-fixture ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ isolated-mysql-fixture ---
+[INFO] Using configured provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running qa.RyukCrashCleanupTest
+RYUK_CRASH_CLEANUP_PASS exact_container_network_volume
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.47 s -- in qa.RyukCrashCleanupTest
+[INFO] Running qa.MySQLLifecycleTest
+SELECTED_CLOSURE_V2_PASS omitted_trees_absent untracked_fixture_present
+SELECTED_SOURCE_PASS omitted_large_absent untracked_fixture_present
+MYSQL_IMAGE_PASS mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d config=sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc
+MYSQL_VERSION_PASS 8.4.11
+SELECTED_CLOSURE_V2_PASS omitted_trees_absent untracked_fixture_present
+SELECTED_SOURCE_PASS omitted_large_absent untracked_fixture_present
+MYSQL_IMAGE_PASS mysql:8.4.11 config=sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc
+MYSQL_VERSION_PASS 8.4.11
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.15 s -- in qa.MySQLLifecycleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  30.526 s
+[INFO] Finished at: 2026-11-12T21:00:52Z
+[INFO] ------------------------------------------------------------------------

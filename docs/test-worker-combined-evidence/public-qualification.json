@@ -1,0 +1,378 @@
+{
+  "audit": {
+    "denied_accesses": [],
+    "omitted_open_stat_scandir_listdir_calls": 0,
+    "operations": {
+      "io.open": 4590,
+      "open": 271987,
+      "scandir": 9198,
+      "stat": 9
+    },
+    "root_enumeration_forbidden": true,
+    "selected_and_ancestor_access_only": true
+  },
+  "elapsed_seconds": 89.936,
+  "errors": 0,
+  "exact_instance_no_leftovers": true,
+  "failures": 0,
+  "global_cache_read": false,
+  "harness_exit": 0,
+  "installation_performed": false,
+  "jobs": [
+    {
+      "argv_sha256": "6d88d21e00d80bc45cd318a058f726b705f06c5d1bd5f621de9151c32dbecd58",
+      "artifact_containment": {
+        "devices": [],
+        "effective_process_gate": "required before acquisition",
+        "host_socket": false,
+        "network": "bridge",
+        "privileged": false,
+        "published_ports": 0,
+        "task_source_mounts": 0
+      },
+      "assets": {
+        "disk_bytes": 1603272704,
+        "disk_sha256": "3f05d955a00f87efb60f300696b5569cbfcbf3b3be1f76f5a9d39fce89964d5a",
+        "images": [
+          {
+            "canonical_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc",
+            "reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+            "selected_manifest_digest": "sha256:f015b98a954d6bb92c370d93f354b85f4bcea15642d9fb2975f841a00d400b65",
+            "source_digest": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+          },
+          {
+            "canonical_reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:a926383422af308b62b39b3c3527fb4af09cb99fcae506e07c6b6429b513792d",
+            "reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298",
+            "selected_manifest_digest": "sha256:23bdf8a389b2f128e32e26f0f94681ac0a5cf4529212fc0ae7d77e3cdbdec4cf",
+            "source_digest": "sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+          },
+          {
+            "canonical_reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:775f483016a7d128be2a6c6978785619990f9ac24abb5ff1868222020118b279",
+            "reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+            "selected_manifest_digest": "sha256:920690a8d840be3c20bf5205001bc913be3a4d8c39ea191bbdaf8e187ffcb180",
+            "source_digest": "sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+          }
+        ],
+        "kind": "kandev-offline-assets",
+        "manifest_sha256": "5da048ef176535e8d08be11f9666cdee737ec9539bf22c4442058a73be6ee735",
+        "recipe_sha256": "03b4a05028fd423b1645e353a191f9b0082c8bc8756b33170da3962be82dc89b",
+        "registry_sha256": "13f7bae09d18b584cafaea8b8b94656ce90ea667532bc49f6b6940d85957176f",
+        "version": 1
+      },
+      "cleaned": true,
+      "completed_at": 1794517254.9071631,
+      "containers": {
+        "artifacts": {
+          "id": "9307fc73d324a43d50ea3b8a8217c91c8231fdeee6032ac7e77c4e5db4d9cd3e",
+          "name": "kandev-tw-artifacts-dd54a31a-e040-4a82-a876-755b6736e126",
+          "removed": true
+        },
+        "init-assets": {
+          "id": "f247195a6c326a7029fa3533bf02365edc584b31a82806070458e90cbdb14216",
+          "name": "kandev-tw-init-assets-dd54a31a-e040-4a82-a876-755b6736e126",
+          "removed": true
+        },
+        "init-work": {
+          "id": "bb8a8b0a7f3a33367de0c3ac8b958590063c7b5e81605af1a3538ea1e548516a",
+          "name": "kandev-tw-init-work-dd54a31a-e040-4a82-a876-755b6736e126",
+          "removed": true
+        },
+        "vm": {
+          "id": "63de957d5d5f695ab20c38f7351f37bd19d5aba97862b0f6f62741d76193208e",
+          "name": "kandev-tw-vm-dd54a31a-e040-4a82-a876-755b6736e126",
+          "removed": true
+        }
+      },
+      "containment": {
+        "devices": [
+          "/dev/kvm"
+        ],
+        "host_mounts": 0,
+        "host_socket": false,
+        "memory_bytes": 4294967296,
+        "nano_cpus": 2000000000,
+        "network": "none",
+        "pids": 128,
+        "privileged": false,
+        "published_ports": 0,
+        "read_only_root": true
+      },
+      "created_at": 1794517169.5529802,
+      "id": "dd54a31a-e040-4a82-a876-755b6736e126",
+      "image": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+      "in_progress": false,
+      "instance": "d2bbfdf4-4f43-4c3e-8e64-8f8a76416588",
+      "nonce": "0f27de45a30ea5a808f7503c20c53200b45c9cada974de8bc9b0537a43a809c4",
+      "owner": {
+        "environment_id": "a2f50f9c-3267-4bfc-8fd6-060e390eb6d0",
+        "execution_id": "22537c6a-7273-4fc5-9c02-a0eddb22455b",
+        "incarnation": "501d6e5b-7117-4f5a-b07a-434a397e81f2",
+        "ownership_generation": 1,
+        "session_id": "0c699f3d-d41a-4913-8fb6-ce9cad872405",
+        "task_id": "dc0c2a43-2ad4-4412-8567-0b13b1b889eb",
+        "workspace_id": "177e3455-468a-44fa-aace-a51361698c57"
+      },
+      "requested_image_resolutions": [
+        {
+          "canonical_reference": "docker.io/library/mysql:8.4.11",
+          "requested": "mysql:8.4.11",
+          "resolved_immutable_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+        },
+        {
+          "canonical_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+          "requested": "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+          "resolved_immutable_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+        },
+        {
+          "canonical_reference": "docker.io/testcontainers/ryuk:0.12.0",
+          "requested": "testcontainers/ryuk:0.12.0",
+          "resolved_immutable_reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+        },
+        {
+          "canonical_reference": "docker.io/library/alpine:3.17",
+          "requested": "alpine:3.17",
+          "resolved_immutable_reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+        }
+      ],
+      "requested_images": [
+        "mysql:8.4.11",
+        "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+        "testcontainers/ryuk:0.12.0",
+        "alpine:3.17"
+      ],
+      "source": {
+        "assurance": "selected byte hashes, declared directory membership and ancestor identity only; omitted subtrees unknown",
+        "bytes": 108636160,
+        "combined_input_budget": {
+          "archive_bytes": 108636160,
+          "combined_bytes": 214253946,
+          "content_bytes": 104764317,
+          "control_bytes": 853469,
+          "limit_bytes": 1073741824
+        },
+        "files": 3317,
+        "identity_sha256": "500d7c5ba493841a3c338d2ba223febe7682a2b6e54ac34484024b14fdfa90fc",
+        "metadata_scope": "selected-closure-v2",
+        "selected_metadata_sha256": "500d7c5ba493841a3c338d2ba223febe7682a2b6e54ac34484024b14fdfa90fc",
+        "selection_manifest_sha256": "d5bdef4c7156bb181803871503dc2e8329a748431a45145a293be7f8a9f167da",
+        "sha256": "c4b6cefb956c90503fad7689a3c081720c4624b220671cb2484750b90a997dfd",
+        "source_bytes": 104764317,
+        "source_scope": "selected-closure-v2",
+        "whole_task_metadata_verified": false
+      },
+      "state": "SUCCEEDED",
+      "updated_at": 1794517254.9071639,
+      "volumes": {
+        "assets": {
+          "created_at": "2026-11-12T15:59:32-05:00",
+          "name": "kandev-tw-assets-dd54a31a-e040-4a82-a876-755b6736e126",
+          "removed": true
+        },
+        "work": {
+          "created_at": "2026-11-12T15:59:32-05:00",
+          "name": "kandev-tw-work-dd54a31a-e040-4a82-a876-755b6736e126",
+          "removed": true
+        }
+      }
+    }
+  ],
+  "kind": "public-selected-closure-v2-original-runner-runtime-qa",
+  "live_policy_changed": false,
+  "native_caller_qualified": false,
+  "native_product_qualified": false,
+  "old_v8_image_restoration_claimed": false,
+  "omitted_sibling_mutation": {
+    "created_relative_paths": [
+      "omitted-added-during-runtime",
+      "omitted-added-during-runtime/public-sentinel.txt",
+      "omitted-added-during-runtime.txt"
+    ],
+    "exact_vm_id": "63de957d5d5f695ab20c38f7351f37bd19d5aba97862b0f6f62741d76193208e",
+    "instance": "d2bbfdf4-4f43-4c3e-8e64-8f8a76416588",
+    "job_id": "dd54a31a-e040-4a82-a876-755b6736e126",
+    "mutated_unix": 1794517198.5023406,
+    "root_after": {
+      "ctime_ns": 1794517198485403664,
+      "device": 66310,
+      "gid": 1000,
+      "inode": 5801456,
+      "mode": 16893,
+      "mtime_ns": 1794517198485403664,
+      "nlink": 8,
+      "size": 4096,
+      "uid": 1000
+    },
+    "root_anchor_unchanged": true,
+    "root_before": {
+      "ctime_ns": 1794517125275563636,
+      "device": 66310,
+      "gid": 1000,
+      "inode": 5801456,
+      "mode": 16893,
+      "mtime_ns": 1794517125275563636,
+      "nlink": 7,
+      "size": 4096,
+      "uid": 1000
+    },
+    "root_changed_fields": [
+      "mtime_ns",
+      "ctime_ns",
+      "nlink"
+    ],
+    "selected_identity_sha256_from_sealed_job": "500d7c5ba493841a3c338d2ba223febe7682a2b6e54ac34484024b14fdfa90fc",
+    "sentinel_bytes": 74,
+    "sentinel_sha256": "0e8352d618161ba08b812523dc3f0892b527441d5ff2136059f4e921f4904396",
+    "separate_test_control_actor": true,
+    "vm_running_after": true,
+    "vm_running_before": true,
+    "worker_process_audit_does_not_exempt_any_omitted_access": true
+  },
+  "original_manager_sha256": "29e55aba79a6675e1bf869932790ba41d6e9bbf841702f2a05c00a3811630498",
+  "original_runner_instance_preserved": true,
+  "packaging_image_id_changed_by_explicit_review": true,
+  "policy_sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+  "private_product_source_read": false,
+  "public_preparation": {
+    "base": "/tmp/kandev-selected-closure-v2-public-2p7u7c_b",
+    "cache_bytes": 104753533,
+    "cache_files": 2287,
+    "cache_inventory_sha256": "81e51ba87939e877d218fda4279c14184979ed18898438eb41f2c12ed72f59fd",
+    "engine_called": false,
+    "includes": [
+      "pom.xml",
+      "src",
+      ".kandev-test-worker/maven-repository"
+    ],
+    "omitted_sparse_bytes": 1073741825,
+    "prepared_inertly": true,
+    "public_only": true,
+    "selected_untracked_java": true,
+    "source": "/tmp/kandev-selected-closure-v2-public-2p7u7c_b/public-source",
+    "unreadable_directory_mode": "000",
+    "unrelated_private_synthetic_entries": 100001
+  },
+  "resource_methods_overridden": false,
+  "result": {
+    "returncode": 0,
+    "stderr": "[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.20.4\n[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with Environment variables, system properties and defaults. Resolved dockerHost=unix:///var/run/docker.sock\n[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is 127.0.0.1\n[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: \n  Server Version: 28.3.3\n  API Version: 1.51\n  Operating System: Alpine Linux v3.22\n  Total Memory: 2919 MB\n[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()\n[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Found configured ImageNameSubstitutor: Public QA exact required Ryuk 0.12.0 fixture\n[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: Chained substitutor of 'DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')' and then 'Public QA exact required Ryuk 0.12.0 fixture'\n[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Using testcontainers/ryuk:0.12.0 as a substitute image for testcontainers/ryuk:0.11.0 (using image substitutor: Public QA exact required Ryuk 0.12.0 fixture)\n[main] INFO tc.testcontainers/ryuk:0.12.0 - Creating container for image: testcontainers/ryuk:0.12.0\n[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.12.0, configFile: /home/worker/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/worker/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)\n[main] INFO tc.testcontainers/ryuk:0.12.0 - Container testcontainers/ryuk:0.12.0 is starting: 0d9a0585f6db83ddbc9e6646f3ca0786bb9bf56af584cf8d150584ef1c90b80f\n[main] INFO tc.testcontainers/ryuk:0.12.0 - Container testcontainers/ryuk:0.12.0 started in PT0.295991419S\n[main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit\n[main] INFO org.testcontainers.DockerClientFactory - Checking the system...\n[main] INFO org.testcontainers.DockerClientFactory - \u2714\ufe0e Docker server version should be at least 1.6.0\n[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Pulling docker image: mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d. Please be patient; this may take some time but only needs to be done once.\n[docker-java-stream--1259526530] INFO tc.mysql:8.4.11@sha256:0744ee... - Starting to pull image\n[docker-java-stream--1259526530] INFO tc.mysql:8.4.11@sha256:0744ee... - Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)\n[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Image mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d pull took PT0.056361121S\n[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Creating container for image: mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d\n[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Container mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d is starting: c643f7da602af807891e0e2c8518aae9bcd17d75bc47d739a65113647ad60744\n[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Waiting for database connection to become available at jdbc:mysql://127.0.0.1:32770/fixture using query 'SELECT 1'\n[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Container mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d started in PT8.362085853S\n[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Container is started (JDBC URL: jdbc:mysql://127.0.0.1:32770/fixture)\n[main] INFO tc.mysql:8.4.11 - Pulling docker image: mysql:8.4.11. Please be patient; this may take some time but only needs to be done once.\n[docker-java-stream--889635682] INFO tc.mysql:8.4.11 - Starting to pull image\n[docker-java-stream--889635682] INFO tc.mysql:8.4.11 - Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)\n[main] INFO tc.mysql:8.4.11 - Image mysql:8.4.11 pull took PT0.028982524S\n[main] INFO tc.mysql:8.4.11 - Creating container for image: mysql:8.4.11\n[main] INFO tc.mysql:8.4.11 - Container mysql:8.4.11 is starting: 301ac8db0e6e4fb4730a853840e118f0c0e85aeb496192a6516dddb216b50fc0\n[main] INFO tc.mysql:8.4.11 - Waiting for database connection to become available at jdbc:mysql://127.0.0.1:32771/fixture using query 'SELECT 1'\n[main] INFO tc.mysql:8.4.11 - Container mysql:8.4.11 started in PT8.099908115S\n[main] INFO tc.mysql:8.4.11 - Container is started (JDBC URL: jdbc:mysql://127.0.0.1:32771/fixture)\n",
+    "stdout": "[INFO] Scanning for projects...\n[INFO] \n[INFO] -------------< org.kandev.publicqa:isolated-mysql-fixture >-------------\n[INFO] Building isolated-mysql-fixture 1.0.0\n[INFO]   from pom.xml\n[INFO] --------------------------------[ jar ]---------------------------------\n[INFO] \n[INFO] --- resources:3.3.1:resources (default-resources) @ isolated-mysql-fixture ---\n[INFO] skip non existing resourceDirectory /data/tasks/selected-closure-v2-public-qa/src/main/resources\n[INFO] \n[INFO] --- compiler:3.13.0:compile (default-compile) @ isolated-mysql-fixture ---\n[INFO] No sources to compile\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ isolated-mysql-fixture ---\n[INFO] Copying 1 resource from src/test/resources to target/test-classes\n[INFO] \n[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ isolated-mysql-fixture ---\n[INFO] Recompiling the module because of changed source code.\n[INFO] Compiling 5 source files with javac [debug release 17] to target/test-classes\n[INFO] \n[INFO] --- surefire:3.5.2:test (default-test) @ isolated-mysql-fixture ---\n[INFO] Using configured provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running qa.RyukCrashCleanupTest\nRYUK_CRASH_CLEANUP_PASS exact_container_network_volume\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.47 s -- in qa.RyukCrashCleanupTest\n[INFO] Running qa.MySQLLifecycleTest\nSELECTED_CLOSURE_V2_PASS omitted_trees_absent untracked_fixture_present\nSELECTED_SOURCE_PASS omitted_large_absent untracked_fixture_present\nMYSQL_IMAGE_PASS mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d config=sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc\nMYSQL_VERSION_PASS 8.4.11\nSELECTED_CLOSURE_V2_PASS omitted_trees_absent untracked_fixture_present\nSELECTED_SOURCE_PASS omitted_large_absent untracked_fixture_present\nMYSQL_IMAGE_PASS mysql:8.4.11 config=sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc\nMYSQL_VERSION_PASS 8.4.11\n[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.15 s -- in qa.MySQLLifecycleTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  30.526 s\n[INFO] Finished at: 2026-11-12T21:00:52Z\n[INFO] ------------------------------------------------------------------------\n",
+    "worker_receipt": {
+      "assets": {
+        "disk_bytes": 1603272704,
+        "disk_sha256": "3f05d955a00f87efb60f300696b5569cbfcbf3b3be1f76f5a9d39fce89964d5a",
+        "images": [
+          {
+            "canonical_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:ee241324a55f4651d8601d3dcd4a294c5d6c363c46263f7e8d542bbc9c0deacc",
+            "reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+            "selected_manifest_digest": "sha256:f015b98a954d6bb92c370d93f354b85f4bcea15642d9fb2975f841a00d400b65",
+            "source_digest": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+          },
+          {
+            "canonical_reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:a926383422af308b62b39b3c3527fb4af09cb99fcae506e07c6b6429b513792d",
+            "reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298",
+            "selected_manifest_digest": "sha256:23bdf8a389b2f128e32e26f0f94681ac0a5cf4529212fc0ae7d77e3cdbdec4cf",
+            "source_digest": "sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+          },
+          {
+            "canonical_reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+            "digest_lookup": "offline-registry",
+            "image_id": "sha256:775f483016a7d128be2a6c6978785619990f9ac24abb5ff1868222020118b279",
+            "reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+            "selected_manifest_digest": "sha256:920690a8d840be3c20bf5205001bc913be3a4d8c39ea191bbdaf8e187ffcb180",
+            "source_digest": "sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+          }
+        ],
+        "kind": "kandev-offline-assets",
+        "manifest_sha256": "5da048ef176535e8d08be11f9666cdee737ec9539bf22c4442058a73be6ee735",
+        "recipe_sha256": "03b4a05028fd423b1645e353a191f9b0082c8bc8756b33170da3962be82dc89b",
+        "registry_sha256": "13f7bae09d18b584cafaea8b8b94656ce90ea667532bc49f6b6940d85957176f",
+        "version": 1
+      },
+      "assurance": "isolated process result; not cryptographic execution attestation",
+      "candidate_coverage_qualified": false,
+      "cleanup_verified": true,
+      "command_returncode": 0,
+      "containment": {
+        "devices": [
+          "/dev/kvm"
+        ],
+        "host_mounts": 0,
+        "host_socket": false,
+        "memory_bytes": 4294967296,
+        "nano_cpus": 2000000000,
+        "network": "none",
+        "pids": 128,
+        "privileged": false,
+        "published_ports": 0,
+        "read_only_root": true
+      },
+      "job_id": "dd54a31a-e040-4a82-a876-755b6736e126",
+      "metadata_scope": "selected-closure-v2",
+      "requested_image_resolutions": [
+        {
+          "canonical_reference": "docker.io/library/mysql:8.4.11",
+          "requested": "mysql:8.4.11",
+          "resolved_immutable_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+        },
+        {
+          "canonical_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+          "requested": "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+          "resolved_immutable_reference": "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d"
+        },
+        {
+          "canonical_reference": "docker.io/testcontainers/ryuk:0.12.0",
+          "requested": "testcontainers/ryuk:0.12.0",
+          "resolved_immutable_reference": "docker.io/testcontainers/ryuk:0.12.0@sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+        },
+        {
+          "canonical_reference": "docker.io/library/alpine:3.17",
+          "requested": "alpine:3.17",
+          "resolved_immutable_reference": "docker.io/library/alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989"
+        }
+      ],
+      "runner_image": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+      "selected_bytes_verified": true,
+      "selected_metadata_unchanged": true,
+      "source": {
+        "assurance": "selected byte hashes, declared directory membership and ancestor identity only; omitted subtrees unknown",
+        "bytes": 108636160,
+        "combined_input_budget": {
+          "archive_bytes": 108636160,
+          "combined_bytes": 214253946,
+          "content_bytes": 104764317,
+          "control_bytes": 853469,
+          "limit_bytes": 1073741824
+        },
+        "files": 3317,
+        "identity_sha256": "500d7c5ba493841a3c338d2ba223febe7682a2b6e54ac34484024b14fdfa90fc",
+        "metadata_scope": "selected-closure-v2",
+        "selected_metadata_sha256": "500d7c5ba493841a3c338d2ba223febe7682a2b6e54ac34484024b14fdfa90fc",
+        "selection_manifest_sha256": "d5bdef4c7156bb181803871503dc2e8329a748431a45145a293be7f8a9f167da",
+        "sha256": "c4b6cefb956c90503fad7689a3c081720c4624b220671cb2484750b90a997dfd",
+        "source_bytes": 104764317,
+        "source_scope": "selected-closure-v2",
+        "whole_task_metadata_verified": false
+      },
+      "source_scope": "selected-closure-v2",
+      "whole_task_metadata_verified": false
+    }
+  },
+  "same_instance_unbound_new_run_and_prepare": true,
+  "selected_bytes": 104764317,
+  "selected_file_count": 2294,
+  "selected_manifest_sha256": "d5bdef4c7156bb181803871503dc2e8329a748431a45145a293be7f8a9f167da",
+  "skips": 0,
+  "tests": 3,
+  "version": 1,
+  "worker_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+}

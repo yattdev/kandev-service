@@ -1,0 +1,6 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.149s
+
+OK
+{"errors": 0, "failures": 0, "network_or_dispatch_attempts": 0, "skips": 0, "tests": 15}

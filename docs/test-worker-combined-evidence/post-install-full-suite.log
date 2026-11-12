@@ -1,0 +1,183 @@
+
+[1m1. Image[0m
+  [0;32m✓[0m kandev-local:latest image exists
+  [0;32m✓[0m backend and agentctl binaries match the upstream release
+  [0;32m✓[0m docker-entrypoint-local.sh uses bounded /data ownership initialization
+  [0;32m✓[0m entrypoint inside image uses bounded /data ownership initialization
+  [0;32m✓[0m ssh binary present in image
+  [0;32m✓[0m gh binary present in image
+  [0;32m✓[0m glab binary present in image
+  [0;32m✓[0m git binary present in image
+  [0;32m✓[0m mariadb-dump binary present in image
+  [0;32m✓[0m pg_dump binary present in image
+  [0;32m✓[0m kandev-agent-docker-broker binary present in image
+  [0;32m✓[0m kandev-agent-docker-client binary present in image
+  [0;32m✓[0m Docker Scout plugin is present in the rebuilt image
+  [0;32m✓[0m git system safe.directory = *
+
+[1m2. Container[0m
+  [0;32m✓[0m container is running
+  [0;32m✓[0m container restart count = 0 (no crash loop)
+
+[1m3. Service reachability[0m
+  [0;32m✓[0m HTTP 200 on localhost:38429
+  [0;32m✓[0m frontend HTML references a JavaScript application bundle
+  [0;32m✓[0m frontend JavaScript bundle is served (/assets/index-BGWh-G8t.js)
+
+[1m4. Host identity inside container[0m
+  [0;31m✗[0m $USER = '' inside container (expected 'ayattara')
+  [0;31m✗[0m $LOGNAME = '' inside container (expected 'ayattara')
+  [0;32m✓[0m $HOME = /data/home
+
+[1m5. Git identity and config[0m
+  [0;32m✓[0m git user.name = 'ayattara'
+  [0;32m✓[0m git user.email = 'alassane.yattara@savoirfairelinux.com'
+  [0;32m✓[0m git system safe.directory = * (inside running container)
+
+[1m6. SSH keys and config[0m
+  [0;32m✓[0m /data/home/.ssh directory is mounted
+  [0;32m✓[0m /data/home/.ssh/config is present
+  [0;32m✓[0m github.com resolves to an existing identity file (~/.ssh/github_yattdev_sfldesktop)
+  [0;32m✓[0m ~/.ssh mount is read-only (cannot write)
+
+[1m7. CLI tool config mounts[0m
+  [0;32m✓[0m /data/home/.config/gh is mounted (gh auth state persists)
+  [0;32m✓[0m /data/home/.config/glab-cli is mounted (glab auth state persists)
+  [0;32m✓[0m ~/.gitconfig mount is read-only
+
+[1m8. Language toolchains (mise)[0m
+  [0;32m✓[0m mise binary present in image
+  [0;32m✓[0m gcc / build-essential present in image
+  [0;32m✓[0m /etc/mise/config.toml present with global tool versions
+  [0;32m✓[0m mise shims dir is on container PATH
+  [0;32m✓[0m mise lists configured toolchains inside container
+  [0;32m✓[0m /etc/mise/config.toml pins a java (JDK) version
+  [0;32m✓[0m mise reports java toolchain installed in volume
+  [0;32m✓[0m java runs in container (openjdk version "21.0.11" 2026-04-21 LTS)
+  [0;32m✓[0m javac (JDK compiler) runs in container
+  [0;32m✓[0m /etc/mise/config.toml pins a go version
+  [0;32m✓[0m mise reports go toolchain installed in volume
+  [0;32m✓[0m go runs in container (go version go1.26.0 linux/amd64)
+  [0;32m✓[0m container go matches the pinned version (1.26.0)
+  [0;32m✓[0m go compiles and runs a program in container
+  [0;32m✓[0m mise shims dir survives /etc/profile in a login shell
+  [0;32m✓[0m mise tools (go, node) resolve in a login shell
+  [0;32m✓[0m sqlite3 present in image (enables hot, no-stop DB backup)
+  [0;32m✓[0m lsof present for non-destructive lock-holder diagnostics
+
+[1m9. Codex workspace-write sandbox[0m
+  [0;32m✓[0m Codex seccomp profile retains a deny-by-default policy
+  [0;32m✓[0m seccomp clone exception requires CLONE_NEWUSER
+  [0;32m✓[0m kandev-codex AppArmor policy compiles
+  [0;32m✓[0m agent guard conditionally enables namespace-local procfs
+  [0;32m✓[0m sandbox preflight falls back when private procfs is unavailable
+  [0;32m✓[0m Compose applies the worker-specific seccomp profile
+  [0;32m✓[0m Compose applies the worker-specific AppArmor profile
+  [0;32m✓[0m Bubblewrap preflight passes in the actual worker image/runtime
+  [0;32m✓[0m running worker has explicit seccomp and kandev-codex AppArmor policies
+
+[1m10. Headless browser (Chrome)[0m
+  [0;32m✓[0m google-chrome on PATH resolves to the --no-sandbox wrapper
+  [0;32m✓[0m unwrapped browser binary present at /usr/bin/google-chrome
+  [0;32m✓[0m chromium alias resolves to the installed browser
+  [0;32m✓[0m browser reports a version (Google Chrome 157.0.8103.78 )
+  [0;32m✓[0m chromedriver present and runnable
+  [0;32m✓[0m CHROME_BIN=/usr/local/bin/google-chrome in running container
+  [0;32m✓[0m /dev/shm is 2048MB (large enough for Chrome)
+  [0;32m✓[0m headless Chrome renders as user kandev with no extra flags
+
+[1m11. sudo / root privileges for kandev[0m
+  [0;32m✓[0m sudo binary present in image
+  [0;32m✓[0m /etc/sudoers.d/kandev grants passwordless root to kandev
+  [0;32m✓[0m /etc/sudoers.d/kandev has correct 0440 permissions
+  [0;32m✓[0m kandev can 'sudo -n whoami' -> root (no password needed)
+  [0;32m✓[0m /data is owned by kandev:kandev
+  [0;32m✓[0m kandev can write to /data
+
+[1m12. Docker host-path wrapper[0m
+  [0;32m✓[0m docker resolves to the wrapper (/usr/local/bin/docker) ahead of /usr/bin
+  [0;32m✓[0m KANDEV_HOST_HOME / _DATA_DIR / _CODE_DIR are set in the container
+  [0;32m✓[0m -v /data/tasks/... rewritten to the host data dir
+  [0;32m✓[0m -v /data/home/Code/... rewritten to the host Code dir
+  [0;32m✓[0m named volumes and container-internal paths (-w) left untouched
+  [0;32m✓[0m identity mounts present (host paths valid inside the container)
+  [0;32m✓[0m sibling container mounting a container path receives the real host files
+  [0;32m✓[0m compose resolves relative volume sources to host paths
+
+[1m13. Main checkout enforcement[0m
+  [0;32m✓[0m main checkout helper safely switches clean deployments
+  [0;32m✓[0m scripts/require-main-branch.sh exists and is executable
+  [0;32m✓[0m guard allows the deployment to run from the current (main) checkout
+  [0;32m✓[0m guard refuses a non-main checkout with exit 78
+  [0;32m✓[0m KANDEV_ALLOW_BRANCH=1 overrides the guard
+  [0;32m✓[0m guard is a no-op outside a git work tree
+  [0;32m✓[0m kandev-start.sh ensures the main deployment checkout
+  [0;32m✓[0m kandev-start-hub.sh ensures the main deployment checkout
+  [0;32m✓[0m update.sh ensures the main deployment checkout
+  [0;32m✓[0m kandev-pull.sh ensures the main deployment checkout
+  [0;32m✓[0m update.sh rebuilds local images with missing/unknown base provenance
+  [0;32m✓[0m update.sh reuses completed layers and bounds each build attempt
+  [0;32m✓[0m update.sh rotates only its own stale rollback image
+  [0;32m✓[0m update.sh uses measured disk and restored-board health defaults
+  [0;32m✓[0m kandev-start.sh defaults Compose to its own checkout
+  [0;32m✓[0m installed systemd units safely switch the canonical checkout to main
+  [0;32m✓[0m installed cron jobs switch clean checkouts to main before running
+  [0;32m✓[0m agent guard uses system Python sqlite3 under systemd's minimal PATH
+  [0;32m✓[0m profile policy keeps every provider full-access inside the outer task/Git guard
+  [0;32m✓[0m backend health timeout accommodates large restored boards
+  [0;32m✓[0m agentctl instance port range is widened beyond the 100-port default
+
+[1m14. NAT redirect scoping (port 80 → 38429)[0m
+  [0;32m✓[0m scripts/nat-redirect.sh exists and is executable
+  [0;32m✓[0m nat-redirect.sh --print renders a rule set
+  [0;32m✓[0m no unscoped PREROUTING redirect
+  [0;32m✓[0m no unscoped OUTPUT redirect
+  [0;32m✓[0m PREROUTING redirect is scoped to an inbound LAN interface
+  [0;32m✓[0m OUTPUT redirect is scoped to locally-destined traffic (-o lo)
+  [0;32m✓[0m docker bridges are excluded from the detected LAN interfaces
+  [0;32m✓[0m install-office.sh delegates the NAT redirect to scripts/nat-redirect.sh
+  [0;32m✓[0m install-laptop.sh delegates the NAT redirect to scripts/nat-redirect.sh
+  [0;32m✓[0m live scoping behaves correctly (nat scoping: 10/10 passed)
+
+[1m15. Per-agent filesystem boundary[0m
+  [0;32m✓[0m installed worker trust anchors are immutable to group/other and broker interpreter supports pidfd
+  [0;32m✓[0m isolated worker offline suite passes (test_test_worker.py)
+  [0;32m✓[0m isolated worker offline suite passes (test_worker_selection.py)
+  [0;32m✓[0m isolated worker offline suite passes (test_worker_combined_budget.py)
+  [0;32m✓[0m isolated worker offline suite passes (test_install_worker_combined.py)
+  [0;32m✓[0m isolated worker offline suite passes (test_install_worker_admission.py)
+  [0;32m✓[0m isolated worker offline suite passes (test_install_worker_inputs.py)
+  [0;32m✓[0m isolated worker offline suite passes (test_install_worker_selected_closure.py)
+  [0;32m✓[0m isolated worker offline suite passes (test_install_worker_registered_closure.py)
+  [0;32m✓[0m isolated worker offline suite passes (test-test-worker-guest.py)
+  [0;32m✓[0m isolated worker offline suite passes (test-test-worker-artifacts.py)
+  [0;32m✓[0m in-place workspace repair preserves identities and fails closed
+  [0;32m✓[0m automatic task Docker/Git access retains ownership boundaries
+  [0;32m✓[0m task-scoped Docker broker policy unit tests pass
+  [0;32m✓[0m guarded Docker client drains nonblocking terminal output
+  [0;32m✓[0m root-only Support cleanup predicate tests pass
+  [0;32m✓[0m task-scoped Docker broker is running
+  [0;32m✓[0m broker-only Scout Docker login persists in a writable volume
+  [0;32m✓[0m ordinary tasks and registered host utilities are isolated while attested coordinators retain same-workspace authority
+
+[1m16. Restic local fallback[0m
+  [0;32m✓[0m backup falls back locally when the VPN/remote repo is unavailable
+
+[1m17. Android emulator for guarded mobile QA[0m
+  [0;32m✓[0m Android launcher/adb wrapper policy tests pass
+  [0;32m✓[0m emulator agent wrapper present in image
+  [0;32m✓[0m adb agent wrapper present in image
+  [0;32m✓[0m Android SDK, AVD, and persistent user-state environment is configured
+  [0;32m✓[0m /dev/kvm is usable by the kandev user
+  [0;32m✓[0m agentctl user transitions preserve the host KVM group
+  [0;32m✓[0m emulator lists the host AVD catalogue read-only
+  [0;32m✓[0m host Android AVD catalogue is mounted read-only
+
+[1m18. Autonomous Coordinator support worker[0m
+  [0;32m✓[0m support worker rotates its reviewed thread and preserves a restart-safe FIFO queue
+  [0;32m✓[0m support deployments require HTTP 200 and automatically restore the captured image
+
+[1m────────────────────────────────────────[0m
+[0;31m[1m2/142 tests FAILED:[0m
+  [0;31m✗[0m $USER = '' inside container (expected 'ayattara')
+  [0;31m✗[0m $LOGNAME = '' inside container (expected 'ayattara')

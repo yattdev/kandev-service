@@ -1,0 +1,15 @@
+{
+  "command": "bash test.sh",
+  "phase": "after installation and future-image verification",
+  "exit": 1,
+  "passed": 140,
+  "total": 142,
+  "failures": [
+    "pre-existing empty USER in running container",
+    "pre-existing empty LOGNAME in running container"
+  ],
+  "additional_failures": 0,
+  "tests_modified_or_environment_spoofed": false,
+  "stdout_stderr": "post-install-full-suite.log",
+  "sha256": "b985fac228bdb707547852765d3a8b3ac75730ea1b3f215206363437c79bca19"
+}

@@ -1,0 +1,58 @@
+{
+  "audit": {
+    "denied_accesses": [],
+    "omitted_open_stat_scandir_listdir_calls": 0,
+    "operations": {
+      "io.open": 2296,
+      "open": 148357,
+      "scandir": 5110,
+      "stat": 5
+    },
+    "root_enumeration_forbidden": true,
+    "selected_and_ancestor_access_only": true
+  },
+  "custody": {
+    "assurance": "selected byte hashes, declared directory membership and ancestor identity only; omitted subtrees unknown",
+    "bytes": 108636160,
+    "combined_input_budget": {
+      "archive_bytes": 108636160,
+      "combined_bytes": 214253946,
+      "content_bytes": 104764317,
+      "control_bytes": 853469,
+      "limit_bytes": 1073741824
+    },
+    "files": 3317,
+    "identity_sha256": "500d7c5ba493841a3c338d2ba223febe7682a2b6e54ac34484024b14fdfa90fc",
+    "metadata_scope": "selected-closure-v2",
+    "selected_metadata_sha256": "500d7c5ba493841a3c338d2ba223febe7682a2b6e54ac34484024b14fdfa90fc",
+    "selection_manifest_sha256": "d5bdef4c7156bb181803871503dc2e8329a748431a45145a293be7f8a9f167da",
+    "sha256": "c4b6cefb956c90503fad7689a3c081720c4624b220671cb2484750b90a997dfd",
+    "source_bytes": 104764317,
+    "source_scope": "selected-closure-v2",
+    "whole_task_metadata_verified": false
+  },
+  "engine_called": false,
+  "public_preparation": {
+    "base": "/tmp/kandev-selected-closure-v2-public-2p7u7c_b",
+    "cache_bytes": 104753533,
+    "cache_files": 2287,
+    "cache_inventory_sha256": "81e51ba87939e877d218fda4279c14184979ed18898438eb41f2c12ed72f59fd",
+    "engine_called": false,
+    "includes": [
+      "pom.xml",
+      "src",
+      ".kandev-test-worker/maven-repository"
+    ],
+    "omitted_sparse_bytes": 1073741825,
+    "prepared_inertly": true,
+    "public_only": true,
+    "selected_untracked_java": true,
+    "source": "/tmp/kandev-selected-closure-v2-public-2p7u7c_b/public-source",
+    "unreadable_directory_mode": "000",
+    "unrelated_private_synthetic_entries": 100001
+  },
+  "selected_bytes": 104764317,
+  "selected_directory_count": 1022,
+  "selected_file_count": 2294,
+  "worker_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+}

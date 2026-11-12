@@ -1,0 +1,27 @@
+{
+  "source_commit": "83ee6abf791faeb8d3cd1bd09780fd05ab55342e",
+  "context": "/tmp/kandev-worker-control-build-0_vh9epz",
+  "tag": "kandev-test-worker-control:83ee6abf791f",
+  "kind": "non-runnable immutable control artifact; not a Kandev deployment image",
+  "source_sha256": {
+    "scripts/kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+    "scripts/kandev-agent-docker-operations.py": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33",
+    "scripts/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "scripts/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+  },
+  "image": "sha256:fff10c1d6e53852f1cdf51261e79286923fc38bcff3e8e5ec4f82d0a4e8bf9b6",
+  "artifact_readback": {
+    "operation_id": "14ba65da-04f1-4b68-b313-4af4fd2e5de3",
+    "container_id": "573b33cf237bd6e0fb484950dca1dd9c2a45548a9d7d35d16db96c20b3f4d088",
+    "started": false,
+    "pid": 0,
+    "mounts": [],
+    "source_sha256": {
+      "scripts/kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+      "scripts/kandev-agent-docker-operations.py": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33",
+      "scripts/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+      "scripts/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+    },
+    "inspection_container_removed": true
+  }
+}

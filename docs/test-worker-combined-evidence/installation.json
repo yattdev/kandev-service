@@ -1,0 +1,191 @@
+{
+  "operation_id": "8eefea9c-b072-45d8-b42c-51d3164881c1",
+  "source_commit": "83ee6abf791faeb8d3cd1bd09780fd05ab55342e",
+  "state": "INSTALLED_POLICY_ENABLED_OWNER_PREFLIGHT_PENDING",
+  "installed": true,
+  "activated": false,
+  "caller_qualified": false,
+  "application_tests_run": false,
+  "provider_or_broker_restart": false,
+  "validation": {
+    "command": "bash test.sh",
+    "exit": 1,
+    "failures": [
+      "pre-existing empty USER in running container",
+      "pre-existing empty LOGNAME in running container"
+    ],
+    "source_sha256": {
+      "scripts/install-test-worker-combined.py": "0679601645a4cd2493128f50515477f45a697870b7db6d3b7557897ba9627caa",
+      "scripts/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+      "scripts/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+      "scripts/kandev-agent-docker-operations.py": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33",
+      "scripts/kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+      "test.sh": "75dfe4f3b6904118173c86ae031a873fc834f976504bb27af8aa46b254258f4c",
+      "tests/test-agent-docker-client.py": "3893a46766eec2cbbe214e971e2af3d5ba48b6e7de317a8555416c954e1dd876",
+      "tests/test-test-worker-artifacts.py": "27d66f454e602a3bdbc7697b7153a3dd129d8e9df610ca0f97c80935e9ece29a",
+      "tests/test-test-worker-guest.py": "4b8f5c17a7393da46bbe8dc27f5cab0e5083bc4d51a205ba99bba7e0614501d8",
+      "tests/test_effective_runner_contract.py": "44b73314dee64c4c5588a1246111f093c4cc7b21f71ef640ac295df17024dca7",
+      "tests/test_install_worker_combined.py": "4978ca349a5b34f5bbc404cdf380a3466c6e97d48cc2cc5f3a92122df4394205",
+      "tests/test_test_worker.py": "5bd16aa1c965427474e7a5990bee33f3523ccfd1546f42a19621fbadd389f6e4",
+      "tests/test_worker_combined_budget.py": "3bb6ab97a1511d515cf0562eaba1e10b60022ed3be2171e6d09a55dd14913aa3",
+      "tests/test_worker_selection.py": "cc756fb3d791032a24effabcee96b1c0fb989e6b92e17b881663755b51e4bfd0"
+    },
+    "explicit_owner_exception": {
+      "authority": "instance-owner",
+      "reference": "Explicit user answer to call_9610b570f3314280bd491a9166c04a37 in canonical thread 01a1c739-a14c-7922-a1b7-9d92ee9b579f: Allow this narrow publication/install exception.",
+      "scope": "publish-and-install-this-reviewed-worker-revision"
+    },
+    "focused_tests": {
+      "tests": 233,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "public_isolated_tests": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "exit": 0
+    },
+    "passed": 140,
+    "total": 142,
+    "final_installer_delta_tests": {
+      "tests": 8,
+      "failures": 0,
+      "exit": 0,
+      "source_sha256": "0679601645a4cd2493128f50515477f45a697870b7db6d3b7557897ba9627caa"
+    }
+  },
+  "preflight": {
+    "base_sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+    "selected_sha256": "19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7",
+    "controls": {
+      "kandev-test-worker.py": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+      "kandev-agent-docker-operations.py": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec",
+      "kandev-agent-docker-broker": "27b2cf41d0843a97cc50d7bbb34b234b7f4b1b603c6c9cd5a7c5f5983a5a8a20",
+      "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+    },
+    "binding": {
+      "version": 2,
+      "boot_id": "3d9b21e8-3233-40ed-8681-645e83561797",
+      "owner": {
+        "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+        "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+        "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+        "incarnation": "ba808b3e-6ef1-49f3-82b8-65028919fe87",
+        "environment_id": "49a07aec-5455-47e5-9ade-e68defa546f8",
+        "ownership_generation": 1,
+        "execution_id": "8b50332f-2e4c-46a0-8f24-0dfce32785b4",
+        "execution_workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88"
+      },
+      "root": "/data/tasks/8353-establish-the-i_lmgwxk88",
+      "root_identity": [
+        64512,
+        196913054
+      ],
+      "workspace_identity": [
+        64512,
+        196913054
+      ],
+      "anchor": {
+        "pid": 2663,
+        "start": 58784476,
+        "mnt": "mnt:[4026533685]",
+        "pidns": "pid:[4026533690]",
+        "userns": "user:[4026531837]",
+        "exe_device": 70,
+        "exe_inode": 21792053
+      },
+      "controller": {
+        "pid": 273,
+        "start": 58775640,
+        "mnt": "mnt:[4026533685]",
+        "pidns": "pid:[4026533690]",
+        "userns": "user:[4026531837]",
+        "exe_device": 70,
+        "exe_inode": 21642447
+      },
+      "backend": {
+        "pid": 69,
+        "start": 58759802,
+        "mnt": "mnt:[4026533685]",
+        "pidns": "pid:[4026533690]",
+        "userns": "user:[4026531837]",
+        "exe_device": 70,
+        "exe_inode": 21642466,
+        "custody": {
+          "sha256": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+          "fingerprint": [
+            70,
+            21642466,
+            1000,
+            33261,
+            1,
+            215459608,
+            1794434888000000000,
+            1794472220795965885
+          ]
+        }
+      },
+      "broker": {
+        "pid": 41,
+        "start": 58759767,
+        "mnt": "mnt:[4026533685]",
+        "pidns": "pid:[4026533690]",
+        "userns": "user:[4026531837]",
+        "exe_device": 70,
+        "exe_inode": 21630343
+      }
+    },
+    "base_policy": {
+      "approved_images": {
+        "docker.io/library/alpine:3.17": "sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
+        "docker.io/library/mysql:8.0.41": "sha256:bf577825b52ab281d6281fb281eabbfdc73507eda8f2c2745790251533ef0306",
+        "docker.io/library/mysql:8.4.11": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+        "docker.io/library/mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d": "sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+        "docker.io/testcontainers/ryuk:0.11.0": "sha256:2eaec4fc2cf1f67eb6624d4463467ea8aac999a01b2ff74b5973e9a563b7c2b5",
+        "docker.io/testcontainers/ryuk:0.12.0": "sha256:dd3f023a6ed7015b3f95a49ccd65a2daf0c56e681422c12952b19a810dfa6298"
+      },
+      "artifact_fetch_enabled": true,
+      "enabled": true,
+      "max_workers": 2,
+      "network": "none",
+      "retention_seconds": 86400,
+      "runner_image": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+      "runner_manifest_sha256": "efa4ad9fd7c11697083f6e1c64df8a90b33db249fa1377334c0509736238e102",
+      "timeout_seconds": 1800,
+      "version": 1
+    },
+    "active_or_unknown_jobs": 0,
+    "other_live_finite_grants": 0
+  },
+  "gate": {
+    "disabled_policy_sha256": "f825eb222380eaa7ffe6442c8a850b6beb33da9989d8c666fdc8a412870e5fd8",
+    "backup": "/data/test-workers/control-backups/8eefea9c-b072-45d8-b42c-51d3164881c1"
+  },
+  "installation": {
+    "installed": true,
+    "binding_preserved": true,
+    "selected_policy_sha256": "1b26bdf5976d5b615a5c2d3e96188bd88f471b12fb8119a2ab55356f94e249d9"
+  },
+  "bootstrap": {
+    "version": 1,
+    "enabled": true,
+    "control_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+    "policy_sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+    "selected_policy_sha256": "1b26bdf5976d5b615a5c2d3e96188bd88f471b12fb8119a2ab55356f94e249d9",
+    "input_accounting": "selected-content+serialized-pax+control-v1"
+  },
+  "runtime_before": {
+    "image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+    "started": "2026-11-12T08:32:13.449867796Z",
+    "pid": 3939557
+  },
+  "runtime_after": {
+    "image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+    "started": "2026-11-12T08:32:13.449867796Z",
+    "pid": 3939557
+  },
+  "policy_enabled": true
+}

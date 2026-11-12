@@ -1,0 +1,172 @@
+{
+  "operation_id": "9ff3edf0-c644-4d44-98f5-7c85f68f16a1",
+  "source_commit": "83ee6abf791faeb8d3cd1bd09780fd05ab55342e",
+  "base_image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+  "image": "sha256:8638e80e872b7cc951e435760721bd152bf6584448487c51994ce7768fb133c2",
+  "tag": "kandev-local:test-worker-combined-83ee6abf791f",
+  "previous_latest_image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+  "context": "/tmp/kandev-worker-durable-image-fuor3z3x",
+  "files": {
+    "/usr/local/bin/kandev-test-worker.py": {
+      "context": "kandev-test-worker.py",
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+      "mode": "555",
+      "origin": "committed reviewed isolated-worker repair"
+    },
+    "/usr/local/bin/kandev-agent-docker-operations.py": {
+      "context": "kandev-agent-docker-operations.py",
+      "sha256": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33",
+      "mode": "555",
+      "origin": "committed reviewed isolated-worker repair"
+    },
+    "/usr/local/bin/kandev-agent-docker-broker": {
+      "context": "kandev-agent-docker-broker",
+      "sha256": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+      "mode": "555",
+      "origin": "committed reviewed isolated-worker repair"
+    },
+    "/usr/local/bin/kandev-agent-docker-client": {
+      "context": "kandev-agent-docker-client",
+      "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+      "mode": "555",
+      "origin": "committed reviewed isolated-worker repair"
+    },
+    "/usr/local/bin/docker": {
+      "context": "docker",
+      "sha256": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+      "mode": "755",
+      "origin": "byte-identical already-installed platform baseline"
+    },
+    "/usr/local/bin/docker-entrypoint.sh": {
+      "context": "docker-entrypoint.sh",
+      "sha256": "632d765d64b57391518e91452c04d8437ce2605e42d59b70e3ec48e88ea73a77",
+      "mode": "755",
+      "origin": "byte-identical already-installed platform baseline"
+    },
+    "/usr/local/bin/kandev-agent-guard": {
+      "context": "kandev-agent-guard",
+      "sha256": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+      "mode": "755",
+      "origin": "byte-identical already-installed platform baseline"
+    },
+    "/etc/kandev/test-workers.json": {
+      "context": "test-workers.json",
+      "sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+      "mode": "444",
+      "origin": "byte-identical already-installed platform baseline"
+    },
+    "/data/test-workers/activation/selected-source-v6.json": {
+      "context": "selected-source-v6.json",
+      "sha256": "1b26bdf5976d5b615a5c2d3e96188bd88f471b12fb8119a2ab55356f94e249d9",
+      "mode": "444",
+      "origin": "byte-identical already-installed platform baseline"
+    }
+  },
+  "dockerfile": "FROM kandev-local:worker-base-9a7b489e4284\nUSER root\nLABEL com.kandev.worker.source-revision=\"83ee6abf791faeb8d3cd1bd09780fd05ab55342e\"\nRUN install -d -m 0700 -o kandev -g kandev /data/test-workers && install -d -m 0755 -o root -g root /data/test-workers/activation\nCOPY --chown=0:0 --chmod=0555 kandev-test-worker.py /usr/local/bin/kandev-test-worker.py\nCOPY --chown=0:0 --chmod=0555 kandev-agent-docker-operations.py /usr/local/bin/kandev-agent-docker-operations.py\nCOPY --chown=0:0 --chmod=0555 kandev-agent-docker-broker /usr/local/bin/kandev-agent-docker-broker\nCOPY --chown=0:0 --chmod=0555 kandev-agent-docker-client /usr/local/bin/kandev-agent-docker-client\nCOPY --chown=0:0 --chmod=0755 docker /usr/local/bin/docker\nCOPY --chown=0:0 --chmod=0755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh\nCOPY --chown=0:0 --chmod=0755 kandev-agent-guard /usr/local/bin/kandev-agent-guard\nCOPY --chown=0:0 --chmod=0444 test-workers.json /etc/kandev/test-workers.json\nCOPY --chown=0:0 --chmod=0444 selected-source-v6.json /data/test-workers/activation/selected-source-v6.json\n",
+  "running_before": {
+    "image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+    "started": "2026-11-12T08:32:13.449867796Z",
+    "pid": 3939557
+  },
+  "deployed_or_recreated": false,
+  "nine_hashes_and_modes_verified": true,
+  "bootstrap_lifecycle": [
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "kandev-worker-bootstrap-9ff3edf0-c644-4d44-98f5-7c85f68f16a1-0",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--memory",
+        "268435456",
+        "--pids-limit",
+        "32",
+        "--user",
+        "kandev",
+        "--mount",
+        "type=volume,source=kandev-worker-bootstrap-9ff3edf0-c644-4d44-98f5-7c85f68f16a1,target=/data",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "sha256:8638e80e872b7cc951e435760721bd152bf6584448487c51994ce7768fb133c2",
+        "-I",
+        "-B",
+        "/usr/local/bin/kandev-test-worker.py",
+        "bootstrap"
+      ],
+      "exit": 0,
+      "stdout": {
+        "control_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+        "enabled": true,
+        "input_accounting": "selected-content+serialized-pax+control-v1",
+        "policy_sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+        "selected_policy_sha256": "1b26bdf5976d5b615a5c2d3e96188bd88f471b12fb8119a2ab55356f94e249d9",
+        "version": 1
+      },
+      "stderr": "",
+      "host_mounts": 0,
+      "host_socket": false,
+      "backend_started": false,
+      "application_execution_affected": false
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "kandev-worker-bootstrap-9ff3edf0-c644-4d44-98f5-7c85f68f16a1-1",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--memory",
+        "268435456",
+        "--pids-limit",
+        "32",
+        "--user",
+        "kandev",
+        "--mount",
+        "type=volume,source=kandev-worker-bootstrap-9ff3edf0-c644-4d44-98f5-7c85f68f16a1,target=/data",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "sha256:8638e80e872b7cc951e435760721bd152bf6584448487c51994ce7768fb133c2",
+        "-I",
+        "-B",
+        "/usr/local/bin/kandev-test-worker.py",
+        "bootstrap"
+      ],
+      "exit": 0,
+      "stdout": {
+        "control_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+        "enabled": true,
+        "input_accounting": "selected-content+serialized-pax+control-v1",
+        "policy_sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+        "selected_policy_sha256": "1b26bdf5976d5b615a5c2d3e96188bd88f471b12fb8119a2ab55356f94e249d9",
+        "version": 1
+      },
+      "stderr": "",
+      "host_mounts": 0,
+      "host_socket": false,
+      "backend_started": false,
+      "application_execution_affected": false
+    }
+  ],
+  "own_public_policy_volume_removed": true,
+  "future_default_image_updated": true,
+  "running_after": {
+    "image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+    "started": "2026-11-12T08:32:13.449867796Z",
+    "pid": 3939557
+  }
+}

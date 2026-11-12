@@ -1,0 +1,164 @@
+{
+  "timestamp": "2026-11-12T21:34:22.882778+00:00",
+  "maintenance_owner": {
+    "kind": "existing canonical host maintenance thread",
+    "thread_id": "01a1c739-a14c-7922-a1b7-9d92ee9b579f",
+    "verified_from": "CODEX_THREAD_ID and CODEX_SESSION_ID"
+  },
+  "states": {
+    "implemented_in_canonical_checkout": true,
+    "independently_reviewed": true,
+    "committed": true,
+    "built_into_deployment_image": true,
+    "installed": true,
+    "activated": false,
+    "application_caller_qualified": false,
+    "application_tests_run": false,
+    "policy_enabled": true
+  },
+  "source_sha256": {
+    "scripts/install-test-worker-combined.py": "0679601645a4cd2493128f50515477f45a697870b7db6d3b7557897ba9627caa",
+    "scripts/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "scripts/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "scripts/kandev-agent-docker-operations.py": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33",
+    "scripts/kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+    "test.sh": "75dfe4f3b6904118173c86ae031a873fc834f976504bb27af8aa46b254258f4c",
+    "tests/test-agent-docker-client.py": "3893a46766eec2cbbe214e971e2af3d5ba48b6e7de317a8555416c954e1dd876",
+    "tests/test-test-worker-artifacts.py": "27d66f454e602a3bdbc7697b7153a3dd129d8e9df610ca0f97c80935e9ece29a",
+    "tests/test-test-worker-guest.py": "4b8f5c17a7393da46bbe8dc27f5cab0e5083bc4d51a205ba99bba7e0614501d8",
+    "tests/test_effective_runner_contract.py": "44b73314dee64c4c5588a1246111f093c4cc7b21f71ef640ac295df17024dca7",
+    "tests/test_install_worker_combined.py": "4978ca349a5b34f5bbc404cdf380a3466c6e97d48cc2cc5f3a92122df4394205",
+    "tests/test_test_worker.py": "5bd16aa1c965427474e7a5990bee33f3523ccfd1546f42a19621fbadd389f6e4",
+    "tests/test_worker_combined_budget.py": "3bb6ab97a1511d515cf0562eaba1e10b60022ed3be2171e6d09a55dd14913aa3",
+    "tests/test_worker_selection.py": "cc756fb3d791032a24effabcee96b1c0fb989e6b92e17b881663755b51e4bfd0"
+  },
+  "current_installed_control_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+  "target": {
+    "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+    "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+    "execution_id": "8b50332f-2e4c-46a0-8f24-0dfce32785b4",
+    "root": "/data/tasks/8353-establish-the-i_lmgwxk88"
+  },
+  "fresh_target_metadata": {
+    "execution_status": "running",
+    "workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88/coup-mobile",
+    "existing_native_receipt_scope_matches": true,
+    "receipt_unexpired": true,
+    "receipt_revoked": false,
+    "recorded_original_anchor_pid": 2663,
+    "original_anchor_is_bwrap": true,
+    "trusted_registration_lease_argument_present": true,
+    "argument_values_exported": false
+  },
+  "focused_tests": {
+    "tests": 233,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "forbidden_live_dispatch_or_process_reads": 0
+  },
+  "public_isolated_runtime": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "harness_exit": 0,
+    "elapsed_seconds": 89.936,
+    "exact_instance_no_leftovers": true,
+    "native_product_qualified": false,
+    "live_policy_changed": false,
+    "installation_performed": false
+  },
+  "public_runtime_accounting": {
+    "archive_bytes": 108636160,
+    "combined_bytes": 214253946,
+    "content_bytes": 104764317,
+    "control_bytes": 853469,
+    "limit_bytes": 1073741824
+  },
+  "public_source_audit": {
+    "denied_accesses": [],
+    "omitted_open_stat_scandir_listdir_calls": 0,
+    "operations": {
+      "io.open": 4590,
+      "open": 271987,
+      "scandir": 9198,
+      "stat": 9
+    },
+    "root_enumeration_forbidden": true,
+    "selected_and_ancestor_access_only": true
+  },
+  "full_deployment_suite": {
+    "command": "bash test.sh",
+    "passed": 140,
+    "total": 142,
+    "exit": 1,
+    "failures": [
+      "pre-existing empty USER inside running container",
+      "pre-existing empty LOGNAME inside running container"
+    ],
+    "tests_weakened_or_environment_spoofed": false,
+    "post_install_result": {
+      "command": "bash test.sh",
+      "phase": "after installation and future-image verification",
+      "exit": 1,
+      "passed": 140,
+      "total": 142,
+      "failures": [
+        "pre-existing empty USER in running container",
+        "pre-existing empty LOGNAME in running container"
+      ],
+      "additional_failures": 0,
+      "tests_modified_or_environment_spoofed": false,
+      "stdout_stderr": "post-install-full-suite.log",
+      "sha256": "b985fac228bdb707547852765d3a8b3ac75730ea1b3f215206363437c79bca19"
+    }
+  },
+  "live_side_effects": {
+    "platform_source_controls_policy_or_sessions_changed": "four platform controls and selected policy installed; no session/source/cache changes",
+    "private_application_source_cache_or_conversation_read": false,
+    "provider_or_backend_restart": false,
+    "public_disposable_vm_created": true,
+    "public_exact_resource_cleanup_verified": true,
+    "unrelated_cleanup": false,
+    "application_message_sent": false,
+    "future_image_tag_updated": true
+  },
+  "remaining_gates": [
+    "same original MAIN reads capabilities/preflight and verifies the expected loaded hashes/owner, without a replacement caller",
+    "existing distinct QA qualifies the exact current dirty/untracked source and selected own Maven cache against the returned contract",
+    "original MAIN executes the unchanged five-class Maven command through the isolated run interface and returns actual per-class results, raw exit/stdout/stderr references and cleanup receipt",
+    "image bootstrap lifecycle is verified; a live broker process restart and persistent-grant mechanism were not performed or claimed"
+  ],
+  "next_action": "Existing parent/Coordinator uses docs/test-worker-combined-coordinator-prompt.txt; original MAIN and existing distinct QA perform native acceptance. No new administrator/Docker/application approval is needed.",
+  "publication_exception": {
+    "authority": "instance-owner",
+    "reference": "Explicit user answer to call_9610b570f3314280bd491a9166c04a37 in canonical thread 01a1c739-a14c-7922-a1b7-9d92ee9b579f: Allow this narrow publication/install exception.",
+    "scope": "publish-and-install-this-reviewed-worker-revision"
+  },
+  "source_commit": "83ee6abf791faeb8d3cd1bd09780fd05ab55342e",
+  "installation_operation": "8eefea9c-b072-45d8-b42c-51d3164881c1",
+  "installation_state": "INSTALLED_POLICY_ENABLED_OWNER_PREFLIGHT_PENDING",
+  "installed_control_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+  "installed_policy_sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+  "installed_selected_policy_sha256": "1b26bdf5976d5b615a5c2d3e96188bd88f471b12fb8119a2ab55356f94e249d9",
+  "loaded_control_after_install": "NOT_ATTESTED_BY_ORIGINAL_CALLER; supported capabilities/preflight activates/selects the matching cached revision on its own authenticated request",
+  "control_artifact_image": "sha256:fff10c1d6e53852f1cdf51261e79286923fc38bcff3e8e5ec4f82d0a4e8bf9b6",
+  "future_default_deployment_image": "sha256:8638e80e872b7cc951e435760721bd152bf6584448487c51994ce7768fb133c2",
+  "future_default_tag": "kandev-local:latest",
+  "running_deployment_image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+  "running_deployment_identity_unchanged": true,
+  "same_original_caller_binding_preserved": true,
+  "image_bootstrap_lifecycle": {
+    "successful_backend_user_starts": 2,
+    "same_public_policy_volume_reused": true,
+    "own_public_volume_removed": true,
+    "actual_backend_service_or_application_started": false,
+    "production_data_mounted": false,
+    "live_service_restart_performed": false
+  },
+  "prior_installed_control_sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+  "reported_loaded_control_before_install": "caller reported aa6e8d; no new authenticated caller query was impersonated",
+  "current_loaded_control_after_install": "PENDING_ORIGINAL_MAIN_AUTHENTICATED_CAPABILITIES_READBACK",
+  "current_operational_reference": "docker kandev testcontainers capabilities and preflight; older generation-6/candidate packets are historical, not current activation evidence"
+}

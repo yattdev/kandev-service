@@ -1,5 +1,16 @@
 # Isolated Testcontainers workers
 
+The current combined-budget repair is documented in
+[test-worker-combined-budget.md](test-worker-combined-budget.md), with its
+[consolidated installation/image evidence](test-worker-combined-result.json).
+Use `docker kandev testcontainers capabilities` for the actual loaded revision
+and complete nonsecret contract, followed by the supported selected-source
+`preflight`. Earlier generation-6 candidate packets are historical evidence.
+The current code is installed and policy-enabled; the original caller must
+supply its own loaded-capability and application results. No repeated Human
+approval is needed for already-authorized isolated tests. Normal Docker remains
+a separate standing option under AGENTS.md section 9.
+
 This is a deployment capability on `main`. It does not change upstream Kandev
 or give an agent the host Docker API. The broker copies an authenticated task's
 complete root by default, including untracked deliverables, into one disposable

@@ -1,0 +1,13 @@
+{
+  "kind": "negative public bootstrap identity fixture",
+  "image": "sha256:e57a59009127150861ac5261fd144a42a93659132409b03ae9043ddabd3923ce",
+  "user": "root with all capabilities dropped",
+  "exit": 78,
+  "result": "TC_BOOTSTRAP_REVISION_MISMATCH",
+  "cause": "root without DAC capability cannot traverse the backend-owned mode-0700 state directory",
+  "permissions_or_capabilities_broadened": false,
+  "actual_backend_user_bootstrap_exit": 0,
+  "production_data_mounted": false,
+  "latest_tag_changed_during_failed_attempt": false,
+  "own_inspection_resources_cleaned": true
+}

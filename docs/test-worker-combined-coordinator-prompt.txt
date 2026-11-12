@@ -1,0 +1,26 @@
+The deployment-local isolated selected-source worker repair is committed on canonical main as 83ee6abf791faeb8d3cd1bd09780fd05ab55342e and installed through the reviewed operator procedure. This is the isolated route, not shared-host Docker qualification. Existing application MAIN a8f5343a-d7f8-49ec-a338-d7f76af2191e and execution 8b50332f-2e4c-46a0-8f24-0dfce32785b4 were preserved for task 63034467-16d2-40bf-8bf4-404e06a60297. Do not create/replace a caller or reset/resume the task to obtain admission.
+
+Existing MAIN: run the supported read-only command in your existing task shell:
+  docker kandev testcontainers capabilities
+
+Expected control_sha256 and installed_control_sha256:
+  6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96
+Expected policy_sha256:
+  4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2
+Expected selected_policy_sha256:
+  1b26bdf5976d5b615a5c2d3e96188bd88f471b12fb8119a2ab55356f94e249d9
+Require caller_authenticated=true, launch_bound=true, loaded_matches_installed=true, selected_source_activated=true, and the same task/session/execution owner. The complete nonsecret contract is returned by this interface, including the immutable runner, JDK/Maven, clean platform settings/profiles/extensions and selected-cache mapping. No administrator approval or private-source relay is required.
+
+Regenerate the official manifest using the existing approved includes, exact current dirty/untracked candidate and ONLY the task-owned .kandev-test-worker/maven-repository. Use a new control filename so no existing candidate/deliverable is overwritten. The old manifest's code/policy binding is now stale by design. Do not scan or prune unrelated workspace data, copy another task/global cache, change limits or use a fallback database. The existing distinct QA verifies the current source/cache and contract independently.
+
+Then use the new read-only preflight with the actual newly generated task-relative manifest filename:
+  docker kandev testcontainers preflight --source-manifest <new-manifest.json> -- mvn -B --no-transfer-progress -Dtest=FreshInstallMigrationTest,DatabaseUpgradeTest,LegacyUniqueIndexMigrationTest,FrenchLanguageMigrationTest,UserAuthApiTest test
+
+Require ready=true and verify selected_input_budget: content_bytes + archive_bytes + control_bytes <= 1073741824. The canonical writer also enforces the budget during serialization. The earlier 6157-file/425945429-content-byte selection was not demonstrated over budget; assess the actual current preflight rather than assuming it is too large.
+
+Run through the existing supported isolated run interface, passing that exact manifest and the required already-approved --image references/pins (MySQL 8.4.11 tag/upgrade digest, Ryuk 0.12.0, Alpine; include the approved older MySQL image if the unchanged upgrade fixture requires it). Keep the exact Maven argv below unchanged:
+  mvn -B --no-transfer-progress -Dtest=FreshInstallMigrationTest,DatabaseUpgradeTest,LegacyUniqueIndexMigrationTest,FrenchLanguageMigrationTest,UserAuthApiTest test
+
+Return actual per-class JUnit counts/failures/errors/skips, exact exit code, raw stdout/stderr artifact references/hashes and disposable-resource cleanup receipt through your existing parent/Coordinator chain. Keep private source and sensitive logs in their authorized workspace; provide only authorized nonsecret evidence to platform maintenance. A preflight, queue result, compile or public platform test is not an application test pass. Do not retry UNKNOWN completion automatically. Report a fixed TC_* infrastructure/selection error separately from a Maven/application test failure.
+
+Platform evidence: 233 focused checks pass; the reviewed control passed 3 isolated public real-MySQL/Ryuk tests with exact cleanup and zero omitted-source accesses. The full platform suite is 140/142; the two unchanged pre-existing USER/LOGNAME failures have the instance owner's explicit narrow publication/install exception. No application result has been claimed. Consolidated operator record: docs/test-worker-combined-result.json. No further application-approval loop is needed.

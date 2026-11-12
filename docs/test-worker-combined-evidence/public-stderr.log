@@ -1,0 +1,37 @@
+[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.20.4
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with Environment variables, system properties and defaults. Resolved dockerHost=unix:///var/run/docker.sock
+[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is 127.0.0.1
+[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 28.3.3
+  API Version: 1.51
+  Operating System: Alpine Linux v3.22
+  Total Memory: 2919 MB
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Found configured ImageNameSubstitutor: Public QA exact required Ryuk 0.12.0 fixture
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: Chained substitutor of 'DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')' and then 'Public QA exact required Ryuk 0.12.0 fixture'
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Using testcontainers/ryuk:0.12.0 as a substitute image for testcontainers/ryuk:0.11.0 (using image substitutor: Public QA exact required Ryuk 0.12.0 fixture)
+[main] INFO tc.testcontainers/ryuk:0.12.0 - Creating container for image: testcontainers/ryuk:0.12.0
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.12.0, configFile: /home/worker/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/worker/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO tc.testcontainers/ryuk:0.12.0 - Container testcontainers/ryuk:0.12.0 is starting: 0d9a0585f6db83ddbc9e6646f3ca0786bb9bf56af584cf8d150584ef1c90b80f
+[main] INFO tc.testcontainers/ryuk:0.12.0 - Container testcontainers/ryuk:0.12.0 started in PT0.295991419S
+[main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+[main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+[main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Pulling docker image: mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d. Please be patient; this may take some time but only needs to be done once.
+[docker-java-stream--1259526530] INFO tc.mysql:8.4.11@sha256:0744ee... - Starting to pull image
+[docker-java-stream--1259526530] INFO tc.mysql:8.4.11@sha256:0744ee... - Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Image mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d pull took PT0.056361121S
+[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Creating container for image: mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d
+[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Container mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d is starting: c643f7da602af807891e0e2c8518aae9bcd17d75bc47d739a65113647ad60744
+[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Waiting for database connection to become available at jdbc:mysql://127.0.0.1:32770/fixture using query 'SELECT 1'
+[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Container mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d started in PT8.362085853S
+[main] INFO tc.mysql:8.4.11@sha256:0744ee... - Container is started (JDBC URL: jdbc:mysql://127.0.0.1:32770/fixture)
+[main] INFO tc.mysql:8.4.11 - Pulling docker image: mysql:8.4.11. Please be patient; this may take some time but only needs to be done once.
+[docker-java-stream--889635682] INFO tc.mysql:8.4.11 - Starting to pull image
+[docker-java-stream--889635682] INFO tc.mysql:8.4.11 - Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+[main] INFO tc.mysql:8.4.11 - Image mysql:8.4.11 pull took PT0.028982524S
+[main] INFO tc.mysql:8.4.11 - Creating container for image: mysql:8.4.11
+[main] INFO tc.mysql:8.4.11 - Container mysql:8.4.11 is starting: 301ac8db0e6e4fb4730a853840e118f0c0e85aeb496192a6516dddb216b50fc0
+[main] INFO tc.mysql:8.4.11 - Waiting for database connection to become available at jdbc:mysql://127.0.0.1:32771/fixture using query 'SELECT 1'
+[main] INFO tc.mysql:8.4.11 - Container mysql:8.4.11 started in PT8.099908115S
+[main] INFO tc.mysql:8.4.11 - Container is started (JDBC URL: jdbc:mysql://127.0.0.1:32771/fixture)

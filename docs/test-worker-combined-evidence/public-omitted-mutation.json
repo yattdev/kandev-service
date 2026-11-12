@@ -1,0 +1,46 @@
+{
+  "created_relative_paths": [
+    "omitted-added-during-runtime",
+    "omitted-added-during-runtime/public-sentinel.txt",
+    "omitted-added-during-runtime.txt"
+  ],
+  "exact_vm_id": "63de957d5d5f695ab20c38f7351f37bd19d5aba97862b0f6f62741d76193208e",
+  "instance": "d2bbfdf4-4f43-4c3e-8e64-8f8a76416588",
+  "job_id": "dd54a31a-e040-4a82-a876-755b6736e126",
+  "mutated_unix": 1794517198.5023406,
+  "root_after": {
+    "ctime_ns": 1794517198485403664,
+    "device": 66310,
+    "gid": 1000,
+    "inode": 5801456,
+    "mode": 16893,
+    "mtime_ns": 1794517198485403664,
+    "nlink": 8,
+    "size": 4096,
+    "uid": 1000
+  },
+  "root_anchor_unchanged": true,
+  "root_before": {
+    "ctime_ns": 1794517125275563636,
+    "device": 66310,
+    "gid": 1000,
+    "inode": 5801456,
+    "mode": 16893,
+    "mtime_ns": 1794517125275563636,
+    "nlink": 7,
+    "size": 4096,
+    "uid": 1000
+  },
+  "root_changed_fields": [
+    "mtime_ns",
+    "ctime_ns",
+    "nlink"
+  ],
+  "selected_identity_sha256_from_sealed_job": "500d7c5ba493841a3c338d2ba223febe7682a2b6e54ac34484024b14fdfa90fc",
+  "sentinel_bytes": 74,
+  "sentinel_sha256": "0e8352d618161ba08b812523dc3f0892b527441d5ff2136059f4e921f4904396",
+  "separate_test_control_actor": true,
+  "vm_running_after": true,
+  "vm_running_before": true,
+  "worker_process_audit_does_not_exempt_any_omitted_access": true
+}
