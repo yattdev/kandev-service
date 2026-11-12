@@ -1,0 +1,76 @@
+{
+  "authority": {
+    "callable_Kandev_synthetic_job_operation_found": false,
+    "existing_owner_route": "canonical thread01a1c739-a14c-7922-a1b7-9d92ee9b579f",
+    "fabricated_owner_or_noop_valid_hook_used": false,
+    "human_approval_missing": false,
+    "new_native_caller_or_synthetic_job_authority_created": false
+  },
+  "base_packet": {
+    "manifest_bytes": 9605,
+    "manifest_sha256": "c56f67d1f3888966e5c5ef705f1bf877e5f52268db05eb5beb524281b040ca6f",
+    "path": ".kandev/support-effective-runner-contract",
+    "payload_bytes": 532219,
+    "payload_files": 36,
+    "source_commit": "b42667184b70fa00d9c6fa3cf6fa0abdf376137f",
+    "unchanged": true
+  },
+  "bytecode": {
+    "class_versions_minor_major": {
+      "org/apache/maven/cli/MavenCli.class": [
+        0,
+        52
+      ],
+      "org/apache/maven/cli/configuration/SettingsXmlConfigurationProcessor.class": [
+        0,
+        52
+      ],
+      "org/apache/maven/execution/DefaultMavenExecutionRequestPopulator.class": [
+        0,
+        52
+      ],
+      "org/apache/maven/repository/RepositorySystem.class": [
+        0,
+        52
+      ]
+    },
+    "classes": 4,
+    "default_repository": "Java user.home/.m2/repository unless an explicit local-repository override exists",
+    "evidence_kind": "exact class bytes and disassembled conditional code, not Maven class initialization",
+    "inspection_pin": {
+      "bytes": 4555,
+      "sha256": "4f221a4d4aa850b5c3d44dddd7061fd0f5a555f267ce7bdaeda2ca916621a44a"
+    }
+  },
+  "effects": {
+    "Maven_resolver_guest_or_product_executed": false,
+    "host_javap_inspection": true,
+    "image_pull_or_deployment": false,
+    "inspected_Maven_target_classes_initialized": false,
+    "namespace_LF_work": false,
+    "registrar_or_identity_changed": false,
+    "task_or_cache_data_read": false,
+    "worker_or_policy_changed": false
+  },
+  "recorded_at_utc": "2026-11-12T16:54:36.147633+00:00",
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "runtime": {
+    "candidate_installed": false,
+    "candidate_sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d",
+    "installation_granted_here": false,
+    "installed_combined_budget_guard": "UNSUPPORTED",
+    "original_caller_execution": "NOT_RUN",
+    "owner_QA_pending": [
+      "frozen source/index/tracked/untracked binding and private-input absence",
+      "project .mvn/POM/settings/profile/repository behavior",
+      "offline Maven/Surefire/JUnit/classifier completeness",
+      "actual selected archive/control/combined budget and Root admission"
+    ],
+    "product_counts": "UNKNOWN",
+    "runtime_admission": "NOT_QUALIFIED"
+  },
+  "schema": "effective-runner-contract-audit1-outcome-v1",
+  "smallest_remaining_runtime_action": "Root decides exact already-reviewed candidate/preserving operation; original owner/QA independently qualify own frozen selection. This addendum makes no admission or retry grant.",
+  "source_delivery_scope": "complete public immutable contract, static/offline proof and uninstalled repair proposal; not installed admission",
+  "source_delivery_state": "ADDITIONAL_BYTECODE_PROOF_READY_FOR_INDEPENDENT_REVIEW"
+}

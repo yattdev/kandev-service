@@ -1,0 +1,27 @@
+{
+  "Maven_resolver_or_provider_consumption_proved": false,
+  "Root_application_acceptance": "NOT_RUN",
+  "Root_decision_reserved": "exact already-reviewed combined-budget candidate and preserving operation; no repeated Human approval requested",
+  "candidate_installed": false,
+  "created_at_utc": "2026-11-12T16:58:07.561207+00:00",
+  "delivery_verification": "outer manifest.json/delivery.json and independent readback bind complete payload bytes; no Root acceptance is manufactured",
+  "installed_combined_guard": "UNSUPPORTED",
+  "installed_controls_changed": false,
+  "new_authority_or_impersonation": false,
+  "operative_review": {
+    "bytes": 12505,
+    "capacity": "independent advisory source proof, not native caller/installation approval",
+    "path": "review-r2.json",
+    "reviewer": "/root/description_transport_review",
+    "sha256": "40080dc57b019af37a3f2630b91116afed09f8ca2e37bada5b8b0d3ec1002aef"
+  },
+  "original_packet_preserved": true,
+  "product_or_guest_jobs": 0,
+  "readiness_replays": 0,
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "runtime_admission": "NOT_QUALIFIED",
+  "schema": "runner-contract-source-delivery-completion-v1",
+  "scope_completed": "complete immutable public runner defaults, source/bytecode verification, independent offline evidence and uninstalled bounded repair/proposed-operation alternative requested when installed predicate unsupported",
+  "source_default_mapping_proved": "conditional exact public bytecode and guest source/default settings; project override/selection qualification belongs to owner/QA",
+  "worker_reinstalls_or_activations": 0
+}

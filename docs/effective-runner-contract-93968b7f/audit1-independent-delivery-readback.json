@@ -1,0 +1,15 @@
+{
+  "delivery_sha256": "8ce491f847bfa5c4405874d8c4e960ab10f449e2d6c05eeaafea561af4b86690",
+  "directories": 2,
+  "directory_mode": "0700",
+  "file_mode": "0400",
+  "manifest_bytes": 4897,
+  "manifest_sha256": "54b38136f8a3154fe03e1bbdfe8ecb03f21156fdb7e44af13d6c4dec55e39387",
+  "observer_gid": 999,
+  "observer_uid": 1000,
+  "original_caller_namespace_equivalence": false,
+  "payload_bytes": 441963,
+  "payload_files": 18,
+  "result": "ALL_EQUAL",
+  "runtime_invocations": 0
+}

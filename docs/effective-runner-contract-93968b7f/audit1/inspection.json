@@ -1,0 +1,112 @@
+{
+  "Maven_or_resolver_run": false,
+  "appliance_root_sha256": "6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43",
+  "classes": {
+    "org/apache/maven/cli/MavenCli.class": {
+      "base64_file": "org_apache_maven_cli_MavenCli.class.base64.txt",
+      "base64_pin": {
+        "bytes": 73561,
+        "sha256": "4213ee9943f2e818e032a5e0c8356d7a8c99be9d49519e69b55090ae9be2c706",
+        "terminal_lf": true
+      },
+      "class_bytes": 55170,
+      "class_sha256": "2e5c9f1328c24c010fa9efed1dec7cb3a67b1245cca7a8210a9efebc9c4ef4a1",
+      "jar": "maven-embedder",
+      "javap_exit": 0,
+      "javap_file": "org_apache_maven_cli_MavenCli.class.javap.txt",
+      "javap_pin": {
+        "bytes": 230785,
+        "sha256": "d08d42117cfa7e85b1b6e56743980f94dde847f8aac31cabbf5519b8b63ebdea",
+        "terminal_lf": true
+      }
+    },
+    "org/apache/maven/cli/configuration/SettingsXmlConfigurationProcessor.class": {
+      "base64_file": "org_apache_maven_cli_configuration_SettingsXmlConfigurationProcessor.class.base64.txt",
+      "base64_pin": {
+        "bytes": 13545,
+        "sha256": "709afacd4574428f86dca00a86c6cab42195d7d3ca5340baef1cfa90f48ac057",
+        "terminal_lf": true
+      },
+      "class_bytes": 10158,
+      "class_sha256": "1c87df18020a1dc43b893d5ba51d770c51b4119e8a4a771053903be772e75d24",
+      "jar": "maven-embedder",
+      "javap_exit": 0,
+      "javap_file": "org_apache_maven_cli_configuration_SettingsXmlConfigurationProcessor.class.javap.txt",
+      "javap_pin": {
+        "bytes": 27056,
+        "sha256": "f810da243c2333b29dfaa3090e055357c9526fd9ac10618d72554a3516a933b2",
+        "terminal_lf": true
+      }
+    },
+    "org/apache/maven/execution/DefaultMavenExecutionRequestPopulator.class": {
+      "base64_file": "org_apache_maven_execution_DefaultMavenExecutionRequestPopulator.class.base64.txt",
+      "base64_pin": {
+        "bytes": 12433,
+        "sha256": "722a2e774fd70999cdb93df9592005d68112b54e4d65e0f6a973453cf3280da9",
+        "terminal_lf": true
+      },
+      "class_bytes": 9322,
+      "class_sha256": "d79deab4e0d34b4f3055e73494022c1084e1bc6fb07763dcae42b496b913f9d9",
+      "jar": "maven-core",
+      "javap_exit": 0,
+      "javap_file": "org_apache_maven_execution_DefaultMavenExecutionRequestPopulator.class.javap.txt",
+      "javap_pin": {
+        "bytes": 25554,
+        "sha256": "e3ac17fa747d260176108e60e358c3553d224b3d26d32777b520f6a4044eae3a",
+        "terminal_lf": true
+      }
+    },
+    "org/apache/maven/repository/RepositorySystem.class": {
+      "base64_file": "org_apache_maven_repository_RepositorySystem.class.base64.txt",
+      "base64_pin": {
+        "bytes": 5545,
+        "sha256": "2c4899411f70262535175d38fb96ee36915ffd06ea2eb2cd970f50106dc946f9",
+        "terminal_lf": true
+      },
+      "class_bytes": 4157,
+      "class_sha256": "0bff23213a040254ea69c4c8133576da2893063d27cc4122d062e775ea0f6a4f",
+      "jar": "maven-core",
+      "javap_exit": 0,
+      "javap_file": "org_apache_maven_repository_RepositorySystem.class.javap.txt",
+      "javap_pin": {
+        "bytes": 5602,
+        "sha256": "70c331291c808f7f349a8834b9dde70d790233cfe504495c94cda184f37c36f1",
+        "terminal_lf": true
+      }
+    }
+  },
+  "guest_or_product_job": false,
+  "inspected_Maven_classes_initialized": false,
+  "inspection_artifacts_retained": true,
+  "jars": {
+    "maven-compat": {
+      "bytes": 288060,
+      "guest_path": "/usr/share/java/maven-3/lib/maven-compat-3.9.9.jar",
+      "sha256": "1138ab05f1be7034b90251dd32ad58262970f92d2ec4dc142301dd17efb46121"
+    },
+    "maven-core": {
+      "bytes": 705079,
+      "guest_path": "/usr/share/java/maven-3/lib/maven-core-3.9.9.jar",
+      "sha256": "7fab37fc6044f20ae004376ab8414373636cf51e26ad0b1efa6b3f1cd2bec503"
+    },
+    "maven-embedder": {
+      "bytes": 117017,
+      "guest_path": "/usr/share/java/maven-3/lib/maven-embedder-3.9.9.jar",
+      "sha256": "2093565e8225ebebcdc0227ad0c56d3e87c892def87b5831dd1757a0eee65974"
+    }
+  },
+  "opaque_native_environment_forwarded": false,
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "runner_oci_index": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+  "schema": "public-maven-bytecode-inspection-v1",
+  "task_or_cache_inputs_read": false,
+  "temporary_jar_directory": "/tmp/kandev-maven-bytecode-93968b7f-hhsxt95h",
+  "tool": "/usr/bin/javap -p -c -constants (read-only class inspection)",
+  "tool_environment_names": [
+    "LANG",
+    "LC_ALL",
+    "PATH"
+  ],
+  "tool_version": "21.0.13.0.3",
+  "worker_or_policy_changed": false
+}

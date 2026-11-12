@@ -1,0 +1,408 @@
+Compiled from "DefaultMavenExecutionRequestPopulator.java"
+public class org.apache.maven.execution.DefaultMavenExecutionRequestPopulator implements org.apache.maven.execution.MavenExecutionRequestPopulator {
+  private final org.apache.maven.bridge.MavenRepositorySystem repositorySystem;
+
+  public org.apache.maven.execution.DefaultMavenExecutionRequestPopulator(org.apache.maven.bridge.MavenRepositorySystem);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #7                  // Field repositorySystem:Lorg/apache/maven/bridge/MavenRepositorySystem;
+       9: return
+
+  public org.apache.maven.execution.MavenExecutionRequest populateFromToolchains(org.apache.maven.execution.MavenExecutionRequest, org.apache.maven.toolchain.model.PersistedToolchains) throws org.apache.maven.execution.MavenExecutionRequestPopulationException;
+    Code:
+       0: aload_2
+       1: ifnull        112
+       4: new           #13                 // class java/util/HashMap
+       7: dup
+       8: iconst_2
+       9: invokespecial #15                 // Method java/util/HashMap."<init>":(I)V
+      12: astore_3
+      13: aload_2
+      14: invokevirtual #18                 // Method org/apache/maven/toolchain/model/PersistedToolchains.getToolchains:()Ljava/util/List;
+      17: invokeinterface #24,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      22: astore        4
+      24: aload         4
+      26: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      31: ifeq          104
+      34: aload         4
+      36: invokeinterface #36,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      41: checkcast     #40                 // class org/apache/maven/toolchain/model/ToolchainModel
+      44: astore        5
+      46: aload_3
+      47: aload         5
+      49: invokevirtual #42                 // Method org/apache/maven/toolchain/model/ToolchainModel.getType:()Ljava/lang/String;
+      52: invokeinterface #46,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+      57: ifne          79
+      60: aload_3
+      61: aload         5
+      63: invokevirtual #42                 // Method org/apache/maven/toolchain/model/ToolchainModel.getType:()Ljava/lang/String;
+      66: new           #52                 // class java/util/ArrayList
+      69: dup
+      70: invokespecial #54                 // Method java/util/ArrayList."<init>":()V
+      73: invokeinterface #55,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      78: pop
+      79: aload_3
+      80: aload         5
+      82: invokevirtual #42                 // Method org/apache/maven/toolchain/model/ToolchainModel.getType:()Ljava/lang/String;
+      85: invokeinterface #59,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      90: checkcast     #25                 // class java/util/List
+      93: aload         5
+      95: invokeinterface #63,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     100: pop
+     101: goto          24
+     104: aload_1
+     105: aload_3
+     106: invokeinterface #66,  2           // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setToolchains:(Ljava/util/Map;)Lorg/apache/maven/execution/MavenExecutionRequest;
+     111: pop
+     112: aload_1
+     113: areturn
+
+  public org.apache.maven.execution.MavenExecutionRequest populateDefaults(org.apache.maven.execution.MavenExecutionRequest) throws org.apache.maven.execution.MavenExecutionRequestPopulationException;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #72                 // Method baseDirectory:(Lorg/apache/maven/execution/MavenExecutionRequest;)V
+       5: aload_0
+       6: aload_1
+       7: invokespecial #76                 // Method localRepository:(Lorg/apache/maven/execution/MavenExecutionRequest;)V
+      10: aload_0
+      11: aload_1
+      12: invokespecial #79                 // Method populateDefaultPluginGroups:(Lorg/apache/maven/execution/MavenExecutionRequest;)V
+      15: aload_0
+      16: aload_1
+      17: invokespecial #82                 // Method injectDefaultRepositories:(Lorg/apache/maven/execution/MavenExecutionRequest;)V
+      20: aload_0
+      21: aload_1
+      22: invokespecial #85                 // Method injectDefaultPluginRepositories:(Lorg/apache/maven/execution/MavenExecutionRequest;)V
+      25: aload_1
+      26: areturn
+
+  private void populateDefaultPluginGroups(org.apache.maven.execution.MavenExecutionRequest);
+    Code:
+       0: aload_1
+       1: ldc           #88                 // String org.apache.maven.plugins
+       3: invokeinterface #90,  2           // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addPluginGroup:(Ljava/lang/String;)Lorg/apache/maven/execution/MavenExecutionRequest;
+       8: pop
+       9: aload_1
+      10: ldc           #94                 // String org.codehaus.mojo
+      12: invokeinterface #90,  2           // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addPluginGroup:(Ljava/lang/String;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      17: pop
+      18: return
+
+  private void injectDefaultRepositories(org.apache.maven.execution.MavenExecutionRequest) throws org.apache.maven.execution.MavenExecutionRequestPopulationException;
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field repositorySystem:Lorg/apache/maven/bridge/MavenRepositorySystem;
+       4: aload_1
+       5: invokeinterface #96,  1           // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getRemoteRepositories:()Ljava/util/List;
+      10: invokevirtual #99                 // Method org/apache/maven/bridge/MavenRepositorySystem.getRepoIds:(Ljava/util/List;)Ljava/util/Set;
+      13: astore_2
+      14: aload_2
+      15: ldc           #107                // String central
+      17: invokeinterface #109,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      22: ifne          55
+      25: aload_1
+      26: aload_0
+      27: getfield      #7                  // Field repositorySystem:Lorg/apache/maven/bridge/MavenRepositorySystem;
+      30: aload_1
+      31: invokevirtual #114                // Method org/apache/maven/bridge/MavenRepositorySystem.createDefaultRemoteRepository:(Lorg/apache/maven/execution/MavenExecutionRequest;)Lorg/apache/maven/artifact/repository/ArtifactRepository;
+      34: invokeinterface #118,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addRemoteRepository:(Lorg/apache/maven/artifact/repository/ArtifactRepository;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      39: pop
+      40: goto          55
+      43: astore_3
+      44: new           #124                // class org/apache/maven/execution/MavenExecutionRequestPopulationException
+      47: dup
+      48: ldc           #126                // String Cannot create default remote repository.
+      50: aload_3
+      51: invokespecial #128                // Method org/apache/maven/execution/MavenExecutionRequestPopulationException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      54: athrow
+      55: return
+    Exception table:
+       from    to  target type
+          25    40    43   Class java/lang/Exception
+
+  private void injectDefaultPluginRepositories(org.apache.maven.execution.MavenExecutionRequest) throws org.apache.maven.execution.MavenExecutionRequestPopulationException;
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field repositorySystem:Lorg/apache/maven/bridge/MavenRepositorySystem;
+       4: aload_1
+       5: invokeinterface #131,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getPluginArtifactRepositories:()Ljava/util/List;
+      10: invokevirtual #99                 // Method org/apache/maven/bridge/MavenRepositorySystem.getRepoIds:(Ljava/util/List;)Ljava/util/Set;
+      13: astore_2
+      14: aload_2
+      15: ldc           #107                // String central
+      17: invokeinterface #109,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      22: ifne          55
+      25: aload_1
+      26: aload_0
+      27: getfield      #7                  // Field repositorySystem:Lorg/apache/maven/bridge/MavenRepositorySystem;
+      30: aload_1
+      31: invokevirtual #114                // Method org/apache/maven/bridge/MavenRepositorySystem.createDefaultRemoteRepository:(Lorg/apache/maven/execution/MavenExecutionRequest;)Lorg/apache/maven/artifact/repository/ArtifactRepository;
+      34: invokeinterface #134,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addPluginArtifactRepository:(Lorg/apache/maven/artifact/repository/ArtifactRepository;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      39: pop
+      40: goto          55
+      43: astore_3
+      44: new           #124                // class org/apache/maven/execution/MavenExecutionRequestPopulationException
+      47: dup
+      48: ldc           #126                // String Cannot create default remote repository.
+      50: aload_3
+      51: invokespecial #128                // Method org/apache/maven/execution/MavenExecutionRequestPopulationException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      54: athrow
+      55: return
+    Exception table:
+       from    to  target type
+          25    40    43   Class java/lang/Exception
+
+  private void localRepository(org.apache.maven.execution.MavenExecutionRequest) throws org.apache.maven.execution.MavenExecutionRequestPopulationException;
+    Code:
+       0: aload_1
+       1: invokeinterface #137,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getLocalRepository:()Lorg/apache/maven/artifact/repository/ArtifactRepository;
+       6: ifnonnull     21
+       9: aload_1
+      10: aload_0
+      11: aload_1
+      12: invokespecial #141                // Method createLocalRepository:(Lorg/apache/maven/execution/MavenExecutionRequest;)Lorg/apache/maven/artifact/repository/ArtifactRepository;
+      15: invokeinterface #144,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setLocalRepository:(Lorg/apache/maven/artifact/repository/ArtifactRepository;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      20: pop
+      21: aload_1
+      22: invokeinterface #147,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getLocalRepositoryPath:()Ljava/io/File;
+      27: ifnonnull     58
+      30: aload_1
+      31: new           #151                // class java/io/File
+      34: dup
+      35: aload_1
+      36: invokeinterface #137,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getLocalRepository:()Lorg/apache/maven/artifact/repository/ArtifactRepository;
+      41: invokeinterface #153,  1          // InterfaceMethod org/apache/maven/artifact/repository/ArtifactRepository.getBasedir:()Ljava/lang/String;
+      46: invokespecial #158                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      49: invokevirtual #161                // Method java/io/File.getAbsoluteFile:()Ljava/io/File;
+      52: invokeinterface #164,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setLocalRepositoryPath:(Ljava/io/File;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      57: pop
+      58: return
+
+  private org.apache.maven.artifact.repository.ArtifactRepository createLocalRepository(org.apache.maven.execution.MavenExecutionRequest) throws org.apache.maven.execution.MavenExecutionRequestPopulationException;
+    Code:
+       0: aconst_null
+       1: astore_2
+       2: aload_1
+       3: invokeinterface #147,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getLocalRepositoryPath:()Ljava/io/File;
+       8: ifnull        21
+      11: aload_1
+      12: invokeinterface #147,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getLocalRepositoryPath:()Ljava/io/File;
+      17: invokevirtual #168                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      20: astore_2
+      21: aload_2
+      22: invokestatic  #171                // Method org/codehaus/plexus/util/StringUtils.isEmpty:(Ljava/lang/String;)Z
+      25: ifeq          35
+      28: getstatic     #177                // Field org/apache/maven/repository/RepositorySystem.defaultUserLocalRepository:Ljava/io/File;
+      31: invokevirtual #168                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+      34: astore_2
+      35: aload_0
+      36: getfield      #7                  // Field repositorySystem:Lorg/apache/maven/bridge/MavenRepositorySystem;
+      39: aload_1
+      40: new           #151                // class java/io/File
+      43: dup
+      44: aload_2
+      45: invokespecial #158                // Method java/io/File."<init>":(Ljava/lang/String;)V
+      48: invokevirtual #181                // Method org/apache/maven/bridge/MavenRepositorySystem.createLocalRepository:(Lorg/apache/maven/execution/MavenExecutionRequest;Ljava/io/File;)Lorg/apache/maven/artifact/repository/ArtifactRepository;
+      51: areturn
+      52: astore_3
+      53: new           #124                // class org/apache/maven/execution/MavenExecutionRequestPopulationException
+      56: dup
+      57: ldc           #184                // String Cannot create local repository.
+      59: aload_3
+      60: invokespecial #128                // Method org/apache/maven/execution/MavenExecutionRequestPopulationException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      63: athrow
+    Exception table:
+       from    to  target type
+          35    51    52   Class java/lang/Exception
+
+  private void baseDirectory(org.apache.maven.execution.MavenExecutionRequest);
+    Code:
+       0: aload_1
+       1: invokeinterface #186,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getBaseDirectory:()Ljava/lang/String;
+       6: ifnonnull     37
+       9: aload_1
+      10: invokeinterface #189,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getPom:()Ljava/io/File;
+      15: ifnull        37
+      18: aload_1
+      19: aload_1
+      20: invokeinterface #189,  1          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.getPom:()Ljava/io/File;
+      25: invokevirtual #161                // Method java/io/File.getAbsoluteFile:()Ljava/io/File;
+      28: invokevirtual #192                // Method java/io/File.getParentFile:()Ljava/io/File;
+      31: invokeinterface #195,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setBaseDirectory:(Ljava/io/File;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      36: pop
+      37: return
+
+  public org.apache.maven.execution.MavenExecutionRequest populateFromSettings(org.apache.maven.execution.MavenExecutionRequest, org.apache.maven.settings.Settings) throws org.apache.maven.execution.MavenExecutionRequestPopulationException;
+    Code:
+       0: aload_2
+       1: ifnonnull     6
+       4: aload_1
+       5: areturn
+       6: aload_1
+       7: aload_2
+       8: invokevirtual #198                // Method org/apache/maven/settings/Settings.isOffline:()Z
+      11: invokeinterface #203,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setOffline:(Z)Lorg/apache/maven/execution/MavenExecutionRequest;
+      16: pop
+      17: aload_1
+      18: aload_2
+      19: invokevirtual #207                // Method org/apache/maven/settings/Settings.isInteractiveMode:()Z
+      22: invokeinterface #210,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setInteractiveMode:(Z)Lorg/apache/maven/execution/MavenExecutionRequest;
+      27: pop
+      28: aload_1
+      29: aload_2
+      30: invokevirtual #213                // Method org/apache/maven/settings/Settings.getPluginGroups:()Ljava/util/List;
+      33: invokeinterface #216,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setPluginGroups:(Ljava/util/List;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      38: pop
+      39: aload_1
+      40: aload_2
+      41: invokevirtual #220                // Method org/apache/maven/settings/Settings.getLocalRepository:()Ljava/lang/String;
+      44: invokeinterface #222,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setLocalRepositoryPath:(Ljava/lang/String;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      49: pop
+      50: aload_2
+      51: invokevirtual #224                // Method org/apache/maven/settings/Settings.getServers:()Ljava/util/List;
+      54: invokeinterface #24,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      59: astore_3
+      60: aload_3
+      61: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      66: ifeq          99
+      69: aload_3
+      70: invokeinterface #36,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      75: checkcast     #227                // class org/apache/maven/settings/Server
+      78: astore        4
+      80: aload         4
+      82: invokevirtual #229                // Method org/apache/maven/settings/Server.clone:()Lorg/apache/maven/settings/Server;
+      85: astore        4
+      87: aload_1
+      88: aload         4
+      90: invokeinterface #233,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addServer:(Lorg/apache/maven/settings/Server;)Lorg/apache/maven/execution/MavenExecutionRequest;
+      95: pop
+      96: goto          60
+      99: aload_2
+     100: invokevirtual #237                // Method org/apache/maven/settings/Settings.getProxies:()Ljava/util/List;
+     103: invokeinterface #24,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     108: astore_3
+     109: aload_3
+     110: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     115: ifeq          159
+     118: aload_3
+     119: invokeinterface #36,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     124: checkcast     #240                // class org/apache/maven/settings/Proxy
+     127: astore        4
+     129: aload         4
+     131: invokevirtual #242                // Method org/apache/maven/settings/Proxy.isActive:()Z
+     134: ifne          140
+     137: goto          109
+     140: aload         4
+     142: invokevirtual #245                // Method org/apache/maven/settings/Proxy.clone:()Lorg/apache/maven/settings/Proxy;
+     145: astore        4
+     147: aload_1
+     148: aload         4
+     150: invokeinterface #248,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addProxy:(Lorg/apache/maven/settings/Proxy;)Lorg/apache/maven/execution/MavenExecutionRequest;
+     155: pop
+     156: goto          109
+     159: aload_2
+     160: invokevirtual #252                // Method org/apache/maven/settings/Settings.getMirrors:()Ljava/util/List;
+     163: invokeinterface #24,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     168: astore_3
+     169: aload_3
+     170: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     175: ifeq          208
+     178: aload_3
+     179: invokeinterface #36,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     184: checkcast     #255                // class org/apache/maven/settings/Mirror
+     187: astore        4
+     189: aload         4
+     191: invokevirtual #257                // Method org/apache/maven/settings/Mirror.clone:()Lorg/apache/maven/settings/Mirror;
+     194: astore        4
+     196: aload_1
+     197: aload         4
+     199: invokeinterface #260,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addMirror:(Lorg/apache/maven/settings/Mirror;)Lorg/apache/maven/execution/MavenExecutionRequest;
+     204: pop
+     205: goto          169
+     208: aload_1
+     209: aload_2
+     210: invokevirtual #264                // Method org/apache/maven/settings/Settings.getActiveProfiles:()Ljava/util/List;
+     213: invokeinterface #267,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.setActiveProfiles:(Ljava/util/List;)Lorg/apache/maven/execution/MavenExecutionRequest;
+     218: pop
+     219: aload_2
+     220: invokevirtual #270                // Method org/apache/maven/settings/Settings.getProfiles:()Ljava/util/List;
+     223: invokeinterface #24,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     228: astore_3
+     229: aload_3
+     230: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     235: ifeq          407
+     238: aload_3
+     239: invokeinterface #36,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     244: checkcast     #273                // class org/apache/maven/settings/Profile
+     247: astore        4
+     249: aload_1
+     250: aload         4
+     252: invokestatic  #275                // Method org/apache/maven/settings/SettingsUtils.convertFromSettingsProfile:(Lorg/apache/maven/settings/Profile;)Lorg/apache/maven/model/Profile;
+     255: invokeinterface #281,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addProfile:(Lorg/apache/maven/model/Profile;)Lorg/apache/maven/execution/MavenExecutionRequest;
+     260: pop
+     261: aload_2
+     262: invokevirtual #264                // Method org/apache/maven/settings/Settings.getActiveProfiles:()Ljava/util/List;
+     265: aload         4
+     267: invokevirtual #285                // Method org/apache/maven/settings/Profile.getId:()Ljava/lang/String;
+     270: invokeinterface #288,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     275: ifeq          404
+     278: aload         4
+     280: invokevirtual #289                // Method org/apache/maven/settings/Profile.getRepositories:()Ljava/util/List;
+     283: astore        5
+     285: aload         5
+     287: invokeinterface #24,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     292: astore        6
+     294: aload         6
+     296: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     301: ifeq          341
+     304: aload         6
+     306: invokeinterface #36,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     311: checkcast     #292                // class org/apache/maven/settings/Repository
+     314: astore        7
+     316: aload_1
+     317: aload_0
+     318: getfield      #7                  // Field repositorySystem:Lorg/apache/maven/bridge/MavenRepositorySystem;
+     321: pop
+     322: aload         7
+     324: invokestatic  #294                // Method org/apache/maven/bridge/MavenRepositorySystem.buildArtifactRepository:(Lorg/apache/maven/settings/Repository;)Lorg/apache/maven/artifact/repository/ArtifactRepository;
+     327: invokeinterface #118,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addRemoteRepository:(Lorg/apache/maven/artifact/repository/ArtifactRepository;)Lorg/apache/maven/execution/MavenExecutionRequest;
+     332: pop
+     333: goto          338
+     336: astore        8
+     338: goto          294
+     341: aload         4
+     343: invokevirtual #300                // Method org/apache/maven/settings/Profile.getPluginRepositories:()Ljava/util/List;
+     346: astore        6
+     348: aload         6
+     350: invokeinterface #24,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     355: astore        7
+     357: aload         7
+     359: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     364: ifeq          404
+     367: aload         7
+     369: invokeinterface #36,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     374: checkcast     #292                // class org/apache/maven/settings/Repository
+     377: astore        8
+     379: aload_1
+     380: aload_0
+     381: getfield      #7                  // Field repositorySystem:Lorg/apache/maven/bridge/MavenRepositorySystem;
+     384: pop
+     385: aload         8
+     387: invokestatic  #294                // Method org/apache/maven/bridge/MavenRepositorySystem.buildArtifactRepository:(Lorg/apache/maven/settings/Repository;)Lorg/apache/maven/artifact/repository/ArtifactRepository;
+     390: invokeinterface #134,  2          // InterfaceMethod org/apache/maven/execution/MavenExecutionRequest.addPluginArtifactRepository:(Lorg/apache/maven/artifact/repository/ArtifactRepository;)Lorg/apache/maven/execution/MavenExecutionRequest;
+     395: pop
+     396: goto          401
+     399: astore        9
+     401: goto          357
+     404: goto          229
+     407: aload_1
+     408: areturn
+    Exception table:
+       from    to  target type
+         316   333   336   Class org/apache/maven/artifact/InvalidRepositoryException
+         379   396   399   Class org/apache/maven/artifact/InvalidRepositoryException
+}

@@ -1,0 +1,164 @@
+{
+  "bytecode_findings": [
+    "Exact public RepositorySystem static initializer gets Java system property user.home, constructs .m2 beneath it, then repository beneath that directory.",
+    "DefaultMavenExecutionRequestPopulator.createLocalRepository uses request.getLocalRepositoryPath when supplied and falls back to RepositorySystem.defaultUserLocalRepository when the resulting path is empty. The settings population path can set a local-repository override.",
+    "SettingsXmlConfigurationProcessor derives the default user settings path from Java user.home/.m2/settings.xml and the global path from maven.conf/settings.xml; process() gives explicit -s and -gs supplied files their own checked paths.",
+    "MavenCli recognizes project .mvn/maven.config, .mvn/extensions.xml and maven.ext.class.path. It applies maven.repo.local from user properties, then system properties if user value is absent.",
+    "These source-bound conditional defaults agree with the previously reviewed exact public guest environment, launcher, settings and task-cache mapper. They do not prove the effective selected project has no override or that the JVM/resolver actually consumed the mapped repository.",
+    "All four classes are class-file version52.0; this is within the Java21 class-file format range. Format compatibility is narrower than full application, JNI, libc/vendor or classifier compatibility."
+  ],
+  "decisions": {
+    "delivery_to_root_independently_accepted": "NOT_ESTABLISHED_BY_THIS_REVIEW",
+    "human_permission_missing": false,
+    "installation_go": false,
+    "installed_combined_budget_guard": "UNSUPPORTED",
+    "original_owner_product_acceptance": "NOT_RUN",
+    "prior_uninstalled_combined_budget_candidate_source_go": "UNCHANGED",
+    "runtime_admission": "NOT_QUALIFIED",
+    "source_contract_go": true
+  },
+  "independent_verification": {
+    "encoded_classes": {
+      "class_bytes_and_hashes_match": true,
+      "class_versions_minor_major": [
+        [
+          0,
+          52
+        ]
+      ],
+      "count": 4,
+      "decoded_class_bytes_equal_exact_jar_zip_entries": true,
+      "saved_base64_and_disassembly_pins_match": true
+    },
+    "original_evidence": {
+      "all_original_pins_unchanged": true,
+      "prior_review_file_entries": 39,
+      "prior_source_review_sha256": "a00a21ff1c05602dcdd35df6be88e12d14214976fcfd087a8bcf8c3d5c23fd06"
+    },
+    "retained_public_jars": {
+      "count": 3,
+      "exact_lengths_and_sha256_match_inspection": true,
+      "method": "Read only the already-extracted fixed public JAR artifacts named by inspection.json; no extraction or Java tool rerun."
+    },
+    "synthetic_checks": {
+      "all_exact_fixture_roots_absent": true,
+      "command": "python3 -B -m unittest discover -s tests -p 'test_effective_runner*.py'",
+      "errors": 0,
+      "exit": 0,
+      "failures": 0,
+      "forbidden_live_attempts": [],
+      "independent_tracked_fixture_roots": 24,
+      "meaning": "Offline source/artifact consistency, conditional defaults, format range and sentinel filesystem tests only. No Maven resolver, product JVM, dependency-provider or native-caller proof.",
+      "new_bytecode_cases": 5,
+      "prior_source_contract_and_candidate_cases": 19,
+      "skips": 0,
+      "tests": 24
+    }
+  },
+  "inspection_source_assessment": {
+    "Maven_target_classes_initialized_by_inspection": false,
+    "bounded_fixed_jar_paths_and_classes": true,
+    "closed_tool_environment_names": [
+      "LANG",
+      "LC_ALL",
+      "PATH"
+    ],
+    "complete_raw_image_digest_recorded": "6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43",
+    "fixed_public_input_only": true,
+    "host_javap_was_a_JVM_inspection_tool": true,
+    "inspection_is_not_native_authentication_or_product_execution": true,
+    "read_only_inspector_was_not_reinvoked_by_reviewer": true,
+    "runner_oci_index": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397"
+  },
+  "remaining_runtime_predicates": [
+    "Installed worker aa still has separate1GiB content and1GiB+64MiB archive limits; requested content+archive+control<=1GiB is not enforced there. Reviewed candidate1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d remains uninstalled.",
+    "Root decides the exact proposed preserving operation and any separately reviewed installation. This source-only request does not grant installation or product submission; no repeated Human permission is claimed missing.",
+    "Original owner and distinct QA must qualify frozen HEAD/index/tracked/untracked/private-input coverage, POM/.mvn/settings/profile/repository behavior, actual combined budget, task-private dependency/classifier completeness and separately admitted native consumption.",
+    "No callable authenticated synthetic-job operation was established here. A fabricated owner or no-op authentication hook cannot substitute for that boundary. No native caller or synthetic-job authority was created."
+  ],
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "reviewed_at_utc": "2026-11-12T16:56:28.365056+00:00",
+  "reviewed_files": {
+    "docs/effective-runner-contract-93968b7f/audit1/README.md": {
+      "bytes": 4265,
+      "sha256": "4f8d4c3cb938cd94f7f5d8461490de93d45b0a30e5e2b207fe5d1b5530b5b055"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/inspection-source.py.txt": {
+      "bytes": 4556,
+      "sha256": "e96c256d0dbd207109abeb555c4edf816469f5319f1e9da2a93cfca53c97c85c"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/inspection.json": {
+      "bytes": 4555,
+      "sha256": "4f221a4d4aa850b5c3d44dddd7061fd0f5a555f267ce7bdaeda2ca916621a44a"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/org_apache_maven_cli_MavenCli.class.base64.txt": {
+      "bytes": 73561,
+      "sha256": "4213ee9943f2e818e032a5e0c8356d7a8c99be9d49519e69b55090ae9be2c706"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/org_apache_maven_cli_MavenCli.class.javap.txt": {
+      "bytes": 230785,
+      "sha256": "d08d42117cfa7e85b1b6e56743980f94dde847f8aac31cabbf5519b8b63ebdea"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/org_apache_maven_cli_configuration_SettingsXmlConfigurationProcessor.class.base64.txt": {
+      "bytes": 13545,
+      "sha256": "709afacd4574428f86dca00a86c6cab42195d7d3ca5340baef1cfa90f48ac057"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/org_apache_maven_cli_configuration_SettingsXmlConfigurationProcessor.class.javap.txt": {
+      "bytes": 27056,
+      "sha256": "f810da243c2333b29dfaa3090e055357c9526fd9ac10618d72554a3516a933b2"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/org_apache_maven_execution_DefaultMavenExecutionRequestPopulator.class.base64.txt": {
+      "bytes": 12433,
+      "sha256": "722a2e774fd70999cdb93df9592005d68112b54e4d65e0f6a973453cf3280da9"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/org_apache_maven_execution_DefaultMavenExecutionRequestPopulator.class.javap.txt": {
+      "bytes": 25554,
+      "sha256": "e3ac17fa747d260176108e60e358c3553d224b3d26d32777b520f6a4044eae3a"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/org_apache_maven_repository_RepositorySystem.class.base64.txt": {
+      "bytes": 5545,
+      "sha256": "2c4899411f70262535175d38fb96ee36915ffd06ea2eb2cd970f50106dc946f9"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/org_apache_maven_repository_RepositorySystem.class.javap.txt": {
+      "bytes": 5602,
+      "sha256": "70c331291c808f7f349a8834b9dde70d790233cfe504495c94cda184f37c36f1"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/outcome.json": {
+      "bytes": 3155,
+      "sha256": "e95b9cc3307cfb4818f53e5e76bb0a39890656c07ef9b246b1a1b582b72c99dd"
+    },
+    "docs/effective-runner-contract-93968b7f/audit1/test-receipt.json": {
+      "bytes": 915,
+      "sha256": "ce7574460aa460d13e4f4d29c9317aa8f1902677331d99fdb229ceb767cbf71c"
+    },
+    "docs/effective-runner-contract-93968b7f/final-review.json": {
+      "bytes": 15968,
+      "sha256": "a00a21ff1c05602dcdd35df6be88e12d14214976fcfd087a8bcf8c3d5c23fd06"
+    },
+    "tests/test_effective_runner_bytecode.py": {
+      "bytes": 4293,
+      "sha256": "1a9cd5f326ece64ce7abd4c491827676ce1ba851c28edb303cf1c363360f6175"
+    },
+    "tests/test_effective_runner_contract.py": {
+      "bytes": 16266,
+      "sha256": "af138fe9dad395e96031c24a63c3b31c2b9a271867f7852d906e6a76e07a5883"
+    }
+  },
+  "reviewer_capacity": "Distinct advisory Codex child reviewer; not a native Kandev Review assignee, operator or execution principal.",
+  "reviewer_effects": {
+    "Maven_or_javap_executed": false,
+    "guest_VM_or_engine_or_product_job": false,
+    "install_or_activation_or_lifecycle": false,
+    "live_diagnostics_or_capture_retry": false,
+    "namespace_or_LF_work": false,
+    "prior_evidence_modified": false,
+    "shared_worker_or_policy_modified": false,
+    "task_or_private_cache_read": false,
+    "writes": [
+      "this new exclusive advisory review file only"
+    ]
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "effective-runner-contract-audit1-advisory-review-v1",
+  "verdict": "SOURCE_GO_FOR_EXACT_PUBLIC_BYTECODE_CONTRACT_ADDENDUM"
+}

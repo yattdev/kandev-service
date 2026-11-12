@@ -1,0 +1,46 @@
+"""Inspect fixed public Maven classes; no class initialization or Maven run."""
+import base64,hashlib,io,json,os,stat,subprocess,tempfile,zipfile
+from pathlib import Path
+ROOT=Path('/home/ayattara/Code/kandev/docs/effective-runner-contract-93968b7f')
+OUT=ROOT/'audit1';OUT.mkdir(mode=0o700)
+DISK=Path('/tmp/kandev-effective-runner-93968b7f-3qarqo5n/public-root.ext4')
+EXPECTED='6981712eab14f816e580d98eb7c9021e3d42041bb9746db58ba7b2a1d0b4ba43'
+TMP=Path(tempfile.mkdtemp(prefix='kandev-maven-bytecode-93968b7f-',dir='/tmp'))
+ENV={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','LC_ALL':'C.UTF-8'}
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def fingerprint(s):return (s.st_dev,s.st_ino,s.st_size,s.st_uid,s.st_gid,s.st_mode,s.st_mtime_ns,s.st_ctime_ns)
+def save(path,raw):
+ fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o400)
+ with os.fdopen(fd,'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ return {'bytes':len(raw),'sha256':sha(raw),'terminal_lf':raw.endswith(b'\n')}
+fd=os.open(DISK,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+with os.fdopen(fd,'rb') as f:
+ before=os.fstat(f.fileno());assert stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_size==12*1024**3
+ h=hashlib.sha256()
+ for chunk in iter(lambda:f.read(4*1024*1024),b''):h.update(chunk)
+ assert h.hexdigest()==EXPECTED and fingerprint(before)==fingerprint(os.fstat(f.fileno()))
+jars={}
+for name in ['maven-core','maven-embedder','maven-compat']:
+ spelling='/usr/share/java/maven-3/lib/'+name+'-3.9.9.jar'
+ p=subprocess.run(['/usr/sbin/debugfs','-R','cat '+spelling,str(DISK)],env=ENV,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)
+ assert p.returncode==0 and 0<len(p.stdout)<=1024*1024 and zipfile.is_zipfile(io.BytesIO(p.stdout))
+ archive=zipfile.ZipFile(io.BytesIO(p.stdout));version=archive.read('META-INF/maven/org.apache.maven/'+name+'/pom.properties')
+ assert b'version=3.9.9' in version
+ dest=TMP/(name+'-3.9.9.jar');save(dest,p.stdout)
+ jars[name]={'guest_path':spelling,'bytes':len(p.stdout),'sha256':sha(p.stdout),'archive':archive,'temporary_path':dest}
+objects=['org/apache/maven/cli/MavenCli.class','org/apache/maven/cli/configuration/SettingsXmlConfigurationProcessor.class','org/apache/maven/execution/DefaultMavenExecutionRequestPopulator.class','org/apache/maven/repository/RepositorySystem.class']
+class_path=os.pathsep.join(str(v['temporary_path']) for v in jars.values());records={}
+for name in objects:
+ matches=[(key,value) for key,value in jars.items() if name in value['archive'].namelist()];assert len(matches)==1
+ jar,value=matches[0];raw=value['archive'].read(name);assert 0<len(raw)<=512*1024
+ basename=name.replace('/','_');classpin=save(OUT/(basename+'.base64.txt'),base64.b64encode(raw)+b'\n')
+ p=subprocess.run(['/usr/bin/javap','-p','-c','-constants','-classpath',class_path,name[:-6].replace('/','.')],env=ENV,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20)
+ assert p.returncode==0 and 0<len(p.stdout)<=1024*1024 and not p.stderr
+ dump=save(OUT/(basename+'.javap.txt'),p.stdout)
+ records[name]={'jar':jar,'class_bytes':len(raw),'class_sha256':sha(raw),'base64_file':basename+'.base64.txt','base64_pin':classpin,'javap_file':basename+'.javap.txt','javap_pin':dump,'javap_exit':p.returncode}
+assert fingerprint(DISK.lstat())==fingerprint(before)
+version=subprocess.run(['/usr/bin/javap','-version'],env=ENV,stdin=subprocess.DEVNULL,capture_output=True,timeout=10)
+assert version.returncode==0
+receipt={'schema':'public-maven-bytecode-inspection-v1','request_id':'93968b7f-737f-4ac7-8ccc-293a97a49133','appliance_root_sha256':EXPECTED,'runner_oci_index':'sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397','jars':{k:{a:b for a,b in v.items() if a not in ('archive','temporary_path')} for k,v in jars.items()},'classes':records,'tool':'/usr/bin/javap -p -c -constants (read-only class inspection)','tool_version':version.stdout.decode().strip(),'tool_environment_names':sorted(ENV),'opaque_native_environment_forwarded':False,'inspected_Maven_classes_initialized':False,'Maven_or_resolver_run':False,'guest_or_product_job':False,'task_or_cache_inputs_read':False,'worker_or_policy_changed':False,'inspection_artifacts_retained':True,'temporary_jar_directory':str(TMP)}
+save(OUT/'inspection.json',(json.dumps(receipt,indent=2,sort_keys=True)+'\n').encode())
+print(json.dumps({'classes':len(records),'javap_exits':[r['javap_exit'] for r in records.values()],'Maven_or_guest_executed':False,'inspection':str(OUT/'inspection.json')}))

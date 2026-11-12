@@ -1,0 +1,24 @@
+{
+  "Maven_resolver_guest_or_product_executed": false,
+  "command": "python3 -B -m unittest discover -s tests -p 'test_effective_runner*.py'",
+  "errors": 0,
+  "exact_owned_temporary_roots_absent": true,
+  "exit": 0,
+  "failures": 0,
+  "forbidden_live_attempts": [],
+  "new_bytecode_cases": 5,
+  "new_checks_initialized_Maven_classes": false,
+  "new_test_source": {
+    "bytes": 4293,
+    "sha256": "1a9cd5f326ece64ce7abd4c491827676ce1ba851c28edb303cf1c363360f6175"
+  },
+  "original_contract_and_candidate_cases": 19,
+  "output": "........................\n----------------------------------------------------------------------\nRan 24 tests in 0.147s\n\nOK\n",
+  "owned_temporary_roots_created": 24,
+  "request_id": "93968b7f-737f-4ac7-8ccc-293a97a49133",
+  "runtime_admission": "NOT_QUALIFIED",
+  "schema": "effective-runner-audit1-offline-regression-v1",
+  "skips": 0,
+  "tests": 24,
+  "worker_changes": false
+}
