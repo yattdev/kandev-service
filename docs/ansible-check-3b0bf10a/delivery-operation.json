@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "files": 20,
+  "payload_sha256": "da84e75a4beca23a0a8d11564d1f7c59668fc3cb4a665c7d286933988489edcc",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "state": "REQUESTED_OUTCOME_UNKNOWN",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-ansible-check-3b0bf10a"
+}

@@ -1,0 +1,79 @@
+"""Independent fixed-new-capability byte/mode readback; no task source or host execution."""
+import hashlib, json, os, stat
+from pathlib import Path
+BASE=Path('/home/ayattara/Code/kandev/docs/ansible-check-3b0bf10a')
+ROOT=Path('/home/ayattara/.local/share/kandev/tasks/8353-co-up-and-inatr_jobh9tr5')
+NAME='.support-ansible-check-af32a1d0-3b0bf10a'
+stage=json.loads((BASE/'staging.json').read_bytes())
+before=json.loads((BASE/'preservation-before.json').read_bytes())
+def capture(path,limit=4*1024*1024):
+    assert path.resolve(strict=True)==path
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(fd,'rb') as stream:
+        s=os.fstat(stream.fileno())
+        assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=limit
+        raw=stream.read(limit+1)
+        key=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_mtime_ns,v.st_ctime_ns)
+        assert len(raw)==s.st_size and key(s)==key(os.fstat(stream.fileno()))==key(path.lstat())
+    return raw,{'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),
+        'mode':oct(stat.S_IMODE(s.st_mode)),'uid':s.st_uid,'gid':s.st_gid,
+        'device':s.st_dev,'inode':s.st_ino}
+cap=ROOT/NAME
+assert cap.resolve(strict=True)==cap and stat.S_IMODE(cap.lstat().st_mode)==0o700
+actual={}
+for name,expected in stage['files'].items():
+    raw,record=capture(cap/name)
+    assert record['bytes']==expected['bytes'] and record['sha256']==expected['sha256']
+    assert record['mode']==oct(expected['mode']) and record['uid']==1000
+    actual[name]=record
+expected_dirs={'.','empty','runs'}
+for name in stage['files']:
+    parent=Path(name).parent
+    while str(parent)!='.':
+        expected_dirs.add(str(parent));parent=parent.parent
+dirs={}
+observed=set()
+for parent,children,files in os.walk(cap,followlinks=False):
+    path=Path(parent);s=path.lstat()
+    assert stat.S_ISDIR(s.st_mode) and path.resolve(strict=True)==path and s.st_uid==1000
+    relative=str(path.relative_to(cap))
+    assert relative in expected_dirs and len(dirs)<len(expected_dirs)
+    for child in children:
+        candidate=path/child;info=candidate.lstat()
+        assert stat.S_ISDIR(info.st_mode) and str(candidate.relative_to(cap)) in expected_dirs
+    assert len(observed)+len(files)<=len(stage['files'])+1
+    assert stat.S_IMODE(s.st_mode)==(0o700 if relative in ('.','runs') else 0o500)
+    dirs[relative]={'mode':oct(stat.S_IMODE(s.st_mode)),'uid':s.st_uid,'gid':s.st_gid}
+    observed.update(str((path/name).relative_to(cap)) for name in files)
+assert observed==set(stage['files'])|{'provision.json'}
+assert set(dirs)==expected_dirs
+raw,receipt_pin=capture(cap/'provision.json')
+receipt=json.loads(raw)
+assert receipt['host_dispatch_authorized'] is False and receipt['original_caller_acceptance']=='NOT_RUN'
+assert receipt['request_id']=='3b0bf10a-8766-4f45-8f79-553113dc76d6'
+old={}
+for name,expected in before['old_public_controls'].items():
+    _,pin=capture(ROOT/name)
+    assert pin==expected
+    old[name]=pin
+# This reads only registered Git metadata whose spelling was already pinned,
+# not application/deployment data or untracked paths.
+indices={}
+for name,expected in before['repository_custody'].items():
+    pointer=(ROOT/name/'.git').read_text().strip()
+    prefix='gitdir: /data/home/Code/'
+    assert pointer.startswith(prefix) and '..' not in Path(pointer[len(prefix):]).parts
+    index=Path('/home/ayattara/Code')/pointer[len(prefix):]/'index'
+    _,pin=capture(index,16*1024*1024)
+    assert pin['sha256']==expected['index_sha256'] and pin['bytes']==expected['index_bytes']
+    indices[name]={'index_sha256':pin['sha256'],'index_bytes':pin['bytes']}
+result={'request_id':receipt['request_id'],'state':'NEW_PREFLIGHT_BYTES_AND_MODES_VERIFIED',
+    'target':str(cap),'files':actual,'file_count':len(actual),'payload_bytes':sum(x['bytes'] for x in actual.values()),
+    'directories':dirs,'provision_receipt':receipt_pin,'old_public_controls_unchanged':old,
+    'repository_indices_unchanged':indices,'source_writes':0,'host_contact':False,
+    'host_dispatch_authorized':False,'native_original_caller_acceptance':'NOT_RUN',
+    'namespace_or_gid_equivalence_claimed':False}
+with (BASE/'readback.json').open('x') as f:f.write(json.dumps(result,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'files':len(actual),'payload_bytes':result['payload_bytes'],
+    'old_controls_unchanged':len(old),'repository_indices_unchanged':len(indices),
+    'host_dispatch_authorized':False,'native_original_caller_acceptance':'NOT_RUN'}))

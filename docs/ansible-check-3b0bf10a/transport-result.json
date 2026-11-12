@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 20,
+  "delivery_bytes": 573,
+  "delivery_sha256": "6e3600a28e78b0ec5699cba22693c789e83fe638d1185c2583c9cebe7e7d0815",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 5003,
+  "manifest_sha256": "27e34f24be6a532564fe440de438bcf73332951757bd96e8a21d51cb280e546f",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 156022,
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-ansible-check-3b0bf10a",
+  "uid": 1000
+}

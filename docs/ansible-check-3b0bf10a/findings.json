@@ -1,0 +1,42 @@
+{
+  "actual_original_owner_failure": "Root-attested completed native tool agent-delivery-shell-149e27a0fe5ffdc1b4a74aab2735b217 at21:05:01 EXIT64 before Ansible or host dispatch",
+  "actual_product_host_contact_by_support": false,
+  "check_mode_safety": "Deployment and ingress mutations are under literal not ansible_check_mode blocks. Read-only preflight stat/slurp/assert is permitted; forced mode overrides/controller lookups/local execution and secret reads/comparisons lacking literal no_log are rejected.",
+  "current_graph_admission_sha256": "09d992140fce6dff3ea1a4b5b7598cbc98020ea1a963be2dbadd362ac67d8186",
+  "eight_syntax_passes": "Accepted as reported actual original-owner results; not repeated",
+  "existing_private_context": "Four exact conventional variable references per target were parsed without evaluating templates; no values projected. They do not supply required deployment_repo_url/revision/new runtime path/port/origin names. SFL data contains a file lookup; new isolated view does not load that legacy context implicitly.",
+  "legacy_cause": "launcher.py supports metadata/two legacy syntax vectors only; it has no current graph --check branch",
+  "new_surface": {
+    "name": ".support-ansible-check-af32a1d0-3b0bf10a/bin/ansible-playbook",
+    "public_modes": [
+      "--contract",
+      "-i inventory -l <fixed environment target> <exact current playbook> --check"
+    ],
+    "source_implementation": "New closed public source; old launcher and syntax capability preserved unchanged. New public contract is not proof of original caller acceptance or host checks.",
+    "stage": "CURRENT_PROFILES_INPUTS_REQUIRED; HOST_DISPATCH_NOT_ACTIVATED"
+  },
+  "next_owner_data": "Original deployment owner supplies semantically reviewed static check inputs at the exact references. Canonical source/operator publishes a separately reviewed execution-enabled revision and exact input hashes under existing authority. Current preflight revision rejects READY/host true policies, so adding input files alone cannot activate it. No new Human consent is required.",
+  "no_old_namespace_or_staffing_hold_repeated": true,
+  "old_syntax_or_bootstrap_retried": false,
+  "permission_missing": false,
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "root_or_source_inputs_invented": false,
+  "schema": "ansible-check-concrete-argv-and-input-qualification-v1",
+  "source_graph": "28 exact public files/8 entrypoints at the supplied staging/prod HEADs; safety checked by YAML data parsing, not Ansible execution",
+  "ssh_qualification": {
+    "existing_fixed_host_key_fingerprints": {
+      "prod17": [
+        "SHA256:0FiJwRJrLNTwC5RrG+YruGW2BiWWuyjGqA/ao8XvJUk",
+        "SHA256:Lb9Zp2M5gtT9ncHhPFC2V1rl0k6C5UMyyvB7gdgPTpU",
+        "SHA256:MXiKE6EofiS8YbSqwhK2CwKSpibUyuAUjT+nxWFfkYg"
+      ],
+      "staging10": [
+        "SHA256:0VJnEX1P/u/kuJnT0kEb8e/1vv+mN8yzJR4xTDU/tnA"
+      ]
+    },
+    "existing_fixed_identity_metadata": "Host existing id_rsa regular UID1000 mode0600; contents not read/copied",
+    "known_hosts_auto_accept": false,
+    "new_credentials": false,
+    "server_authentication_or_become": "NOT_RUN; original owner must qualify"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "boundaries_and_limitations": [
+    "Caller checks rely on the existing outer guard plus exact native task/session/workspace environment and root/cwd binding. They are cooperative admission, not a new OS sandbox, credential, historical approval recovery or proof of UID/GID namespace equivalence.",
+    "Staging and source review preserve current exact source heads and28public file pins; reviewer did not access product task root, conventional private variables, actual SSH key or live hosts. Conventional input insufficiency and8prior syntax successes are accepted as supplied Root/operator evidence, not new reviewer executions.",
+    "Current --contract rechecks public/source/runtime custody and reports only names/hashes/reference metadata. Current exact --check returns78 CHECK_INPUTS_UNQUALIFIED before private-profile read and host dispatch. Exit78 is a real blocker, never success or retry permission.",
+    "Prospective dispatch functions and SSH configuration are not granted host-execution GO by this review. Future active input validation, check-mode semantics, server authentication, become, snapshot/receipt correctness and actual private-path availability need their own exact active-revision review/qualification.",
+    "File modes0400/0500 and exact readbacks attest observed custody, not permanent immutability against the owner. Original owner and Root still independently review complete delivered controls and native results.",
+    "Provisioner binding is truthful fixed target plus existing exact admission, not an authenticated fresh launch/incarnation/namespace attestation; none is manufactured."
+  ],
+  "control_sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae",
+  "controlled_negative_public_entry": {
+    "expected_exit": 64,
+    "expected_reason": "CALLER_IDENTITY_REJECTED before source_and_runtime or host handling",
+    "go": true,
+    "meaning": "Foreign-caller negative only. It proves neither original-caller acceptance nor runtime/source integrity, SSH authentication or host-check success. Unexpected result is retained as limitation; no automatic replay.",
+    "scope": "One invocation of only the NEW provisioned public entry through native foreign Support caller, from the exact registered staging repository, with --contract. No identity environment insertion, token, caller substitution, old guard/launcher or Ansible/SSH command."
+  },
+  "host_dispatch_go": false,
+  "independent_checks": {
+    "Ansible_Jinja_template_evaluation_or_old_control_invocation": false,
+    "all37_staged_bytes_hashes_modes_match_descriptors": true,
+    "all8_play_hosts_match_exact_environment_target": true,
+    "all_exact_own_roots_absent": true,
+    "all_policy_capability_hashes_match_including_launcher": true,
+    "errors": 0,
+    "exact_own_fixture_roots": 50,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_attempts": [],
+    "ingress_registered_runtime_result_not_external_input": true,
+    "private_inventory_host_values_or_keys_disclosed": false,
+    "public_task_YAML_source_safety_checks": 18,
+    "public_view_files": 28,
+    "receipt": "docs/ansible-check-3b0bf10a/test-receipt.json",
+    "skips": 0,
+    "staged_guard_equals_reviewed_source": true,
+    "synthetic_identity_limit": "Tests replace only copied fixed root/admission hash/UID comparisons for own fictitious fixtures. They are not authentic original-session admission or namespace evidence.",
+    "synthetic_tests": 50
+  },
+  "payload_bytes": 80315,
+  "payload_files": 37,
+  "payload_sha256": "22ddd6ce8dcfd897ff08eab2f022200fb19f81776ef1717727f47d28779d7048",
+  "policy_sha256": "a5e544b05e838b98ed3e396ccb2fead8df3aef48ad501aa88d82c4130cad5707",
+  "provision_go": true,
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "resolved_findings": [
+    "Ingress inatrace_tls_stats is recognized as a registered result and excluded from external required/allowed input names; no fabricated runtime value is requested.",
+    "Explicit child no_log overrides inherited state and must be literal boolean. Secret slurp/assert comparisons without effective true no_log reject, including under a true parent overridden false.",
+    "Public launcher is included in capability_files. The operative inactive revision rejects READY/host true before any private input or host dispatch.",
+    "Provisioner now final-reopens own-created payloads and provision receipt using no-follow/nonblocking descriptors, checks regular type, exact bytes and stable fingerprints/name identity, validates nested named directories and named root against retained root FD, and leaves drift/partial outputs unreplayed.",
+    "Git custody qualification disables replacements, hooks/fsmonitor/pager effects and lazy fetch with closed explicit settings, including protocol.allow=never; no remote Git operation was executed by this reviewer.",
+    "Post-provision readback derives exact directory closure from the37file descriptor set plus empty/runs/root, rejects unexpected/symlink children before descent and checks complete membership, modes/owners, old6controls and2indices without reading key contents or private variable values."
+  ],
+  "reviewed_at_utc": "2026-11-12T21:42:10.750624+00:00",
+  "reviewed_files": {
+    "docs/ansible-check-3b0bf10a/README.md": {
+      "bytes": 3616,
+      "sha256": "721957b883dd75e2ec47f55b735e81580f7cd89cfa3be6c4dd3b705212e12e8a"
+    },
+    "docs/ansible-check-3b0bf10a/controlled-negative-source.py.txt": {
+      "bytes": 2011,
+      "sha256": "c071f1d8ff4df110e9a3c7e14cf23f1c5524c0ad4dd8f4b0f7d47cc7319d86e0"
+    },
+    "docs/ansible-check-3b0bf10a/delivery-source.py.txt": {
+      "bytes": 3221,
+      "sha256": "c682df87e89e7a71253016fb1f45231e7258f6e38b0b816b6f92a8c3cdb38cc9"
+    },
+    "docs/ansible-check-3b0bf10a/findings.json": {
+      "bytes": 3178,
+      "sha256": "fd4a809cc50bc5fbc039b291405dcaf4de3781bcdfd724b8d3a3157884d655fe"
+    },
+    "docs/ansible-check-3b0bf10a/preservation-before.json": {
+      "bytes": 2796,
+      "sha256": "790e32e68f13041f405d2429fe380ed6a02e3dbc3482530507ccf7a13681bafd"
+    },
+    "docs/ansible-check-3b0bf10a/readback-source.py.txt": {
+      "bytes": 4543,
+      "sha256": "b5927ebcc3359ecbb443e23476bc4ec38b3490dea00179fb3730b6107c6305e2"
+    },
+    "docs/ansible-check-3b0bf10a/result-builder.py.txt": {
+      "bytes": 4188,
+      "sha256": "ad1e1cf6bd3e506f565534e2ae35e490de0b3a8c666a7d1ebdddd7fc66c4fa6b"
+    },
+    "docs/ansible-check-3b0bf10a/source-and-authority.json": {
+      "bytes": 1556,
+      "sha256": "870d566892db55fa5e0212a5a1876f0a8747f8e24fb9c19d7c2835f96f17a6fd"
+    },
+    "docs/ansible-check-3b0bf10a/staging-before-independent-review-fixes.json": {
+      "bytes": 11701,
+      "sha256": "315fae4bb9b0d606ce90fe3fdbfb650d266fa61bd920b3b87055254e961e02cf"
+    },
+    "docs/ansible-check-3b0bf10a/staging-before-loaded-receipt.json": {
+      "bytes": 11701,
+      "sha256": "2656785493b145b20ebd4d397446b2b62fbe99b10312a4c2a1e50203612ff890"
+    },
+    "docs/ansible-check-3b0bf10a/staging-pre-reference-qualification.json": {
+      "bytes": 11701,
+      "sha256": "fe42ea4a3dd1b161ef8052484b72917c193d9b3251d10759e93e93ca83e19668"
+    },
+    "docs/ansible-check-3b0bf10a/staging.json": {
+      "bytes": 11641,
+      "sha256": "41ac3179f2b611b5f0bb019346b53f688a181f297de073d7959d67672032e676"
+    },
+    "docs/ansible-check-3b0bf10a/test-receipt.json": {
+      "bytes": 1866,
+      "sha256": "5d7f520df74d5d6775bebf257357c6dfa0c9fa8906d2a9bd00eb73b7d5d13d50"
+    },
+    "scripts/kandev-ansible-check.py": {
+      "bytes": 17040,
+      "sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae"
+    },
+    "scripts/provision-ansible-check.py": {
+      "bytes": 22032,
+      "sha256": "d780e1cd63ace4b90998eb7c19232c755837acae03ee17696b79312b055d47eb"
+    },
+    "tests/test_ansible_check_admission.py": {
+      "bytes": 9020,
+      "sha256": "85089645abbe755b645a9624c1961adda433c0baddfa81e52057dbafe9a68677"
+    },
+    "tests/test_ansible_check_provision.py": {
+      "bytes": 7525,
+      "sha256": "fb0358efe9284e986d0c92f178047c475dd991d9f8e40ddbb4e6bf38c7c26226"
+    }
+  },
+  "reviewer_capacity": "Distinct advisory Codex child reviewer of exact source and own staged artifacts; not original application caller, native Kandev Review assignee, historical approver or provisioning operator.",
+  "reviewer_effects": {
+    "implementation_or_existing_artifacts_changed": false,
+    "old_control_Ansible_SSH_Docker_or_host_operation": false,
+    "stage_install_or_readback_driver_executed": false,
+    "task_product_private_input_key_or_process_environment_values_read": false,
+    "writes": [
+      "new test-receipt.json and this exclusive review.json only"
+    ]
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "safe_original_owner_acceptance": {
+    "check_surface": "Exactly -i inventory -l staging10 <one of4exact-staging playbooks> --check, or corresponding prod17/prod spelling; no extra flags. Current outcome78 is required input qualification, not host dispatch.",
+    "contract_argv": [
+      "../.support-ansible-check-af32a1d0-3b0bf10a/bin/ansible-playbook",
+      "--contract"
+    ],
+    "cwd": "registered inno-staging or inno-prod",
+    "execution_grant_created_by_this_review": false,
+    "requires": "Root handoff to SAME original session af32a1d0-da84-453d-94ab-cb9769725719 after actual provision and independent byte readback."
+  },
+  "schema": "ansible-check-independent-provision-review-v1",
+  "scope_decision": {
+    "actual_Ansible_or_host_checks": "NOT_RUN",
+    "current_installation": "NOT_RUN_AT_REVIEW",
+    "current_policy": "All8profiles INPUTS_REQUIRED, host_dispatch_authorized=false. Both provisioner and guard reject READY or host-enabled policies. Input file presence, caller flags or policy edits alone cannot enable this revision.",
+    "future_execution": "Requires a separately reviewed execution-enabled control revision, semantically reviewed exact static input refs/hashes, SSH/native qualification and Root admission under retained approval; no repeated Human permission is declared missing.",
+    "old_artifacts": "New fixed-name directory only, no overwrite. Existing metadata/syntax runners, source/index/private files and historical evidence are preserved by the operation surface; actual before/after preservation awaits readback.",
+    "original_caller_contract_acceptance": "NOT_RUN",
+    "useful_and_authorized": "The new separate public entry recognizes the exact current eight argument vectors and exposes concrete input requirements instead of the legacy parser EXIT64. Provisioning the explicitly inactive surface is a material partial result within the requested preparation/provision scope. It is not complete executable --check repair or host acceptance."
+  },
+  "verdict": "PROVISION_GO_FOR_EXACT_INACTIVE_CONTRACT_AND_PREFLIGHT_SURFACE_ONLY"
+}

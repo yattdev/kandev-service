@@ -1,0 +1,44 @@
+"""Compose the nonsecret result from actual confirmed receipts, never source GO alone."""
+import json
+from pathlib import Path
+d=Path('/home/ayattara/Code/kandev/docs/ansible-check-3b0bf10a')
+s=json.loads((d/'staging.json').read_bytes())
+i=json.loads((d/'installation.json').read_bytes())
+r=json.loads((d/'readback.json').read_bytes())
+n=json.loads((d/'controlled-negative.json').read_bytes())
+review=json.loads((d/'review.json').read_bytes())
+assert i['state']=='PROVISIONED_PREFLIGHT_ONLY_NOT_HOST_ACTIVATED'
+assert review['provision_go'] is True and review['host_dispatch_go'] is False
+assert r['state']=='NEW_PREFLIGHT_BYTES_AND_MODES_VERIFIED'
+assert n['exit']==64 and n['host_dispatch'] is False
+result={'request_id':'3b0bf10a-8766-4f45-8f79-553113dc76d6','status':'BLOCKED',
+ 'component_outcomes':{
+  'legacy_argv_defect':'Confirmed: only metadata and two legacy syntax vectors; no current --check branch. Existing files preserved.',
+  'new_current_graph_preflight':'Implemented, independently reviewed, provisioned and independently read back. Exact eight check vectors recognized; inactive input-contract surface only.',
+  'original_caller_acceptance':'NOT_RUN; Root/original MAIN handoff only.',
+  'project_host_execution':'NOT_RUN and NOT_ACTIVATED.',
+  'ssh':'Existing fixed-target known-host records selected offline; existing key metadata checked without reading/copying key. Native reference readability, login and become NOT_PROVED.',
+  'private_inputs':'Exact conventional variable references do not supply qualified new-graph static deployment data. Legacy file lookup not implicitly evaluated/copied.'},
+ 'candidate_guard_sha256':s['files']['guard.py']['sha256'],
+ 'candidate_policy_sha256':s['files']['policy.json']['sha256'],
+ 'candidate_payload_sha256':s['payload_sha256'],
+ 'installation':i,'installed_independent_readback':{'files':r['file_count'],'bytes':r['payload_bytes'],
+  'provision_receipt':r['provision_receipt'],'old_controls_unchanged':len(r['old_public_controls_unchanged']),
+  'indices_unchanged':r['repository_indices_unchanged']},
+ 'loaded_revision_evidence':'Controlled actual foreign Support caller loads the new entry and denies64 with exact control SHA. This is not original-task runtime/launch binding proof.',
+ 'controlled_foreign_negative':n,
+ 'exact_original_owner_contract_argv':['../.support-ansible-check-af32a1d0-3b0bf10a/bin/ansible-playbook','--contract'],
+ 'acceptance_cwd':'/data/tasks/8353-co-up-and-inatr_jobh9tr5/inno-staging',
+ 'current_check_result_expected':'78 CHECK_INPUTS_UNQUALIFIED before Ansible/host dispatch. No host-execution acceptance argv is certified.',
+ 'public_task_documentation':'/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-af32a1d0-3b0bf10a/PUBLIC-CONTRACT.md',
+ 'remaining_technical_action':{'data_owner':'Original deployment MAIN supplies semantically qualified actual deployment inputs for exact references listed by contract; no invented values or new credentials.',
+   'source_operator':'Canonical source/operator route publishes a separately independently reviewed execution-enabled control revision and exact input pins under existing approval. Current source rejects READY/host true; data presence alone cannot enable it.',
+   'actual_acceptance':'Original MAIN checks changed contract/native existing identity accessibility and performs only Root-admitted exact host checks after execution qualification.',
+   'permission_missing':False,'previous_namespace_or_staffing_incidents_reopened':False},
+ 'preservation':'Old metadata/syntax controls and repository indices unchanged. No existing source, private data, plan/counters, task/session/queue, worker, service or application task modified.',
+ 'original_reported_eight_syntax_results':'Accepted, not repeated',
+ 'application_tests_or_deployment':'NOT_RUN; unrelated application success untouched',
+ 'native_namespace_or_gid_equivalence_claimed':False}
+with (d/'result.json').open('x') as f:f.write(json.dumps(result,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'status':'BLOCKED','preflight_provisioned':True,'host_execution_activated':False,
+ 'native_acceptance':'NOT_RUN','guard_sha256':result['candidate_guard_sha256']}))

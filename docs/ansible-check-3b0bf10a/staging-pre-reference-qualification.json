@@ -1,0 +1,332 @@
+{
+  "files": {
+    "PUBLIC-CONTRACT.md": {
+      "bytes": 2070,
+      "mode": 256,
+      "sha256": "ebe07eec60ddd5cfbb287f732fe3ff3a03c7f16548470a37e43a44b4b10bf577"
+    },
+    "ansible.cfg": {
+      "bytes": 712,
+      "mode": 256,
+      "sha256": "87fd8af5e95464e0a5a4384d1ec63cfa8530c5bd23a09f653cdf468320ee9d41"
+    },
+    "bin/ansible-playbook": {
+      "bytes": 215,
+      "mode": 320,
+      "sha256": "bd843cbaf6d03eb425e68caa306f37e62977593016c5153fdef5d29348fb4fbf"
+    },
+    "guard.py": {
+      "bytes": 16083,
+      "mode": 256,
+      "sha256": "120cbd6b2a2a81aac73a3ee2c3577e2e63d60bd3af3d348dff3ee368d3ec416d"
+    },
+    "inventory-inno-prod.ini": {
+      "bytes": 43,
+      "mode": 256,
+      "sha256": "12b5698d367199cbfbcbf2f9db056fcda6da838663633bb43426c3fea0952fc2"
+    },
+    "inventory-inno-staging.ini": {
+      "bytes": 46,
+      "mode": 256,
+      "sha256": "d26f29980423c2c070cb3c192170df4dba4f71a583edf007f1d06acea5829898"
+    },
+    "known_hosts": {
+      "bytes": 1120,
+      "mode": 256,
+      "sha256": "4cc6aa1309ee33b6e5564c1a4b5a4da463e099124c00bbf89d6c41dbd05f642d"
+    },
+    "policy.json": {
+      "bytes": 13694,
+      "mode": 256,
+      "sha256": "07a67a34998918761943e3170008fc79d9eb070b6a72d3898bac3af40af7bba3"
+    },
+    "ssh_config": {
+      "bytes": 416,
+      "mode": 256,
+      "sha256": "fc2d55d3b5fbd1503d5ff2a2caa839a04eddc3836ff069599ca253e557c5ed94"
+    },
+    "view/inno-prod/coup-docker-prod.yml": {
+      "bytes": 843,
+      "mode": 256,
+      "sha256": "5b99e4e4d4c2d3f53f26e531d48e071e1b131f05d5a5b78bd47a09e19ee0a5be"
+    },
+    "view/inno-prod/inatrace-backend-prod.yml": {
+      "bytes": 928,
+      "mode": 256,
+      "sha256": "c0f3bef910045b150c1cad6726fbcc646236dab1a28f0fad25ce6760dd1be9a2"
+    },
+    "view/inno-prod/inatrace-frontend-prod.yml": {
+      "bytes": 805,
+      "mode": 256,
+      "sha256": "fce8a2c4b887ebf5da569c457c7d885b995d587d187da5fbe09de14edb61b547"
+    },
+    "view/inno-prod/inatrace-ingress-prod.yml": {
+      "bytes": 375,
+      "mode": 256,
+      "sha256": "3dc6ee430aded438399cff7b01bceaf49331532797c53b7c1f5dbd172f35f10a"
+    },
+    "view/inno-prod/tasks/co-up-inatrace-deploy.yml": {
+      "bytes": 3376,
+      "mode": 256,
+      "sha256": "116a42dcc1a6b178dec734243f1e7de28272b88d76e24551ef94e282cedc5815"
+    },
+    "view/inno-prod/tasks/co-up-inatrace-preflight.yml": {
+      "bytes": 7461,
+      "mode": 256,
+      "sha256": "0324d7fe11f0be3079a1d71bf283845263660b6dca0200520fc622a855ff634f"
+    },
+    "view/inno-prod/tasks/inatrace-ingress-preflight.yml": {
+      "bytes": 2288,
+      "mode": 256,
+      "sha256": "69dd940d9c400bcfce897f5f5422a416b8fd3c2e833ef56adfed02bca4705b00"
+    },
+    "view/inno-prod/tasks/inatrace-ingress.yml": {
+      "bytes": 1062,
+      "mode": 256,
+      "sha256": "fec73a56927009bf86cc784f72854764678a92cef619c9c41acc9786d4938efd"
+    },
+    "view/inno-prod/tasks/inatrace-origin-preflight.yml": {
+      "bytes": 607,
+      "mode": 256,
+      "sha256": "2bb97f479be2a0b8f83db7e2393295b8bcfa3404d265d10e061db5c3427016aa"
+    },
+    "view/inno-prod/templates/co-up-inatrace/apache.conf.j2": {
+      "bytes": 1430,
+      "mode": 256,
+      "sha256": "558a99aa5e7bea744bf4e74af43700f3f79f5fd3adfbcab0fcd832555fe605d5"
+    },
+    "view/inno-prod/templates/co-up-inatrace/compose-backend.yml.j2": {
+      "bytes": 1304,
+      "mode": 256,
+      "sha256": "4cefc1eaa23bff47153375ab2fabcc18946028bea910b462aebd898c56ad6aa3"
+    },
+    "view/inno-prod/templates/co-up-inatrace/compose-co-up.yml.j2": {
+      "bytes": 958,
+      "mode": 256,
+      "sha256": "efff90c7ddb4832e8de53cab99ffe3ad1eefde14be577520cc07229fa7a2a080"
+    },
+    "view/inno-prod/templates/co-up-inatrace/compose-frontend.yml.j2": {
+      "bytes": 615,
+      "mode": 256,
+      "sha256": "ee3a07252270636a74459a138a9f58cbdd6900dc5f4a36e5bd938f72459fb09a"
+    },
+    "view/inno-prod/vars/co-up-inatrace.yml": {
+      "bytes": 393,
+      "mode": 256,
+      "sha256": "4ceded9cf7c8cfba708412fe10b1d6a3c3d17b477935845e9fec1a3acd022c58"
+    },
+    "view/inno-staging/coup-docker-staging.yml": {
+      "bytes": 849,
+      "mode": 256,
+      "sha256": "ca558bb9dce7ac3228143b0b6da3c2165b2f56046df826f3999a79afcc426198"
+    },
+    "view/inno-staging/inatrace-backend-staging.yml": {
+      "bytes": 934,
+      "mode": 256,
+      "sha256": "c54473369a0beb71ec2ad2c71784ccbcb460baffe8b5ee97fcf6bc9c284c54b6"
+    },
+    "view/inno-staging/inatrace-frontend-staging.yml": {
+      "bytes": 811,
+      "mode": 256,
+      "sha256": "a44dbb3bd289aeda532b61eef1833a86165b6761d82275697a6a4f66ab4df852"
+    },
+    "view/inno-staging/inatrace-ingress-staging.yml": {
+      "bytes": 381,
+      "mode": 256,
+      "sha256": "08891e4fad4401415459722efe357bb4ecd58a9ecc116885d5853531faf83dcf"
+    },
+    "view/inno-staging/tasks/co-up-inatrace-deploy.yml": {
+      "bytes": 3376,
+      "mode": 256,
+      "sha256": "116a42dcc1a6b178dec734243f1e7de28272b88d76e24551ef94e282cedc5815"
+    },
+    "view/inno-staging/tasks/co-up-inatrace-preflight.yml": {
+      "bytes": 7461,
+      "mode": 256,
+      "sha256": "0324d7fe11f0be3079a1d71bf283845263660b6dca0200520fc622a855ff634f"
+    },
+    "view/inno-staging/tasks/inatrace-ingress-preflight.yml": {
+      "bytes": 2288,
+      "mode": 256,
+      "sha256": "69dd940d9c400bcfce897f5f5422a416b8fd3c2e833ef56adfed02bca4705b00"
+    },
+    "view/inno-staging/tasks/inatrace-ingress.yml": {
+      "bytes": 1062,
+      "mode": 256,
+      "sha256": "fec73a56927009bf86cc784f72854764678a92cef619c9c41acc9786d4938efd"
+    },
+    "view/inno-staging/tasks/inatrace-origin-preflight.yml": {
+      "bytes": 607,
+      "mode": 256,
+      "sha256": "2bb97f479be2a0b8f83db7e2393295b8bcfa3404d265d10e061db5c3427016aa"
+    },
+    "view/inno-staging/templates/co-up-inatrace/apache.conf.j2": {
+      "bytes": 1430,
+      "mode": 256,
+      "sha256": "558a99aa5e7bea744bf4e74af43700f3f79f5fd3adfbcab0fcd832555fe605d5"
+    },
+    "view/inno-staging/templates/co-up-inatrace/compose-backend.yml.j2": {
+      "bytes": 1304,
+      "mode": 256,
+      "sha256": "4cefc1eaa23bff47153375ab2fabcc18946028bea910b462aebd898c56ad6aa3"
+    },
+    "view/inno-staging/templates/co-up-inatrace/compose-co-up.yml.j2": {
+      "bytes": 958,
+      "mode": 256,
+      "sha256": "efff90c7ddb4832e8de53cab99ffe3ad1eefde14be577520cc07229fa7a2a080"
+    },
+    "view/inno-staging/templates/co-up-inatrace/compose-frontend.yml.j2": {
+      "bytes": 615,
+      "mode": 256,
+      "sha256": "ee3a07252270636a74459a138a9f58cbdd6900dc5f4a36e5bd938f72459fb09a"
+    },
+    "view/inno-staging/vars/co-up-inatrace.yml": {
+      "bytes": 393,
+      "mode": 256,
+      "sha256": "4ceded9cf7c8cfba708412fe10b1d6a3c3d17b477935845e9fec1a3acd022c58"
+    }
+  },
+  "host_contact": false,
+  "host_dispatch_authorized": false,
+  "host_keys": {
+    "prod17": [
+      "SHA256:0FiJwRJrLNTwC5RrG+YruGW2BiWWuyjGqA/ao8XvJUk",
+      "SHA256:Lb9Zp2M5gtT9ncHhPFC2V1rl0k6C5UMyyvB7gdgPTpU",
+      "SHA256:MXiKE6EofiS8YbSqwhK2CwKSpibUyuAUjT+nxWFfkYg"
+    ],
+    "staging10": [
+      "SHA256:0VJnEX1P/u/kuJnT0kEb8e/1vv+mN8yzJR4xTDU/tnA"
+    ]
+  },
+  "payload_sha256": "9bf0bb20ba95b61256563008d066d6143db91a49286a045cac6c2967fa8d88d1",
+  "private_key_contents_read_or_copied": false,
+  "private_staging": "/tmp/kandev-ansible-check-3b0bf10a-ikblnehh",
+  "profiles": {
+    "inno-prod/coup-docker-prod.yml": {
+      "input_ref": ".kandev/ansible-check-inputs/prod-coup-docker.json",
+      "required_names": [
+        "co_up_inatrace_network_name",
+        "coup_db_ca_path",
+        "coup_existing_env_file",
+        "coup_loopback_port",
+        "coup_runtime_env_file",
+        "coup_storage_path",
+        "deployment_repo_url",
+        "deployment_revision"
+      ],
+      "state": "INPUTS_REQUIRED"
+    },
+    "inno-prod/inatrace-backend-prod.yml": {
+      "input_ref": ".kandev/ansible-check-inputs/prod-inatrace-backend.json",
+      "required_names": [
+        "co_up_inatrace_network_name",
+        "deployment_repo_url",
+        "deployment_revision",
+        "inatrace_backend_config_path",
+        "inatrace_backend_db_ca_path",
+        "inatrace_backend_documents_path",
+        "inatrace_backend_port",
+        "inatrace_backend_storage_path",
+        "inatrace_browser_origin"
+      ],
+      "state": "INPUTS_REQUIRED"
+    },
+    "inno-prod/inatrace-frontend-prod.yml": {
+      "input_ref": ".kandev/ansible-check-inputs/prod-inatrace-frontend.json",
+      "required_names": [
+        "co_up_inatrace_network_name",
+        "deployment_repo_url",
+        "deployment_revision",
+        "inatrace_browser_origin",
+        "inatrace_frontend_port",
+        "inatrace_frontend_public_env_file"
+      ],
+      "state": "INPUTS_REQUIRED"
+    },
+    "inno-prod/inatrace-ingress-prod.yml": {
+      "input_ref": ".kandev/ansible-check-inputs/prod-inatrace-ingress.json",
+      "required_names": [
+        "inatrace_backend_port",
+        "inatrace_browser_origin",
+        "inatrace_frontend_port",
+        "inatrace_tls_certificate_file",
+        "inatrace_tls_key_file",
+        "inatrace_tls_stats"
+      ],
+      "state": "INPUTS_REQUIRED"
+    },
+    "inno-staging/coup-docker-staging.yml": {
+      "input_ref": ".kandev/ansible-check-inputs/staging-coup-docker.json",
+      "required_names": [
+        "co_up_inatrace_network_name",
+        "coup_db_ca_path",
+        "coup_existing_env_file",
+        "coup_loopback_port",
+        "coup_runtime_env_file",
+        "coup_storage_path",
+        "deployment_repo_url",
+        "deployment_revision"
+      ],
+      "state": "INPUTS_REQUIRED"
+    },
+    "inno-staging/inatrace-backend-staging.yml": {
+      "input_ref": ".kandev/ansible-check-inputs/staging-inatrace-backend.json",
+      "required_names": [
+        "co_up_inatrace_network_name",
+        "deployment_repo_url",
+        "deployment_revision",
+        "inatrace_backend_config_path",
+        "inatrace_backend_db_ca_path",
+        "inatrace_backend_documents_path",
+        "inatrace_backend_port",
+        "inatrace_backend_storage_path",
+        "inatrace_browser_origin"
+      ],
+      "state": "INPUTS_REQUIRED"
+    },
+    "inno-staging/inatrace-frontend-staging.yml": {
+      "input_ref": ".kandev/ansible-check-inputs/staging-inatrace-frontend.json",
+      "required_names": [
+        "co_up_inatrace_network_name",
+        "deployment_repo_url",
+        "deployment_revision",
+        "inatrace_browser_origin",
+        "inatrace_frontend_port",
+        "inatrace_frontend_public_env_file"
+      ],
+      "state": "INPUTS_REQUIRED"
+    },
+    "inno-staging/inatrace-ingress-staging.yml": {
+      "input_ref": ".kandev/ansible-check-inputs/staging-inatrace-ingress.json",
+      "required_names": [
+        "inatrace_backend_port",
+        "inatrace_browser_origin",
+        "inatrace_frontend_port",
+        "inatrace_tls_certificate_file",
+        "inatrace_tls_key_file",
+        "inatrace_tls_stats"
+      ],
+      "state": "INPUTS_REQUIRED"
+    }
+  },
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "schema": "ansible-check-staging-v1",
+  "source_and_index_custody_before": {
+    "inno-prod": {
+      "head": "d073a5998cd577d1444506ebdaa671d45b217288",
+      "index_bytes": 14185,
+      "index_sha256": "6eae6a41ce82dd92e6e6ed9e04e4ab9c17a15f47a5d96d36611682c5b053688f",
+      "selected_public_files_pinned": true,
+      "source_write_operations": 0,
+      "untracked_paths_modified": false
+    },
+    "inno-staging": {
+      "head": "a5274a6e4fd70fff061dc9092acd89b423ad7c40",
+      "index_bytes": 12776,
+      "index_sha256": "92f732bdb4a86163e9c85cf67fd93ecfb949cb739cf12e79f1c826588123b5ee",
+      "selected_public_files_pinned": true,
+      "source_write_operations": 0,
+      "untracked_paths_modified": false
+    }
+  }
+}

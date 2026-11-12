@@ -1,0 +1,41 @@
+{
+  "all_exact_own_fixture_roots_absent": true,
+  "errors": 0,
+  "exact_own_fixture_roots": 50,
+  "exit": 0,
+  "failures": 0,
+  "forbidden_live_attempts": [],
+  "host_dispatch_go": false,
+  "native_original_caller_acceptance": "NOT_RUN",
+  "payload_sha256": "22ddd6ce8dcfd897ff08eab2f022200fb19f81776ef1717727f47d28779d7048",
+  "provisioned_or_activated": false,
+  "recorded_at_utc": "2026-11-12T21:41:28.194834+00:00",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "ansible-check-independent-offline-regression-v1",
+  "skips": 0,
+  "source_files": {
+    "scripts/kandev-ansible-check.py": {
+      "bytes": 17040,
+      "sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae"
+    },
+    "scripts/provision-ansible-check.py": {
+      "bytes": 22032,
+      "sha256": "d780e1cd63ace4b90998eb7c19232c755837acae03ee17696b79312b055d47eb"
+    },
+    "tests/test_ansible_check_admission.py": {
+      "bytes": 9020,
+      "sha256": "85089645abbe755b645a9624c1961adda433c0baddfa81e52057dbafe9a68677"
+    },
+    "tests/test_ansible_check_provision.py": {
+      "bytes": 7525,
+      "sha256": "fb0358efe9284e986d0c92f178047c475dd991d9f8e40ddbb4e6bf38c7c26226"
+    }
+  },
+  "staged_files": 37,
+  "staged_payload_bytes": 80315,
+  "staged_public_yaml_safety_cases": 18,
+  "synthetic_identity_warning": "Provision fixtures replace only copied fixed root/admission hash/UID comparisons. They establish no original task namespace, caller credential or real provisioning acceptance.",
+  "tests": 50,
+  "verification": "Independent unittest discovery of the two exact new test modules with a Python audit hook denying socket/network/subprocess/process reads and TemporaryDirectory tracking. No real provisioner stage/install, delivered guard, Ansible, SSH or host check invoked."
+}

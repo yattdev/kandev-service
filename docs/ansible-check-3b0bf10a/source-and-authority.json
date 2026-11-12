@@ -1,0 +1,29 @@
+{
+  "actual_host_checks": "NOT_RUN",
+  "authority_source": "Current authenticated Support broker request and its Root-delegated bounded approval. Human quotes/time are supplied Root evidence, not a new independent originating-message read by this Support worker.",
+  "executing_source_worker": "This host Support /root execution; no native Kandev assignee or host operator thread-to-task mapping claimed.",
+  "historical_authority_or_namespace_reconstructed": false,
+  "independent_review": "Separate advisory reviewer /root/description_transport_review; no production operator identity inferred.",
+  "new_surface_goal": "Read-only input qualification and closed argv grammar, currently host inactive; not complete executable host-check repair.",
+  "recorded_at_utc": "2026-11-12T21:39:07.299401+00:00",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "source": {
+    "scripts/kandev-ansible-check.py": {
+      "bytes": 17040,
+      "sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae"
+    },
+    "scripts/provision-ansible-check.py": {
+      "bytes": 22032,
+      "sha256": "d780e1cd63ace4b90998eb7c19232c755837acae03ee17696b79312b055d47eb"
+    },
+    "tests/test_ansible_check_admission.py": {
+      "bytes": 9020,
+      "sha256": "85089645abbe755b645a9624c1961adda433c0baddfa81e52057dbafe9a68677"
+    },
+    "tests/test_ansible_check_provision.py": {
+      "bytes": 7525,
+      "sha256": "fb0358efe9284e986d0c92f178047c475dd991d9f8e40ddbb4e6bf38c7c26226"
+    }
+  },
+  "source_or_private_configuration_written": false
+}

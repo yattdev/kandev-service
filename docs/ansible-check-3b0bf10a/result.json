@@ -1,0 +1,103 @@
+{
+  "acceptance_cwd": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/inno-staging",
+  "application_tests_or_deployment": "NOT_RUN; unrelated application success untouched",
+  "candidate_guard_sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae",
+  "candidate_payload_sha256": "22ddd6ce8dcfd897ff08eab2f022200fb19f81776ef1717727f47d28779d7048",
+  "candidate_policy_sha256": "a5e544b05e838b98ed3e396ccb2fead8df3aef48ad501aa88d82c4130cad5707",
+  "component_outcomes": {
+    "legacy_argv_defect": "Confirmed: only metadata and two legacy syntax vectors; no current --check branch. Existing files preserved.",
+    "new_current_graph_preflight": "Implemented, independently reviewed, provisioned and independently read back. Exact eight check vectors recognized; inactive input-contract surface only.",
+    "original_caller_acceptance": "NOT_RUN; Root/original MAIN handoff only.",
+    "private_inputs": "Exact conventional variable references do not supply qualified new-graph static deployment data. Legacy file lookup not implicitly evaluated/copied.",
+    "project_host_execution": "NOT_RUN and NOT_ACTIVATED.",
+    "ssh": "Existing fixed-target known-host records selected offline; existing key metadata checked without reading/copying key. Native reference readability, login and become NOT_PROVED."
+  },
+  "controlled_foreign_negative": {
+    "actor": "Actual host Support invocation through user kandev; not original MAIN",
+    "argv": [
+      "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-af32a1d0-3b0bf10a/bin/ansible-playbook",
+      "--contract"
+    ],
+    "cwd": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/inno-staging",
+    "exit": 64,
+    "host_dispatch": false,
+    "identity_environment_injected": false,
+    "observed": {
+      "acceptance": false,
+      "code": "CALLER_IDENTITY_REJECTED",
+      "component": "ansible-exact-host-check-v1",
+      "control_sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae",
+      "details": {},
+      "host_dispatch": false
+    },
+    "original_caller_acceptance": "NOT_RUN",
+    "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+    "state": "ACTUAL_FOREIGN_CALLER_DENIED_AT_LOADED_NEW_ENTRY",
+    "stderr_bytes": 227,
+    "stderr_sha256": "44ecb082d07d5243b379bd0384afac29e1860010964cfd249291dad510ea2e74",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "current_check_result_expected": "78 CHECK_INPUTS_UNQUALIFIED before Ansible/host dispatch. No host-execution acceptance argv is certified.",
+  "exact_original_owner_contract_argv": [
+    "../.support-ansible-check-af32a1d0-3b0bf10a/bin/ansible-playbook",
+    "--contract"
+  ],
+  "installation": {
+    "automatic_retry": false,
+    "host_dispatch_authorized": false,
+    "payload_sha256": "22ddd6ce8dcfd897ff08eab2f022200fb19f81776ef1717727f47d28779d7048",
+    "receipt": {
+      "bytes": 80315,
+      "existing_files_modified": false,
+      "files": 37,
+      "host_dispatch_authorized": false,
+      "manifest_sha256": "680b796bd18dc494bc1b4a8754eeb871276b48d5b5e004955446d6263946d4bb",
+      "native_incarnation_or_namespace_attestation_created": false,
+      "original_caller_acceptance": "NOT_RUN",
+      "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+      "same_supplied_task_session_and_existing_admission_bound": true,
+      "target": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-af32a1d0-3b0bf10a"
+    },
+    "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+    "state": "PROVISIONED_PREFLIGHT_ONLY_NOT_HOST_ACTIVATED"
+  },
+  "installed_independent_readback": {
+    "bytes": 80315,
+    "files": 37,
+    "indices_unchanged": {
+      "inno-prod": {
+        "index_bytes": 14185,
+        "index_sha256": "6eae6a41ce82dd92e6e6ed9e04e4ab9c17a15f47a5d96d36611682c5b053688f"
+      },
+      "inno-staging": {
+        "index_bytes": 12776,
+        "index_sha256": "92f732bdb4a86163e9c85cf67fd93ecfb949cb739cf12e79f1c826588123b5ee"
+      }
+    },
+    "old_controls_unchanged": 6,
+    "provision_receipt": {
+      "bytes": 8400,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304927,
+      "mode": "0o400",
+      "sha256": "680b796bd18dc494bc1b4a8754eeb871276b48d5b5e004955446d6263946d4bb",
+      "uid": 1000
+    }
+  },
+  "loaded_revision_evidence": "Controlled actual foreign Support caller loads the new entry and denies64 with exact control SHA. This is not original-task runtime/launch binding proof.",
+  "native_namespace_or_gid_equivalence_claimed": false,
+  "original_reported_eight_syntax_results": "Accepted, not repeated",
+  "preservation": "Old metadata/syntax controls and repository indices unchanged. No existing source, private data, plan/counters, task/session/queue, worker, service or application task modified.",
+  "public_task_documentation": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-af32a1d0-3b0bf10a/PUBLIC-CONTRACT.md",
+  "remaining_technical_action": {
+    "actual_acceptance": "Original MAIN checks changed contract/native existing identity accessibility and performs only Root-admitted exact host checks after execution qualification.",
+    "data_owner": "Original deployment MAIN supplies semantically qualified actual deployment inputs for exact references listed by contract; no invented values or new credentials.",
+    "permission_missing": false,
+    "previous_namespace_or_staffing_incidents_reopened": false,
+    "source_operator": "Canonical source/operator route publishes a separately independently reviewed execution-enabled control revision and exact input pins under existing approval. Current source rejects READY/host true; data presence alone cannot enable it."
+  },
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "status": "BLOCKED"
+}

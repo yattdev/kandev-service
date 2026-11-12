@@ -1,0 +1,30 @@
+"""Actual new public entry, foreign Support caller; no identity injection/hosts."""
+import hashlib,json,subprocess
+from pathlib import Path
+d=Path('/home/ayattara/Code/kandev/docs/ansible-check-3b0bf10a')
+root='/data/tasks/8353-co-up-and-inatr_jobh9tr5'
+entry=root+'/.support-ansible-check-af32a1d0-3b0bf10a/bin/ansible-playbook'
+stage=json.loads((d/'staging.json').read_bytes())
+assert json.loads((d/'review.json').read_bytes())['provision_go'] is True
+assert json.loads((d/'installation.json').read_bytes())['state']=='PROVISIONED_PREFLIGHT_ONLY_NOT_HOST_ACTIVATED'
+p=subprocess.run(['docker','exec','--user','kandev','--workdir',root+'/inno-staging',
+                  'kandev',entry,'--contract'],stdin=subprocess.DEVNULL,
+                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+record={'request_id':'3b0bf10a-8766-4f45-8f79-553113dc76d6',
+ 'actor':'Actual host Support invocation through user kandev; not original MAIN',
+ 'argv':[entry,'--contract'],'cwd':root+'/inno-staging','exit':p.returncode,
+ 'stdout_bytes':len(p.stdout),'stdout_sha256':hashlib.sha256(p.stdout).hexdigest(),
+ 'stderr_bytes':len(p.stderr),'stderr_sha256':hashlib.sha256(p.stderr).hexdigest(),
+ 'identity_environment_injected':False,'original_caller_acceptance':'NOT_RUN'}
+try:
+    observed=json.loads(p.stderr)
+    assert p.returncode==64 and p.stdout==b'' and observed['code']=='CALLER_IDENTITY_REJECTED'
+    assert observed['control_sha256']==stage['files']['guard.py']['sha256']
+    assert observed['host_dispatch'] is False
+    record.update(state='ACTUAL_FOREIGN_CALLER_DENIED_AT_LOADED_NEW_ENTRY',
+                  host_dispatch=False,observed=observed)
+except (AssertionError,ValueError,KeyError):
+    record.update(state='CONTROLLED_NEGATIVE_RESULT_UNKNOWN',automatic_retry=False)
+with (d/'controlled-negative.json').open('x') as f:f.write(json.dumps(record,indent=2,sort_keys=True)+'\n')
+assert record['state']=='ACTUAL_FOREIGN_CALLER_DENIED_AT_LOADED_NEW_ENTRY'
+print(json.dumps(record,sort_keys=True))

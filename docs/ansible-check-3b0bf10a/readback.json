@@ -1,0 +1,499 @@
+{
+  "directories": {
+    ".": {
+      "gid": 65534,
+      "mode": "0o700",
+      "uid": 1000
+    },
+    "bin": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "empty": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "runs": {
+      "gid": 65534,
+      "mode": "0o700",
+      "uid": 1000
+    },
+    "view": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-prod": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-prod/tasks": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-prod/templates": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-prod/templates/co-up-inatrace": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-prod/vars": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-staging": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-staging/tasks": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-staging/templates": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-staging/templates/co-up-inatrace": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    },
+    "view/inno-staging/vars": {
+      "gid": 65534,
+      "mode": "0o500",
+      "uid": 1000
+    }
+  },
+  "file_count": 37,
+  "files": {
+    "PUBLIC-CONTRACT.md": {
+      "bytes": 2199,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304876,
+      "mode": "0o400",
+      "sha256": "8bcfe6ef9984cc08c61f2a448c29e585c2cfb6d7e4630c8192d39b409b321ae9",
+      "uid": 1000
+    },
+    "ansible.cfg": {
+      "bytes": 712,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304877,
+      "mode": "0o400",
+      "sha256": "87fd8af5e95464e0a5a4384d1ec63cfa8530c5bd23a09f653cdf468320ee9d41",
+      "uid": 1000
+    },
+    "bin/ansible-playbook": {
+      "bytes": 215,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304879,
+      "mode": "0o500",
+      "sha256": "bd843cbaf6d03eb425e68caa306f37e62977593016c5153fdef5d29348fb4fbf",
+      "uid": 1000
+    },
+    "guard.py": {
+      "bytes": 17040,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304880,
+      "mode": "0o400",
+      "sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae",
+      "uid": 1000
+    },
+    "inventory-inno-prod.ini": {
+      "bytes": 43,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304881,
+      "mode": "0o400",
+      "sha256": "12b5698d367199cbfbcbf2f9db056fcda6da838663633bb43426c3fea0952fc2",
+      "uid": 1000
+    },
+    "inventory-inno-staging.ini": {
+      "bytes": 46,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304882,
+      "mode": "0o400",
+      "sha256": "d26f29980423c2c070cb3c192170df4dba4f71a583edf007f1d06acea5829898",
+      "uid": 1000
+    },
+    "known_hosts": {
+      "bytes": 1120,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304883,
+      "mode": "0o400",
+      "sha256": "ba81412e7ff137b5745aa23d9ed3bbf08246e6893253ceda75a6862329f21990",
+      "uid": 1000
+    },
+    "policy.json": {
+      "bytes": 13610,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304884,
+      "mode": "0o400",
+      "sha256": "a5e544b05e838b98ed3e396ccb2fead8df3aef48ad501aa88d82c4130cad5707",
+      "uid": 1000
+    },
+    "ssh_config": {
+      "bytes": 416,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304885,
+      "mode": "0o400",
+      "sha256": "fc2d55d3b5fbd1503d5ff2a2caa839a04eddc3836ff069599ca253e557c5ed94",
+      "uid": 1000
+    },
+    "view/inno-prod/coup-docker-prod.yml": {
+      "bytes": 843,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304888,
+      "mode": "0o400",
+      "sha256": "5b99e4e4d4c2d3f53f26e531d48e071e1b131f05d5a5b78bd47a09e19ee0a5be",
+      "uid": 1000
+    },
+    "view/inno-prod/inatrace-backend-prod.yml": {
+      "bytes": 928,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304889,
+      "mode": "0o400",
+      "sha256": "c0f3bef910045b150c1cad6726fbcc646236dab1a28f0fad25ce6760dd1be9a2",
+      "uid": 1000
+    },
+    "view/inno-prod/inatrace-frontend-prod.yml": {
+      "bytes": 805,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304890,
+      "mode": "0o400",
+      "sha256": "fce8a2c4b887ebf5da569c457c7d885b995d587d187da5fbe09de14edb61b547",
+      "uid": 1000
+    },
+    "view/inno-prod/inatrace-ingress-prod.yml": {
+      "bytes": 375,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304891,
+      "mode": "0o400",
+      "sha256": "3dc6ee430aded438399cff7b01bceaf49331532797c53b7c1f5dbd172f35f10a",
+      "uid": 1000
+    },
+    "view/inno-prod/tasks/co-up-inatrace-deploy.yml": {
+      "bytes": 3376,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304893,
+      "mode": "0o400",
+      "sha256": "116a42dcc1a6b178dec734243f1e7de28272b88d76e24551ef94e282cedc5815",
+      "uid": 1000
+    },
+    "view/inno-prod/tasks/co-up-inatrace-preflight.yml": {
+      "bytes": 7461,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304894,
+      "mode": "0o400",
+      "sha256": "0324d7fe11f0be3079a1d71bf283845263660b6dca0200520fc622a855ff634f",
+      "uid": 1000
+    },
+    "view/inno-prod/tasks/inatrace-ingress-preflight.yml": {
+      "bytes": 2288,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304895,
+      "mode": "0o400",
+      "sha256": "69dd940d9c400bcfce897f5f5422a416b8fd3c2e833ef56adfed02bca4705b00",
+      "uid": 1000
+    },
+    "view/inno-prod/tasks/inatrace-ingress.yml": {
+      "bytes": 1062,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304896,
+      "mode": "0o400",
+      "sha256": "fec73a56927009bf86cc784f72854764678a92cef619c9c41acc9786d4938efd",
+      "uid": 1000
+    },
+    "view/inno-prod/tasks/inatrace-origin-preflight.yml": {
+      "bytes": 607,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304897,
+      "mode": "0o400",
+      "sha256": "2bb97f479be2a0b8f83db7e2393295b8bcfa3404d265d10e061db5c3427016aa",
+      "uid": 1000
+    },
+    "view/inno-prod/templates/co-up-inatrace/apache.conf.j2": {
+      "bytes": 1430,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304900,
+      "mode": "0o400",
+      "sha256": "558a99aa5e7bea744bf4e74af43700f3f79f5fd3adfbcab0fcd832555fe605d5",
+      "uid": 1000
+    },
+    "view/inno-prod/templates/co-up-inatrace/compose-backend.yml.j2": {
+      "bytes": 1304,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304901,
+      "mode": "0o400",
+      "sha256": "4cefc1eaa23bff47153375ab2fabcc18946028bea910b462aebd898c56ad6aa3",
+      "uid": 1000
+    },
+    "view/inno-prod/templates/co-up-inatrace/compose-co-up.yml.j2": {
+      "bytes": 958,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304902,
+      "mode": "0o400",
+      "sha256": "efff90c7ddb4832e8de53cab99ffe3ad1eefde14be577520cc07229fa7a2a080",
+      "uid": 1000
+    },
+    "view/inno-prod/templates/co-up-inatrace/compose-frontend.yml.j2": {
+      "bytes": 615,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304903,
+      "mode": "0o400",
+      "sha256": "ee3a07252270636a74459a138a9f58cbdd6900dc5f4a36e5bd938f72459fb09a",
+      "uid": 1000
+    },
+    "view/inno-prod/vars/co-up-inatrace.yml": {
+      "bytes": 393,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304905,
+      "mode": "0o400",
+      "sha256": "4ceded9cf7c8cfba708412fe10b1d6a3c3d17b477935845e9fec1a3acd022c58",
+      "uid": 1000
+    },
+    "view/inno-staging/coup-docker-staging.yml": {
+      "bytes": 849,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304907,
+      "mode": "0o400",
+      "sha256": "ca558bb9dce7ac3228143b0b6da3c2165b2f56046df826f3999a79afcc426198",
+      "uid": 1000
+    },
+    "view/inno-staging/inatrace-backend-staging.yml": {
+      "bytes": 934,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304908,
+      "mode": "0o400",
+      "sha256": "c54473369a0beb71ec2ad2c71784ccbcb460baffe8b5ee97fcf6bc9c284c54b6",
+      "uid": 1000
+    },
+    "view/inno-staging/inatrace-frontend-staging.yml": {
+      "bytes": 811,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304909,
+      "mode": "0o400",
+      "sha256": "a44dbb3bd289aeda532b61eef1833a86165b6761d82275697a6a4f66ab4df852",
+      "uid": 1000
+    },
+    "view/inno-staging/inatrace-ingress-staging.yml": {
+      "bytes": 381,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304910,
+      "mode": "0o400",
+      "sha256": "08891e4fad4401415459722efe357bb4ecd58a9ecc116885d5853531faf83dcf",
+      "uid": 1000
+    },
+    "view/inno-staging/tasks/co-up-inatrace-deploy.yml": {
+      "bytes": 3376,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304912,
+      "mode": "0o400",
+      "sha256": "116a42dcc1a6b178dec734243f1e7de28272b88d76e24551ef94e282cedc5815",
+      "uid": 1000
+    },
+    "view/inno-staging/tasks/co-up-inatrace-preflight.yml": {
+      "bytes": 7461,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304913,
+      "mode": "0o400",
+      "sha256": "0324d7fe11f0be3079a1d71bf283845263660b6dca0200520fc622a855ff634f",
+      "uid": 1000
+    },
+    "view/inno-staging/tasks/inatrace-ingress-preflight.yml": {
+      "bytes": 2288,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304914,
+      "mode": "0o400",
+      "sha256": "69dd940d9c400bcfce897f5f5422a416b8fd3c2e833ef56adfed02bca4705b00",
+      "uid": 1000
+    },
+    "view/inno-staging/tasks/inatrace-ingress.yml": {
+      "bytes": 1062,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304915,
+      "mode": "0o400",
+      "sha256": "fec73a56927009bf86cc784f72854764678a92cef619c9c41acc9786d4938efd",
+      "uid": 1000
+    },
+    "view/inno-staging/tasks/inatrace-origin-preflight.yml": {
+      "bytes": 607,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304916,
+      "mode": "0o400",
+      "sha256": "2bb97f479be2a0b8f83db7e2393295b8bcfa3404d265d10e061db5c3427016aa",
+      "uid": 1000
+    },
+    "view/inno-staging/templates/co-up-inatrace/apache.conf.j2": {
+      "bytes": 1430,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304919,
+      "mode": "0o400",
+      "sha256": "558a99aa5e7bea744bf4e74af43700f3f79f5fd3adfbcab0fcd832555fe605d5",
+      "uid": 1000
+    },
+    "view/inno-staging/templates/co-up-inatrace/compose-backend.yml.j2": {
+      "bytes": 1304,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304920,
+      "mode": "0o400",
+      "sha256": "4cefc1eaa23bff47153375ab2fabcc18946028bea910b462aebd898c56ad6aa3",
+      "uid": 1000
+    },
+    "view/inno-staging/templates/co-up-inatrace/compose-co-up.yml.j2": {
+      "bytes": 958,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304921,
+      "mode": "0o400",
+      "sha256": "efff90c7ddb4832e8de53cab99ffe3ad1eefde14be577520cc07229fa7a2a080",
+      "uid": 1000
+    },
+    "view/inno-staging/templates/co-up-inatrace/compose-frontend.yml.j2": {
+      "bytes": 615,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304922,
+      "mode": "0o400",
+      "sha256": "ee3a07252270636a74459a138a9f58cbdd6900dc5f4a36e5bd938f72459fb09a",
+      "uid": 1000
+    },
+    "view/inno-staging/vars/co-up-inatrace.yml": {
+      "bytes": 393,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197304924,
+      "mode": "0o400",
+      "sha256": "4ceded9cf7c8cfba708412fe10b1d6a3c3d17b477935845e9fec1a3acd022c58",
+      "uid": 1000
+    }
+  },
+  "host_contact": false,
+  "host_dispatch_authorized": false,
+  "namespace_or_gid_equivalence_claimed": false,
+  "native_original_caller_acceptance": "NOT_RUN",
+  "old_public_controls_unchanged": {
+    ".support-ansible-af32a1d0-80b089ff/bin/ansible-playbook": {
+      "bytes": 226,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197293813,
+      "mode": "0o700",
+      "sha256": "0f5fd648d8f3c9a274014f1a6ed85257bbeaf718cee19d522a1deb1e554a003b",
+      "uid": 1000
+    },
+    ".support-ansible-af32a1d0-80b089ff/launcher.py": {
+      "bytes": 1869,
+      "device": 64512,
+      "gid": 65534,
+      "inode": 197286385,
+      "mode": "0o600",
+      "sha256": "1667ccf7d86036fe288fa3b64d58641913c7015e7571af8f8d6d9d1106bd2518",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/admission.json": {
+      "bytes": 3990031,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301157,
+      "mode": "0o400",
+      "sha256": "09d992140fce6dff3ea1a4b5b7598cbc98020ea1a963be2dbadd362ac67d8186",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/bin/syntax-check": {
+      "bytes": 213,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301205,
+      "mode": "0o500",
+      "sha256": "bb48c80d80595ac50c2a9af33f8cd2271e4d9024930d6ef5f74f00bad4d19aa7",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/guard.py": {
+      "bytes": 21556,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301160,
+      "mode": "0o400",
+      "sha256": "021ff796c523a14234dc8aeb8cb24e1475208243d71b82c91199973409bc51bf",
+      "uid": 1000
+    },
+    ".support-ansible-git-af32a1d0-a0adb361/state/owner-scope-confirmation.json": {
+      "bytes": 365,
+      "device": 64512,
+      "gid": 1000,
+      "inode": 197301175,
+      "mode": "0o400",
+      "sha256": "24ebdf5a2b91c3dabdeed2be8dd0c1933f52eb60d86b4276ae9734b33b300b92",
+      "uid": 1000
+    }
+  },
+  "payload_bytes": 80315,
+  "provision_receipt": {
+    "bytes": 8400,
+    "device": 64512,
+    "gid": 65534,
+    "inode": 197304927,
+    "mode": "0o400",
+    "sha256": "680b796bd18dc494bc1b4a8754eeb871276b48d5b5e004955446d6263946d4bb",
+    "uid": 1000
+  },
+  "repository_indices_unchanged": {
+    "inno-prod": {
+      "index_bytes": 14185,
+      "index_sha256": "6eae6a41ce82dd92e6e6ed9e04e4ab9c17a15f47a5d96d36611682c5b053688f"
+    },
+    "inno-staging": {
+      "index_bytes": 12776,
+      "index_sha256": "92f732bdb4a86163e9c85cf67fd93ecfb949cb739cf12e79f1c826588123b5ee"
+    }
+  },
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "source_writes": 0,
+  "state": "NEW_PREFLIGHT_BYTES_AND_MODES_VERIFIED",
+  "target": "/home/ayattara/.local/share/kandev/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-af32a1d0-3b0bf10a"
+}

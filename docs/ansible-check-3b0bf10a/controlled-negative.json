@@ -1,0 +1,26 @@
+{
+  "actor": "Actual host Support invocation through user kandev; not original MAIN",
+  "argv": [
+    "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-af32a1d0-3b0bf10a/bin/ansible-playbook",
+    "--contract"
+  ],
+  "cwd": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/inno-staging",
+  "exit": 64,
+  "host_dispatch": false,
+  "identity_environment_injected": false,
+  "observed": {
+    "acceptance": false,
+    "code": "CALLER_IDENTITY_REJECTED",
+    "component": "ansible-exact-host-check-v1",
+    "control_sha256": "202ce20fc90c0252591eb3fc6d856dbd7d75fc8b7d90d49d80dc19675d6644ae",
+    "details": {},
+    "host_dispatch": false
+  },
+  "original_caller_acceptance": "NOT_RUN",
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "state": "ACTUAL_FOREIGN_CALLER_DENIED_AT_LOADED_NEW_ENTRY",
+  "stderr_bytes": 227,
+  "stderr_sha256": "44ecb082d07d5243b379bd0384afac29e1860010964cfd249291dad510ea2e74",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

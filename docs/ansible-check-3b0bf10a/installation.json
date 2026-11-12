@@ -1,0 +1,19 @@
+{
+  "automatic_retry": false,
+  "host_dispatch_authorized": false,
+  "payload_sha256": "22ddd6ce8dcfd897ff08eab2f022200fb19f81776ef1717727f47d28779d7048",
+  "receipt": {
+    "bytes": 80315,
+    "existing_files_modified": false,
+    "files": 37,
+    "host_dispatch_authorized": false,
+    "manifest_sha256": "680b796bd18dc494bc1b4a8754eeb871276b48d5b5e004955446d6263946d4bb",
+    "native_incarnation_or_namespace_attestation_created": false,
+    "original_caller_acceptance": "NOT_RUN",
+    "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+    "same_supplied_task_session_and_existing_admission_bound": true,
+    "target": "/data/tasks/8353-co-up-and-inatr_jobh9tr5/.support-ansible-check-af32a1d0-3b0bf10a"
+  },
+  "request_id": "3b0bf10a-8766-4f45-8f79-553113dc76d6",
+  "state": "PROVISIONED_PREFLIGHT_ONLY_NOT_HOST_ACTIVATED"
+}
