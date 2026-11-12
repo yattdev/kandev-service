@@ -1,0 +1,127 @@
+{
+  "canonical_base_revision": "c87351d",
+  "canonical_host_maintenance_thread": "01a1c739-a14c-7922-a1b7-9d92ee9b579f",
+  "class_results": {
+    "classes": 5,
+    "errors": "UNKNOWN",
+    "failures": "UNKNOWN",
+    "skips": "UNKNOWN",
+    "state": "PENDING"
+  },
+  "cleanup_operations": 0,
+  "deduplication_key": "TC-V4-SELECTED-METADATA-63034467-v1",
+  "diagnosis": {
+    "candidate_scalars_provenance": "owner supplied; not independently inspected; not an atomic future snapshot",
+    "completion_census_lines": [
+      1504
+    ],
+    "public_manifest_calls_census": false,
+    "root_entry_lower_bound": 100001,
+    "root_path_bytes": 8122974,
+    "selected_seal_census_lines": [
+      987,
+      1045
+    ],
+    "static_functions": {
+      "build_source_manifest": {
+        "bytes": 3240,
+        "end_line": 918,
+        "line": 867,
+        "sha256": "475203d32f24ef9f6ccda173c5e79faa76db2ebad249f6808e2cb306976d219f"
+      },
+      "seal_selected_source": {
+        "bytes": 4298,
+        "end_line": 1054,
+        "line": 985,
+        "sha256": "947eed82e7a83a52ee421fc3819a8772f76b4aecdd1a94e444abf8f981f6b316"
+      },
+      "source_metadata_identity": {
+        "bytes": 1917,
+        "end_line": 845,
+        "line": 815,
+        "sha256": "17994a544b49765ef06afe9836679a3fd91ae0b2986f2c25d8374dc5008a2d42"
+      }
+    },
+    "supported_end_to_end_current_v4_route_for_reported_root": false,
+    "whole_root_census_receives_includes": false
+  },
+  "image_pulls": 0,
+  "images": [
+    "mysql:8.4.11",
+    "mysql:8.4.11@sha256:0744ee5ef89ce6ccfa13de3e579fe6b9e27f93dd70da9c06d2c908b1b193fb8d",
+    "testcontainers/ryuk:0.12.0",
+    "alpine:3.17"
+  ],
+  "installed_control_observation": {
+    "files": {
+      "/etc/kandev/test-workers.json": {
+        "bytes": 1147,
+        "gid": 0,
+        "mode": 292,
+        "sha256": "8c09e5043cc516fc383cbe5feeab8d46536ccf591488e121c94726ba6b06cd3f",
+        "uid": 0
+      },
+      "/usr/local/bin/kandev-agent-docker-client": {
+        "bytes": 10242,
+        "gid": 0,
+        "mode": 365,
+        "sha256": "011fb218d0b4db580dd707ac1667dcaab4fb4061b581acf90f3627227833de12",
+        "uid": 0
+      },
+      "/usr/local/bin/kandev-agent-docker-operations.py": {
+        "bytes": 54936,
+        "gid": 0,
+        "mode": 365,
+        "sha256": "c593c376acb2810ce670e706f06201d5130cf0e81d51da32d8bedb24283c0f04",
+        "uid": 0
+      },
+      "/usr/local/bin/kandev-test-worker.py": {
+        "bytes": 103075,
+        "gid": 0,
+        "mode": 365,
+        "sha256": "c9e2658198b2b51b892be6767de293b2d888d42ea844b9d4a1c0f72b4b001f82",
+        "uid": 0
+      }
+    },
+    "method": "fixed read-only Docker exec using system Python to hash/stat only public controls/policy",
+    "native_worker_or_probe_invoked": false,
+    "tool_chunk_id": "16e7ce"
+  },
+  "limits": {
+    "metadata_entries": 100000,
+    "metadata_path_bytes": 16777216,
+    "selected_content_bytes": 1073741824
+  },
+  "native_maintenance_roles": "UNVERIFIED; no new task or proxy created",
+  "native_probe_calls": 0,
+  "product_tests_executed": 0,
+  "proposal": {
+    "activation": false,
+    "bytes": 13248,
+    "implementation": false,
+    "independent_review": false,
+    "installation": false,
+    "missing_decision": "canonical maintenance owner and existing operator/security approval authority must accept exact changed scope before implementation",
+    "operator_approval": false,
+    "path": "docs/test-worker-evidence/selected-metadata-63034467-proposal.md",
+    "sha256": "6f7b8bf93e3ab37954c3365413e6482889f7ef5be366883d19c2aaff9848d810",
+    "trust_change": "explicit distinct selected-closure metadata assurance; omitted subtrees unknown; no whole-task equality claim"
+  },
+  "request_id": "f518919b-c59e-4aca-8e5c-e9522d164683",
+  "runner_image": "sha256:9fd22b5b94371c2f7ea0346bf4ce51e4c1b5d8581b98e3e963d889190e5039ba",
+  "schema": 1,
+  "session_changes": false,
+  "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+  "product_source_or_index_changes": false,
+  "status": "PROPOSAL_ONLY_APPROVAL_REQUIRED",
+  "task_files_or_cache_read": false,
+  "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+  "unchanged_native_argv": [
+    "mvn",
+    "-B",
+    "--no-transfer-progress",
+    "-Dtest=FreshInstallMigrationTest,DatabaseUpgradeTest,LegacyUniqueIndexMigrationTest,FrenchLanguageMigrationTest,UserAuthApiTest",
+    "test"
+  ],
+  "worker_jobs_submitted": 0
+}
