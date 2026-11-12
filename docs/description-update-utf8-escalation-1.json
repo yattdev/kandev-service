@@ -1,0 +1,64 @@
+{
+  "request_id": "39f7b2cd-6b93-4830-900e-e924c7f649c8",
+  "escalation_pass": 1,
+  "kind": "inert source and installation-boundary audit; not installation approval",
+  "broker_fix_commit": "89c8cee4b51dfe02543175a505638970da803e0f",
+  "source_review": {
+    "method": "entire broker AST equality after substituting only the description-reading expression",
+    "result": "PASS",
+    "independent_reviewer": "NOT_PERFORMED"
+  },
+  "installed_readback": {
+    "tool_output_chunk": "b49c8f",
+    "path": "/usr/local/bin/kandev-agent-docker-broker",
+    "bytes": 139481,
+    "sha256": "27b2cf41d0843a97cc50d7bbb34b234b7f4b1b603c6c9cd5a7c5f5983a5a8a20",
+    "mode": "0555",
+    "uid": 0,
+    "gid": 0,
+    "namespace": "observed inside running Kandev container; no cross-namespace equality claimed",
+    "description_read_expression": "source.read_text(encoding='utf-8').strip()",
+    "method": "read bytes/stat/AST only; no broker import or invocation"
+  },
+  "backend_reference": {
+    "revision": "ffb2197a2f19ce559249a6f1dc11ef40b7c7a1d9",
+    "path": "apps/backend/internal/task/handlers/task_http_handlers.go",
+    "bytes": 122890,
+    "sha256": "9a32859b54ce2c313122fc58c83f516ac0aa095834f96e240740b04d61a4985a",
+    "authority": "retained canonical remote source reference; not freshly fetched or installed-build attestation"
+  },
+  "backend_correction_proposal": {
+    "status": "PROPOSED ONLY; no source checkout mutation",
+    "existing": "\tvar description *string\n\tif body.Description != nil {\n\t\ttrimmed := strings.TrimSpace(*body.Description)\n\t\tdescription = &trimmed\n\t}",
+    "replacement": "\t// Preserve description text exactly; keep title normalization unchanged.\n\tdescription := body.Description",
+    "scope": "httpUpdateTask description only; retain route, authentication, task selection, title handling and nil-versus-present semantics",
+    "required_tests": "real HTTP-handler synthetic requests with omitted/null/empty descriptions, no LF, one LF, multiple LFs, Unicode, CRLF and 77800 bytes; assert exact service input/response, unchanged title handling and existing denial behavior",
+    "warning": "not applied, compiled or independently reviewed; full canonical handler/service authorization regressions still required"
+  },
+  "authority_audit": {
+    "both_checkouts_inspected": true,
+    "live_service_changes_authorized_by_request": false,
+    "standing_disposable_authorization_applies_to_live_broker_installation": false,
+    "documented_broker_hot_reload": "NOT_FOUND in broker or supervising entrypoint",
+    "callable_reviewed_installation_approval_tool": "NOT_FOUND in available tool catalog",
+    "maintenance_role": "existing deployment-main operator for broker loading; canonical task-HTTP maintainer for server normalization",
+    "named_maintenance_person_or_task": "UNKNOWN; no assignment inferred from commit authors, adjacent incidents or task metadata",
+    "smallest_next_action": "existing operator identify the canonical task-HTTP maintenance assignee, review broker correction and API-path qualification/correction, and separately authorize installation/loading"
+  },
+  "acceptance": {
+    "status": "NOT_RUN",
+    "reserved_caller_command": "docker kandev workspace description-update PROMPT.md",
+    "prerequisite": "independently reviewed installed byte-preserving broker and backend path; Root then compares full UTF-8 bytes/hash/newline count against unchanged own file"
+  },
+  "effects": {
+    "real_task_metadata_reads": 0,
+    "real_task_metadata_updates": 0,
+    "tokens_minted": 0,
+    "broker_invocations": 0,
+    "source_checkout_mutations": 0,
+    "service_restarts": 0,
+    "image_builds": 0,
+    "installations": 0,
+    "queue_or_session_changes": 0
+  }
+}
