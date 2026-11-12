@@ -1,0 +1,42 @@
+{
+  "candidate_unchanged": true,
+  "files": {
+    "docs/effective-runner-contract-93968b7f/combined-budget-candidate.py.txt": {
+      "bytes": 129022,
+      "sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d"
+    },
+    "docs/effective-runner-contract-93968b7f/combined-budget.patch.txt": {
+      "bytes": 4776,
+      "sha256": "20f77696d9b8870bff429b103d79d14435b8710eb07ce1503f09b4fe87d39c14"
+    },
+    "docs/effective-runner-contract-93968b7f/contract.json": {
+      "bytes": 9462,
+      "sha256": "f9586e4f794c94bbbcdc773b7de57d6d5360c6208c8352255a6824fd1ab86fd8"
+    },
+    "docs/effective-runner-contract-93968b7f/final-review.json": {
+      "bytes": 15968,
+      "sha256": "a00a21ff1c05602dcdd35df6be88e12d14214976fcfd087a8bcf8c3d5c23fd06"
+    },
+    "docs/effective-runner-contract-93968b7f/test-receipt.json": {
+      "bytes": 1158,
+      "sha256": "dca37e4ccfae323ead6dbe4e01ec63d5b2bc85510c791810c1b7bbf881f63380"
+    },
+    "scripts/install-test-worker-admission.py": {
+      "bytes": 12937,
+      "sha256": "b152f6d5bc0802bab2812b393e48849476383e7f2bd1e72e1b069576cebf23c7"
+    },
+    "scripts/install-test-worker-registered-closure.py": {
+      "bytes": 15181,
+      "sha256": "6f07b28ad4e76978e4b28876419c75cc4e3e2d7bd2d5778723b1354c33043f6a"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 56222,
+      "sha256": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 126681,
+      "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+    }
+  },
+  "source_only": true
+}

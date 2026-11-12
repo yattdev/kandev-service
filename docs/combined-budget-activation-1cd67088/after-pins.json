@@ -1,0 +1,80 @@
+{
+  "observed": {
+    "activation6": {
+      "bytes": 261,
+      "device": 64512,
+      "gid": 0,
+      "inode": 187569081,
+      "mode": 292,
+      "sha256": "19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7",
+      "uid": 0
+    },
+    "agentctl": {
+      "bytes": 50806104,
+      "device": 70,
+      "gid": 0,
+      "inode": 21642447,
+      "mode": 493,
+      "sha256": "933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917",
+      "uid": 0
+    },
+    "backend": {
+      "bytes": 215459608,
+      "device": 70,
+      "gid": 999,
+      "inode": 21642466,
+      "mode": 493,
+      "sha256": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+      "uid": 1000
+    },
+    "base_policy": {
+      "bytes": 1147,
+      "device": 70,
+      "gid": 0,
+      "inode": 21900952,
+      "mode": 292,
+      "sha256": "4655089a4c82325ce3341f6a65e32e9de991cd8381a5d02060d08cdce25a18c2",
+      "uid": 0
+    },
+    "broker": {
+      "bytes": 139481,
+      "device": 70,
+      "gid": 0,
+      "inode": 21895021,
+      "mode": 365,
+      "sha256": "27b2cf41d0843a97cc50d7bbb34b234b7f4b1b603c6c9cd5a7c5f5983a5a8a20",
+      "uid": 0
+    },
+    "client6": {
+      "bytes": 10272,
+      "device": 70,
+      "gid": 0,
+      "inode": 21900951,
+      "mode": 365,
+      "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+      "uid": 0
+    },
+    "transport6": {
+      "bytes": 56222,
+      "device": 70,
+      "gid": 0,
+      "inode": 21900950,
+      "mode": 365,
+      "sha256": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec",
+      "uid": 0
+    },
+    "worker6": {
+      "bytes": 126681,
+      "device": 70,
+      "gid": 0,
+      "inode": 21900953,
+      "mode": 365,
+      "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+      "uid": 0
+    }
+  },
+  "read_only": true,
+  "schema": "combined-budget-after-control-pins-v1",
+  "task_or_source_data_read": false,
+  "worker_operation": false
+}

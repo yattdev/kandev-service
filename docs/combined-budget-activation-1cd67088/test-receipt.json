@@ -1,0 +1,17 @@
+{
+  "candidate_sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d",
+  "command": "PYTHONPATH=tests python3 -B -m unittest -q test_budget_handover test_effective_runner_contract test_effective_runner_bytecode",
+  "elapsed_seconds": 0.533,
+  "errors": 0,
+  "failures": 0,
+  "fixture_roots_created": 56,
+  "fixture_roots_removed": 56,
+  "forbidden_live_attempts": [],
+  "java_maven_vm_docker_product_operations": false,
+  "new_transaction_and_writer_cases": 32,
+  "retained_prior_cases": 24,
+  "schema": "combined-budget-offline-regressions-v1",
+  "scope": "offline source/protocol/synthetic fixtures only; fake owner and fixture capsule pin do not establish runtime authority, installation, delivery or product acceptance",
+  "skips": 0,
+  "tests": 56
+}

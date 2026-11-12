@@ -1,0 +1,50 @@
+{
+  "schema": "combined-budget-retained-supervisor-transaction-v1",
+  "state": "SOURCE_PROTOCOL_ONLY_NOT_INSTALLED_NOT_A_SUPPORTED_LIVE_OPERATION",
+  "approval_missing": false,
+  "owner_route": "existing canonical host source/operator thread 01a1c739-a14c-7922-a1b7-9d92ee9b579f",
+  "current_runtime_gateway": "UNAVAILABLE",
+  "library_entry": "activate_from_authenticated_owner(owner, operation_id, exact_candidate_bytes, exact_activation_bytes, durable_journal)",
+  "library_authority": "None by itself. Only a reviewed in-process retained-supervisor integration may supply owner/journal. External dictionaries, fake owners, SourceGo and filesystem hashes cannot authenticate live ownership.",
+  "exact_candidate_sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d",
+  "installed_base_sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4",
+  "worker_generation": 6,
+  "metadata_scope": "selected-closure-v2",
+  "combined_budget_bytes": 1073741824,
+  "entry_limit": 100000,
+  "path_byte_limit": 16777216,
+  "whole_task_metadata_verified": false,
+  "omitted_subtree_metadata": "UNKNOWN",
+  "prerequisites": [
+    "Existing retained supervisor authenticates the exact original task/session/incarnation/current execution/environment/root/ownership generation using existing internal verification and retained kernel handles; no process/SQL discovery, registration create/renew or impersonation.",
+    "Obtain one supervisor-owned admission fence covering every shared handler from routing through adapter.handle, all old/new module runner/admission locks, registrar checks and job reservation. The current source has no such gateway. An external flock, policy disable or observed-empty ledger is insufficient.",
+    "A complete in-memory witness proves zero active handlers/jobs and no other legacy finite accepted consumer invalidated by changed shared pins; unknown/foreign/stale/drift rejects. Preserve all registrations, epochs, pidfds, root descriptors, runner/Docker/ledger objects and unrelated receipts; do not enumerate task files or leak owner inventory.",
+    "Root-owned non-group/world-writable staging and backups must be owned by the real admitted operator, opened no-follow and CAS-bound to exact current controls. Stage exact candidate and derived activation only after the authenticated binding/fence prerequisites. No inactive staging or backup is claimed in this result.",
+    "Durable create-exclusive operation journal is owned by that supervisor. Same operation cannot replay; an existing incomplete operation can only be reconciled against its exact journal. Stage/backup refs, content hashes and before vector must be durable before effects. The unit-test memory journal does not implement this runtime prerequisite."
+  ],
+  "phases": [
+    "Authenticate and fence; capture complete binding, controls and retained object identities; deny incompleteness without changing live controls.",
+    "Stage exact candidate, derived activation and immutable captured backups; revalidate full generation/binding/vector under the same fence.",
+    "Latch default-retained fail-closed fence BEFORE first possible effect; lease context exit cannot unfence after an uncertain arm result, exception or successful verification.",
+    "Under that same fence journal REQUESTED/CONFIRMED for exact worker publication, exact selected activation publication and cached adapter compare-and-swap. The new candidate adapter wraps the unchanged original registrar/runner/ledger; no registration mint/renew or deletion of cached attributes.",
+    "Independently read back installed worker/activation and effective loaded adapter hash; compare exact original binding and retained object identities; require all preservation vector fields unchanged.",
+    "Library returns VERIFIED_HELD_FOR_OWNER_COMMIT with activated=false. It NEVER unfences or claims operational activation. Actual durable owner finalization/release is a missing runtime primitive, not implemented or simulated as live by this delivery.",
+    "The real owner must durably journal verification/release intent and finalization with a reviewed default-retain, crash-safe reconciliation path before atomic admission release. No fallible callback after release can manufacture a safe rejection. Independent post-finalization loaded-revision/binding receipt is required before claiming activated.",
+    "Unknown at any effect preserves captured pins, buffers, journal and retained fence; no automatic retry/rollback. A later exact journal reconciliation must determine which effects happened. Any separately admitted rollback uses only the captured old controls/cached object under the same preserving fence; otherwise remain HELD."
+  ],
+  "application_public_delivery": {
+    "state": "GUARDED_WRITER_UNAVAILABLE_NOT_PROVISIONED",
+    "future_library_entry": "provision_under_authenticated_lease(lease, approved_36_file_capsule, exact_source_manifest)",
+    "required_source_manifest_sha256": "c56f67d1f3888966e5c5ef705f1bf877e5f52268db05eb5beb524281b040ca6f",
+    "required_source_payload_files": 36,
+    "required_source_payload_bytes": 532219,
+    "directory_name": ".support-effective-runner-contract-93968b7f",
+    "mechanism": "Authenticated owner supplies retained exact root FD and observed effective namespace UID/GID, not a caller path or guessed ownership equivalence. Hold the owner's provision lease through final no-follow identity/content/mode readback; original task-root binding comes from trusted verification, not fstat alone.",
+    "semantics": "New0700 directory only, regular0400 public files only, no overwrite, no existing product/cache/private file read. Source manifest bound to fixed prior packet. Named file/directory replacement, symlink, FIFO, foreign/stale owner and custody drift fail closed; own partial outputs remain inert on failure with no automatic retry/deletion. Final output includes immutable manifest and delivery receipt. The helper does not authenticate itself or make the existing general artifact inbox API eligible.",
+    "failure_status": "No live gateway/writer invocation occurred; no application directory was created. Partial/uncertain future provision must be reconciled by the exact lease/journal, never replayed."
+  },
+  "supported_live_install_argv": null,
+  "supported_changed_revision_acceptance_argv": null,
+  "acceptance": "NOT_RUN_NO_INSTALLED_CHANGED_REVISION",
+  "remaining_owner_action": "Implement/expose the authenticated retained-supervisor admission fence, durable finalize/reconcile and exact-root FD provision gateway through the existing canonical runtime source owner, prove preserving integration independently, then admit exact captured controls. This cannot be bootstrapped here by replacing pinned transport code, deleting cached attributes, new registration, process injection or restarting the broker."
+}

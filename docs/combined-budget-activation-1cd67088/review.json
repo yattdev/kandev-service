@@ -1,0 +1,131 @@
+{
+  "decisions": {
+    "actual_staging_backup_cache_handover": "NOT_RUN",
+    "additional_Human_permission_missing": false,
+    "installation_go": false,
+    "installed_combined_budget_guard": "UNSUPPORTED",
+    "live_gateway_authenticated_or_installed": false,
+    "original_application_delivery": "NOT_PROVISIONED",
+    "original_caller_runtime_acceptance": "NOT_RUN",
+    "proposal_library_source_go": true,
+    "supported_live_operation_go": false
+  },
+  "existing_route_feasibility": [
+    "The canonical native_worker path retains _registered_admission_v6 on original TEST_WORKERS and rejects a changed control digest. original.lock is released before adapter.handle, so old handler references can remain live.",
+    "RegisteredLaunches checks the on-disk worker digest; selected authorization also binds activation hash. Replacing only worker/policy or deleting a cache attribute cannot establish a preserving transition and can invalidate current callers or in-flight work.",
+    "The historical registered-closure installer invokes controller child/process/environment discovery and operational SQL through COLLECT and writes a new acceptance receipt through ACCEPT. OBSERVE explicitly disclaims atomic quiescence. It is not the requested permitted preserving transaction.",
+    "The existing artifact route performs Coordinator/project/task metadata authorization and writes a different0700 inbox with0600 files. It does not supply the requested original-caller descriptor-rooted0400 capsule operation.",
+    "No matching retained-supervisor maintenance/fence/loaded-revision/provision gateway was found in the inspected canonical sources. This is a technical integration boundary; accepted Human/Root approval is not being reopened."
+  ],
+  "independent_synthetic_verification": {
+    "all_exact_fixture_roots_absent": true,
+    "errors": 0,
+    "exact_fixture_roots": 56,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_attempts": [],
+    "meaning": "Synthetic fake-owner protocol/failure/race and source-artifact tests only. Capsule test patches the expected manifest pin for fictitious fixture bytes. No real authenticated owner/gateway, task delivery, live fence, installation, activation, process identity or product result is proved.",
+    "method": "Offline unittest discovery of test_budget_handover.py and test_effective_runner*.py, instrumenting only OfflineCase fixture creation to retain exact cleanup observations.",
+    "new_library_tests": 32,
+    "prior_contract_and_candidate_tests": 24,
+    "skips": 0,
+    "tests": 56
+  },
+  "remaining_owner_contract": {
+    "actual_finalization": "Unavailable here; library deliberately leaves even hypothetical success fenced until owner-only durable finalization. No unsupported gateway name, hotpatch, process injection, restart or repeated Human-consent request supplied.",
+    "canonical_route": "Existing host source/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f; no new native maintenance assignment invented.",
+    "required_technical_operation": "An independently qualified authenticated in-process retained-supervisor gateway, preserving original registrar epoch/pidfds/owner and all concurrent consumers, with a globally latched admission/handler/runner/retention fence, exact revision/CAS/backups and durable success-or-UNKNOWN disposition; plus original-caller descriptor-bound public delivery."
+  },
+  "request_id": "1cd67088-60c4-4300-87b3-7c4245164d2a",
+  "resolved_review_findings": [
+    "The helper no longer commits or unfences. The owner lease contract must latch fail-closed retention before arm_fail_closed can throw; all post-arm failures including journal and context-exit errors become UNKNOWN. Successful abstract verification returns VERIFIED_HELD_FOR_OWNER_COMMIT with activated=false; durable finalization/release remains outside this uninstalled library.",
+    "Canonical UUID parsing replaces the permissive operation-ID pattern. Exclusive journal creation denies reuse; no blind rollback/replay path is supplied.",
+    "The writer records own-created file fingerprints and verifies named identity, custody, regular type and exact bounded bytes with O_NOFOLLOW|O_NONBLOCK. It rejects tested payload/manifest/directory replacement, FIFO replacement and symlink replacement, without reading existing task input or normalizing permissions."
+  ],
+  "reviewed_at_utc": "2026-11-12T17:16:47.999388+00:00",
+  "reviewed_files": {
+    "docs/combined-budget-activation-1cd67088/after-pins.json": {
+      "bytes": 1989,
+      "sha256": "10e56dceb61a9e56bf553a00c5ae5cb2596037f010723ba7e59a72528c49da4a"
+    },
+    "docs/combined-budget-activation-1cd67088/before-pins.json": {
+      "bytes": 1990,
+      "sha256": "167a18c7781c1c39d0439f082a60d14d63b8a4ce48ff52ae94ede98871ca70ee"
+    },
+    "docs/combined-budget-activation-1cd67088/integration-findings.json": {
+      "bytes": 2793,
+      "sha256": "8471631726e27925812514528af12e1124e588d5b2fa8457a23f45d34c5ea17e"
+    },
+    "docs/combined-budget-activation-1cd67088/operation.json": {
+      "bytes": 451,
+      "sha256": "f0f1737d9266b95e39b78e52adbe17b2413d0079fc27b5c70d04b8220e49e613"
+    },
+    "docs/combined-budget-activation-1cd67088/source-verification.json": {
+      "bytes": 1634,
+      "sha256": "26c4f7b0fa73790d340dd651dd20b78121f463ad16b572e9d61c56783ba8151a"
+    },
+    "docs/effective-runner-contract-93968b7f/combined-budget-candidate.py.txt": {
+      "bytes": 129022,
+      "sha256": "1e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d"
+    },
+    "docs/effective-runner-contract-93968b7f/combined-budget.patch.txt": {
+      "bytes": 4776,
+      "sha256": "20f77696d9b8870bff429b103d79d14435b8710eb07ce1503f09b4fe87d39c14"
+    },
+    "docs/test-worker-evidence/test-worker-v6-selected-policy.json": {
+      "bytes": 261,
+      "sha256": "19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7"
+    },
+    "scripts/install-test-worker-admission.py": {
+      "bytes": 12937,
+      "sha256": "b152f6d5bc0802bab2812b393e48849476383e7f2bd1e72e1b069576cebf23c7"
+    },
+    "scripts/install-test-worker-registered-closure.py": {
+      "bytes": 15181,
+      "sha256": "6f07b28ad4e76978e4b28876419c75cc4e3e2d7bd2d5778723b1354c33043f6a"
+    },
+    "scripts/kandev-agent-docker-broker": {
+      "bytes": 139629,
+      "sha256": "740e2a3f826d90ac24e34fbb4a1d330d8d53d717059a61410b906fde0a57f70a"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 56222,
+      "sha256": "80a9ff043b773ccd33dbda964ba84cdc4660a1841612e7d84c7d64597740bcec"
+    },
+    "scripts/kandev-budget-handover.py": {
+      "bytes": 13566,
+      "sha256": "f5fdc3f69e6c599972551594960d2da92eca834ddb4276a3e12f465630e69e4b"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 126681,
+      "sha256": "aa6e8d2236ed463ccabec7e2ea7c0bacb92f428b55cbd81921619749efc447f4"
+    },
+    "tests/test_budget_handover.py": {
+      "bytes": 12473,
+      "sha256": "23638b47b3174ba52f2025348d438558d42a4875264771486cd965b8a00c2e21"
+    }
+  },
+  "reviewer_capacity": "Distinct advisory Codex child reviewer; not a native Kandev Review assignee, authenticated runtime owner, installer or original caller.",
+  "reviewer_effects": {
+    "canonical_controls_modified": false,
+    "implementation_edited": false,
+    "live_capture_process_socket_SQL_or_lifecycle_operation": false,
+    "product_probe_job_or_tests": false,
+    "staging_install_activation_or_real_writer_invoked": false,
+    "task_or_application_source_cache_read": false,
+    "writes": [
+      "this new exclusive review.json only"
+    ]
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "schema": "combined-budget-activation-advisory-source-review-v1",
+  "source_assessment": [
+    "Candidate is fixed to SHA2561e2cd6996ec33a80615b23549357da41c3dbf66a948184bb8545288686f9ea1d. Activation derives only the worker control hash from exact prior19ce663f862a3fc916770b7edb14b00c59af94a25c19df8ec41956ccb79e9be7; selected-closure scope, version, base-policy binding and enabled state remain otherwise identical.",
+    "Abstract activation requires complete globally fenced quiescence with zero active handlers, jobs and legacy accepted consumers. It compares the exact owner ceiling and base pins, preserves original Service/registrar/epoch/locks/Docker identities, checks adapter ownership and cache CAS readback, and compares the remaining before/after preservation vector.",
+    "Those object and scalar checks do not themselves acquire or prove a real global fence. Authentication, all-request-path fencing, original pidfd/registry preservation, immutable snapshots, staged backups, file publication/CAS and durable append-only journal semantics are mandatory methods of an absent retained-supervisor integration.",
+    "The source imports/executes only the exact approved candidate for constructing its adapter under a supplied owner. It has no public apply CLI, path-to-task fallback, registrar creation, process discovery, operational SQL, socket connection, restart, product command or live-install integration.",
+    "Descriptor-only delivery is a future gateway-dependent operation restricted to the fixed36-file532219-byte capsule manifest pin and exact new directory. It never claims task identity from a pathname or descriptor alone. SAME-caller/root authentication and namespace ownership provenance must come from the real lease before/after; a Python fake lease is not that evidence.",
+    "0400 files and0700 directories supply bounded observed custody, not permanent OS immutability against their owner. Original owner/Root must independently verify complete delivered bytes; concurrent or later mutations never become an execution grant."
+  ],
+  "verdict": "CONDITIONAL_SOURCE_GO_FOR_UNINSTALLED_PROPOSED_LIBRARY_ONLY"
+}

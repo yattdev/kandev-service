@@ -1,0 +1,48 @@
+{
+  "all_existing_controls_preserved": true,
+  "application_delivery": {
+    "application_directory_created": false,
+    "application_root_read": false,
+    "reason": "Existing artifact-delivery API authenticates Coordinator metadata/project-artifact delivery into a different inbox; it does not provision this exact SAME-session FD-rooted public capsule. No Support path-copy fallback permitted.",
+    "requested_new_directory": ".support-effective-runner-contract-93968b7f",
+    "state": "NOT_PROVISIONED"
+  },
+  "cached_adapter": {
+    "installed_loaded_revision": "UNKNOWN_NO_AUTHENTICATED_IN_PROCESS_READBACK",
+    "no_ad_hoc_cache_mutation": true,
+    "source_observation": [
+      "Operations retain _registered_admission_v6 on original.TEST_WORKERS and reject control hash drift.",
+      "Original lock does not span adapter.handle; existing callers may retain references.",
+      "RegisteredLaunches checks on-disk control hash and selected activation during authorization.",
+      "Independently loaded modules have separate module-level ADMISSION_LOCK.",
+      "Original registrar/control socket has no authenticated maintenance fence/loaded-revision/public-provision operation."
+    ]
+  },
+  "canonical_source_operator_route": "01a1c739-a14c-7922-a1b7-9d92ee9b579f (existing host source/operator thread; not a Kandev task UUID)",
+  "finite_original_caller_binding": {
+    "probe_replayed": false,
+    "reason": "No supported current authenticated retained-supervisor operation. Historical receipt and request tuple are not fresh binding.",
+    "registration_created_or_renewed": false,
+    "state": "NOT_OBSERVED"
+  },
+  "historical_installer": {
+    "eligible": false,
+    "invoked": false,
+    "reason": [
+      "COLLECT discovers controller child processes and uses operational SQL; forbidden in this request.",
+      "ACCEPT produces a new finite native receipt; creation/renewal is forbidden.",
+      "OBSERVE explicitly does not claim atomic admission quiescence; an external flock/empty ledger cannot fence in-process handlers.",
+      "GATE disables shared policy; not a preserving all-caller runtime handover."
+    ]
+  },
+  "independent_lifecycle_interfaces": "fe41 namespace/LF work is excluded and not a prerequisite.",
+  "inspected_checkouts": [
+    "/home/ayattara/Code/kandev",
+    "/home/ayattara/Code/kandev-source"
+  ],
+  "known_broader_suite": "138/140 USER/LOGNAME failures retained; no broader-suite all-green claim.",
+  "permissions": "Human/Root approval accepted; no additional consent missing.",
+  "request_id": "1cd67088-60c4-4300-87b3-7c4245164d2a",
+  "schema": "combined-budget-existing-integration-qualification-v1",
+  "tool_discovery": "No callable Kandev maintenance/activation/provision gateway in current tools; canonical local source inspected."
+}

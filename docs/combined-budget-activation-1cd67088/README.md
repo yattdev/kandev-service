@@ -1,0 +1,13 @@
+This request's exact budget candidate is still uninstalled. Human/Root permission is accepted; the missing prerequisite is a preserving authenticated runtime operation.
+
+Both checkouts were inspected. Before/after bounded hash/stat reads of eight fixed installed platform files match byte-for-byte and preserve the recorded identities. They do not prove the live cached adapter or original-caller binding. No task/process/SQL discovery, worker probe/job, reservation, installation or activation occurred.
+
+`integration-findings.json` identifies why the historical installer and generic artifact inbox are unsuitable. `proposed-transaction.json` gives the closed owner contract and finite integration route. The source library adds default-retained fencing and exact candidate/activation checks, but deliberately has no public apply command. Successful synthetic handover returns VERIFIED_HELD_FOR_OWNER_COMMIT, never operational activation. The real retained-supervisor gateway, durable finalization and exact-root provision lease remain absent.
+
+The new descriptor-only public writer is also an inert future integration helper. Tests use fictitious public files and explicitly substitute the fixture manifest hash; this is not a provision of the real capsule or authenticated application acceptance. No application root was read, no public directory was created there and no ownership equivalence was asserted.
+
+The original candidate, patch, prior review, contract and nineteen-case receipt remain preserved in their existing immutable packet. Copies here are public evidence only. New tests cover global quiescence/fencing, wrong/stale binding, wrong pins, journal/arm/context uncertainty, retained runtime identity, no replay, named-file and directory replacement, symlink/FIFO denial and descriptor-only provision behavior. Existing runner/bytecode tests remain source/fixture proof, not Maven/JUnit consumption.
+
+No exact changed-revision caller acceptance argv is certified: the changed revision has not been installed or activated. The original successful readiness grant remains consumed. Original MAIN's selected manifest/product operations remain under Root's existing conditional r4.1; Support ran none. The separate namespace/LF incident is untouched. Known broader-suite138/140 USER/LOGNAME failures remain recorded; focused offline tests do not imply a green broader suite.
+
+Next technical action belongs to the existing canonical source/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f: supply and independently qualify the retained-supervisor runtime gateway described here. No new platform task, named assignee, repeated permission visit or Human relay is requested.
