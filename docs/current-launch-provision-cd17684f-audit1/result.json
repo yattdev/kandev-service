@@ -1,0 +1,80 @@
+{
+  "changed_source": {
+    "expiry": "At most32 per-live-lease daemon Timer threads; cancel on release/use/close; FakeTimer only in tests",
+    "old_live_class_method_bootstrap_required": false,
+    "old_retention_closure_replacement_required": false,
+    "operations_candidate_change_required": true,
+    "registrar_bridge": "Reuses unchanged original registrar and original bound verifier/helper namespace; checks function/helper and source controls before/after initial auth and retained use",
+    "source_pins": "pins.json",
+    "worker_candidate_change_required": false
+  },
+  "conditional_original_owner_vectors": "OPERATOR-TRANSACTION.md; not supported/installed today",
+  "deduplication_key": "current-launch-export-retained-root-provision-lease-01ac-20261113",
+  "historical_evidence": "Initial cd176 packet, parent terminal391, old callers and prior controls retained unchanged",
+  "independent_review": {
+    "activation_go": false,
+    "fixture_roots_removed": 40,
+    "forbidden_live_attempts": [],
+    "installation_go": false,
+    "review_bytes": 8825,
+    "review_sha256": "f4fe7f9001fb71399e67f3dedbd686ed403d0502d8b148d48af748b36e609298",
+    "tests": 40,
+    "verdict": "CONDITIONAL_SOURCE_GO_FOR_REGISTRAR_BRIDGE_AND_INERT_OPS_INTEGRATION; ACTIVATION_NO_GO"
+  },
+  "live": {
+    "activation": "NOT_RUN",
+    "canonical_worker_operations_client_unchanged": true,
+    "certified_acceptance_argv": null,
+    "direct_DB_or_process_environment_lookup": false,
+    "effective_loaded_revision_readback": "NOT_RUN",
+    "generic_interface_installed": false,
+    "host_staging_production_connections": 0,
+    "original01ac_acceptance": "NOT_RUN",
+    "real_registration_mint_renewal_or_lease": false,
+    "session_queue_restart_reset_or_lifecycle_change": false,
+    "source_or_private_task_content_reads": false
+  },
+  "no_automatic_next_authority": "Generic lease does not provision an Ansible runtime, contact hosts, write files or authorize production; exact publisher and staging-only capability require separate source review",
+  "recorded_at": "2026-11-13T03:30:26.080647+00:00",
+  "remaining_exact_predicate": "Supported preserving shared transport-control publication/admission fence with durable journal, current-consumer handover and independent installed/effective original-binding readback; no such qualified operation established",
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "smallest_instance_owner_action": "Assign existing canonical maintenance route01a1c739 against this intake/dedup key and obtain attributable acceptance/start plus the exact preserving control transaction review, or technical refusal. Additional Human testing consent is not missing.",
+  "source_execution": {
+    "canonical_operator_assignment": "NOT_ESTABLISHED",
+    "canonical_operator_route": "01a1c739-a14c-7922-a1b7-9d92ee9b579f",
+    "eta": "UNKNOWN",
+    "executor": "kandev-support.service",
+    "implementer": "this active /root Support execution in canonical deployment main",
+    "previous_attributable_processing_record": "intake-reference.json",
+    "source_work_done": true
+  },
+  "status": "BLOCKED",
+  "verification": {
+    "cleanup_verification": "Every test tearDown asserts its own TemporaryDirectory no longer exists",
+    "errors": 0,
+    "failures": 0,
+    "fixture_roots_removed": 40,
+    "forbidden_live_effect_attempts": 0,
+    "recorded_at": "2026-11-13T03:29:37.495409+00:00",
+    "scope": "Own synthetic peer pipes/root fixtures; canonical source loaded with internal helpers mocked. No actual task/registrar/database/SSH/network/process query.",
+    "skips": 0,
+    "source_pins": {
+      "docs/current-launch-provision-cd17684f-audit1/operations-candidate.py.txt": {
+        "bytes": 60056,
+        "sha256": "124ef2d970c5b7824c34d84a70d28509b471a6b58645a3b0183b96f5e9f52c4e"
+      },
+      "scripts/kandev-current-launch.py": {
+        "bytes": 24977,
+        "sha256": "e8abbbf1ee6787f479b4796998afacfada5692cb22e631ab32e0a0a3a57c0878"
+      },
+      "tests/test_current_launch_provision.py": {
+        "bytes": 27930,
+        "sha256": "6629b62dccc1df72c82dd894a212659da1d11b546c3c1f72caf3ee804e8c075f"
+      }
+    },
+    "success": true,
+    "suite": "test_current_launch_provision.py",
+    "tests": 40,
+    "timers": "FakeTimer only; real Thread.start blocked"
+  }
+}

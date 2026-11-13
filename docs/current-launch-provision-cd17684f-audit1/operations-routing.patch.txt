@@ -1,0 +1,50 @@
+--- a/scripts/kandev-agent-docker-operations.py
++++ b/scripts/kandev-agent-docker-operations.py
+@@ -914,7 +914,47 @@
+             os.close(peer_fd)
+ 
+ 
++def current_launch_maintenance(broker, root, args, stdin):
++    """Candidate route through the existing authenticated peer/registrar only."""
++    if stdin is None or not hasattr(stdin, 'stream') or broker.TEST_WORKERS is None:
++        raise broker.BrokerError('current-launch registrar transport unavailable')
++    try:
++        module_path = Path(__file__).with_name('kandev-current-launch.py')
++        source = native_module_bytes(module_path)
++        control_hash = hashlib.sha256(source).hexdigest()
++        original = broker.TEST_WORKERS.launches
++        with original.lock:
++            cached = getattr(original, '_current_launch_module_v1', None)
++            if cached is not None:
++                if cached['control_hash'] != control_hash:
++                    raise ValueError('reviewed current-launch module handover required')
++                module = cached['namespace']
++            else:
++                module = {'__file__': str(module_path), '__name__': 'kandev_current_launch_v1'}
++                exec(compile(source, str(module_path), 'exec', dont_inherit=True), module)
++                original._current_launch_module_v1 = {'control_hash': control_hash, 'namespace': module}
++        worker_path = Path(__file__).with_name('kandev-test-worker.py')
++        worker_source = native_module_bytes(worker_path)
++        worker_hash = hashlib.sha256(worker_source).hexdigest()
++        # A read-only adapter over original registrations. No runner, policy
++        # activation, registration creation, token minting or alternate socket.
++        worker = {'__file__': str(worker_path), '__name__': 'kandev_existing_registrar_v1'}
++        exec(compile(worker_source, str(worker_path), 'exec'), worker)
++        registered = worker['RegisteredLaunches'](broker.TEST_WORKERS.launches, worker_hash)
++        registrar = module['RegistrarBridge'](registered, worker)
++        manager = module['attach'](registrar, module['SCOPE'], control_hash)
++        with module['kernel_peer'](stdin.stream) as peer:
++            result = module['dispatch'](manager, root, peer, args)
++        return {'returncode': 0, 'stdout': json.dumps(result, sort_keys=True) + '\n', 'stderr': ''}
++    except Exception:
++        # Never serialize original registration, environment, private reason,
++        # process/socket data, rejected payload or raw exception text.
++        raise broker.BrokerError('current-launch operation denied; preserve receipts; no automatic retry') from None
++
++
+ def handle(broker, root, cwd, args, stdin=None):
++    if args[:3] == ['kandev', 'maintenance', 'current-launch-v1']:
++        return current_launch_maintenance(broker, root, args[3:], stdin)
+     if args[:1] in (['kandev-worker-v6'], ['kandev-worker-v6-registered']):
+         return native_worker(broker, root, cwd, args[1:], stdin, registered=args[0] == 'kandev-worker-v6-registered')
+     operations = Operations(broker, root, cwd, stdin)

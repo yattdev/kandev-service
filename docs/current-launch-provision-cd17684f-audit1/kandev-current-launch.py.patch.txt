@@ -1,0 +1,185 @@
+--- a/scripts/kandev-current-launch.py
++++ b/scripts/kandev-current-launch.py
+@@ -1,8 +1,9 @@
+ """Registered current-launch export and retained-root leases, version 1.
+ 
+ Source candidate, NOT activated. Only the existing authenticated broker may
+-construct Peer and call dispatch. No registration, DB, environment, process or
+-task-content reader lives here. Existing registrar bind/verify remain mandatory.
++construct Peer and call dispatch. No diagnostic DB/SQL, environment or task-data
++interface lives here. Existing registrar bind/verify and its trusted internal
++verification helpers remain mandatory; no Support-side lookup is performed.
+ Lease IDs are correlation handles, not bearer credentials. Descriptors never
+ cross the wire. The future exact capability writer requires separate review.
+ """
+@@ -17,6 +18,7 @@
+ import socket
+ import stat
+ import struct
++import threading
+ import time
+ import uuid
+ 
+@@ -103,6 +105,84 @@
+     return values
+ 
+ 
++class RegistrarBridge:
++    """Versioned retained API over the SAME original registrar, without patching it.
++
++    core is obtained ONLY by the authenticated broker loader from protected
++    worker code for its file/control check. Trust routines are retained from
++    the ORIGINAL bound verifier's namespace, even if its loaded revision differs
++    from the current worker file. No public argument supplies a database, PID,
++    environment or metadata query. Initial issue uses the genuine kernel peer.
++    """
++    def __init__(self, registered, core):
++        names = ('metadata', 'process', 'ancestry', 'execution_workspace_identity')
++        original = registered.original
++        verifier = getattr(original, 'verify', None)
++        function = getattr(verifier, '__func__', None)
++        namespace = getattr(function, '__globals__', None)
++        require(getattr(verifier, '__self__', None) is original
++                and type(namespace) is dict
++                and all(callable(namespace.get(name)) for name in names)
++                and callable(core.get('native_file_hash'))
++                and type(core.get('__file__')) is str, 'TRUSTED_REGISTRAR_CORE_UNAVAILABLE')
++        self.registered, self.original = registered, original
++        self.control_hash = registered.control_hash
++        self.verifier, self.namespace = function, namespace
++        self.core = {name: namespace[name] for name in names}
++        self.file_hash, self.core_path = core['native_file_hash'], core['__file__']
++
++    def retained_ready(self):
++        verifier = getattr(self.original, 'verify', None)
++        return (getattr(verifier, '__self__', None) is self.original
++                and getattr(verifier, '__func__', None) is self.verifier
++                and all(self.namespace.get(name) is value for name, value in self.core.items()))
++
++    def _control_check(self):
++        require(self.retained_ready(), 'RETAINED_VERIFIER_CHANGED')
++        require(self.file_hash(self.core_path) == self.control_hash, 'REGISTRAR_CONTROL_CHANGED')
++
++    def bind(self, root, pid, fd):
++        with self.original.lock:
++            self._control_check()
++            result = self.registered.bind(root, pid, fd)
++            self._control_check()
++            return result
++
++    def verify(self, identifier, root, pid, fd):
++        with self.original.lock:
++            self._control_check()
++            result = self.registered.verify(identifier, root, pid, fd)
++            self._control_check()
++            return result
++
++    def retained(self, identifier, root, expected, guard_fd, root_fd):
++        with self.original.lock:
++            self._control_check()
++            record = self.original.entries.get(identifier)
++            require(record is expected and record['epoch'] == self.original.epoch
++                    and record['root'] == str(root), 'RETAINED_REGISTRATION_CHANGED')
++            require(alive(record['pidfd']) and alive(guard_fd), 'REGISTRATION_REVOKED')
++            anchor = self.core['process'](record['guard_pid'])
++            require(anchor['start'] == record['guard_start'], 'RETAINED_GUARD_CHANGED')
++            chain = self.core['ancestry'](record['guard_pid'])
++            # This is the new authenticated registrar interface's normal
++            # internal live-state check, not a diagnostic database proxy.
++            current = self.core['metadata'](self.original.database, root, record['owner'], chain)
++            require(current == record['owner'], 'RETAINED_OWNER_CHANGED')
++            if 'execution_workspace_path' in current:
++                require(self.core['execution_workspace_identity'](current['execution_workspace_path'], Path(root))
++                        == record['workspace_identity'], 'RETAINED_WORKSPACE_CHANGED')
++            opened, named = os.fstat(root_fd), Path(root).stat()
++            require(stat.S_ISDIR(opened.st_mode)
++                    and (opened.st_dev, opened.st_ino) == tuple(record['root_identity'])
++                    and (named.st_dev, named.st_ino) == tuple(record['root_identity']), 'RETAINED_ROOT_CHANGED')
++            require(alive(record['pidfd']) and alive(guard_fd)
++                    and self.core['process'](record['guard_pid'])['start'] == record['guard_start'],
++                    'RETAINED_REGISTRAR_CHANGED')
++            self._control_check()
++            return record
++
++
+ class Manager:
+     """One instance per retained supervisor; never replace one with live tickets.
+ 
+@@ -111,7 +191,7 @@
+     Internal consume is NOT an RPC and accepts only a future reviewed server
+     publisher, never a callback/command/path supplied by a client.
+     """
+-    def __init__(self, registrar, scope, control_hash, clock=time.monotonic):
++    def __init__(self, registrar, scope, control_hash, clock=time.monotonic, timer_factory=None):
+         require(type(scope) is dict and set(scope) == set(SCOPE), 'SCOPE_INVALID')
+         require(all(type(scope[k]) is str and ID.fullmatch(scope[k]) for k in SCOPE if k != 'root'),
+                 'SCOPE_INVALID')
+@@ -119,6 +199,7 @@
+         require(type(control_hash) is str and re.fullmatch('[0-9a-f]{64}', control_hash), 'CONTROL_INVALID')
+         self.registrar, self.scope, self.control_hash = registrar, dict(scope), control_hash
+         self.clock, self.lock = clock, registrar.original.lock
++        self.timer_factory = threading.Timer if timer_factory is None else timer_factory
+         self.tickets, self.unknown_registrations = {}, set()
+         self.closed = False
+         self.cleanup_unknown = False
+@@ -178,6 +259,12 @@
+ 
+     def _close_handles(self, ticket):
+         failed = False
++        timer = ticket.pop('timer', None)
++        if timer is not None:
++            try:
++                timer.cancel()
++            except Exception:
++                failed = True
+         for name in ('root_fd', 'guard_fd'):
+             fd = ticket.pop(name, None)
+             if fd is not None:
+@@ -190,7 +277,7 @@
+             raise Denied('LEASE_HANDLE_CLEANUP_UNKNOWN')
+ 
+     def collect(self):
+-        """Existing supervisor retention tick must call this; no new daemon."""
++        """Own bounded expiry timer; no old retention-loop replacement needed."""
+         with self.lock:
+             self._collect()
+ 
+@@ -235,7 +322,7 @@
+ 
+     def issue(self, root, peer):
+         with self.lock:
+-            require(callable(getattr(self.registrar.original, 'verify_retained', None)),
++            require(callable(getattr(self.registrar, 'retained_ready', None)) and self.registrar.retained_ready(),
+                     'RETAINED_REGISTRAR_API_UNAVAILABLE')
+             record, owner, witness = self._authenticate(root, peer)
+             self._collect()
+@@ -257,10 +344,20 @@
+                 ticket = dict(id=identifier, record=record, owner=owner, witness=witness,
+                     root_fd=fd, guard_fd=guard_fd, root_identity=identity,
+                     expires=self.clock() + TTL, issued_at=time.time(), state='ISSUED')
++                timer = self.timer_factory(TTL, self.collect)
++                timer.daemon = True
++                ticket['timer'] = timer
+                 # No ticket is visible until all verification and retained
+                 # handles exist under the original registrar lock.
+                 self.tickets[identifier] = ticket
+                 fd = guard_fd = None
++                try:
++                    timer.start()
++                except BaseException:
++                    ticket['state'] = 'ISSUE_SCHEDULER_FAILED'
++                    self._close_handles(ticket)
++                    del self.tickets[identifier]
++                    raise Denied('LEASE_EXPIRY_SCHEDULER_UNAVAILABLE') from None
+                 return self._public(ticket)
+             finally:
+                 for handle in (fd, guard_fd):
+@@ -306,7 +403,7 @@
+     def consume_retained(self, identifier, trusted_publisher):
+         """SERVER-ONLY operator hook; no caller PID is invented or reused.
+ 
+-        Uses the NEW registrar verify_retained interface and guard/root handles
++        Uses the versioned registrar retained interface and guard/root handles
+         issued while the real peer was authenticated. The CLI peer may have
+         exited. No public RPC dispatch reaches this method. There is no writer
+         or operator credential mechanism here; exact publishers need review.

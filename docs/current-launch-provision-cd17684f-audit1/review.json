@@ -1,0 +1,123 @@
+{
+  "activation_go": false,
+  "capacity": "Independent advisory source/security reviewer, not native Kandev Review, authenticated runtime owner, canonical operator or a new maintenance assignment.",
+  "created_at": "2026-11-13T03:30:34.886761+00:00",
+  "findings": [
+    "The new RegistrarBridge is a source-level internal registrar integration. It delegates initial authentication to unchanged RegisteredLaunches.bind/verify using the genuine kernel socket peer. Only a genuine issued Manager ticket reaches server-only retained consumption; no public identity/DB/PID query, callback, consume operation or descriptor export is introduced.",
+    "The bridge retains the same original registrar object, lock, epoch, entries, registration identity and guard handles. It derives trusted live-check helpers from the original bound verify function's actual namespace, not newer loaded worker trust helpers. The protected current worker namespace supplies the file/control check only.",
+    "The additional review finding is fixed: bind and verify now check frozen verifier/helper identities and current control before and after delegation under the original lock, so cached-manager export/status/release cannot silently use a changed trust namespace. Retained use performs the same checks. New fixtures exercise malicious newer helpers, original helper/verifier drift and drift during binding.",
+    "The bridge reproduces the guarded retained-owner/root/guard checks as a server-only trusted method using existing internal metadata/process/ancestry/workspace routines. The actual unchanged canonical Launches class is exercised in synthetic tests without adding verify_retained or altering its class/state. No Support-side live lookup was executed.",
+    "Bounded per-live-lease daemon Timer threads remove the source dependency on replacing the old retention closure. FakeTimer tests cover idle expiry, cancellation and scheduler failure; the independent run prohibited real Thread.start. Timers close only manager-owned duplicate handles. Live scheduling/preservation remains an activation-review predicate, not proven by these tests.",
+    "Existing exact scope, original-peer PIDFD requirement, owner/generation/guard/root witness, protected canonical root descriptors, TTL60/max32, duplicate-live denial, authenticated status/release, post-effect UNKNOWN/tombstone handling and borrowed-descriptor identity safeguards remain present. No numeric caller fallback, identity environment change, registration creation/renewal or permission normalization is added.",
+    "Operations retains the exact module namespace and manager on the original registrar and refuses source/scope/worker-control changes without reviewed handover. Repeated-load candidate tests preserve lease/status/release behavior. The full operations candidate and patch remain inert; canonical worker6a09 and operations e5c are unchanged.",
+    "README/operator transaction correctly supersede the earlier proposed live-class/retention-loop bootstrap at SOURCE level only. The old worker candidate is historical and not part of this new alternative. Source GO does not imply the new module, timers or ops route are installed or loaded.",
+    "Intake-reference is separately attributed operator evidence of Support source execution. This advisory review does not infer that the distinct canonical operator thread is assigned, executing activation, or has accepted a work order/ETA."
+  ],
+  "independent_tests": {
+    "errors": 0,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_attempts": [],
+    "guarded_actions": [
+      "real Thread.start",
+      "socket.connect/bind/getaddrinfo",
+      "subprocess.Popen/os.system/exec/posix_spawn",
+      "sqlite3.connect",
+      "open/scandir under /proc or /data/tasks"
+    ],
+    "own_temporary_roots_created": 40,
+    "own_temporary_roots_remaining": 0,
+    "scope": "Own pipes/root descriptors, FakeTimer and mocked existing registrar helpers. No real thread, live registrar or metadata verification.",
+    "skips": 0,
+    "tests": 40,
+    "unchanged_124_case_suite_repeated": false
+  },
+  "installation_go": false,
+  "native_current_owner_acceptance": "NOT_RUN",
+  "negative_scope": [
+    "no task/product/private paths read",
+    "no live DB/process/environment/socket/SSH diagnostics",
+    "no actual registration/bind/verify/probe/job/Ansible execution",
+    "no real Timer threads started",
+    "no install/activation/restart/caller replacement",
+    "no canonical worker/ops edits by reviewer",
+    "only this new exclusive review receipt created"
+  ],
+  "pass": "automatic escalation audit 1",
+  "publisher_or_host_execution_go": false,
+  "remaining_unqualified_predicates": [
+    "Supported preserving shared transport/control publication fence, durable operation journal and exact current-consumer hash handover/readback. The ops file participates in finite native grants; file copy/cache lock/idle observation is not preserving publication proof.",
+    "Actual original-registry/module/lock/epoch/entry/kernel/root preservation and effective installed/loaded revision evidence under that operator transaction. Source tests cannot authenticate the current01ac runtime.",
+    "A future bounded new-only capability publisher requires separate exact artifact/target/key pins, descriptor-only no-overwrite writes and durable journal before effects. This interface is not that writer; its in-memory unknown tombstones do not establish crash-persistent replay prevention.",
+    "Canonical operator assignment/work order, runtime timer ownership/cleanup qualification, installation review and actual original-owner consumption remain unestablished. No repeated Human consent is invented as the blocker.",
+    "No Ansible runtime, staging/production discovery, SSH authority or execution admission follows from this generic primitive."
+  ],
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "reviewed_files": {
+    "docs/current-launch-provision-cd17684f-audit1/OPERATOR-TRANSACTION.md": {
+      "bytes": 4387,
+      "sha256": "ec9b9b26d9824095cb29b8864758c64cebca4efa002a618be07a0d769069c5f9"
+    },
+    "docs/current-launch-provision-cd17684f-audit1/README.md": {
+      "bytes": 2965,
+      "sha256": "1ec1330cd19c6dd0fd32adb667564b67a15fe0e8914346077482b9d0ff457c3a"
+    },
+    "docs/current-launch-provision-cd17684f-audit1/intake-reference.json": {
+      "bytes": 1069,
+      "sha256": "291c48519c324a9d1c795eafae1cd15913820245f41e3de225936fc802e812ac"
+    },
+    "docs/current-launch-provision-cd17684f-audit1/operations-candidate.py.txt": {
+      "bytes": 60056,
+      "sha256": "124ef2d970c5b7824c34d84a70d28509b471a6b58645a3b0183b96f5e9f52c4e"
+    },
+    "docs/current-launch-provision-cd17684f-audit1/operations-routing.patch.txt": {
+      "bytes": 3086,
+      "sha256": "649c2cd871d629d26dcc6496ae08aa8ebd4e894f45da6ca58b86ae954f3bfc28"
+    },
+    "docs/current-launch-provision-cd17684f-audit1/run-synthetic.py": {
+      "bytes": 2260,
+      "sha256": "f26f73194a431e424c79561b604487c71419fe4d4480335d8ed1ee46c3b41007"
+    },
+    "docs/current-launch-provision-cd17684f-audit1/test-receipt.json": {
+      "bytes": 1112,
+      "sha256": "6334362486954e1be28a200f3382e63394cd3d8536e1e75650edaa6c11fe0e0a"
+    },
+    "docs/current-launch-provision-cd17684f-audit1/tests.log": {
+      "bytes": 6779,
+      "sha256": "87414bb7b2a5d9d850542dff20dd42aebb41cabf2c2f21f4f6e0d50e04f06b78"
+    },
+    "docs/current-launch-provision-cd17684f/review.json": {
+      "bytes": 9915,
+      "sha256": "2fdab7200cd675ba63fd6253eacb020d7cdaf55debcf03b3d89f90d4fc39ff8d"
+    },
+    "scripts/kandev-agent-docker-broker": {
+      "bytes": 141219,
+      "sha256": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 57463,
+      "sha256": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33"
+    },
+    "scripts/kandev-current-launch.py": {
+      "bytes": 24977,
+      "sha256": "e8abbbf1ee6787f479b4796998afacfada5692cb22e631ab32e0a0a3a57c0878"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "tests/test_current_launch_provision.py": {
+      "bytes": 27930,
+      "sha256": "6629b62dccc1df72c82dd894a212659da1d11b546c3c1f72caf3ee804e8c075f"
+    }
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "source_go": true,
+  "static_patch_verification": {
+    "canonical_worker_and_ops_original_pins_match": true,
+    "ops_patch_check_exit": 0,
+    "pure_in_memory_patch_reconstruction_matched_candidate": true,
+    "worker_source_patch_required_by_new_alternative": false
+  },
+  "verdict": "CONDITIONAL_SOURCE_GO_FOR_REGISTRAR_BRIDGE_AND_INERT_OPS_INTEGRATION; ACTIVATION_NO_GO"
+}

@@ -1,0 +1,25 @@
+
+import hashlib,json,os,stat
+from pathlib import Path
+root=Path('/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-current-launch-provision-cd17684f-audit1')
+assert root.resolve(strict=True)==root
+fd=os.open(root,os.O_RDONLY|os.O_NOFOLLOW|os.O_DIRECTORY)
+anchor=os.fstat(fd);assert anchor.st_uid==1000 and stat.S_IMODE(anchor.st_mode)==0o700
+def read(name):
+ f=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=fd)
+ with os.fdopen(f,'rb') as s:
+  a=os.fstat(s.fileno());assert stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_uid==1000 and stat.S_IMODE(a.st_mode)==0o400 and a.st_size<=1048576
+  raw=s.read(1048577)
+  pin=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_uid,x.st_gid,x.st_nlink,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+  assert len(raw)==a.st_size and pin(a)==pin(os.fstat(s.fileno()))==pin(os.stat(name,dir_fd=fd,follow_symlinks=False))
+ return raw
+raw=read('manifest.json');assert len(raw)==4258 and hashlib.sha256(raw).hexdigest()=='ba015a83b78b9730990ac096fa1b10e3991c42b509a7ba161dd8565bc7601eae'
+m=json.loads(raw);assert len(m['files'])==17
+assert set(os.listdir(fd))==set(m['files'])|{'manifest.json','delivery.json'}
+for name,pin in m['files'].items():
+ assert '/' not in name
+ b=read(name);assert len(b)==pin['bytes'] and hashlib.sha256(b).hexdigest()==pin['sha256']
+assert hashlib.sha256(read('delivery.json')).hexdigest()=='b10d373954a3e1aae2b548d656ea7c9240bbac98d0f44cda2fc948ca72627871'
+assert (root.stat().st_dev,root.stat().st_ino)==(anchor.st_dev,anchor.st_ino)
+os.close(fd)
+print(json.dumps({'independent_readback_equal':True,'payload_files':17,'payload_bytes':sum(p['bytes'] for p in m['files'].values()),'manifest_bytes':len(raw),'manifest_sha256':hashlib.sha256(raw).hexdigest(),'uid':anchor.st_uid,'observed_gid':anchor.st_gid,'file_mode':'0400','directory_mode':'0700','capabilities_provisioned':0,'namespace_equivalence_claimed':False}))

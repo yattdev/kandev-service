@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 17,
+  "delivery_bytes": 591,
+  "delivery_sha256": "b10d373954a3e1aae2b548d656ea7c9240bbac98d0f44cda2fc948ca72627871",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 4258,
+  "manifest_sha256": "ba015a83b78b9730990ac096fa1b10e3991c42b509a7ba161dd8565bc7601eae",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 178425,
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-current-launch-provision-cd17684f-audit1",
+  "uid": 1000
+}

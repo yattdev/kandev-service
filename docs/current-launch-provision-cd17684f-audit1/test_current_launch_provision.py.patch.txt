@@ -1,0 +1,238 @@
+--- a/tests/test_current_launch_provision.py
++++ b/tests/test_current_launch_provision.py
+@@ -19,10 +19,21 @@
+ IDENTIFIER = '44444444-4444-4444-4444-444444444444'
+ 
+ 
++class FakeTimer:
++    def __init__(self,seconds,callback):
++        self.seconds,self.callback=seconds,callback
++        self.started=False;self.cancelled=False
++    def start(self):self.started=True
++    def cancel(self):self.cancelled=True
++    def fire(self):
++        if not self.cancelled:self.callback()
++
++
+ class FakeRegistrar:
+     def __init__(self, root, guard_fd):
+         self.original = types.SimpleNamespace(lock=threading.RLock(), entries={},
+-                                               verify_retained=lambda *a:None)
++                                               verify=lambda *a:None,retained_api_enabled=True,
++                                               database='synthetic-never-opened',epoch='private-registry-epoch')
+         self.control_hash = 'b' * 64
+         self.record = dict(id=IDENTIFIER, epoch='private-registry-epoch', root=str(root),
+             root_identity=(root.stat().st_dev,root.stat().st_ino), pidfd=guard_fd,guard_pid=1234,guard_start=100,
+@@ -36,6 +47,8 @@
+         self.revoked=False;self.ambiguous=False;self.verifications=0;self.retained_calls=0
+         self.hook=None
+ 
++    def retained_ready(self):return self.original.retained_api_enabled
++
+     def bind(self, root, pid, fd):
+         if self.ambiguous or pid!=123 or self.revoked or not g.alive(fd):
+             raise ValueError('PRIVATE_AUTHENTICATION_CANARY')
+@@ -65,7 +78,7 @@
+         self.peer=g.Peer(123,self.peer_read);self.now=0
+         self.registrar=FakeRegistrar(self.root,self.guard_read)
+         self.scope=dict(g.SCOPE,root=str(self.root))
+-        self.manager=g.Manager(self.registrar,self.scope,CONTROL,clock=lambda:self.now)
++        self.manager=g.Manager(self.registrar,self.scope,CONTROL,clock=lambda:self.now,timer_factory=FakeTimer)
+ 
+     def pipe(self):
+         pair=os.pipe();self.descriptors.extend(pair);return pair
+@@ -141,10 +154,12 @@
+     def test_retained_root_and_guard_handles_closed_only_by_owner_release(self):
+         result=self.issue();ticket=self.manager.tickets[result['lease_id']]
+         root_fd,guard_fd=ticket['root_fd'],ticket['guard_fd']
++        timer=ticket['timer']
+         self.assertNotEqual(guard_fd,self.guard_read);self.assertFalse(os.get_inheritable(root_fd))
+         self.assertFalse(os.get_inheritable(guard_fd));os.fstat(guard_fd)
+         out=self.manager.release(result['lease_id'],self.root,self.peer)
+         self.assertEqual(out['state'],'RELEASED');os.fstat(self.guard_read)
++        self.assertTrue(timer.cancelled)
+         for fd in (root_fd,guard_fd):
+             with self.assertRaises(OSError):os.fstat(fd)
+ 
+@@ -163,17 +178,28 @@
+         with self.assertRaises(g.Denied):self.manager.consume_retained(result['lease_id'],publisher)
+         publisher.assert_not_called()
+ 
+-    def test_existing_retention_tick_expires_idle_lease_without_caller(self):
++    def test_owned_timer_expires_idle_lease_without_replacing_old_retention_loop(self):
+         result=self.issue();fd=self.manager.tickets[result['lease_id']]['root_fd']
+-        self.now=g.TTL;self.manager.collect()
++        timer=self.manager.tickets[result['lease_id']]['timer']
++        self.assertTrue(timer.started);self.assertEqual(timer.seconds,g.TTL)
++        self.now=g.TTL;timer.fire()
+         self.assertEqual(self.manager.tickets[result['lease_id']]['state'],'EXPIRED')
++        self.assertTrue(timer.cancelled)
+         with self.assertRaises(OSError):os.fstat(fd)
+ 
+-    def test_old_registrar_without_new_api_cannot_issue_unusable_lease(self):
+-        del self.registrar.original.verify_retained
++    def test_unqualified_bridge_cannot_issue_unusable_lease(self):
++        self.registrar.original.retained_api_enabled=False
+         with self.assertRaises(g.Denied) as error:self.issue()
+         self.assertEqual(str(error.exception),'RETAINED_REGISTRAR_API_UNAVAILABLE')
+         self.assertEqual(self.manager.tickets,{})
++
++    def test_expiry_scheduler_failure_unpublishes_ticket_and_keeps_original_handles(self):
++        class FailingTimer(FakeTimer):
++            def start(self):raise RuntimeError('synthetic-scheduler-failure')
++        self.manager.timer_factory=FailingTimer
++        with self.assertRaises(g.Denied):self.issue()
++        self.assertEqual(self.manager.tickets,{})
++        os.fstat(self.guard_read);self.assertEqual(list(self.root.iterdir()),[])
+ 
+     def test_root_replacement_denies_before_any_publisher(self):
+         result=self.issue();self.root.rename(self.base/'retained');self.root.mkdir(mode=0o700)
+@@ -282,7 +308,8 @@
+             with self.subTest(args=args),self.assertRaises(g.Denied):g.dispatch(self.manager,self.root,self.peer,args)
+ 
+     def test_attach_retains_tickets_and_forbids_silent_control_handover(self):
+-        first=g.attach(self.registrar,self.scope,CONTROL)
++        with mock.patch.object(g.threading,'Timer',FakeTimer):
++            first=g.attach(self.registrar,self.scope,CONTROL)
+         try:
+             result=first.issue(self.root,self.peer)
+             self.assertIs(first,g.attach(self.registrar,self.scope,CONTROL))
+@@ -327,17 +354,24 @@
+                 with g.kernel_peer(types.SimpleNamespace(fileno=lambda:5)):pass
+ 
+     def test_actual_operations_two_loads_retain_namespace_peer_type_and_tickets(self):
+-        source=(REPO/'docs/current-launch-provision-cd17684f/operations-candidate.py.txt').read_bytes()
++        source=(REPO/'docs/current-launch-provision-cd17684f-audit1/operations-candidate.py.txt').read_bytes()
+         ops=types.ModuleType('synthetic_ops');ops.__file__='/synthetic/kandev-agent-docker-operations.py'
+         exec(compile(source,ops.__file__,'exec'),ops.__dict__)
+         module_source=(REPO/'scripts/kandev-current-launch.py').read_bytes().replace(
+             repr(g.SCOPE['root']).encode(),repr(str(self.root)).encode())
+-        worker_source=b'class RegisteredLaunches:\n def __new__(cls, original, control_hash): return original.test_adapter\n'
++        worker_source=(b'class RegisteredLaunches:\n def __new__(cls, original, control_hash): return original.test_adapter\n'
++            b'metadata=process=ancestry=execution_workspace_identity=lambda *args:None\n'
++            b'native_file_hash=lambda *args: '+repr('b'*64).encode()+b'\n')
+         self.registrar.original.test_adapter=self.registrar
++        trusted = {name: (lambda *args: None) for name in
++                   ('metadata','process','ancestry','execution_workspace_identity')}
++        exec('def verify(self, *args): return None', trusted)
++        self.registrar.original.verify=types.MethodType(trusted['verify'],self.registrar.original)
+         def control(path):return module_source if path.name=='kandev-current-launch.py' else worker_source
+         broker=types.SimpleNamespace(TEST_WORKERS=types.SimpleNamespace(launches=self.registrar.original),BrokerError=RuntimeError)
+         stdin=types.SimpleNamespace(stream=types.SimpleNamespace(fileno=lambda:5))
+         with mock.patch.object(ops,'native_module_bytes',side_effect=control),\
++             mock.patch.object(g.threading,'Timer',FakeTimer),\
+              mock.patch.object(g.socket,'fromfd',side_effect=lambda *args:self.fake_connection()):
+             first=json.loads(ops.current_launch_maintenance(broker,self.root,['lease'],stdin)['stdout'])
+             second=json.loads(ops.current_launch_maintenance(broker,self.root,['status',first['lease_id']],stdin)['stdout'])
+@@ -352,7 +386,7 @@
+     # only this class's own api_* methods for its additional regressions.
+     def setUp(self):
+         super().setUp()
+-        path=REPO/'docs/current-launch-provision-cd17684f/worker-registrar-candidate.py.txt'
++        path=REPO/'scripts/kandev-test-worker.py'
+         self.worker=types.ModuleType('retained_registrar_candidate');self.worker.__file__=str(path)
+         exec(compile(path.read_bytes(),str(path),'exec'),self.worker.__dict__)
+         self.original=self.worker.Launches('synthetic-never-opened-db')
+@@ -362,39 +396,91 @@
+         self.stack.enter_context(mock.patch.object(self.worker,'process',return_value={'start':100}))
+         self.stack.enter_context(mock.patch.object(self.worker,'ancestry',return_value={1234:{'start':100}}))
+         self.stack.enter_context(mock.patch.object(self.worker,'metadata',return_value=copy.deepcopy(record['owner'])))
++        self.stack.enter_context(mock.patch.object(self.worker,'native_file_hash',return_value=CONTROL))
++        registered=self.worker.RegisteredLaunches(self.original,CONTROL)
++        self.bridge=g.RegistrarBridge(registered,dict(self.worker.__dict__))
++        self.assertFalse(hasattr(self.original,'verify_retained'))
+         self.root_fd=os.open(self.root,os.O_RDONLY|os.O_DIRECTORY);self.descriptors.append(self.root_fd)
+ 
+     def tearDown(self):
+         self.stack.close();super().tearDown()
+ 
+     def api_valid_existing_registration_returns_same_record_without_peer_substitution(self):
+-        result=self.original.verify_retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++        before=dict(vars(self.original))
++        result=self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
+         self.assertIs(result,self.registrar.record)
+         self.worker.metadata.assert_called_once()
++        self.assertEqual(vars(self.original),before)
+ 
+     def api_generation_drift_denies(self):
+         self.worker.metadata.return_value=dict(self.registrar.record['owner'],ownership_generation=2)
+-        with self.assertRaises(self.worker.WorkerError):
+-            self.original.verify_retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++        with self.assertRaises(g.Denied):
++            self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
+ 
+     def api_replaced_record_or_wrong_root_descriptor_denies(self):
+         self.original.entries[IDENTIFIER]=dict(self.registrar.record)
+-        with self.assertRaises(self.worker.WorkerError):
+-            self.original.verify_retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++        with self.assertRaises(g.Denied):
++            self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
+         self.original.entries[IDENTIFIER]=self.registrar.record
+         other=self.base/'other';other.mkdir();fd=os.open(other,os.O_RDONLY|os.O_DIRECTORY)
+         try:
+-            with self.assertRaises(self.worker.WorkerError):
+-                self.original.verify_retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,fd)
++            with self.assertRaises(g.Denied):
++                self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,fd)
+         finally:os.close(fd)
+ 
+     def api_guard_death_and_start_reuse_deny(self):
+         self.worker.process.return_value={'start':101}
+-        with self.assertRaises(self.worker.WorkerError):
+-            self.original.verify_retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++        with self.assertRaises(g.Denied):
++            self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
+         self.worker.process.return_value={'start':100};self.close_fd(self.guard_write)
+-        with self.assertRaises(self.worker.WorkerError):
+-            self.original.verify_retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++        with self.assertRaises(g.Denied):
++            self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++
++    def api_untrusted_core_or_changed_worker_hash_denies(self):
++        broken=dict(self.worker.__dict__);broken.pop('native_file_hash')
++        with self.assertRaises(g.Denied):g.RegistrarBridge(self.bridge.registered,broken)
++        self.worker.native_file_hash.return_value='c'*64
++        with self.assertRaises(g.Denied):
++            self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++
++    def api_current_worker_helpers_cannot_replace_original_loaded_trust(self):
++        different=dict(self.worker.__dict__)
++        for name in ('metadata','process','ancestry','execution_workspace_identity'):
++            different[name]=mock.Mock(side_effect=AssertionError('newer loaded helper used'))
++        bridge=g.RegistrarBridge(self.bridge.registered,different)
++        self.assertIs(bridge.retained(IDENTIFIER,self.root,self.registrar.record,
++                                   self.guard_read,self.root_fd),self.registrar.record)
++        for name in ('metadata','process','ancestry','execution_workspace_identity'):
++            different[name].assert_not_called()
++
++    def api_original_verifier_or_helper_drift_denies(self):
++        with mock.patch.object(self.worker,'metadata',return_value=self.registrar.record['owner']):
++            with self.assertRaises(g.Denied):
++                self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++        original=self.original.verify
++        self.original.verify=lambda *args: self.registrar.record
++        try:
++            with self.assertRaises(g.Denied):
++                self.bridge.retained(IDENTIFIER,self.root,self.registrar.record,self.guard_read,self.root_fd)
++        finally:self.original.verify=original
++
++    def api_cached_manager_export_status_release_check_frozen_trust(self):
++        registered=types.SimpleNamespace(original=self.original,control_hash=CONTROL,
++            bind=mock.Mock(return_value=IDENTIFIER),verify=mock.Mock(return_value=self.registrar.record))
++        bridge=g.RegistrarBridge(registered,dict(self.worker.__dict__))
++        manager=g.Manager(bridge,self.scope,CONTROL,clock=lambda:self.now,timer_factory=FakeTimer)
++        try:
++            result=manager.issue(self.root,self.peer)
++            registered.bind.reset_mock();registered.verify.reset_mock()
++            with mock.patch.object(self.worker,'metadata',return_value=self.registrar.record['owner']):
++                for operation in (lambda:manager.export(self.root,self.peer),
++                    lambda:manager.status(result['lease_id'],self.root,self.peer),
++                    lambda:manager.release(result['lease_id'],self.root,self.peer)):
++                    with self.assertRaises(g.Denied):operation()
++                registered.bind.assert_not_called();registered.verify.assert_not_called()
++            registered.bind.side_effect=lambda *args: setattr(self.original,'verify',lambda *a:None) or IDENTIFIER
++            with self.assertRaises(g.Denied):manager.export(self.root,self.peer)
++        finally:manager.close()
+ 
+ 
+ def load_tests(loader, standard_tests, pattern):
