@@ -1,0 +1,12 @@
+{
+  "actual_worker_or_application_requests": 0,
+  "created_at": "2026-11-13T02:17:37.104211+00:00",
+  "errors": 0,
+  "exit": 0,
+  "failures": 0,
+  "log_bytes": 5901,
+  "log_sha256": "a9198d4ef464783928800ac9e2e03957a128fddec57165ea62e7c3026ee14fe6",
+  "scope": "Offline exact-job evidence/capture suites; fake transport and owned synthetic roots only",
+  "skips": 0,
+  "tests": 40
+}

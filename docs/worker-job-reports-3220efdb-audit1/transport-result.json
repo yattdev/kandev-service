@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 10,
+  "delivery_bytes": 584,
+  "delivery_sha256": "fbc30499d37c409dcc541bf0cdbd19f939061d0227ab20f3c5cfe5b91c2e676c",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 2604,
+  "manifest_sha256": "2f74afad066758f156edb23f271fa680548e1e248bbcd363da97746b453314f5",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 52946,
+  "request_id": "3220efdb-8914-4ffd-9dcb-9e0b1d2ebeb4",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-worker-job-reports-3220efdb-audit1",
+  "uid": 1000
+}

@@ -1,0 +1,89 @@
+{
+  "application_root_cause": "UNKNOWN",
+  "capacity": "Independent advisory source reviewer only; not native Kandev Review, runtime owner, authenticated application caller or installation operator.",
+  "created_at": "2026-11-13T02:16:57.999498+00:00",
+  "findings": [
+    "A concrete helper omission was found: historical helper projected receive.stdout markers only while retaining receive.stderr privately. That defect could miss stderr-only profile/property observations. It did not establish an application/worker configuration cause.",
+    "Corrected helper projects both verified receive streams separately and in aggregate, preserves old flat count fields, and labels marker_stream_scope stdout_and_stderr. It exports only fixed counts, no raw lines, arbitrary profiles, property values or credentials. Counts do not prove profile/classpath/root-cause absence or presence beyond literal retained-log observations.",
+    "New --summarize-existing performs no fetch, subprocess call or file write. It requires the same local owner/root/session ceiling, retained canonical directory identities, private no-follow regular files, exact job/FAILED/cleaned status, expected status/receive exits, closed four-file mapping and exact receipt byte/hash pins. It enforces per-operation aggregate size limits, rereads all four streams, and fences the receipt and directory identities before returning.",
+    "The summary path supports old receipts without v2 marker fields. It does not overwrite an old capture, reissue a consumed status/receive request or claim fresh broker authentication; fresh_broker_binding_asserted is false. Missing, altered, linked or foreign-receipt inputs deny. Existing capture still rejects overwrites and automatic retries.",
+    "The canonical guest protocol returns header/stdout/stderr only, without a Surefire report collector. Host Runner retains result JSON, unlinks the archive, and cleanup removes exact-owned containers and work/assets volumes. The provided exact-job evidence records cleanup and only retained result.json. There is no additional supported XML export route in these reviewed sources. This is not a global forensic absence assertion.",
+    "Existing status/receive are evidence retrieval operations, not test replay; status framing was already correct. The helper fix needs no shared worker publication. Original owner must consume it through the existing authorized route; Support/reviewer must not impersonate the caller or read the private output as a proxy.",
+    "No new demonstrated resource/property deletion, profile rewrite or application configuration defect was established by this bounded public-source audit. Owner-sanitized existing-log and unchanged annotation/POM/resource configuration facts remain necessary for attribution. No defaults, JVM flags, profile or environment mutation is justified."
+  ],
+  "helper_source_go": true,
+  "independent_tests": {
+    "command": "python3 inline unittest discovery test_worker_job_capture.py with recorded TemporaryDirectory and test_test_worker forbidden-live audit",
+    "errors": 0,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_attempts": [],
+    "own_temporary_roots_created": 20,
+    "own_temporary_roots_remaining": 0,
+    "runtime_scope": "Owned synthetic fixtures and fake pipes/processes only; no native broker request or application execution.",
+    "skips": 0,
+    "tests": 20
+  },
+  "limitations": [
+    "Local identity variables are checked but never manufactured or treated as cryptographic authentication. Fresh capture depends on the existing broker authenticating the genuine caller; existing summary proves only consistency with private retained capture evidence.",
+    "Individual before/after descriptor and named checks provide bounded consistent reads, not a kernel sandbox or permanent immutability against later owner changes.",
+    "Optional shared worker status extension remains inert/uninstalled; the previously identified preserving publication/fence limitation is not resolved by this helper source approval.",
+    "Historical packet, original review and original helper copy remain preserved as historical evidence. This new review covers the corrected current helper/test pins only."
+  ],
+  "native_original_owner_consumption": "NOT_RUN by reviewer",
+  "negative_scope": [
+    "no task paths read",
+    "no application source/cache contents read",
+    "no raw private result/stdout/stderr read",
+    "no DB/API/process/environment lookup",
+    "no containers/VM/service/installer operation",
+    "no probe/preflight/manifest/job/Maven/test replay",
+    "no XML reconstruction or substitution",
+    "no configuration defaults injected",
+    "no native owner/operator attribution fabricated"
+  ],
+  "original_owner_recipe_go": true,
+  "pass": "automatic escalation audit 1",
+  "request_id": "3220efdb",
+  "reviewed_files": {
+    "docs/worker-job-reports-3220efdb/exact-job-metadata.json": {
+      "bytes": 2718,
+      "sha256": "4ae286c754b6accbe1a7ff68ead72186a7d4fbbb6252dd5dd280dac71a544002"
+    },
+    "docs/worker-job-reports-3220efdb/pinned-guest-execution.py.txt": {
+      "bytes": 9259,
+      "sha256": "b4c387563e23d9cdfcf173b2d5e24348fd985e20a653e7ec860938edcbe684b0"
+    },
+    "docs/worker-job-reports-3220efdb/pinned-worker-runner.py.txt": {
+      "bytes": 26813,
+      "sha256": "2be5a9536a20aee2f681affe6cbbc2cb5be4e9ad3046acc1231032dbd660a740"
+    },
+    "docs/worker-job-reports-3220efdb/review-artifact-final.json": {
+      "bytes": 10699,
+      "sha256": "d5e3c74983ffe41e503e05c9143f07fdb25cf47d0b426297b518987ef49db461"
+    },
+    "scripts/kandev-agent-docker-client": {
+      "bytes": 10272,
+      "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+    },
+    "scripts/kandev-test-worker-guest.py": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 12716,
+      "sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31"
+    },
+    "tests/test_worker_job_capture.py": {
+      "bytes": 13116,
+      "sha256": "f97de20d560d7a771edccd35cee2ef89461de14f49168c8abb9d159490ef9fb4"
+    }
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "shared_worker_installation_go": false,
+  "verdict": "SOURCE_GO_FOR_BOTH_STREAM_HELPER_AND_EXISTING_CAPTURE_SUMMARY"
+}

@@ -1,0 +1,42 @@
+{
+  "Spring_root_cause": "UNKNOWN",
+  "XML_retention": "NOT_COLLECTED_BY_PINNED_GUEST; exact retained directory contains result.json only; no stale XML, forensic resource scan or replay",
+  "authority": "Existing current broker request expressly authorizes scoped host read-only exact-job journal/artifact-hash/code diagnostics. No agent host access or new credential authority is granted.",
+  "created_at": "2026-11-13T02:18:04.627938+00:00",
+  "escalation_pass": 1,
+  "executing_source_worker": "Host Support /root; independent advisory reviewer /root/description_transport_review; no native operator assignment inferred",
+  "host_readback": "readback.json: exact job only, nonsecret journal projection and result hash; raw output not decoded",
+  "installed_shared_worker_or_policy_changes": false,
+  "live_operations": {
+    "application_source_or_cache_content_reads": 0,
+    "installation_or_activation": 0,
+    "private_output_decodes": 0,
+    "project_probes_preflights_manifests_runs_tests": 0,
+    "service_or_MAIN_lifecycle_operations": 0,
+    "status_receive_as_Support": 0
+  },
+  "missing_defaults_or_worker_resource_corruption_proven": false,
+  "new_completed_repair": {
+    "component": "Original-owner reporting helper",
+    "correction": "Fixed marker aggregates and per-stream counts cover both verified private streams",
+    "defect": "Profile/key marker extraction omitted receive.stderr despite hashing/capturing it",
+    "helper_sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31",
+    "historical_packet_preserved": true,
+    "platform_installation_required": false,
+    "read_only_existing_capture_path": "--summarize-existing"
+  },
+  "new_loaded_worker_attestation": "NOT_REQUESTED_OR_PERFORMED; installed file and recorded job pins only",
+  "new_source_normal_Docker_work": "Separately authorized and must continue without waiting for optional worker investigation",
+  "next_dependency": "SAME original MAIN/QA supplies sanitized existing both-stream marker receipt and inherited test/profile/POM/Surefire/resource configuration facts per OWNER-EVIDENCE.md. No new tests/Maven/worker operation required.",
+  "owner_sanitized_evidence_request": "Asked asynchronously this turn; no response received as of this record",
+  "request_id": "3220efdb-8914-4ffd-9dcb-9e0b1d2ebeb4",
+  "status": "BLOCKED",
+  "verification": {
+    "errors": 0,
+    "failures": 0,
+    "focused_source_tests": 40,
+    "independent_capture_tests": 20,
+    "independent_fixture_roots_removed": 20,
+    "skips": 0
+  }
+}

@@ -129,6 +129,66 @@ class OwnerCaptureTests(base.OfflineCase):
         with self.assertRaises(RuntimeError):capture.capture(self.root,self.env,self.root,replaced)
         self.assertFalse((self.root/'.kandev'/capture.DIRECTORY/'receipt.json').exists())
 
+    def stderr_fetch(self,operation,fd):
+        result=self.fake_fetch(operation,fd)
+        if operation=='receive':
+            for label,raw in (('stdout',b'no configuration markers here'),('stderr',
+                b'The following 1 profile is active: "test"\n'
+                b'Could not resolve placeholder \'INATrace.auth.accessTokenCookieName\' in private-value\n')):
+                name=operation+'.'+label
+                out=os.open(name,os.O_WRONLY|os.O_TRUNC,dir_fd=fd)
+                with os.fdopen(out,'wb') as f:f.write(raw)
+                result['files'][name].update(bytes=len(raw),sha256=capture.sha(raw))
+        return result
+
+    def test_stderr_only_markers_are_not_silently_lost(self):
+        result=capture.capture(self.root,self.env,self.root,self.stderr_fetch)
+        self.assertEqual(result['marker_stream_scope'],'stdout_and_stderr')
+        self.assertEqual(result['sanitized_markers_by_stream']['stdout']['known_test_active_profile_marker_count'],0)
+        self.assertEqual(result['sanitized_markers_by_stream']['stderr']['known_test_active_profile_marker_count'],1)
+        self.assertEqual(result['sanitized_existing_log_markers']['known_unresolved_property_counts']['INATrace.auth.accessTokenCookieName'],1)
+        self.assertNotIn('private-value',json.dumps(result))
+
+    def test_existing_capture_summary_has_no_fetch_writes_or_replay(self):
+        capture.capture(self.root,self.env,self.root,self.stderr_fetch)
+        directory=self.root/'.kandev'/capture.DIRECTORY
+        before={p.name:(p.stat().st_ino,p.read_bytes(),p.stat().st_mtime_ns) for p in directory.iterdir()}
+        # Retained old receipts need not have v2 marker fields.
+        receipt=directory/'receipt.json';old=json.loads(receipt.read_bytes())
+        old.pop('marker_stream_scope');old.pop('sanitized_markers_by_stream')
+        receipt.write_text(json.dumps(old));before['receipt.json']=(receipt.stat().st_ino,receipt.read_bytes(),receipt.stat().st_mtime_ns)
+        with mock.patch.object(capture.subprocess,'Popen',side_effect=AssertionError('no broker request')):
+            result=capture.summarize_existing(self.root,self.env,self.root)
+        self.assertEqual(result['files_written'],0);self.assertEqual(result['broker_operations'],0)
+        self.assertFalse(result['fresh_broker_binding_asserted']);self.assertFalse(result['profile_root_cause_proved'])
+        self.assertEqual(result['sanitized_existing_log_markers']['known_test_active_profile_marker_count'],1)
+        self.assertEqual(self.calls,['status','receive'])
+        after={p.name:(p.stat().st_ino,p.read_bytes(),p.stat().st_mtime_ns) for p in directory.iterdir()}
+        self.assertEqual(before,after);self.assertNotIn('private-value',json.dumps(result))
+
+    def test_existing_capture_summary_missing_directory_never_creates_it(self):
+        with self.assertRaises(FileNotFoundError):capture.summarize_existing(self.root,self.env,self.root)
+        self.assertEqual(list((self.root/'.kandev').iterdir()),[]);self.assertEqual(self.calls,[])
+
+    def test_existing_capture_summary_wrong_identity_denies_before_read(self):
+        with mock.patch.object(capture.os,'open') as opened,self.assertRaises(RuntimeError):
+            capture.summarize_existing(self.root,dict(self.env,KANDEV_SESSION_ID='foreign'),self.root)
+        opened.assert_not_called()
+
+    def test_existing_summary_rejects_stream_drift_and_symlink(self):
+        capture.capture(self.root,self.env,self.root,self.stderr_fetch)
+        stderr=self.root/'.kandev'/capture.DIRECTORY/'receive.stderr'
+        original=stderr.read_bytes();stderr.write_bytes(b'changed')
+        with self.assertRaises(RuntimeError):capture.summarize_existing(self.root,self.env,self.root)
+        stderr.write_bytes(original);stderr.unlink();stderr.symlink_to('/dev/null')
+        with self.assertRaises(OSError):capture.summarize_existing(self.root,self.env,self.root)
+
+    def test_existing_summary_wrong_job_receipt_is_not_exact_job_evidence(self):
+        capture.capture(self.root,self.env,self.root,self.stderr_fetch)
+        path=self.root/'.kandev'/capture.DIRECTORY/'receipt.json';receipt=json.loads(path.read_bytes())
+        receipt['job_id']='foreign';path.write_text(json.dumps(receipt))
+        with self.assertRaises(RuntimeError):capture.summarize_existing(self.root,self.env,self.root)
+
 if __name__=='__main__':
     import unittest
     unittest.main()

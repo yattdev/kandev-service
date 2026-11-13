@@ -81,6 +81,16 @@ def markers(raw):
         for key in ('INATrace.agstack.email','INATrace.auth.accessTokenCookieName')},
       'profile_root_cause_proved':False,'raw_lines_or_values_exported':False}
 
+def both_stream_markers(stdout,stderr):
+    streams={'stdout':markers(stdout),'stderr':markers(stderr)}
+    totals={key:sum(value[key] for value in streams.values()) for key in (
+      'no_active_profile_marker_count','known_test_active_profile_marker_count',
+      'other_active_profile_marker_count_redacted')}
+    totals['known_unresolved_property_counts']={key:sum(value['known_unresolved_property_counts'][key]
+      for value in streams.values()) for key in streams['stdout']['known_unresolved_property_counts']}
+    totals.update(profile_root_cause_proved=False,raw_lines_or_values_exported=False)
+    return totals,streams
+
 def capture(root=ROOT,env=None,cwd=None,fetcher=fetch):
     env=os.environ if env is None else env;cwd=Path.cwd() if cwd is None else cwd
     require(env.get('KANDEV_TASK_ID')==TASK and env.get('KANDEV_SESSION_ID')==SESSION)
@@ -113,7 +123,9 @@ def capture(root=ROOT,env=None,cwd=None,fetcher=fetch):
         require(received['exit']==1)
         received_raw=private_read(fd,'receive.stdout',MAX_CAPTURE)
         require(sha(received_raw)==received['files']['receive.stdout']['sha256'])
-        projection=markers(received_raw)
+        received_stderr=private_read(fd,'receive.stderr',MAX_CAPTURE)
+        require(sha(received_stderr)==received['files']['receive.stderr']['sha256'])
+        projection,stream_projection=both_stream_markers(received_raw,received_stderr)
         for operation in (status,received):
             for name,pin in operation['files'].items():
                 raw=private_read(fd,name,MAX_CAPTURE)
@@ -121,7 +133,8 @@ def capture(root=ROOT,env=None,cwd=None,fetcher=fetch):
         verify_directory()
         receipt={'job_id':JOB,'state':'RETAINED_FAILED_JOB_OUTPUT_CAPTURED_NOT_REEXECUTED',
           'status':status,'receive':received,'private_directory':'.kandev/'+DIRECTORY,
-          'sanitized_existing_log_markers':projection,'original_test_pass':False,
+          'sanitized_existing_log_markers':projection,'marker_stream_scope':'stdout_and_stderr',
+          'sanitized_markers_by_stream':stream_projection,'original_test_pass':False,
           'surefire_xml':'NOT_COLLECTED_BY_CURRENT_GUEST_PROTOCOL; not reconstructed',
           'probe_preflight_manifest_job_or_tests_executed':0,'automatic_retry':False}
         raw=(json.dumps(receipt,sort_keys=True)+'\n').encode()
@@ -134,9 +147,68 @@ def capture(root=ROOT,env=None,cwd=None,fetcher=fetch):
         for descriptor in (fd,parentfd,rootfd):
             if descriptor is not None:os.close(descriptor)
 
+def summarize_existing(root=ROOT,env=None,cwd=None):
+    """Explicit read-only repair for an already captured old receipt. No fetch.
+
+    Verify every existing stream against its private receipt, then project only
+    fixed counts from BOTH receive streams. Never replace that receipt or replay
+    a consumed capture. This is not a fresh broker/caller attestation.
+    """
+    env=os.environ if env is None else env;cwd=Path.cwd() if cwd is None else cwd
+    require(env.get('KANDEV_TASK_ID')==TASK and env.get('KANDEV_SESSION_ID')==SESSION)
+    require(root.resolve(strict=True)==root and cwd.resolve(strict=True).is_relative_to(root))
+    descriptors=[]
+    try:
+        parent=None;anchors=[]
+        for name,path in ((None,root),('.kandev',root/'.kandev'),(DIRECTORY,root/'.kandev'/DIRECTORY)):
+            fd=os.open(path if parent is None else name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,
+                       **({} if parent is None else {'dir_fd':parent}))
+            descriptors.append(fd);info=os.fstat(fd)
+            require(info.st_uid==os.getuid() and stat.S_ISDIR(info.st_mode))
+            anchors.append((path,info));parent=fd
+        require(stat.S_IMODE(anchors[-1][1].st_mode)==0o700)
+        def verify():
+            require(root.resolve(strict=True)==root)
+            for path,anchor in anchors:
+                named=path.lstat()
+                require(stat.S_ISDIR(named.st_mode) and named.st_uid==os.getuid()
+                  and (named.st_dev,named.st_ino,named.st_mode)==(anchor.st_dev,anchor.st_ino,anchor.st_mode))
+        verify()
+        receipt_raw=private_read(parent,'receipt.json',65536)
+        receipt=json.loads(receipt_raw)
+        require(receipt['job_id']==JOB and receipt['state']=='RETAINED_FAILED_JOB_OUTPUT_CAPTURED_NOT_REEXECUTED')
+        streams={};pins={}
+        for op,code in (('status',0),('receive',1)):
+            evidence=receipt[op]
+            require(evidence['operation']==op and evidence['exit']==code
+              and set(evidence['files'])=={op+'.stdout',op+'.stderr'})
+            total=0
+            for name,pin in evidence['files'].items():
+                raw=private_read(parent,name,65536 if name=='status.stdout' else MAX_CAPTURE)
+                require(len(raw)==pin['bytes'] and sha(raw)==pin['sha256'])
+                total+=len(raw);require(total<=MAX_CAPTURE)
+                streams[name]=raw;pins[name]={'bytes':len(raw),'sha256':sha(raw)}
+        metadata=json.loads(streams['status.stdout'])
+        require(metadata['id']==JOB and metadata['state']=='FAILED' and metadata['cleaned'] is True)
+        projection,per_stream=both_stream_markers(streams['receive.stdout'],streams['receive.stderr'])
+        for name,pin in pins.items():
+            raw=private_read(parent,name,MAX_CAPTURE)
+            require(len(raw)==pin['bytes'] and sha(raw)==pin['sha256'])
+        require(private_read(parent,'receipt.json',65536)==receipt_raw)
+        verify()
+        return {'schema':'exact-owned-existing-log-summary-v2','job_id':JOB,
+          'input_receipt_sha256':sha(receipt_raw),'verified_private_streams':pins,
+          'marker_stream_scope':'stdout_and_stderr','sanitized_existing_log_markers':projection,
+          'sanitized_markers_by_stream':per_stream,'files_written':0,'broker_operations':0,
+          'probe_preflight_manifest_job_or_tests_executed':0,'original_test_pass':False,
+          'fresh_broker_binding_asserted':False,'profile_root_cause_proved':False}
+    finally:
+        for fd in reversed(descriptors):os.close(fd)
+
 if __name__=='__main__':
     try:
-        require(len(sys.argv)==1);print(json.dumps(capture(),sort_keys=True))
-    except (OSError,ValueError,RuntimeError,subprocess.SubprocessError):
+        require(sys.argv[1:] in ([],['--summarize-existing']))
+        print(json.dumps(summarize_existing() if sys.argv[1:] else capture(),sort_keys=True))
+    except (OSError,ValueError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError):
         print('Exact-job evidence capture failed or partial; preserve private artifacts and do not automatically retry.',file=sys.stderr)
         raise SystemExit(78)

@@ -1,0 +1,44 @@
+import hashlib,json,os,stat
+from pathlib import Path
+JOB='b66bf8d2-a1a2-4892-98ef-133a6f7ee6c2'
+root=Path('/data/test-workers')
+assert root.resolve(strict=True)==root
+fd=os.open(root,os.O_RDONLY|os.O_NOFOLLOW|os.O_DIRECTORY)
+def read_at(parent,name,limit,uid,mode):
+ f=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=parent)
+ with os.fdopen(f,'rb') as stream:
+  before=os.fstat(stream.fileno())
+  assert stat.S_ISREG(before.st_mode) and before.st_uid==uid and before.st_nlink==1 and stat.S_IMODE(before.st_mode)==mode and before.st_size<=limit
+  raw=stream.read(limit+1)
+  key=lambda s:(s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+  assert len(raw)==before.st_size and key(before)==key(os.fstat(stream.fileno()))==key(os.stat(name,dir_fd=parent,follow_symlinks=False))
+ return raw,{'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'mode':oct(mode),'uid':uid}
+try:
+ raw,journal=read_at(fd,JOB+'.json',65536,1000,0o600)
+ # Decode only the exact nonsecret journal. Raw result output is hashed only.
+ job=json.loads(raw)
+ assert job['id']==JOB
+ expected={'task_id':'63034467-16d2-40bf-8bf4-404e06a60297','session_id':'a8f5343a-d7f8-49ec-a338-d7f76af2191e','execution_id':'8b50332f-2e4c-46a0-8f24-0dfce32785b4'}
+ assert all(job['owner'][k]==v for k,v in expected.items())
+ d=os.open(JOB,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
+ try:
+  directory=os.fstat(d);assert directory.st_uid==1000 and stat.S_IMODE(directory.st_mode)==0o700
+  entries=os.listdir(d);retained={}
+  for name in ('result.json','reports.json','artifacts.json','surefire-reports.tar','source.tar'):
+   if name not in entries:retained[name]={'exists':False};continue
+   blob,pin=read_at(d,name,200*1024*1024,1000,0o600)
+   retained[name]=dict(pin,exists=True)
+  assert (directory.st_dev,directory.st_ino)==(os.stat(JOB,dir_fd=fd,follow_symlinks=False).st_dev,os.stat(JOB,dir_fd=fd,follow_symlinks=False).st_ino)
+ finally:os.close(d)
+ again,_=read_at(fd,JOB+'.json',65536,1000,0o600);assert again==raw
+ out={'job_id':JOB,'journal':journal,'owner_record_matches_supplied_exact_task_session_execution':True,'fresh_caller_authentication_asserted':False,'state':job['state'],'cleaned':job['cleaned'],'in_progress':job['in_progress'],'runner':job['image'],'retained_directory_entry_count':len(entries),'known_retained_files':retained,'raw_output_decoded':False,'read_only':True,'resource_existence_or_global_forensics_proven':False}
+finally:os.close(fd)
+files={}
+for name in ('kandev-test-worker.py','kandev-agent-docker-operations.py','kandev-agent-docker-client'):
+ parent=os.open('/usr/local/bin',os.O_RDONLY|os.O_NOFOLLOW|os.O_DIRECTORY)
+ try:
+  raw,pin=read_at(parent,name,1024*1024,0,0o555);files[name]=pin
+ finally:os.close(parent)
+out['installed_controls']=files
+out['canonical_installed_worker_matches_prior_6a09']=files['kandev-test-worker.py']['sha256']=='6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96'
+print(json.dumps(out,sort_keys=True))
