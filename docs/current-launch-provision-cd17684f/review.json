@@ -1,0 +1,135 @@
+{
+  "activation_go": false,
+  "capacity": "Independent advisory source/security reviewer only; not a native Kandev Review task, live runtime owner, canonical activation operator or new maintainer assignment.",
+  "created_at": "2026-11-13T02:56:31.790997+00:00",
+  "deduplication_key": "current-launch-export-retained-root-provision-lease-01ac-20261113",
+  "findings": [
+    "The three initial HOLD findings are fixed. Routing retains the exact current-launch module namespace with the manager on the original registrar, preventing fresh Peer class identity mismatch across requests. The actual repeated-load operations fixture exercises lease/status/release.",
+    "Lease issuance now rejects a missing original verify_retained primitive. It does not advertise a provisioning lease that the current old retained registrar cannot consume. No class hotpatch or numeric caller substitution is introduced.",
+    "Post-effect borrowed/retained descriptor cleanup failures now participate in UNKNOWN_NO_REPLAY and block reissue. Borrowed descriptor identity is checked before closure to avoid closing a differently identified replacement descriptor. Close uncertainty sets a manager-wide issue hold rather than retrying a potentially reused descriptor number.",
+    "Owner/scoped task-workspace-session-root checks and original registrar bind/verify remain mandatory. SO_PEERCRED plus original SO_PEERPIDFD are required, without numeric PID fallback. Public fields are closed scalar IDs/root/timestamps/digest and authority witnesses; private registration IDs, epoch, canaries, descriptor numbers and source/environment contents are not projected.",
+    "Original lock is retained across authentication/root capture and ticket transitions. Actual registration object, owner/generation, epoch/id, root identity and guard PID/start/original FD scalar are fenced in the witness. Root descriptors are canonical, no-follow, service-owned and not group/world writable; no permission normalization is attempted.",
+    "TTL60/max32 tickets, duplicate-live denial, reauthenticated status/release, expiry collection and owned-handle closure are source-enforced. The inert retention-hook candidate integrates collect into the existing supervisor tick rather than adding a daemon. These source checks do not prove the old live retention closure was upgraded.",
+    "Retained consumption is server-only and absent from public dispatch. The issuer CLI may exit; the new legitimate original-registrar method verifies retained guard/root/owner using its normal internal metadata checks, without inventing a replacement client PID. Synthetic candidate tests mock that metadata boundary rather than exercising a live task/database.",
+    "The existing broker task-root/cwd/token checks can route this proposed grammar through operations. No new raw endpoint, token minting, registration creation/renewal, source writer or client-supplied callback is added.",
+    "Canonical worker remains exact 145338-byte 6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96 and operations remains exact 57463-byte e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33. Worker candidate a6d0780b1c33b6e86f17c62479146ff60b914e657021b0d4ec7d2fc8261f5b01 and operations candidate 93f10dc1d64d21e19de28da74aafb90e2bf9d4bd769a1d7a5a2f48a13889908d are inert only.",
+    "README/operator transaction correctly distinguish executing Support source work from canonical activation assignment. Supplied intake metadata is operator-attributed evidence, not a native task/person mapping or an accepted activation work order independently established by this reviewer."
+  ],
+  "independent_verification": {
+    "errors": 0,
+    "existing_124_case_suite": "Separate parent/operator regression evidence inspected; not rerun or reattributed to this reviewer.",
+    "exit": 0,
+    "failures": 0,
+    "fixtures": "Fake socket/kernel/process/metadata evidence, own pipes/descriptors and temporary roots; actual inert registrar and operations code exercised without live identity reads.",
+    "forbidden_live_attempts": [],
+    "guarded_events": [
+      "socket.connect",
+      "socket.bind",
+      "socket.getaddrinfo",
+      "subprocess.Popen",
+      "os.system",
+      "os.exec",
+      "os.posix_spawn",
+      "sqlite3.connect",
+      "open/scandir under /proc or /data/tasks"
+    ],
+    "new_synthetic_tests": 35,
+    "operations_patch_check_exit": 0,
+    "own_temporary_roots_created": 35,
+    "own_temporary_roots_remaining": 0,
+    "pure_in_memory_patch_reconstruction": "Both exact patches reconstructed their complete candidate bytes from unchanged canonical baselines.",
+    "skips": 0,
+    "worker_patch_check_exit": 0
+  },
+  "installation_go": false,
+  "mandatory_unmet_live_dependencies": [
+    "A supported preserving retained-object bootstrap must actually provide original verify_retained and the existing retention-tick hook without class hotpatch, replacement registrar, registration renewal or lifecycle substitution. No such installed operation is qualified here.",
+    "Shared worker/transport/control consumers require an authenticated preserving admission/publication fence, exact version/hash cutover and effective loaded readback. File copying or an idle scan does not establish those predicates.",
+    "No bounded new-only publisher is provided. A future publisher must enforce exact approved directory/artifact hashes, descriptor-only no-overwrite writes, bounded execution under the original lock and a durable operation journal before the first effect. The internal callback primitive alone is not a writer safety proof.",
+    "UNKNOWN tombstones are in-memory. Durable replay protection/reconciliation across process failure or a future manager handover must be supplied by the separately reviewed publication transaction. Source GO does not authorize restart, loss of state or retry.",
+    "Canonical activation operator assignment/work order and ETA remain unestablished in the supplied authority. The implementation worker and documented canonical operator thread are distinct; no assignment is invented.",
+    "Actual current01ac caller authentication, root custody/modes, namespace/runtime, native acceptance and any subsequent Ansible capability remain NOT_QUALIFIED by synthetic source tests."
+  ],
+  "native_owner_acceptance": "NOT_RUN",
+  "negative_scope": [
+    "no task/product/private paths read",
+    "no live DB/process/environment/socket/SSH diagnostics",
+    "no registration/bind/verify against a real task",
+    "no probes/jobs or Ansible/Jinja execution",
+    "no credentials or private output read",
+    "no install/activation/restart/caller replacement",
+    "no canonical worker/operations edits by reviewer",
+    "only this new exclusive review receipt created"
+  ],
+  "publisher_or_Ansible_execution_go": false,
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "reviewed_files": {
+    "docs/current-launch-provision-cd17684f/OPERATOR-TRANSACTION.md": {
+      "bytes": 4590,
+      "sha256": "f53437d9736703832017c46bfd95ee3e7375b37287a0c3b3d70db1a1f6c119c0"
+    },
+    "docs/current-launch-provision-cd17684f/README.md": {
+      "bytes": 6516,
+      "sha256": "365681a12f4664e6dada8eaf60018020f35a93d2620dcd6e5ce36ffe542e3932"
+    },
+    "docs/current-launch-provision-cd17684f/candidate-regressions-host.json": {
+      "bytes": 543,
+      "sha256": "353b551d99de9e828216d908ae92cd6ff75d5218d929f190fcea04f042807fda"
+    },
+    "docs/current-launch-provision-cd17684f/candidate-regressions-host.log": {
+      "bytes": 21188,
+      "sha256": "21be46dd842f786432067ba8bd147ef0bfcc4fc6e583c493f5308e6dbca53c74"
+    },
+    "docs/current-launch-provision-cd17684f/candidate-regressions.json": {
+      "bytes": 397,
+      "sha256": "0cac5bb748949d5258229002452c94952696d01fc8e5606feddec475aafdf60f"
+    },
+    "docs/current-launch-provision-cd17684f/candidate-regressions.log": {
+      "bytes": 24629,
+      "sha256": "c53682bc05a2117473b20c1005fb6d0ab95cdf4fbc69ee8d26c5b023432c1508"
+    },
+    "docs/current-launch-provision-cd17684f/intake.json": {
+      "bytes": 1069,
+      "sha256": "291c48519c324a9d1c795eafae1cd15913820245f41e3de225936fc802e812ac"
+    },
+    "docs/current-launch-provision-cd17684f/operations-candidate.py.txt": {
+      "bytes": 59989,
+      "sha256": "93f10dc1d64d21e19de28da74aafb90e2bf9d4bd769a1d7a5a2f48a13889908d"
+    },
+    "docs/current-launch-provision-cd17684f/operations-routing.patch.txt": {
+      "bytes": 3018,
+      "sha256": "ad63bc37cdc06819d395a58e2050503ca4248fdeb2eec98a3fc177b5b041acb1"
+    },
+    "docs/current-launch-provision-cd17684f/worker-registrar-candidate.py.txt": {
+      "bytes": 148260,
+      "sha256": "a6d0780b1c33b6e86f17c62479146ff60b914e657021b0d4ec7d2fc8261f5b01"
+    },
+    "docs/current-launch-provision-cd17684f/worker-registrar.patch.txt": {
+      "bytes": 3820,
+      "sha256": "9419a6c73bb22b79570ce0d310b701b900b6c1fcedebd45ec1138d2bd84c287e"
+    },
+    "scripts/kandev-agent-docker-broker": {
+      "bytes": 141219,
+      "sha256": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 57463,
+      "sha256": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33"
+    },
+    "scripts/kandev-current-launch.py": {
+      "bytes": 19775,
+      "sha256": "ca314124348e327d49fc3d7f3f7cfb905a575a9bcec1e5c8ad6198840ba341cd"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "tests/test_current_launch_provision.py": {
+      "bytes": 22800,
+      "sha256": "8023a36da90327b5e33ede131e5d0317bd45e9273715e6319078463d53d22da1"
+    }
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "source_go": true,
+  "verdict": "CONDITIONAL_SOURCE_GO_FOR_PRIMITIVE_AND_INERT_INTEGRATION_CANDIDATES; ACTIVATION_NO_GO"
+}

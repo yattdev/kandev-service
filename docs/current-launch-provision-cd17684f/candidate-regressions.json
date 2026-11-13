@@ -1,0 +1,10 @@
+{
+  "candidate_sha256": "a6d0780b1c33b6e86f17c62479146ff60b914e657021b0d4ec7d2fc8261f5b01",
+  "errors": 3,
+  "failures": 0,
+  "forbidden_live_attempts": [],
+  "log_sha256": "c53682bc05a2117473b20c1005fb6d0ab95cdf4fbc69ee8d26c5b023432c1508",
+  "skips": 0,
+  "suite": "Existing test_test_worker suite explicitly rebound to exact INERT worker candidate; canonical worker unchanged",
+  "tests": 124
+}

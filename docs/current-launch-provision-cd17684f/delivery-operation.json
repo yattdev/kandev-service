@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "files": 19,
+  "payload_sha256": "04a5a864eb20a907d7ba5e5ac8ce858c60c51455eaef071b02ccf7560f45e92d",
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "state": "REQUESTED_OUTCOME_UNKNOWN",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-current-launch-provision-cd17684f"
+}

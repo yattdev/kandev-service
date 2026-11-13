@@ -1,0 +1,11 @@
+{
+  "candidate_sha256": "a6d0780b1c33b6e86f17c62479146ff60b914e657021b0d4ec7d2fc8261f5b01",
+  "errors": 0,
+  "failures": 0,
+  "forbidden_live_attempts": [],
+  "log_sha256": "21be46dd842f786432067ba8bd147ef0bfcc4fc6e583c493f5308e6dbca53c74",
+  "prior_sandbox_result_retained": "candidate-regressions.json/log: 3 controlled socket errors, zero assertions failed",
+  "skips": 0,
+  "suite": "Existing test_test_worker suite explicitly rebound to INERT candidate; host-authorized owned synthetic socket/pipe/SQLite fixtures only",
+  "tests": 124
+}

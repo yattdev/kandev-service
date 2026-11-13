@@ -1,0 +1,168 @@
+test_adapter_shares_original_runner_and_live_recovery_flag (test_test_worker.AcceptedNativeBindingTests.test_adapter_shares_original_runner_and_live_recovery_flag) ... ok
+test_concurrent_first_use_installs_one_binding (test_test_worker.AcceptedNativeBindingTests.test_concurrent_first_use_installs_one_binding) ... ok
+test_exact_acceptance_reuses_one_binding_and_checks_native_peer_each_use (test_test_worker.AcceptedNativeBindingTests.test_exact_acceptance_reuses_one_binding_and_checks_native_peer_each_use) ... ok
+test_exited_or_reused_socket_peer_cannot_write_a_revocation (test_test_worker.AcceptedNativeBindingTests.test_exited_or_reused_socket_peer_cannot_write_a_revocation) ... ok
+test_foreign_peer_spoofed_identity_or_outer_namespace_is_denied_without_revoking_owner (test_test_worker.AcceptedNativeBindingTests.test_foreign_peer_spoofed_identity_or_outer_namespace_is_denied_without_revoking_owner) ... ok
+test_incarnation_generation_policy_control_and_workspace_changes_before_first_bind_revoke (test_test_worker.AcceptedNativeBindingTests.test_incarnation_generation_policy_control_and_workspace_changes_before_first_bind_revoke) ... ok
+test_missing_expired_changed_unknown_fields_and_unsafe_receipts_deny (test_test_worker.AcceptedNativeBindingTests.test_missing_expired_changed_unknown_fields_and_unsafe_receipts_deny) ... ok
+test_observed_expiry_or_receipt_removal_cannot_be_undone_by_restore_or_cache_reload (test_test_worker.AcceptedNativeBindingTests.test_observed_expiry_or_receipt_removal_cannot_be_undone_by_restore_or_cache_reload) ... ok
+test_original_socket_peer_exit_rejects_before_any_binding (test_test_worker.AcceptedNativeBindingTests.test_original_socket_peer_exit_rejects_before_any_binding) ... ok
+test_bounded_stdout_and_stderr_preserve_binary_content (test_test_worker.DockerTransportTests.test_bounded_stdout_and_stderr_preserve_binary_content) ... ok
+test_output_limit_is_enforced_during_read_and_kills_owned_child (test_test_worker.DockerTransportTests.test_output_limit_is_enforced_during_read_and_kills_owned_child) ... ok
+test_revoked_launch_stops_transport_before_accepting_more_output (test_test_worker.DockerTransportTests.test_revoked_launch_stops_transport_before_accepting_more_output) ... ok
+test_timeout_kills_owned_child_without_success_or_replay (test_test_worker.DockerTransportTests.test_timeout_kills_owned_child_without_success_or_replay) ... ok
+test_ancestry_cycles_are_rejected_without_live_proc_reads (test_test_worker.LaunchTests.test_ancestry_cycles_are_rejected_without_live_proc_reads) ... ok
+test_ancestry_stops_at_the_verified_backend_without_inspecting_foreign_init (test_test_worker.LaunchTests.test_ancestry_stops_at_the_verified_backend_without_inspecting_foreign_init) ... ok
+test_backend_marker_wrong_inode_or_untrusted_file_cannot_truncate_ancestry (test_test_worker.LaunchTests.test_backend_marker_wrong_inode_or_untrusted_file_cannot_truncate_ancestry) ... ok
+test_backend_workspace_matches_real_guard_cwd_and_rejects_aliases (test_test_worker.LaunchTests.test_backend_workspace_matches_real_guard_cwd_and_rejects_aliases) ... ok
+test_backend_workspace_replacement_during_registration_is_rejected (test_test_worker.LaunchTests.test_backend_workspace_replacement_during_registration_is_rejected) ... ok
+test_backend_workspace_replacement_revokes_the_pinned_launch (test_test_worker.LaunchTests.test_backend_workspace_replacement_revokes_the_pinned_launch) ... ok
+test_backend_workspace_symlink_loop_has_only_a_fixed_public_error (test_test_worker.LaunchTests.test_backend_workspace_symlink_loop_has_only_a_fixed_public_error) ... ok
+test_dead_leases_are_collected_and_full_registry_rejects_without_fd_leak (test_test_worker.LaunchTests.test_dead_leases_are_collected_and_full_registry_rejects_without_fd_leak) ... ok
+test_foreign_lease_root_process_and_new_broker_epoch_are_rejected (test_test_worker.LaunchTests.test_foreign_lease_root_process_and_new_broker_epoch_are_rejected) ... ok
+test_nested_or_foreign_namespace_cannot_register_even_with_same_uid (test_test_worker.LaunchTests.test_nested_or_foreign_namespace_cannot_register_even_with_same_uid) ... ok
+test_pid_reuse_or_exit_during_registration_closes_both_descriptors (test_test_worker.LaunchTests.test_pid_reuse_or_exit_during_registration_closes_both_descriptors) ... ok
+test_registered_service_composes_real_registrar_probe_and_selected_manifest (test_test_worker.LaunchTests.test_registered_service_composes_real_registrar_probe_and_selected_manifest) ... ok
+test_revocation_pid_reuse_incarnation_and_root_replacement_are_rejected (test_test_worker.LaunchTests.test_revocation_pid_reuse_incarnation_and_root_replacement_are_rejected) ... ok
+test_spoofed_guard_argv_or_executable_is_rejected (test_test_worker.LaunchTests.test_spoofed_guard_argv_or_executable_is_rejected) ... ok
+test_task_root_replacement_during_registration_is_rejected (test_test_worker.LaunchTests.test_task_root_replacement_during_registration_is_rejected) ... ok
+test_trusted_registration_pins_guard_and_checks_actual_process_evidence (test_test_worker.LaunchTests.test_trusted_registration_pins_guard_and_checks_actual_process_evidence) ... ok
+test_untrusted_helper_or_guard_file_and_wrong_open_script_are_rejected (test_test_worker.LaunchTests.test_untrusted_helper_or_guard_file_and_wrong_open_script_are_rejected) ... ok
+test_wrong_uid_and_unknown_registration_fields_are_rejected (test_test_worker.LaunchTests.test_wrong_uid_and_unknown_registration_fields_are_rejected) ... ok
+test_atomic_ledger_round_trip_and_stable_instance (test_test_worker.LedgerTests.test_atomic_ledger_round_trip_and_stable_instance) ... ok
+test_foreign_or_mismatched_ledger_records_fail_closed (test_test_worker.LedgerTests.test_foreign_or_mismatched_ledger_records_fail_closed) ... ok
+test_invalid_job_path_and_failed_atomic_write_preserve_existing_state (test_test_worker.LedgerTests.test_invalid_job_path_and_failed_atomic_write_preserve_existing_state) ... ok
+test_json_duplicate_fields_are_rejected_without_secret_echo (test_test_worker.LedgerTests.test_json_duplicate_fields_are_rejected_without_secret_echo) ... ok
+test_nonregular_record_cannot_block_the_supervisor_open (test_test_worker.LedgerTests.test_nonregular_record_cannot_block_the_supervisor_open) ... ok
+test_private_record_growth_after_stat_is_still_bounded (test_test_worker.LedgerTests.test_private_record_growth_after_stat_is_still_bounded) ... ok
+test_private_record_reads_are_bounded_and_never_follow_links (test_test_worker.LedgerTests.test_private_record_reads_are_bounded_and_never_follow_links) ... ok
+test_ambiguous_active_execution_is_not_selected_arbitrarily (test_test_worker.MetadataTests.test_ambiguous_active_execution_is_not_selected_arbitrarily) ... ok
+test_empty_runtime_identity_and_non_native_runtimes_fail_closed (test_test_worker.MetadataTests.test_empty_runtime_identity_and_non_native_runtimes_fail_closed) ... ok
+test_exact_principal_and_nested_own_checkout_are_resolved_read_only (test_test_worker.MetadataTests.test_exact_principal_and_nested_own_checkout_are_resolved_read_only) ... ok
+test_existing_upstream_workspace_records_must_agree (test_test_worker.MetadataTests.test_existing_upstream_workspace_records_must_agree) ... ok
+test_invalid_execution_workspace_proof_never_falls_back_to_git (test_test_worker.MetadataTests.test_invalid_execution_workspace_proof_never_falls_back_to_git) ... ok
+test_malformed_runtime_identity_and_zero_generation_fail_closed (test_test_worker.MetadataTests.test_malformed_runtime_identity_and_zero_generation_fail_closed) ... ok
+test_missing_pid_exception_is_registration_only (test_test_worker.MetadataTests.test_missing_pid_exception_is_registration_only) ... ok
+test_missing_root_only_workspace_proof_remains_denied (test_test_worker.MetadataTests.test_missing_root_only_workspace_proof_remains_denied) ... ok
+test_native_witness_requires_actual_execution_controller_and_running_state (test_test_worker.MetadataTests.test_native_witness_requires_actual_execution_controller_and_running_state) ... ok
+test_oversized_or_duplicate_workspace_metadata_fails_closed (test_test_worker.MetadataTests.test_oversized_or_duplicate_workspace_metadata_fails_closed) ... ok
+test_root_only_backend_execution_path_does_not_require_git_metadata (test_test_worker.MetadataTests.test_root_only_backend_execution_path_does_not_require_git_metadata) ... ok
+test_runtime_execution_replacement_is_not_the_unchanged_session_row (test_test_worker.MetadataTests.test_runtime_execution_replacement_is_not_the_unchanged_session_row) ... ok
+test_sibling_prefix_wildcards_and_parent_traversal_are_not_own_roots (test_test_worker.MetadataTests.test_sibling_prefix_wildcards_and_parent_traversal_are_not_own_roots) ... ok
+test_spoofed_partial_and_foreign_principals_are_rejected (test_test_worker.MetadataTests.test_spoofed_partial_and_foreign_principals_are_rejected) ... ok
+test_terminal_archived_or_missing_incarnation_launches_fail_closed (test_test_worker.MetadataTests.test_terminal_archived_or_missing_incarnation_launches_fail_closed) ... ok
+test_uninstalled_core_metadata_is_not_an_admission_source (test_test_worker.MetadataTests.test_uninstalled_core_metadata_is_not_an_admission_source) ... ok
+test_unrelated_executor_ancestry_is_rejected (test_test_worker.MetadataTests.test_unrelated_executor_ancestry_is_rejected) ... ok
+test_native_launch_environment_is_closed_bounded_and_nonsecret (test_test_worker.NativeAcceptanceTests.test_native_launch_environment_is_closed_bounded_and_nonsecret) ... ok
+test_actual_peer_backend_view_must_be_read_only (test_test_worker.NativeBackendCustodyTests.test_actual_peer_backend_view_must_be_read_only) ... ok
+test_shipped_service_owned_backend_is_hashed_and_fingerprint_changes_are_visible (test_test_worker.NativeBackendCustodyTests.test_shipped_service_owned_backend_is_hashed_and_fingerprint_changes_are_visible) ... ok
+test_wrong_running_inode_group_writes_and_symlink_are_not_backend_custody (test_test_worker.NativeBackendCustodyTests.test_wrong_running_inode_group_writes_and_symlink_are_not_backend_custody) ... ok
+test_actual_unix_socket_peer_is_forwarded_and_duplicate_fd_closed (test_test_worker.NativePluginTransportTests.test_actual_unix_socket_peer_is_forwarded_and_duplicate_fd_closed) ... ERROR
+test_non_socket_missing_stream_and_partial_module_upgrade_fail_with_fixed_error (test_test_worker.NativePluginTransportTests.test_non_socket_missing_stream_and_partial_module_upgrade_fail_with_fixed_error) ... ok
+test_only_closed_input_errors_are_exposed_without_rejected_content (test_test_worker.NativePluginTransportTests.test_only_closed_input_errors_are_exposed_without_rejected_content) ... ok
+test_registered_and_finite_caches_are_separate_without_lease_in_argv (test_test_worker.NativePluginTransportTests.test_registered_and_finite_caches_are_separate_without_lease_in_argv) ... ERROR
+test_tcp_socket_is_not_a_native_broker_transport (test_test_worker.NativePluginTransportTests.test_tcp_socket_is_not_a_native_broker_transport) ... ERROR
+test_exact_native_process_and_existing_upstream_path_produce_structural_evidence_only (test_test_worker.NativeSnapshotTests.test_exact_native_process_and_existing_upstream_path_produce_structural_evidence_only) ... ok
+test_official_service_owned_backend_is_allowed_without_chown_or_binary_changes (test_test_worker.NativeSnapshotTests.test_official_service_owned_backend_is_allowed_without_chown_or_binary_changes) ... ok
+test_wrong_outer_namespace_parent_executable_backend_or_workspace_is_denied (test_test_worker.NativeSnapshotTests.test_wrong_outer_namespace_parent_executable_backend_or_workspace_is_denied) ... ok
+test_acquisition_requires_exact_canonical_operator_reviewed_image_pins (test_test_worker.PolicyTests.test_acquisition_requires_exact_canonical_operator_reviewed_image_pins) ... ok
+test_disabled_networked_unpinned_or_unknown_policy_fails_closed (test_test_worker.PolicyTests.test_disabled_networked_unpinned_or_unknown_policy_fails_closed) ... ok
+test_policy_symlink_or_duplicate_fields_are_rejected (test_test_worker.PolicyTests.test_policy_symlink_or_duplicate_fields_are_rejected) ... ok
+test_reviewed_offline_policy_uses_bounded_defaults (test_test_worker.PolicyTests.test_reviewed_offline_policy_uses_bounded_defaults) ... ok
+test_root_custody_and_limits_are_enforced (test_test_worker.PolicyTests.test_root_custody_and_limits_are_enforced) ... ok
+test_existing_registration_is_delegated_without_minting_or_changing_it (test_test_worker.RegisteredCompatibilityTests.test_existing_registration_is_delegated_without_minting_or_changing_it) ... ok
+test_expired_kernel_peer_and_changed_control_fail_closed (test_test_worker.RegisteredCompatibilityTests.test_expired_kernel_peer_and_changed_control_fail_closed) ... ok
+test_explicit_old_protocol_cannot_construct_registered_adapter (test_test_worker.RegisteredCompatibilityTests.test_explicit_old_protocol_cannot_construct_registered_adapter) ... ok
+test_missing_foreign_root_lineage_and_pid_reuse_deny (test_test_worker.RegisteredCompatibilityTests.test_missing_foreign_root_lineage_and_pid_reuse_deny) ... ok
+test_new_ambiguity_mid_operation_is_denied_before_original_verification (test_test_worker.RegisteredCompatibilityTests.test_new_ambiguity_mid_operation_is_denied_before_original_verification) ... ok
+test_original_epoch_revocation_or_metadata_denial_has_no_fallback (test_test_worker.RegisteredCompatibilityTests.test_original_epoch_revocation_or_metadata_denial_has_no_fallback) ... ok
+test_approved_aliases_generate_content_pinned_recipe_and_preserve_native_tag (test_test_worker.RunnerProofTests.test_approved_aliases_generate_content_pinned_recipe_and_preserve_native_tag) ... ok
+test_artifact_configuration_failure_prevents_all_public_dispatch (test_test_worker.RunnerProofTests.test_artifact_configuration_failure_prevents_all_public_dispatch) ... ok
+test_artifact_helper_namespace_mount_device_and_quota_drift_fails_closed (test_test_worker.RunnerProofTests.test_artifact_helper_namespace_mount_device_and_quota_drift_fails_closed) ... ok
+test_capacity_is_atomic_across_distinct_service_runner_instances (test_test_worker.RunnerProofTests.test_capacity_is_atomic_across_distinct_service_runner_instances) ... ok
+test_changed_candidate_never_inherits_another_candidates_test_pass (test_test_worker.RunnerProofTests.test_changed_candidate_never_inherits_another_candidates_test_pass) ... ok
+test_cleanup_uses_verified_immutable_id_and_checks_removal (test_test_worker.RunnerProofTests.test_cleanup_uses_verified_immutable_id_and_checks_removal) ... ok
+test_concurrent_capacity_and_same_task_fences_are_atomic (test_test_worker.RunnerProofTests.test_concurrent_capacity_and_same_task_fences_are_atomic) ... ok
+test_confined_own_worker_configuration_is_accepted (test_test_worker.RunnerProofTests.test_confined_own_worker_configuration_is_accepted) ... ok
+test_crash_after_removal_reconciles_only_proven_absence (test_test_worker.RunnerProofTests.test_crash_after_removal_reconciles_only_proven_absence) ... ok
+test_engine_failure_and_unknown_create_do_not_become_cleanup_success (test_test_worker.RunnerProofTests.test_engine_failure_and_unknown_create_do_not_become_cleanup_success) ... ok
+test_exact_dirty_candidate_completion_retains_source_custody_and_command_exit (test_test_worker.RunnerProofTests.test_exact_dirty_candidate_completion_retains_source_custody_and_command_exit) ... ok
+test_exact_runner_preflight_is_read_only (test_test_worker.RunnerProofTests.test_exact_runner_preflight_is_read_only) ... ok
+test_foreign_identity_or_image_is_not_adopted_or_deleted (test_test_worker.RunnerProofTests.test_foreign_identity_or_image_is_not_adopted_or_deleted) ... ok
+test_mismatched_manifest_pin_stops_worker_initialization (test_test_worker.RunnerProofTests.test_mismatched_manifest_pin_stops_worker_initialization) ... ok
+test_missing_or_wrong_runner_fails_before_reservation_source_or_resources (test_test_worker.RunnerProofTests.test_missing_or_wrong_runner_fails_before_reservation_source_or_resources) ... ok
+test_mount_destination_and_asset_readonly_contract_are_enforced (test_test_worker.RunnerProofTests.test_mount_destination_and_asset_readonly_contract_are_enforced) ... ok
+test_network_namespace_privilege_or_quota_drift_is_rejected (test_test_worker.RunnerProofTests.test_network_namespace_privilege_or_quota_drift_is_rejected) ... ok
+test_recovery_marks_unknown_without_replaying_the_command (test_test_worker.RunnerProofTests.test_recovery_marks_unknown_without_replaying_the_command) ... ok
+test_retention_never_prunes_in_progress_or_unreconciled_jobs (test_test_worker.RunnerProofTests.test_retention_never_prunes_in_progress_or_unreconciled_jobs) ... ok
+test_retention_rejects_unknown_or_symlinked_result_files (test_test_worker.RunnerProofTests.test_retention_rejects_unknown_or_symlinked_result_files) ... ok
+test_retention_removes_only_completed_exact_custody_results (test_test_worker.RunnerProofTests.test_retention_removes_only_completed_exact_custody_results) ... ok
+test_reviewed_manifest_pin_matches_actual_fixed_helper_bytes (test_test_worker.RunnerProofTests.test_reviewed_manifest_pin_matches_actual_fixed_helper_bytes) ... ok
+test_trusted_artifact_helper_configuration_is_proven_before_start (test_test_worker.RunnerProofTests.test_trusted_artifact_helper_configuration_is_proven_before_start) ... ok
+test_unconfined_security_profiles_and_broad_device_rules_are_rejected (test_test_worker.RunnerProofTests.test_unconfined_security_profiles_and_broad_device_rules_are_rejected) ... ok
+test_unknown_or_mismatched_image_pins_never_create_or_dispatch_helpers (test_test_worker.RunnerProofTests.test_unknown_or_mismatched_image_pins_never_create_or_dispatch_helpers) ... ok
+test_volume_name_reuse_is_not_deleted_without_exact_owner_proof (test_test_worker.RunnerProofTests.test_volume_name_reuse_is_not_deleted_without_exact_owner_proof) ... ok
+test_only_exact_enabled_scope_and_base_control_pins_activate (test_test_worker.SelectedActivationTests.test_only_exact_enabled_scope_and_base_control_pins_activate) ... ok
+test_policy_raw_byte_drift_missing_and_symlink_fail_closed (test_test_worker.SelectedActivationTests.test_policy_raw_byte_drift_missing_and_symlink_fail_closed) ... ok
+test_untrusted_policy_owner_or_group_write_never_activates (test_test_worker.SelectedActivationTests.test_untrusted_policy_owner_or_group_write_never_activates) ... ok
+test_activation_revocation_during_manifest_generation_denies_its_result (test_test_worker.ServiceTests.test_activation_revocation_during_manifest_generation_denies_its_result) ... ok
+test_authenticated_probe_is_not_native_caller_qualification (test_test_worker.ServiceTests.test_authenticated_probe_is_not_native_caller_qualification) ... ok
+test_help_is_generic_and_dispatch_free (test_test_worker.ServiceTests.test_help_is_generic_and_dispatch_free) ... ok
+test_invalid_caller_cannot_dispatch_a_worker (test_test_worker.ServiceTests.test_invalid_caller_cannot_dispatch_a_worker) ... ok
+test_native_argv_and_cwd_preserved_while_source_is_entire_verified_root (test_test_worker.ServiceTests.test_native_argv_and_cwd_preserved_while_source_is_entire_verified_root) ... ok
+test_native_selected_extension_uses_original_runner_object (test_test_worker.ServiceTests.test_native_selected_extension_uses_original_runner_object) ... ok
+test_probe_reports_missing_runner_without_creating_ledger_or_resources (test_test_worker.ServiceTests.test_probe_reports_missing_runner_without_creating_ledger_or_resources) ... ok
+test_selected_manifest_and_run_preserve_exact_owner_command_and_images (test_test_worker.ServiceTests.test_selected_manifest_and_run_preserve_exact_owner_command_and_images) ... ok
+test_added_file_after_copy_and_root_inode_replacement_are_rejected (test_test_worker.SourceSealTests.test_added_file_after_copy_and_root_inode_replacement_are_rejected) ... ok
+test_content_count_and_tar_wire_limits_remove_partial_files (test_test_worker.SourceSealTests.test_content_count_and_tar_wire_limits_remove_partial_files) ... ok
+test_dirty_and_untracked_bytes_internal_links_and_modes_are_sealed (test_test_worker.SourceSealTests.test_dirty_and_untracked_bytes_internal_links_and_modes_are_sealed) ... ok
+test_existing_or_symlink_destination_is_never_overwritten (test_test_worker.SourceSealTests.test_existing_or_symlink_destination_is_never_overwritten) ... ok
+test_file_changed_during_copy_is_rejected (test_test_worker.SourceSealTests.test_file_changed_during_copy_is_rejected) ... ok
+test_foreign_and_absolute_symlinks_are_rejected_without_following_them (test_test_worker.SourceSealTests.test_foreign_and_absolute_symlinks_are_rejected_without_following_them) ... ok
+test_hard_links_and_special_files_are_rejected (test_test_worker.SourceSealTests.test_hard_links_and_special_files_are_rejected) ... ok
+test_oversized_path_and_deep_tree_are_rejected_and_cleaned (test_test_worker.SourceSealTests.test_oversized_path_and_deep_tree_are_rejected_and_cleaned) ... ok
+test_source_hash_is_stable_across_directory_creation_order (test_test_worker.SourceSealTests.test_source_hash_is_stable_across_directory_creation_order) ... ok
+
+======================================================================
+ERROR: test_actual_unix_socket_peer_is_forwarded_and_duplicate_fd_closed (test_test_worker.NativePluginTransportTests.test_actual_unix_socket_peer_is_forwarded_and_duplicate_fd_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ayattara/Code/kandev/tests/test_test_worker.py", line 453, in test_actual_unix_socket_peer_is_forwarded_and_duplicate_fd_closed
+    self.assertEqual(module['handle'](broker, TASK_ROOT, TASK_ROOT, ['kandev-worker-v6', 'probe'], stdin),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayattara/Code/kandev/scripts/kandev-agent-docker-operations.py", line 919, in handle
+    return native_worker(broker, root, cwd, args[1:], stdin, registered=args[0] == 'kandev-worker-v6-registered')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayattara/Code/kandev/scripts/kandev-agent-docker-operations.py", line 911, in native_worker
+    raise broker.BrokerError(native_worker_error(error)) from None
+reviewed_retained_registrar_candidate.WorkerError: native test worker admission failed; no automatic retry
+
+======================================================================
+ERROR: test_registered_and_finite_caches_are_separate_without_lease_in_argv (test_test_worker.NativePluginTransportTests.test_registered_and_finite_caches_are_separate_without_lease_in_argv)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ayattara/Code/kandev/tests/test_test_worker.py", line 400, in test_registered_and_finite_caches_are_separate_without_lease_in_argv
+    result=module['handle'](broker,TASK_ROOT,TASK_ROOT,['kandev-worker-v6-registered','probe'],request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayattara/Code/kandev/scripts/kandev-agent-docker-operations.py", line 919, in handle
+    return native_worker(broker, root, cwd, args[1:], stdin, registered=args[0] == 'kandev-worker-v6-registered')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayattara/Code/kandev/scripts/kandev-agent-docker-operations.py", line 911, in native_worker
+    raise broker.BrokerError(native_worker_error(error)) from None
+reviewed_retained_registrar_candidate.WorkerError: native test worker admission failed; no automatic retry
+
+======================================================================
+ERROR: test_tcp_socket_is_not_a_native_broker_transport (test_test_worker.NativePluginTransportTests.test_tcp_socket_is_not_a_native_broker_transport)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ayattara/Code/kandev/tests/test_test_worker.py", line 486, in test_tcp_socket_is_not_a_native_broker_transport
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+----------------------------------------------------------------------
+Ran 124 tests in 0.705s
+
+FAILED (errors=3)

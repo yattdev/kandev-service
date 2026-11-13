@@ -1,0 +1,77 @@
+{
+  "canonical_activation_owner": {
+    "actual_person_or_accepted_work_order": "NOT_ESTABLISHED",
+    "callable_staffing_dispatch_operation": "NOT_ESTABLISHED by inspected send/status/receive intake",
+    "documented_thread": "01a1c739-a14c-7922-a1b7-9d92ee9b579f",
+    "eta": "UNKNOWN",
+    "support_thread_is_that_thread": false
+  },
+  "deduplication_key": "current-launch-export-retained-root-provision-lease-01ac-20261113",
+  "future_writer_requirement": "Separate exact-source publication review with bounded new-only descriptor writes, immutable artifact/key/target pins and durable journal/reconciliation; internal lease hook alone is not a writer or crash-safe publication transaction",
+  "historical_records": "All parent terminals, worker controls, old callers/capabilities and unique evidence remain preserved",
+  "implementation": {
+    "descriptors_exported": false,
+    "host_operations_authorized": false,
+    "lease_ttl_seconds": 60,
+    "library": "scripts/kandev-current-launch.py",
+    "maximum_tickets": 32,
+    "new_daemon_socket_or_credential_mechanism": false,
+    "new_registrar_API": "Launches.verify_retained plus RegisteredLaunches.retained",
+    "normal_registrar_internal_trust_checks_retained": true,
+    "public_operations_candidate": [
+      "export",
+      "lease",
+      "status UUID",
+      "release UUID"
+    ],
+    "source_sha256": "ca314124348e327d49fc3d7f3f7cfb905a575a9bcec1e5c8ad6198840ba341cd",
+    "writer_installed_or_qualified": false
+  },
+  "independent_review": {
+    "installation_or_activation_go": false,
+    "review_sha256": "2fdab7200cd675ba63fd6253eacb020d7cdaf55debcf03b3d89f90d4fc39ff8d",
+    "verdict": "CONDITIONAL_SOURCE_GO_FOR_PRIMITIVE_AND_INERT_INTEGRATION_CANDIDATES; ACTIVATION_NO_GO"
+  },
+  "live_state": {
+    "SSH_server_or_production_contacts": 0,
+    "canonical_worker_and_operations_unchanged": true,
+    "capability_activation": "NOT_RUN",
+    "current_supported_acceptance_argv": null,
+    "direct_metadata_DB_diagnostic_attempts": 0,
+    "original01ac_acceptance": "NOT_RUN",
+    "real_task_registration_or_lease_operations": 0,
+    "task_session_queue_runtime_lifecycle_changes": 0,
+    "task_source_cache_or_private_contents_reads": 0
+  },
+  "next_canonical_operator_action": "Accept this broker/dedup key on canonical route01a1c739; qualify retained-object API/collector bootstrap and current-consumer control handover against exact pins and independent review in OPERATOR-TRANSACTION.md; install only if every preservation predicate passes, otherwise publish precise technical refusal. No additional Human consent is requested.",
+  "original_owner_recipe": "Conditional candidate vectors in OPERATOR-TRANSACTION.md; not installed or supported today; only SAME01ac after Root reviews qualified installation may accept, never Support",
+  "parent_terminal": "39107831-9159-40cc-aa7d-6ada5705698b",
+  "precise_unmet_predicates": [
+    "Retained original registrar needs the new verify_retained API and collector hook through a qualified non-replacing bootstrap; copying files does not upgrade its live class or retention closure",
+    "Existing shared worker/transport control and consumer/activation pins require a preserving current-consumer fence/handover and installed plus loaded-original-binding readback; none is qualified",
+    "Canonical operator accepted-work-order assignment and exact bootstrap/cutover transaction are not established; Support intake processing is not that appointment"
+  ],
+  "recorded_at": "2026-11-13T02:57:33.784072+00:00",
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "source_execution": {
+    "accepted_intake_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+    "actual_support_thread_id": "01a1ce05-998f-7fc3-80ce-386591c939dd",
+    "executor_service": "kandev-support.service",
+    "implementation_state": "IMPLEMENTED_AND_INDEPENDENTLY_REVIEWED_SOURCE",
+    "implementing_agent": "/root in existing canonical deployment main",
+    "processing_observed_at": "2026-11-13T02:48:17.103351+00:00",
+    "source_work_not_just_queued": true
+  },
+  "status": "BLOCKED",
+  "verification": {
+    "candidate_existing_regressions": 124,
+    "final_errors": 0,
+    "final_failures": 0,
+    "final_skips": 0,
+    "forbidden_live_attempts": 0,
+    "independent_fixture_roots_removed": 35,
+    "independent_new_tests": 35,
+    "initial_sandbox_errors": "3 controlled socket permission errors preserved; host-authorized synthetic rerun passed124",
+    "new_synthetic_tests": 35
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "canonical_build_inputs_unchanged": {
+    "scripts/kandev-agent-docker-client": {
+      "bytes": 10272,
+      "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 57463,
+      "sha256": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    }
+  },
+  "installed_changes": false,
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "source": {
+    "docs/current-launch-provision-cd17684f/OPERATOR-TRANSACTION.md": {
+      "bytes": 4590,
+      "sha256": "f53437d9736703832017c46bfd95ee3e7375b37287a0c3b3d70db1a1f6c119c0"
+    },
+    "docs/current-launch-provision-cd17684f/operations-candidate.py.txt": {
+      "bytes": 59989,
+      "sha256": "93f10dc1d64d21e19de28da74aafb90e2bf9d4bd769a1d7a5a2f48a13889908d"
+    },
+    "docs/current-launch-provision-cd17684f/operations-routing.patch.txt": {
+      "bytes": 3018,
+      "sha256": "ad63bc37cdc06819d395a58e2050503ca4248fdeb2eec98a3fc177b5b041acb1"
+    },
+    "docs/current-launch-provision-cd17684f/worker-registrar-candidate.py.txt": {
+      "bytes": 148260,
+      "sha256": "a6d0780b1c33b6e86f17c62479146ff60b914e657021b0d4ec7d2fc8261f5b01"
+    },
+    "docs/current-launch-provision-cd17684f/worker-registrar.patch.txt": {
+      "bytes": 3820,
+      "sha256": "9419a6c73bb22b79570ce0d310b701b900b6c1fcedebd45ec1138d2bd84c287e"
+    },
+    "scripts/kandev-current-launch.py": {
+      "bytes": 19775,
+      "sha256": "ca314124348e327d49fc3d7f3f7cfb905a575a9bcec1e5c8ad6198840ba341cd"
+    },
+    "tests/test_current_launch_provision.py": {
+      "bytes": 22800,
+      "sha256": "8023a36da90327b5e33ede131e5d0317bd45e9273715e6319078463d53d22da1"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+--- a/scripts/kandev-test-worker.py
++++ b/scripts/kandev-test-worker.py
+@@ -586,6 +586,15 @@
+         self.verify(identifier, root, peer_pid, peer_fd)
+         return identifier
+ 
++    def retained(self, identifier, root, expected, guard_fd, root_fd):
++        # Deliberately requires the proper original registrar API. No fallback
++        # to verify(..., guessed_peer_pid), DB proxy, class hotpatch or wrapper.
++        require(native_file_hash(__file__) == self.control_hash, 'registered worker control changed')
++        with self.original.lock:
++            result = self.original.verify_retained(identifier, root, expected, guard_fd, root_fd)
++        require(native_file_hash(__file__) == self.control_hash, 'registered worker control changed')
++        return result
++
+     def verify(self, identifier, root, peer_pid, peer_fd=None):
+         self.check_peer(peer_fd)
+         # Preserve the original registrar's pidfd, root inode, task/session/
+@@ -701,6 +710,37 @@
+             os.close(peer_fd)
+             if fd is not None:
+                 os.close(fd)
++
++    def verify_retained(self, lease_id, root, expected, guard_fd, root_fd):
++        """Server-only delegated root lease; no substituted caller/process PID.
++
++        The authentic peer established expected during lease issuance. Preserve
++        the original registry object/epoch/pidfd and normal internal metadata
++        checks. A protected operator integration, never a client, calls this.
++        """
++        with self.lock:
++            lease = self.entries.get(lease_id)
++            require(lease is expected and lease['epoch'] == self.epoch
++                    and lease['root'] == str(root), 'retained registration changed')
++            require(not select.select([lease['pidfd'], guard_fd], [], [], 0)[0],
++                    'retained launch was revoked')
++            anchor = process(lease['guard_pid'])
++            require(anchor['start'] == lease['guard_start'], 'retained guard changed')
++            chain = ancestry(lease['guard_pid'])
++            current = metadata(self.database, root, lease['owner'], chain)
++            require(current == lease['owner'], 'retained launch incarnation changed')
++            if 'execution_workspace_path' in current:
++                require(execution_workspace_identity(current['execution_workspace_path'], Path(root))
++                        == lease['workspace_identity'], 'retained execution workspace changed')
++            opened, named = os.fstat(root_fd), Path(root).stat()
++            require(stat.S_ISDIR(opened.st_mode)
++                    and (opened.st_dev, opened.st_ino) == lease['root_identity']
++                    and (named.st_dev, named.st_ino) == lease['root_identity'],
++                    'retained root descriptor changed')
++            require(not select.select([lease['pidfd'], guard_fd], [], [], 0)[0]
++                    and process(lease['guard_pid'])['start'] == lease['guard_start'],
++                    'retained guard changed during verification')
++            return lease
+ 
+     def verify(self, lease_id, root, peer_pid):
+         with self.lock:
+@@ -2312,6 +2352,12 @@
+         def retention():
+             delay = threading.Event()
+             while not delay.wait(30):
++                manager = getattr(service.launches, '_current_launch_provision_v1', None)
++                if manager is not None:
++                    try:
++                        manager.collect()  # Own lease handles only, no registration collection.
++                    except Exception:
++                        pass  # Closed/unknown lease state never permits a broader cleanup.
+                 try:
+                     # Retention continues even when activation is revoked.
+                     # This path only removes completed, exact private records.
