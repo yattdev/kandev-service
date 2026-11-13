@@ -1,0 +1,68 @@
+package service
+
+import (
+	"context"
+	"errors"
+	"reflect"
+	"testing"
+
+	"github.com/kandev/kandev/internal/task/models"
+)
+
+type support1686GitLabVerifier struct{ calls int }
+
+func (v *support1686GitLabVerifier) VerifyGitLabRepositoryOrigin(context.Context, string, string) error {
+	v.calls++
+	return nil
+}
+
+// Offline diagnosis only: all registrations are synthetic and SQLite is test-owned.
+func TestSupport1686LegacyAliasAndSavedID(t *testing.T) {
+	svc, _, store := createTestService(t)
+	ctx := context.Background()
+	check := func(err error) { t.Helper(); if err != nil { t.Fatal(err) } }
+	check(store.CreateWorkspace(ctx, &models.Workspace{ID: "ws-support", Name: "Synthetic"}))
+	check(store.CreateTask(ctx, &models.Task{ID: "task-support", WorkspaceID: "ws-support", Title: "Synthetic deployment"}))
+	for _, id := range []string{"deployment-a", "deployment-b", "frontend"} {
+		check(store.CreateRepository(ctx, &models.Repository{ID: id, WorkspaceID: "ws-support", Name: id, SourceType: sourceTypeLocal, LocalPath: "/nonexistent-synthetic/"+id, DefaultBranch: "dev"}))
+	}
+	for _, id := range []string{"deployment-a", "deployment-b"} {
+		check(store.CreateTaskRepository(ctx, &models.TaskRepository{ID: "row-"+id, TaskID: "task-support", RepositoryID: id, BaseBranch: "master"}))
+	}
+	before, err := store.ListTaskRepositories(ctx, "task-support"); check(err)
+	github := &enterpriseRepositoryOriginStub{origin: "https://github.com"}
+	gitlab := &support1686GitLabVerifier{}
+	svc.SetGitHubRepositoryOriginVerifier(github)
+	svc.SetGitLabRepositoryOriginVerifier(gitlab)
+	const raw = "https://gitlab.savoirfairelinux.com/clients/socodevi/laravel/inatrace-frontend.git"
+	const base = "903ab5b8476830e3593f758faf6ad91ca4e0c589"
+	_, err = svc.AddBranchToTask(ctx, AddBranchToTaskRequest{TaskID: "task-support", GitHubURL: raw, BaseBranch: base})
+	var selection *RepositorySelectionError
+	if !errors.As(err, &selection) || selection.Code != RepositorySelectionErrorInvalid || selection.Error() != "The selected repository could not be verified." { t.Fatalf("unexpected error: %v", err) }
+	if !reflect.DeepEqual(github.calls, []string{"ws-support|https://gitlab.savoirfairelinux.com"}) || gitlab.calls != 0 { t.Fatalf("wrong verifier path: github=%v gitlab=%d", github.calls, gitlab.calls) }
+	after, err := store.ListTaskRepositories(ctx, "task-support"); check(err)
+	if !reflect.DeepEqual(before, after) { t.Fatal("failed URL changed deployment rows") }
+	github.calls = nil
+	added, err := svc.AddBranchToTask(ctx, AddBranchToTaskRequest{TaskID: "task-support", RepositoryID: "frontend", BaseBranch: base}); check(err)
+	if added.RepositoryID != "frontend" || added.BaseBranch != base || added.CheckoutBranch != "" { t.Fatalf("wrong ID selection: %+v", added) }
+	if len(github.calls) != 0 || gitlab.calls != 0 { t.Fatal("saved local ID invoked remote provider selection") }
+	after, err = store.ListTaskRepositories(ctx, "task-support"); check(err)
+	if len(after) != 3 { t.Fatalf("rows=%d", len(after)) }
+	for _, original := range before {
+		found := false
+		for _, row := range after { if row.ID == original.ID { found = reflect.DeepEqual(original, row) } }
+		if !found { t.Fatal("ID route changed original deployment row") }
+	}
+	_, err = svc.resolveBranchRepo(ctx, &models.Task{WorkspaceID: "foreign-workspace"}, "frontend")
+	if err == nil { t.Fatal("foreign workspace accepted") }
+}
+
+func TestSupport1686GenericURLUsesWorkspaceGitLab(t *testing.T) {
+	svc, _, _ := createTestService(t)
+	github := &enterpriseRepositoryOriginStub{origin: "https://github.com"}
+	gitlab := &support1686GitLabVerifier{}
+	svc.SetGitHubRepositoryOriginVerifier(github)
+	svc.SetGitLabRepositoryOriginVerifier(gitlab)
+	input, err := svc.preflightRepositoryInput(context.Background(), "ws-support", TaskRepositoryInput{RemoteURL: "https://gitlab.savoirfairelinux.com/clients/socodevi/laravel/inatrace-frontend.git"})
+	if err != nil || input.Provider != "gitlab" || !input.TrustedRemote || gitlab.calls != 1 { t.Fatalf("generic preflight input=%+v gitlab=%d error=%v", input, gitlab.calls, err) }
+}

@@ -1,0 +1,75 @@
+{
+  "broker_request_id": "ff08949d-13ad-4a08-9ec4-5d2a570048a3",
+  "observed_at": "2026-11-13T14:16:21.813537+00:00",
+  "method": "SQLite query_only mode=ro; no credential fields; no app file access",
+  "tasks": [
+    {
+      "id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+      "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+      "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+      "state": "IN_PROGRESS"
+    }
+  ],
+  "session": [
+    {
+      "id": "01ac46ab-9bbf-4bf1-8d59-c0bdc2cf50c5",
+      "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+      "state": "RUNNING",
+      "is_primary": 1,
+      "workspace_path": "/data/tasks/8353-co-up-and-inatr_jobh9tr5",
+      "task_environment_id": "4d067edc-439b-49ee-802a-ecf75a98e216"
+    }
+  ],
+  "repositories": [
+    {
+      "id": "22c12c8f-17e2-4a27-9cf7-024c92b48d07",
+      "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+      "name": "inatrace-backend",
+      "source_type": "local",
+      "local_path": "/data/home/Code/Inatrace/inatrace-backend",
+      "remote_url": "ssh://gitlab.savoirfairelinux.com/clients/socodevi/laravel/inatrace-backend",
+      "provider": "",
+      "provider_repo_id": "",
+      "deleted_at": null
+    },
+    {
+      "id": "774ba0e9-0761-4f5a-84e5-2aeabd5513b4",
+      "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+      "name": "inatrace-frontend",
+      "source_type": "local",
+      "local_path": "/data/home/Code/Inatrace/inatrace-frontend",
+      "remote_url": "ssh://gitlab.savoirfairelinux.com/clients/socodevi/laravel/inatrace-frontend",
+      "provider": "",
+      "provider_repo_id": "",
+      "deleted_at": null
+    }
+  ],
+  "deployment_rows": [
+    {
+      "id": "c54de21e-4232-410f-86b4-3eadc9b3c539",
+      "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+      "repository_id": "068f54d0-bfde-41d6-902c-ce7e49187105",
+      "base_branch": "master",
+      "checkout_branch": ""
+    },
+    {
+      "id": "315fd218-e094-4dcd-a848-45597e37d4b9",
+      "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+      "repository_id": "223e1702-2726-4c06-8381-3b8e15a442c4",
+      "base_branch": "master",
+      "checkout_branch": ""
+    }
+  ],
+  "github_connection": [
+    {
+      "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+      "source": "legacy_shared",
+      "github_host": "github.com",
+      "status": "active"
+    }
+  ]
+}
