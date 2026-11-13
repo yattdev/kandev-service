@@ -1,0 +1,57 @@
+package taskpreview
+
+import (
+	"io"
+	"log"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"strconv"
+	"sync/atomic"
+	"testing"
+)
+
+// Tests only disposable, synthetic fixtures. No real grant, identity, app,
+// credentials, certificate, Docker engine or production API is used.
+func TestRecipientAccessExistingGatewayCannotReachTLSUpstream(t *testing.T) {
+	f := newFixture(t)
+	f.upstream.Close()
+	var reached atomic.Int64
+	f.upstream = httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		reached.Add(1)
+		_, _ = w.Write([]byte("synthetic-https-only-app"))
+	}))
+	f.upstream.Config.ErrorLog = log.New(io.Discard, "", 0)
+	f.upstream.StartTLS()
+	t.Cleanup(f.upstream.Close)
+	u, err := url.Parse(f.upstream.URL)
+	if err != nil { t.Fatal(err) }
+	f.grant.HostPort, err = strconv.Atoi(u.Port())
+	if err != nil { t.Fatal(err) }
+	f.save(t)
+	response := f.request(http.MethodGet, "/en/login", f.session())
+	if response.Code == http.StatusOK || reached.Load() != 0 {
+		t.Fatalf("historical HTTP gateway unexpectedly reached TLS app: status=%d requests=%d", response.Code, reached.Load())
+	}
+}
+
+func TestRecipientAccessExistingControlRequiresRealHTTPSBrowserSession(t *testing.T) {
+	f := newFixture(t)
+	for _, scenario := range []string{"anonymous", "synthetic", "different-user", "cleartext"} {
+		t.Run(scenario, func(t *testing.T) {
+			origin := f.grant.MainOrigin
+			user := "owner"
+			switch scenario {
+			case "anonymous": user = ""
+			case "synthetic": user = "synthetic"
+			case "different-user": user = "another-recipient"
+			case "cleartext": origin = "http://main.example.test"
+			}
+			req := httptest.NewRequest(http.MethodGet, origin+ControlPrefix+"credentials", nil)
+			req.Header.Set("Test-User", user)
+			response := httptest.NewRecorder()
+			f.control.ServeHTTP(response, req)
+			if response.Code != http.StatusForbidden { t.Fatalf("ineligible credential read status=%d", response.Code) }
+		})
+	}
+}

@@ -1,0 +1,60 @@
+{
+  "broker_request_id": "ce46fcc7-e5aa-4603-ae3d-19fd2f236a0b",
+  "dedup": "HUMAN-PREVIEW-RECIPIENT-ACCESS-630/r1",
+  "canonical_remote": "https://github.com/kdlbs/kandev.git",
+  "canonical_base": "e4dc4645fdfa4ad490a6a28e2f9c64c900bbbc7f",
+  "deployed_oci_source": "4f736702fe0ce37a04aa87017a0c3983c744d26f",
+  "historical_preview_source": "883439a99d97f8809401f6a83baa8a20279af99d",
+  "supported_complete_recipe": null,
+  "live_activation_performed": false,
+  "task_data_or_credentials_read": false,
+  "source_pins": [
+    {
+      "revision": "4f736702fe0ce37a04aa87017a0c3983c744d26f",
+      "path": "apps/backend/internal/agentctl/server/api/port_proxy.go",
+      "git_blob": "2db9f6f8c193fa6b08233172f0d500adb0cdcb48",
+      "sha256": "673dc8fa7a8d675e36f7cd625fb599e71acba1930e7ca90b237eb754aec654da"
+    },
+    {
+      "revision": "4f736702fe0ce37a04aa87017a0c3983c744d26f",
+      "path": "apps/backend/internal/gateway/websocket/port_tunnel.go",
+      "git_blob": "25e3b96bd97a5e002e2838abf75aa0edfb41d052",
+      "sha256": "7c25e0a7c5ca6be4bf9f98c8e5c8640f5e060a7dfffbac1ad7554e9185ca6308"
+    },
+    {
+      "revision": "4f736702fe0ce37a04aa87017a0c3983c744d26f",
+      "path": "apps/backend/internal/gateway/websocket/port_proxy.go",
+      "git_blob": "a1bcd0daab09bb2b656621a2e991cb386dd11694",
+      "sha256": "6ca08d12b1022a7af9e070f4ae0a94fc9b5a5e27c5e8a1a5765abaf9fe3f0593"
+    },
+    {
+      "revision": "4f736702fe0ce37a04aa87017a0c3983c744d26f",
+      "path": "apps/backend/internal/task/service/attachment_service.go",
+      "git_blob": "bfe2140ce9ca6e64d9c83bdbafa3d27d737dc10e",
+      "sha256": "b76cbfe8a0298e7dee20e46e91da48fd06e21b856f704dcb24c0102950fd7694"
+    },
+    {
+      "revision": "883439a99d97f8809401f6a83baa8a20279af99d",
+      "path": "apps/backend/internal/taskpreview/control.go",
+      "git_blob": "a733128d08c6bb896830209de8743d81f497ea74",
+      "sha256": "9cff3d7c1e1a0d4e949d0fe57f64d5ecb19fb307bfff7d9c47ca6a7dd0e8c7ae"
+    },
+    {
+      "revision": "883439a99d97f8809401f6a83baa8a20279af99d",
+      "path": "apps/backend/internal/taskpreview/gateway.go",
+      "git_blob": "eb7f93c59390fcb79873a77c484837e9bbcb801b",
+      "sha256": "d4125e7f1b1aaa4fe87ef8214a5a0213af137dc134bf0d1eb1253314082210f2"
+    },
+    {
+      "revision": "883439a99d97f8809401f6a83baa8a20279af99d",
+      "path": "apps/backend/internal/taskpreview/grant.go",
+      "git_blob": "225d4931707e446774288906602365e286478903",
+      "sha256": "1184c30766d9e6daab7d4b1465f7b8252e4ca57b8a487bea99af854063a73794"
+    }
+  ],
+  "tests": {
+    "historical_package_with_diagnostic_tests": "36 pass, 0 fail, 0 skip; race enabled",
+    "issuer": "PASS, mocked Docker inspector and temporary state",
+    "broker": "PASS, synthetic private login and temporary state"
+  }
+}
