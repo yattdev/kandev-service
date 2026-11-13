@@ -1,0 +1,41 @@
+{
+  "capacity": "independent advisory source reviewer, not native Kandev Review",
+  "command": "python3 inline unittest discovery for test_worker_job_*.py with recorded TemporaryDirectory subclass and test_test_worker.FORBIDDEN_ATTEMPTS audit",
+  "created_at": "2026-11-13T01:54:35.551489+00:00",
+  "errors": 0,
+  "execution_scope": "Own offline synthetic fixtures only; no actual original-owner capture, live broker request, worker job, application source/cache or raw result read.",
+  "exit": 0,
+  "failures": 0,
+  "forbidden_live_attempts": [],
+  "not_proved": [
+    "installed candidate",
+    "native original-owner acceptance",
+    "application root cause",
+    "Spring profile/resource consumption",
+    "XML recovery"
+  ],
+  "own_temporary_roots_created": 34,
+  "own_temporary_roots_remaining": 0,
+  "request_id": "3220efdb",
+  "reviewer_identity": "/root/description_transport_review",
+  "skips": 0,
+  "source_pins": {
+    "scripts/kandev-test-worker.py": {
+      "bytes": 149906,
+      "sha256": "cfbf7776f8822fe155d4ee86e6e727badf0170917eb2c8071955a98577c987ff"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 8152,
+      "sha256": "2e55c5da0c725f3124be056ea83ccbae6fd45bc41834715024009f961407bb2d"
+    },
+    "tests/test_worker_job_capture.py": {
+      "bytes": 8768,
+      "sha256": "af0d381ef480275d687e63e4698ad6f912b279e6db7ecf029ee691386d761507"
+    },
+    "tests/test_worker_job_evidence.py": {
+      "bytes": 9024,
+      "sha256": "444eb36f5ac3697b58fbf59d8c3beba3fd2220603ae3315f9630ef009aea2404"
+    }
+  },
+  "tests": 34
+}

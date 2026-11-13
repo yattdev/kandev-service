@@ -1,0 +1,153 @@
+{
+  "application_root_cause": "UNKNOWN",
+  "application_tests": "NOT_RUN by this reviewer",
+  "artifact_publication_update": {
+    "candidate": "Preserved full 149906-byte inert candidate SHA256 cfbf7776f8822fe155d4ee86e6e727badf0170917eb2c8071955a98577c987ff; same code independently reviewed earlier.",
+    "canonical_build_input": "Restored exact original worker 145338 bytes/SHA256 6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96. No canonical worker diff remains.",
+    "owner_helper": "Unchanged 8152-byte original-owner capture helper SHA256 2e55c5da0c725f3124be056ea83ccbae6fd45bc41834715024009f961407bb2d; text copy remains byte-identical.",
+    "patch": "Exact integration patch retained and git apply --check succeeds against restored canonical source; it was not applied.",
+    "rationale": "Keeping the unqualified shared worker revision outside canonical build inputs avoids accidental publication by an unrelated future build.",
+    "tests": "Candidate tests changed only to explicitly load this inert candidate. Independent final focused suite passes 34/34 with all own roots absent and no forbidden-live attempts."
+  },
+  "capacity": "Independent advisory source review; no native Kandev Review role, assigned maintenance ownership, runtime-owner or operator attestation is claimed.",
+  "created_at": "2026-11-13T01:57:09.664749+00:00",
+  "findings": [
+    "The exact baseline 145338-byte worker SHA256 6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96 already framed status correctly. The earlier framing-defect hypothesis is withdrawn; the candidate is solely an optional retention-evidence extension.",
+    "Existing UUID grammar, full authenticated owner equality, launch verification and policy checks are preserved. Candidate status revalidates authority after evidence reads. Moving runner initialization after status/receive avoids unnecessary Ledger initialization on these read paths.",
+    "Journal hashes are bound to the exact identifier and full owner-checked preimage. Descriptor reads reject symlinks, nonregular files, hard links, nonprivate modes and oversized input; before/after descriptor and named identities plus ledger/job-directory anchors are checked. Result contents are hashed without JSON/log decoding. Active-job atomic snapshot assurance is expressly false.",
+    "Owner helper uses only the existing exact-job status and receive operations. Local task/session/root checks are admission ceilings, not independent authentication; the existing broker must authenticate the genuine original caller. No identity environment is changed or fabricated. This helper requires no installation of the optional worker extension.",
+    "Owner helper requires FAILED and cleaned status, preserves receive exit 1, captures only this read-only CLI request with a 60-second/aggregate byte bound, and never retries. New private artifacts are created without overwrite. Root/metadata/output-directory anchors, no-follow private regular files and all four captured stream hashes are checked. Failure preserves partial artifacts.",
+    "Fixed profile/key marker counts disclose no raw lines, arbitrary profile names, property values or credentials and explicitly do not prove a Spring root cause. Existing raw output remains task-private.",
+    "The inspected runner/guest protocol exports stdout/stderr, not Surefire XML. Operator-provided exact-job evidence records cleaned state and only retained result.json. Supported worker retention cannot export the historical five XML files; no global forensic absence, fabricated XML, replay or application-source diagnosis is claimed.",
+    "The public Runner and guest extract_archive/command_environment/run_command/serve excerpts are byte-exact AST source segments of their reviewed canonical public source. The owner helper text copy exactly matches its script.",
+    "Independent 34-case focused suite passed with 34 own temporary roots removed and zero forbidden-live attempts. Parent 204-case regression receipt was inspected as separately executed evidence, not rerun or reattributed to this reviewer.",
+    "Final operative source/test pins are in this artifact-final review. Earlier canonical-candidate pins are preserved historically, not presented as current build-input pins. SOURCE_GO applies to the inert candidate and helper only; installation remains NO_GO and native owner capture remains NOT_RUN."
+  ],
+  "installation_blockers": [
+    "The existing combined installer enumerates all job journals and finite grants and performs broader process/metadata launch readback, exceeding this incident's no-foreign-enumeration scope.",
+    "Its zero-active observation and external deployment lock are not an atomic retained-supervisor admission fence. Operations releases the original adapter lock before adapter.handle.",
+    "Replacing shared control/policy hashes can invalidate other in-flight registered or finite accepted consumers. Revision caching alone does not prove preserving publication. No current installed exact preservation transaction is qualified by this review."
+  ],
+  "installation_go": false,
+  "negative_scope": [
+    "no native status/receive invoked",
+    "no task source/cache/private result output read",
+    "no worker probe/preflight/manifest/job",
+    "no product tests",
+    "no installer or lifecycle operation",
+    "no application environment change",
+    "no namespace/GID reconstruction",
+    "no XML substitution or job replay"
+  ],
+  "operative_review": true,
+  "original_owner_capture": "NOT_RUN by this reviewer",
+  "owner_capture_recipe_go": true,
+  "preserved_prior_review": "docs/worker-job-reports-3220efdb/review.json",
+  "remaining_owner_operations": [
+    "Original MAIN may consume the exact reviewed helper through its ordinary authenticated native shell; Support/reviewer must not impersonate it or collect its raw output as a proxy.",
+    "Original owner/QA may return the bounded sanitized existing-log and unchanged test/POM/resource configuration structure in OWNER-EVIDENCE.md. This is evidence retrieval, not a new test execution or default/profile injection.",
+    "Any future optional shared worker publication belongs to the existing canonical source/operator route with an independently qualified preserving operation; this is a technical mechanism hold, not missing repeated Human consent."
+  ],
+  "request_id": "3220efdb",
+  "reviewed_files": {
+    "docs/worker-job-reports-3220efdb/OWNER-EVIDENCE.md": {
+      "bytes": 3930,
+      "sha256": "8249dfe86cf5ec4366d4e5c44d22f6170317d73a6589eafd6a804ccb25fc182b"
+    },
+    "docs/worker-job-reports-3220efdb/README.md": {
+      "bytes": 6010,
+      "sha256": "95a494c8b6f95e927ef9d074b8024f022989d13b350c52db9e68342699d4a1a0"
+    },
+    "docs/worker-job-reports-3220efdb/exact-job-metadata.json": {
+      "bytes": 2718,
+      "sha256": "4ae286c754b6accbe1a7ff68ead72186a7d4fbbb6252dd5dd280dac71a544002"
+    },
+    "docs/worker-job-reports-3220efdb/final-source-regressions.json": {
+      "bytes": 685,
+      "sha256": "4525cea583d2bf9febbfd5b364e036d3075e589a8df695fb4938be20cf93b3d5"
+    },
+    "docs/worker-job-reports-3220efdb/final-source-regressions.log": {
+      "bytes": 34076,
+      "sha256": "de3e0d4365c90a9b15a532d48c3370c9d61b24a03dee5ae46d6c675b6a6f5951"
+    },
+    "docs/worker-job-reports-3220efdb/owner-capture.py.txt": {
+      "bytes": 8152,
+      "sha256": "2e55c5da0c725f3124be056ea83ccbae6fd45bc41834715024009f961407bb2d"
+    },
+    "docs/worker-job-reports-3220efdb/pinned-guest-execution.py.txt": {
+      "bytes": 9259,
+      "sha256": "b4c387563e23d9cdfcf173b2d5e24348fd985e20a653e7ec860938edcbe684b0"
+    },
+    "docs/worker-job-reports-3220efdb/pinned-worker-runner.py.txt": {
+      "bytes": 26813,
+      "sha256": "2be5a9536a20aee2f681affe6cbbc2cb5be4e9ad3046acc1231032dbd660a740"
+    },
+    "docs/worker-job-reports-3220efdb/resource-contract-proof.json": {
+      "bytes": 1843,
+      "sha256": "f1e7f4661e72063dd979a75fc93a87c8d5bf52aa48d71f307ff077bea4031767"
+    },
+    "docs/worker-job-reports-3220efdb/review.json": {
+      "bytes": 8495,
+      "sha256": "e702db609ffca09975124d8b143fd40f24bafa683ba32bb7cf75283b1fdb0978"
+    },
+    "docs/worker-job-reports-3220efdb/source-regressions.json": {
+      "bytes": 241,
+      "sha256": "5b995c63e13fd49c6c3772a5ce275dc33b81f24e4d14c5a5a01a9b6a86bf9dec"
+    },
+    "docs/worker-job-reports-3220efdb/source-regressions.log": {
+      "bytes": 31490,
+      "sha256": "0d5b6b706b0ecc5bc8207d813ae84fb395ce8ef8571e7f8e057b108b19da0a41"
+    },
+    "docs/worker-job-reports-3220efdb/test-receipt-artifact-final.json": {
+      "bytes": 2090,
+      "sha256": "7883bee614d4055306a3fa21808ab29dc297da8adebb1e6e543e870a6fc4f045"
+    },
+    "docs/worker-job-reports-3220efdb/test-receipt.json": {
+      "bytes": 1564,
+      "sha256": "1ac9b2092e8304b811654daac4bc4ce3415e68dad4dab7c3bce7dbefc591b5a7"
+    },
+    "docs/worker-job-reports-3220efdb/worker-status-evidence-candidate.py.txt": {
+      "bytes": 149906,
+      "sha256": "cfbf7776f8822fe155d4ee86e6e727badf0170917eb2c8071955a98577c987ff"
+    },
+    "docs/worker-job-reports-3220efdb/worker-status-evidence.patch.txt": {
+      "bytes": 6744,
+      "sha256": "298ffebcabaf42e1b50dc38a44d2116215d5af7ab90d321cee1198f20404d802"
+    },
+    "scripts/install-test-worker-combined.py": {
+      "bytes": 18060,
+      "sha256": "0679601645a4cd2493128f50515477f45a697870b7db6d3b7557897ba9627caa"
+    },
+    "scripts/kandev-agent-docker-client": {
+      "bytes": 10272,
+      "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 57463,
+      "sha256": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 8152,
+      "sha256": "2e55c5da0c725f3124be056ea83ccbae6fd45bc41834715024009f961407bb2d"
+    },
+    "tests/test_test_worker.py": {
+      "bytes": 119719,
+      "sha256": "5bd16aa1c965427474e7a5990bee33f3523ccfd1546f42a19621fbadd389f6e4"
+    },
+    "tests/test_worker_job_capture.py": {
+      "bytes": 8768,
+      "sha256": "af0d381ef480275d687e63e4698ad6f912b279e6db7ecf029ee691386d761507"
+    },
+    "tests/test_worker_job_evidence.py": {
+      "bytes": 9328,
+      "sha256": "153e6aeff33c9f18817801e481b18f3229f9faa2ed2f9041aec60509b11c8bce"
+    }
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "source_go": true,
+  "verdict": "SOURCE_GO_AND_ORIGINAL_OWNER_CAPTURE_RECIPE_GO; SHARED_INSTALLATION_NO_GO"
+}

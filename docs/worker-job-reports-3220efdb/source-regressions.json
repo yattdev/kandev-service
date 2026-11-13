@@ -1,0 +1,9 @@
+{
+  "errors": 0,
+  "exit": 0,
+  "failures": 0,
+  "kind": "independent synthetic source tests only; controlled local socket primitives, no project runtime",
+  "project_probe_preflight_manifest_job_or_tests": 0,
+  "skips": 0,
+  "tests": 186
+}

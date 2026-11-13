@@ -1,0 +1,111 @@
+diff --git a/scripts/kandev-test-worker.py b/scripts/kandev-test-worker.py
+index 55a4374..129e40e 100644
+--- a/scripts/kandev-test-worker.py
++++ b/scripts/kandev-test-worker.py
+@@ -2213,6 +2213,82 @@ APPROVED_RUNNER_CONTRACT = {'environment': {'inherited_native_names': [],
+                'user_home_default': '/home/worker from guest worker passwd entry; source-derived '
+                                     'default, not measured product JVM consumption'}}
+ 
++def retained_job_evidence(directory, identifier, job):
++    """Owner status: stable hashes of private retained files, never raw logs.
++
++    Ownership must already have matched the authenticated lease. Individual
++    hashes are consistent reads, not an atomic snapshot of a running job.
++    """
++    directory = Path(directory)
++    require(ID.fullmatch(identifier) and job.get('id') == identifier
++            and directory.resolve(strict=True) == directory,
++            'invalid retained worker record')
++    root_fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    job_fd = None
++    try:
++        root_info = os.fstat(root_fd)
++        require(root_info.st_uid == os.getuid() and not root_info.st_mode & 0o077,
++                'retained worker record custody differs')
++        def pin(parent, name, maximum, expected=None):
++            try:
++                fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
++            except FileNotFoundError:
++                return {'retained': False}
++            with os.fdopen(fd, 'rb') as stream:
++                before = os.fstat(stream.fileno())
++                require(stat.S_ISREG(before.st_mode) and before.st_uid == root_info.st_uid
++                        and before.st_nlink == 1 and not before.st_mode & 0o077
++                        and before.st_size <= maximum, 'retained worker record custody differs')
++                digest, size, journal_parts = hashlib.sha256(), 0, []
++                while True:
++                    chunk = stream.read(min(65536, maximum + 1 - size))
++                    if not chunk:
++                        break
++                    size += len(chunk)
++                    require(size <= maximum, 'retained worker record exceeds limit')
++                    digest.update(chunk)
++                    if expected is not None:
++                        journal_parts.append(chunk)
++                require(size == before.st_size and selected_stat(before)
++                        == selected_stat(os.fstat(stream.fileno()))
++                        == selected_stat(os.stat(name, dir_fd=parent, follow_symlinks=False)),
++                        'retained worker record changed')
++                if expected is not None:
++                    require(decode(b''.join(journal_parts)) == expected, 'retained worker journal changed')
++            return {'retained': True, 'bytes': size, 'sha256': digest.hexdigest()}
++        journal = pin(root_fd, identifier + '.json', MAX_HEADER * 16, job)
++        require(journal['retained'], 'retained worker journal is unavailable')
++        try:
++            job_fd = os.open(identifier, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=root_fd)
++        except FileNotFoundError:
++            result = {'retained': False}
++        else:
++            info = os.fstat(job_fd)
++            require(info.st_uid == root_info.st_uid and not info.st_mode & 0o077,
++                    'retained worker record custody differs')
++            result = pin(job_fd, 'result.json', MAX_OUTPUT * 6 + MAX_HEADER)
++            require(selected_anchor(info) == selected_anchor(os.stat(identifier, dir_fd=root_fd,
++                    follow_symlinks=False)), 'retained worker directory changed')
++        require(directory.resolve(strict=True) == directory
++                and selected_anchor(directory.lstat()) == selected_anchor(root_info),
++                'retained worker directory changed')
++        known_runner = job.get('image') == APPROVED_RUNNER_CONTRACT['runner']['oci_index_id']
++        return {'version': 1, 'atomic_running_job_snapshot': False,
++                'journal': journal, 'private_result_json': result,
++                'private_output_operation': 'docker kandev testcontainers receive ' + identifier,
++                'surefire_xml': {
++                    'collection': 'not_collected_by_this_runner' if known_runner else 'UNKNOWN',
++                    'retained': False if known_runner and job.get('cleaned') is True else None,
++                    'reason': ('this runner exports stdout/stderr only; recorded cleanup disposed its owned work volume'
++                               if known_runner and job.get('cleaned') is True else
++                               'no completed report-export contract is attested for this state')},
++                'test_success_asserted': False}
++    finally:
++        if job_fd is not None:
++            os.close(job_fd)
++        os.close(root_fd)
++
++
+ def worker_capabilities(service, policy, owner, provenance, selected_ready):
+     """Nonsecret immutable-runner contract; no task file reads or reservations."""
+     installed = native_file_hash(__file__)
+@@ -2433,7 +2509,6 @@ class Service:
+                 selected_combined_input_budget(document, len(serialized.encode()))
+                 valid()
+                 return {'returncode': 0, 'stdout': serialized, 'stderr': ''}
+-            runner = self.runner()
+             require(self.recovered, 'worker resource reconciliation is not complete')
+             if args[0] in ('status', 'receive'):
+                 require(len(args) == 2 and ID.fullmatch(args[1]), 'invalid worker result identity')
+@@ -2442,11 +2517,14 @@ class Service:
+                 require(job.get('owner') == lease['owner'], 'worker result belongs to another launch')
+                 if args[0] == 'status':
+                     result = {key: job.get(key) for key in ('id', 'state', 'cleaned', 'source', 'created_at')}
+-                    return {'returncode': 0, 'stdout': json.dumps(result) + '\n', 'stderr': ''}
++                    result['retained_evidence'] = retained_job_evidence(self.directory, args[1], job)
++                    valid()
++                    return {'returncode': 0, 'stdout': json.dumps(result, sort_keys=True) + '\n', 'stderr': ''}
+                 result_path = self.directory / job['id'] / 'result.json'
+                 result = read_record(result_path, MAX_OUTPUT * 6 + MAX_HEADER)
+                 valid()
+                 return result
++            runner = self.runner()
+             images, index, selected_path = [], 1, None
+             while index < len(args) and args[index] != '--':
+                 require(index + 1 < len(args), 'invalid worker run option')

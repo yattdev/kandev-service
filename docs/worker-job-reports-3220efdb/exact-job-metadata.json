@@ -1,0 +1,96 @@
+{
+  "argv_sha256": "ac9987533bb3c77acc20268b730f45c30f23597074a4e878de71f6077c4af477",
+  "cleaned": true,
+  "completed_at": 1794532602.8780026,
+  "containers_roles": [
+    "artifacts",
+    "init-assets",
+    "init-work",
+    "vm"
+  ],
+  "created_at": 1794532496.6038427,
+  "id": "b66bf8d2-a1a2-4892-98ef-133a6f7ee6c2",
+  "image": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+  "in_progress": false,
+  "journal": {
+    "bytes": 6640,
+    "gid": 999,
+    "mode": "0o600",
+    "sha256": "92640ae49578a14dbeb56821618c8a3c7f2b4365c54e6ddaea5514840f8462e4",
+    "uid": 1000
+  },
+  "journal_field_names": [
+    "argv_sha256",
+    "artifact_containment",
+    "assets",
+    "cleaned",
+    "completed_at",
+    "containers",
+    "containment",
+    "created_at",
+    "id",
+    "image",
+    "in_progress",
+    "instance",
+    "nonce",
+    "owner",
+    "requested_image_resolutions",
+    "requested_images",
+    "source",
+    "state",
+    "updated_at",
+    "volumes"
+  ],
+  "known_retained_files": {
+    "artifacts.json": {
+      "exists": false
+    },
+    "reports.json": {
+      "exists": false
+    },
+    "result.json": {
+      "bytes": 1132099,
+      "exists": true,
+      "mode": "0o600",
+      "sha256": "5546b9fdccfe978bd37cfb036b8126e177a3b1f719de2ff4aad95475ce83609a"
+    },
+    "source.tar": {
+      "exists": false
+    },
+    "surefire-reports.tar": {
+      "exists": false
+    }
+  },
+  "owner": {
+    "execution_id": "8b50332f-2e4c-46a0-8f24-0dfce32785b4",
+    "execution_workspace_path": "/data/tasks/8353-establish-the-i_lmgwxk88",
+    "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+    "task_id": "63034467-16d2-40bf-8bf4-404e06a60297"
+  },
+  "retained_directory_entry_count": 1,
+  "source": {
+    "assurance": "selected byte hashes, declared directory membership and ancestor identity only; omitted subtrees unknown",
+    "bytes": 436592640,
+    "combined_input_budget": {
+      "archive_bytes": 436592640,
+      "combined_bytes": 864945481,
+      "content_bytes": 425908157,
+      "control_bytes": 2444684,
+      "limit_bytes": 1073741824
+    },
+    "files": 8730,
+    "identity_sha256": "ea1247530d540e9871d565bc6d96c7a42053df8d546b1234980542ae117fbfd0",
+    "metadata_scope": "selected-closure-v2",
+    "selected_metadata_sha256": "ea1247530d540e9871d565bc6d96c7a42053df8d546b1234980542ae117fbfd0",
+    "selection_manifest_sha256": "94710b5669ea0742d015756c4548d374fc5cd29e93a352e392a5536fa30ab7ec",
+    "sha256": "ab2152d98f5ba8f613a578658acccde4e5cbf2bbc747a8ccbf86f4a947dc6b8f",
+    "source_bytes": 425908157,
+    "source_scope": "selected-closure-v2",
+    "whole_task_metadata_verified": false
+  },
+  "state": "FAILED",
+  "volumes_roles": [
+    "assets",
+    "work"
+  ]
+}

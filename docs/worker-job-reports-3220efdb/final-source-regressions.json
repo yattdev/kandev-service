@@ -1,0 +1,15 @@
+{
+  "errors": 0,
+  "exit": 0,
+  "failures": 0,
+  "project_probe_preflight_manifest_job_or_tests": 0,
+  "scope": "own synthetic source fixtures and controlled local sockets; no project runtime",
+  "skips": 0,
+  "source_sha256": {
+    "scripts/kandev-test-worker.py": "cfbf7776f8822fe155d4ee86e6e727badf0170917eb2c8071955a98577c987ff",
+    "scripts/kandev-worker-job-evidence.py": "2e55c5da0c725f3124be056ea83ccbae6fd45bc41834715024009f961407bb2d",
+    "tests/test_worker_job_capture.py": "af0d381ef480275d687e63e4698ad6f912b279e6db7ecf029ee691386d761507",
+    "tests/test_worker_job_evidence.py": "444eb36f5ac3697b58fbf59d8c3beba3fd2220603ae3315f9630ef009aea2404"
+  },
+  "tests": 204
+}

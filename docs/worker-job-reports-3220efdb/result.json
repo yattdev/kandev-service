@@ -1,0 +1,96 @@
+{
+  "XML_outcome": {
+    "collected_by_inspected_guest_protocol": false,
+    "global_forensic_recovery_claimed": false,
+    "reason": "Pinned guest response exports stdout/stderr only. Exact job records cleanup of owned disposable work volume; retained directory contains only result.json.",
+    "replay_authorized_or_performed": false,
+    "retained_by_supported_worker_artifacts": false,
+    "stale_or_reconstructed_XML_used": false
+  },
+  "actual_job_state": {
+    "cleaned": true,
+    "errors": 52,
+    "failures": 1,
+    "in_progress": false,
+    "skipped": 0,
+    "state": "FAILED",
+    "test_counts_source": "Retained owner report, not new Support execution or recovered XML.",
+    "tests": 53
+  },
+  "actual_retained_evidence": {
+    "job_directory_entry_count": 1,
+    "journal": {
+      "bytes": 6640,
+      "gid": 999,
+      "mode": "0o600",
+      "sha256": "92640ae49578a14dbeb56821618c8a3c7f2b4365c54e6ddaea5514840f8462e4",
+      "uid": 1000
+    },
+    "private_result_json": {
+      "bytes": 1132099,
+      "exists": true,
+      "mode": "0o600",
+      "sha256": "5546b9fdccfe978bd37cfb036b8126e177a3b1f719de2ff4aad95475ce83609a"
+    },
+    "raw_output_decoded_by_support": false
+  },
+  "configuration_outcome": {
+    "contract_evidence": "resource-contract-proof.json and pinned public guest/controller excerpts",
+    "guest_specific_property_deletion_or_injection_proven": false,
+    "missing_defaults_proven": false,
+    "root_cause": "UNKNOWN",
+    "runtime_classpath_and_Spring_profile_proven": false,
+    "selected_test_resource": {
+      "bytes": 3562,
+      "path": "src/test/resources/application-test.properties",
+      "selected": true,
+      "sha256": "04dd73d950198fd03bcb574cd960ce71af7ca7fd888d61418928ca7ab1581e26"
+    },
+    "smallest_missing_dependency": "SAME original MAIN/QA supplies bounded sanitized existing-log profile markers and test/POM resource/profile configuration structure in OWNER-EVIDENCE.md. No source/cache/private contents requested by Support; no new Maven/test command."
+  },
+  "job_id": "b66bf8d2-a1a2-4892-98ef-133a6f7ee6c2",
+  "next_owner_action": "Root hands reviewed owner-capture source to existing MAIN; return only its sanitized receipt and bounded configuration structure from OWNER-EVIDENCE.md. Keep raw streams private. Continue separately authorized new-source normal guarded Docker work without waiting for optional worker change. No repeated Human consent requested.",
+  "optional_source_repair": {
+    "active_worker_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+    "blocks_existing_owner_capture_or_normal_Docker_work": false,
+    "canonical_build_input_worker_unchanged": true,
+    "inert_candidate_sha256": "cfbf7776f8822fe155d4ee86e6e727badf0170917eb2c8071955a98577c987ff",
+    "installation_predicate_unmet": "No independently qualified atomic admission/fence and shared-control publication preserving other in-flight/finite bindings within no-foreign-enumeration/no-restart constraints. Existing installer broad scans/readbacks are not invoked or bypassed.",
+    "installed": false,
+    "patch": "worker-status-evidence.patch.txt",
+    "purpose": "status retained journal/result hash projection and explicit XML retention state, plus no runner initialization on read-only status/receive paths. Does not recreate historical XML.",
+    "responsible_source_route": "Existing canonical maintenance/operator thread01a1c739-a14c-7922-a1b7-9d92ee9b579f; no new assignee/work order or native task mapping fabricated.",
+    "source_review": "SOURCE_GO"
+  },
+  "preservation": {
+    "application_source_cache_contents_read": false,
+    "application_source_index_ref_test_default_environment_or_queue_changed": false,
+    "credentials_injected_or_disclosed": false,
+    "fixed_limits_and_images_preserved": true,
+    "historical_normal_route_counts_preserved_separately": true,
+    "worker_policy_guest_image_broker_backend_or_MAIN_lifecycle_changed": false
+  },
+  "recorded_at_utc": "2026-11-13T01:58:44.655132+00:00",
+  "request_id": "3220efdb-8914-4ffd-9dcb-9e0b1d2ebeb4",
+  "status": "BLOCKED",
+  "supported_owner_export": {
+    "fresh_project_execution": false,
+    "helper_sha256": "2e55c5da0c725f3124be056ea83ccbae6fd45bc41834715024009f961407bb2d",
+    "needs_platform_install": false,
+    "operation": "Existing authenticated status and receive for this exact job; no framing defect in6a09.",
+    "original_owner_consumption": "NOT_RUN_BY_SUPPORT",
+    "scope": "Original MAIN only, new private0700/0600 artifacts and fixed safe-marker/hash receipt; raw output remains private.",
+    "source": "owner-capture.py.txt"
+  },
+  "verification": {
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_attempts": 0,
+    "historical_sandbox_attempt": "Initial broad fixture run had3controlledsocket errors due sandbox restrictions; completed host-authorized synthetic rerun passed186 then204. No results fabricated or tests weakened.",
+    "independent_focused_tests": 34,
+    "own_fixture_roots_removed": 34,
+    "runtime_source_scope": "No live job/probe/capabilities/preflight/manifest, no real status/receive by Support. Candidate tests use own fixtures/fake pipes only.",
+    "skips": 0,
+    "source_regressions": 204
+  }
+}

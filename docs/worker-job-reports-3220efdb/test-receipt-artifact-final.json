@@ -1,0 +1,47 @@
+{
+  "capacity": "independent advisory source reviewer, not native Kandev Review",
+  "command": "python3 inline unittest discovery test_worker_job_*.py with recorded TemporaryDirectory roots and forbidden-live audit; separately git apply --check worker-status-evidence.patch.txt",
+  "created_at": "2026-11-13T01:57:09.664749+00:00",
+  "errors": 0,
+  "execution_scope": "Own synthetic fixtures only. Candidate evidence tests explicitly load the inert candidate source; existing base fixtures load unchanged canonical worker. No service load or install.",
+  "exit": 0,
+  "failures": 0,
+  "forbidden_live_attempts": [],
+  "integration_patch_check_exit": 0,
+  "native_original_owner_capture": "NOT_RUN",
+  "operative_receipt": true,
+  "own_temporary_roots_created": 34,
+  "own_temporary_roots_remaining": 0,
+  "preserved_prior_receipt": "docs/worker-job-reports-3220efdb/test-receipt.json",
+  "request_id": "3220efdb",
+  "reviewer_identity": "/root/description_transport_review",
+  "shared_worker_installation": "NOT_PERFORMED; NO_GO remains",
+  "skips": 0,
+  "source_pins": {
+    "docs/worker-job-reports-3220efdb/worker-status-evidence-candidate.py.txt": {
+      "bytes": 149906,
+      "sha256": "cfbf7776f8822fe155d4ee86e6e727badf0170917eb2c8071955a98577c987ff"
+    },
+    "docs/worker-job-reports-3220efdb/worker-status-evidence.patch.txt": {
+      "bytes": 6744,
+      "sha256": "298ffebcabaf42e1b50dc38a44d2116215d5af7ab90d321cee1198f20404d802"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 8152,
+      "sha256": "2e55c5da0c725f3124be056ea83ccbae6fd45bc41834715024009f961407bb2d"
+    },
+    "tests/test_worker_job_capture.py": {
+      "bytes": 8768,
+      "sha256": "af0d381ef480275d687e63e4698ad6f912b279e6db7ecf029ee691386d761507"
+    },
+    "tests/test_worker_job_evidence.py": {
+      "bytes": 9328,
+      "sha256": "153e6aeff33c9f18817801e481b18f3229f9faa2ed2f9041aec60509b11c8bce"
+    }
+  },
+  "tests": 34
+}

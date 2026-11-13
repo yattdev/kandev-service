@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "files": 23,
+  "payload_sha256": "b67b22a6b602f71b05f45aa297db3d0cb261a22d9bb68fba66623d9bde86b9b9",
+  "request_id": "3220efdb-8914-4ffd-9dcb-9e0b1d2ebeb4",
+  "state": "REQUESTED_OUTCOME_UNKNOWN",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-worker-job-reports-3220efdb"
+}

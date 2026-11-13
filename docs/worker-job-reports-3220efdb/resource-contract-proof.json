@@ -1,0 +1,25 @@
+{
+  "Maven_11_resource_copy_message": "Owner reported; this alone is not a profile/classpath resolution proof.",
+  "actual_runtime_test_resource_classpath_or_active_profile": "UNKNOWN: protocol did not retain this evidence.",
+  "configuration_cause": "UNKNOWN; missing properties defaults are not established and must not be injected.",
+  "fixed_guest_environment_spring_keys": [],
+  "guest_source_sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc",
+  "job_id": "b66bf8d2-a1a2-4892-98ef-133a6f7ee6c2",
+  "known_two_keys_declared": "Accepted owner evidence; not independently content-inspected.",
+  "native_environment_forwarded": false,
+  "original_worker_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+  "required_owner_export": "OWNER-EVIDENCE.md; existing private logs and unchanged selected source only; no new tests/probe.",
+  "resource_contents_read_by_support": false,
+  "runner_image": "sha256:3dcc2d64d2a657220ffd341b02fbf286539c6b30d64a88b607f56b39bcdf0397",
+  "selected_manifest_sha256": "94710b5669ea0742d015756c4548d374fc5cd29e93a352e392a5536fa30ab7ec",
+  "selected_project_mvn_config_file_count": 0,
+  "selected_test_resource": {
+    "bytes": 3562,
+    "path": "src/test/resources/application-test.properties",
+    "selected": true,
+    "sha256": "04dd73d950198fd03bcb574cd960ce71af7ca7fd888d61418928ca7ab1581e26"
+  },
+  "source_observation": "Runner header forwards exact argv/root/cwd/archive digest/timeout, no environment object. Guest extracts regular archive members and runs exact argv at request cwd with public synthesized environment. No application-specific property rewrite/profile activation appears in this guest source.",
+  "source_patch_installed": false,
+  "spring_profile_reference": "https://docs.spring.io/spring-boot/reference/features/profiles.html"
+}
