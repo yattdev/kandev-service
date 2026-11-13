@@ -1,0 +1,129 @@
+{
+  "actions_performed": {
+    "Maven_JVM_job_probe_or_application_test_executions": 0,
+    "canonical_Source_platform_environment_or_install_changes": 0,
+    "live_DB_process_container_SSH_socket_calls": 0,
+    "new_files": "Only this exclusive advisory review JSON.",
+    "private_owner_source_cache_settings_or_logs_read": 0
+  },
+  "actual_owner_parser_consumption": "NOT_RUN",
+  "analysis_go": true,
+  "capacity": "Independent advisory causal/source reviewer only, not native Kandev Review/QA, application owner, runtime observer or operator.",
+  "created_at": "2026-11-13T03:39:41.333171+00:00",
+  "findings": [
+    "A material reporting limitation is demonstrated with owned synthetic bytes: the exact V2 regex accepts inactive-profile prose and merged-context diagnostic text as known-test markers. The actual153 are accepted V2 heuristic counts. This does not prove any particular historical match was false, nor that all or any contexts lacked the test profile.",
+    "The addendum explicitly supersedes the prior stronger inference that those counts rule out blanket profile inactivity. Historical V2 source/capture/counts and measured53/1failure/52errors remain preserved; the correction is neither a worker configuration diagnosis nor a global dataset invalidation.",
+    "The inert parser recognizes a bounded subset of the pinned common Boot banner text syntax, checks singular/plural/count consistency, limits decimal conversion, combines both streams within one byte budget and exports closed counters only. Names, raw lines and values are not exported. Reproduced V2 false-positive forms are denied by its fixtures.",
+    "Even exact matching text can be an echo. Parser results explicitly deny authenticated event, per-context activation, resource consumption, zero-count inactivity and root-cause proof. This is an optional pure bytes-to-counters proposal with no file/env/process/network/CLI/broker interface; it is not a replacement installed helper or an owner acceptance gate.",
+    "The public Boot3.3.3 SpringBootContextLoader source places merged test profiles into an active-test-profiles map and prepares the environment, without pinning application-test.properties. SpringApplication profile logging reads Environment active profiles before context refresh, without attesting a specific resource or successful bean construction.",
+    "ConfigDataEnvironment uses default locations as a fallback for an unbound config-location property and handles imports/additional locations as separate contributors. Omitting a classpath root from replacement locations alone cannot prove the resource absent from the complete effective import/classpath chain. Actual child selector binding and historical coverage remain UNKNOWN.",
+    "Framework6.1.12 context cache source can reject repeated loads after a configurable per-configuration failure threshold. It supplies a conditional explanation for multiple errors after an initial context failure, not evidence of this job's threshold/cache keys or branch use. No default-threshold number or52 independent configurations is inferred.",
+    "These exact public version-tagged implementations are declared-baseline evidence, not independently verified historical resolved JARs. The canonical worker/guest static argv/cwd/selected-byte/synthesized-environment contract does not authenticate the historical loaded process or each failing JVM's property sources.",
+    "The refined same four owner rows require a correlated actual startup observation and qualified effective selector/import/classpath coverage, and use UNKNOWN for unavailable correlation. NO is explicitly not inferred from missing text. Existing owner/QA evidence interpretation remains the smallest dependency; no broad scan, private dump, new capture, job or test is requested.",
+    "The FIRST procedural breach, later-source175/full519/French-UI successes, and historical job failure stay separate. No profile/default/environment/resource patch, native configuration forwarding, XML reconstruction or application replay is justified by this analysis."
+  ],
+  "generic_worker_configuration_defect_demonstrated": false,
+  "historical_profile_or_resource_cause_proven": false,
+  "independent_checks": {
+    "accepted_V2_source_unchanged": true,
+    "all_five_public_Java_source_byte_pins_match": true,
+    "errors": 0,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_or_file_write_attempts": [],
+    "guarded_actions": [
+      "socket.connect/bind/getaddrinfo",
+      "subprocess.Popen/os.system/exec/posix_spawn",
+      "sqlite3.connect",
+      "open/scandir under /proc or /data/tasks",
+      "file write/create/truncate during tests"
+    ],
+    "new_owned_byte_tests": 15,
+    "old_suites_or_application_tests_repeated": false,
+    "skips": 0,
+    "temporary_roots_or_files_created_by_tests": 0
+  },
+  "inert_parser_source_go": true,
+  "installation_runtime_or_capture_go": false,
+  "limitations": [
+    "No actual private captured line was read, and no historical false-positive count was computed.",
+    "No original owner payload hashes, context/class associations, actual dependency JARs or native settings were independently reauthenticated.",
+    "A strict text recognizer may miss nonstandard or altered log formatting; zero still proves nothing about activation.",
+    "Any optional owner recount must keep the existing private-read/hash/mode/custody boundary and must not repeat a consumed capture.",
+    "If context/selector/resource associations were not retained, attribution remains unobserved under the no-replay constraint."
+  ],
+  "pass": "automatic escalation audit 1",
+  "request_id": "c6d0ed66-46f6-4acf-949e-11ae07149b2c",
+  "reviewed_files": {
+    "docs/worker-config-attribution-c6d0ed66-audit1/ATTRIBUTION-AUDIT.md": {
+      "bytes": 6183,
+      "sha256": "f13c936bd127bd30c473e08b90f6fcd268070f2e4e40b6a6fdcfec21bf035feb"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/ConfigDataEnvironment.java": {
+      "bytes": 18818,
+      "sha256": "05f257d550d17ba42bca53eaf5517ee3f55b9233ffbec0e406b51df15f6677f3"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/DefaultCacheAwareContextLoaderDelegate.java": {
+      "bytes": 12896,
+      "sha256": "0b301e4c27423e2e38c8df8ee26e95f25b6118c6b79d438c870bfadf458c33c0"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/OWNER-EXPORT-V3-CLARIFICATION.md": {
+      "bytes": 2885,
+      "sha256": "c8cd83849591e8e4e60a0366ab14cd2c246e9d1f0be357444f476a3b21d97fb6"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/SpringApplication.java": {
+      "bytes": 67306,
+      "sha256": "6f75e49d98781697eb957a05149ef44f92fec6b84b4bae1a45bca0a3c82be92a"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/SpringBootContextLoader.java": {
+      "bytes": 23186,
+      "sha256": "0ece859a93658345a579a1cb44ac34ac7c7cf417f98571af1044dc2ed2d6c392"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/StartupInfoLogger.java": {
+      "bytes": 4884,
+      "sha256": "b220bdbca196f6f7b62ebd60e8772148ec3f5b68fd6fc4f926782a975c5c20f3"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/banner-parser-candidate.py.txt": {
+      "bytes": 2811,
+      "sha256": "b1f50bc505737a4246e5ce8e43aaff866f2a13b7bcd6ea390fa11ca4fafea162"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/public-sources.json": {
+      "bytes": 2167,
+      "sha256": "43f95ba174a649862ef2cee7db178143033dfeed4313f85c82ae757d6e27fe3f"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/run-verification.py": {
+      "bytes": 3457,
+      "sha256": "4396ff6c81e4d55454673905c6e17e5d8840c9f64a26a6c57301039027e91bf8"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/test_banner_parser.py": {
+      "bytes": 5300,
+      "sha256": "240dfdac2c5120a6d4c96e650b87edc2bc610ef7dcd8480eda49c8f4ce5866da"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/tests.log": {
+      "bytes": 1927,
+      "sha256": "5f72d5c9f4c9b309c612ca88716ddbd609ebced619bb90a0e470f3ca959edf5d"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/verification.json": {
+      "bytes": 1469,
+      "sha256": "6e5619d021c27f2666a0868ff56b94f2a9e4fb543e1122761219e830e8d92415"
+    },
+    "docs/worker-config-attribution-c6d0ed66/review.json": {
+      "bytes": 8372,
+      "sha256": "0c982e3c5b1f0c9e5017e837f12726acc68498488f42471e85e7b4ce78301254"
+    },
+    "scripts/kandev-test-worker-guest.py": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 12716,
+      "sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31"
+    }
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "verdict": "ANALYSIS_FIDELITY_GO_AND_INERT_REPORTING_PARSER_SOURCE_GO; HISTORICAL_CAUSE_UNKNOWN"
+}

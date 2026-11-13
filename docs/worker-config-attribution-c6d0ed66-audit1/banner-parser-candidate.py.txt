@@ -1,0 +1,57 @@
+"""Inert reporting-only candidate. Pure bytes -> closed nonsecret counters.
+
+No file, socket, subprocess, environment, caller, worker or configuration API.
+V2's accepted source/receipt stays unchanged. A syntactically matching banner
+can be echoed; this is candidate text, never an authenticated event/context.
+"""
+import re
+
+MAX_STREAM_BYTES = 32 * 1024 * 1024 + 64 * 1024
+ACTIVE = re.compile(rb'(?:^|[ \t])The following ([1-9][0-9]*) (profile is|profiles are) active: ("[^"\r\n]*"(?:, "[^"\r\n]*")*)$')
+FALLBACK = re.compile(rb'(?:^|[ \t])No active profile set, falling back to ([1-9][0-9]*) default (profile|profiles): ("[^"\r\n]*"(?:, "[^"\r\n]*")*)$')
+
+
+def _valid(match, singular, plural):
+    if match is None:
+        return None
+    # Length-bounded decimal parse: no unbounded integer conversion from logs.
+    number = match.group(1)
+    if len(number) > 6:
+        return None
+    count = int(number)
+    names = re.findall(rb'"[^"\r\n]*"', match.group(3))
+    if count != len(names) or match.group(2) != (singular if count == 1 else plural):
+        return None
+    return names
+
+
+def markers(raw):
+    if type(raw) is not bytes or len(raw) > MAX_STREAM_BYTES:
+        raise ValueError('bounded bytes required')
+    result = {'known_test_active_banner_text_candidates': 0,
+              'other_active_banner_text_candidates_redacted': 0,
+              'default_profile_banner_text_candidates_redacted': 0}
+    for line in raw.splitlines():
+        names = _valid(ACTIVE.search(line), b'profile is', b'profiles are')
+        if names is not None:
+            key = ('known_test_active_banner_text_candidates' if b'"test"' in names else
+                   'other_active_banner_text_candidates_redacted')
+            result[key] += 1
+        if _valid(FALLBACK.search(line), b'profile', b'profiles') is not None:
+            result['default_profile_banner_text_candidates_redacted'] += 1
+    return result
+
+
+def project(stdout, stderr):
+    if type(stdout) is not bytes or type(stderr) is not bytes or len(stdout) + len(stderr) > MAX_STREAM_BYTES:
+        raise ValueError('bounded bytes required')
+    streams = {'stdout': markers(stdout), 'stderr': markers(stderr)}
+    totals = {key: sum(value[key] for value in streams.values()) for key in streams['stdout']}
+    return {'schema': 'boot-profile-banner-text-candidates-v1', 'totals': totals,
+            'by_stream': streams, 'input_scope': 'already-owned captured bytes only',
+            'matching_text_is_authenticated_boot_event': False,
+            'per_context_profile_activation_proven': False,
+            'resource_consumption_proven': False,
+            'zero_count_proves_inactive_profile': False,
+            'root_cause_proven': False, 'raw_lines_names_or_values_exported': False,
+            'writes_fetches_or_broker_operations': 0}

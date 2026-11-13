@@ -1,0 +1,91 @@
+{
+  "accepted_V2_capture": "Preserved helper12716/a99 and owner-reported receipt6cf4137e; helper0/status0/receive1; distinct from failedapplication result",
+  "actual_false_positive_count_in_job": "UNKNOWN; no private captured line read",
+  "actual_per_context_profile_resource_configuration_cause": "UNKNOWN",
+  "additional_precision": [
+    "Effective resource coverage includes imports/additional locations/classpath, not spring.config.location alone",
+    "Context-cache failure count/threshold can multiply errors; actual occurrence/threshold unobserved",
+    "Public taggedJava is declared-baseline evidence, not proof of exact historical resolved JAR bytes"
+  ],
+  "canonical_executables_unchanged": {
+    "scripts/kandev-test-worker-guest.py": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 12716,
+      "sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31"
+    }
+  },
+  "checkouts_inspected": {
+    "deployment_branch": "main",
+    "deployment_head": "c4fae3d589a718362eb1e7734d8d3ca2795e2220",
+    "source_branch": "main",
+    "source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3"
+  },
+  "consent_operator_or_installation_dependency": false,
+  "deduplication_key": "worker-b66bf8d2-config-attribution-owner-evidence-v2-20261113",
+  "demonstrated_reporting_defect": "V2 broad regex can count inactive-profile or merged-context diagnostic text; own synthetic reproduction proves possible false positives",
+  "historical_result": "FAILED;53 tests/1 failure/52 errors/0 skips;unchanged",
+  "if_evidence_unavailable": "Historical attribution UNOBSERVED under no-replay boundary; never reconstruct from current passes or stale XML",
+  "independent_review": {
+    "bytes": 9007,
+    "forbidden_live_or_file_write_attempts": 0,
+    "installation_runtime_or_capture_go": false,
+    "sha256": "769e436dcc1bfbe065123e4ba105a5f64258e1f976fd2fd191fbd0c087f2c70e",
+    "tests": 15,
+    "verdict": "ANALYSIS_FIDELITY_GO_AND_INERT_REPORTING_PARSER_SOURCE_GO; HISTORICAL_CAUSE_UNKNOWN"
+  },
+  "inert_generic_reporting_candidate": {
+    "api": "project(stdout_bytes,stderr_bytes)",
+    "effect": "Pure bounded counters; no file, caller, environment, process or network API",
+    "exact_banner_text_can_be_echoed": true,
+    "file": "banner-parser-candidate.py.txt",
+    "installed": false,
+    "pin": {
+      "bytes": 2811,
+      "sha256": "b1f50bc505737a4246e5ce8e43aaff866f2a13b7bcd6ea390fa11ca4fafea162"
+    },
+    "zero_count_is_inactivity_proof": false
+  },
+  "job_id": "b66bf8d2-a1a2-4892-98ef-133a6f7ee6c2",
+  "live_actions": {
+    "SSH_staging_production_or_business_server_contacts": 0,
+    "XML_or_volume_search": 0,
+    "application_worker_probe_preflight_manifest_run_test_or_Maven_execution": 0,
+    "metadata_DB_process_or_environment_scan": 0,
+    "private_source_cache_rawlogs_settings_read": false,
+    "runtime_install_activation_service_session_queue_changes": 0
+  },
+  "no_application_changes": "No profile/default/environment/source/assertion/settings injection or worker configuration fix is justified",
+  "optional_parser_recount": "Not required for the four rows, not causal proof, not an activation prerequisite. Only originalowner may interpret its already-owned bytes afterRoot reviews inertcandidate.",
+  "owner_supplied_counts_preserved": {
+    "cookie_unresolved": 3,
+    "email_unresolved": 6,
+    "no_active_marker_heuristic": 0,
+    "other_profile_marker_heuristic": 0,
+    "test_marker_heuristic": 153
+  },
+  "ownership": {
+    "Root": "Routes and qualifies owner-supported facts",
+    "Support": "Generic reporting correction proposal/public contract; later demonstrated reusable worker defects",
+    "original_MAIN_QA": "Own retained context/source interpretation and closed sanitized rows"
+  },
+  "prior_evidence_packet_preserved": {
+    "bytes": 4040,
+    "sha256": "4d647b03d18a43fba6e097288358afcd314dc3dc83a7d7f4e94da9a4057a9802"
+  },
+  "prior_inference_superseded": "153 V2 heuristic counts cannot establish authenticated Boot startup events or rule out blanket profile inactivity",
+  "procedure": "FIRST breach retained, not cured by late reread and not data/root-cause proof",
+  "recorded_at": "2026-11-13T03:38:26.076334+00:00",
+  "remaining_dependency": "Same original MAIN/QA supplies the existing four closed first-failure context and child-selector/resource-coverage rows, with audit1 clarifications; UNKNOWN if not retained. No capture/job/Maven/new execution required.",
+  "request_id": "c6d0ed66-46f6-4acf-949e-11ae07149b2c",
+  "scope": "New Support audit evidence and inert parser/tests only; no canonical executable or application/index/control mutation",
+  "separate_new_source_success": "970/903 normal175/full519/FrenchUI PASS retained separate and unblocked",
+  "status": "BLOCKED",
+  "worker_configuration_or_resource_defect_demonstrated": false
+}

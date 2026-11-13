@@ -1,0 +1,20 @@
+test_accepted_legacy_source_preserved (test_banner_parser.BannerTests.test_accepted_legacy_source_preserved) ... ok
+test_control_and_canary_bodies_never_export (test_banner_parser.BannerTests.test_control_and_canary_bodies_never_export) ... ok
+test_empty_input_is_not_inactivity_proof (test_banner_parser.BannerTests.test_empty_input_is_not_inactivity_proof) ... ok
+test_explanatory_text_is_not_a_banner (test_banner_parser.BannerTests.test_explanatory_text_is_not_a_banner) ... ok
+test_inactive_text_demonstrates_v2_false_positive (test_banner_parser.BannerTests.test_inactive_text_demonstrates_v2_false_positive) ... ok
+test_invalid_grammar_and_count_do_not_match (test_banner_parser.BannerTests.test_invalid_grammar_and_count_do_not_match) ... ok
+test_known_single_banner (test_banner_parser.BannerTests.test_known_single_banner) ... ok
+test_logger_prefix_and_both_streams (test_banner_parser.BannerTests.test_logger_prefix_and_both_streams) ... ok
+test_merged_context_text_demonstrates_v2_false_positive (test_banner_parser.BannerTests.test_merged_context_text_demonstrates_v2_false_positive) ... ok
+test_multi_profile_redaction (test_banner_parser.BannerTests.test_multi_profile_redaction) ... ok
+test_no_unbounded_integer_conversion (test_banner_parser.BannerTests.test_no_unbounded_integer_conversion) ... ok
+test_other_and_fallback_redact_names (test_banner_parser.BannerTests.test_other_and_fallback_redact_names) ... ok
+test_quoted_banner_echo_still_is_not_an_authenticated_event (test_banner_parser.BannerTests.test_quoted_banner_echo_still_is_not_an_authenticated_event) ... ok
+test_trailing_diagnostic_text_is_not_matched (test_banner_parser.BannerTests.test_trailing_diagnostic_text_is_not_matched) ... ok
+test_type_and_combined_size_bound (test_banner_parser.BannerTests.test_type_and_combined_size_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK

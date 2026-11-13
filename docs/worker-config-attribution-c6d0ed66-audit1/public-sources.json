@@ -1,0 +1,32 @@
+{
+  "ConfigDataEnvironment.java": {
+    "bytes": 18818,
+    "kind": "Public version-tagged primary source only; no executable dependency or owner artifact",
+    "sha256": "05f257d550d17ba42bca53eaf5517ee3f55b9233ffbec0e406b51df15f6677f3",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-boot/v3.3.3/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/context/config/ConfigDataEnvironment.java"
+  },
+  "DefaultCacheAwareContextLoaderDelegate.java": {
+    "bytes": 12896,
+    "kind": "Public version-tagged primary source only; no executable dependency or owner artifact",
+    "sha256": "0b301e4c27423e2e38c8df8ee26e95f25b6118c6b79d438c870bfadf458c33c0",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-framework/v6.1.12/spring-test/src/main/java/org/springframework/test/context/cache/DefaultCacheAwareContextLoaderDelegate.java"
+  },
+  "SpringApplication.java": {
+    "bytes": 67306,
+    "kind": "Public version-tagged primary source only; no executable dependency or owner artifact",
+    "sha256": "6f75e49d98781697eb957a05149ef44f92fec6b84b4bae1a45bca0a3c82be92a",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-boot/v3.3.3/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/SpringApplication.java"
+  },
+  "SpringBootContextLoader.java": {
+    "bytes": 23186,
+    "kind": "Public version-tagged primary source only; no executable dependency or owner artifact",
+    "sha256": "0ece859a93658345a579a1cb44ac34ac7c7cf417f98571af1044dc2ed2d6c392",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-boot/v3.3.3/spring-boot-project/spring-boot-test/src/main/java/org/springframework/boot/test/context/SpringBootContextLoader.java"
+  },
+  "StartupInfoLogger.java": {
+    "bytes": 4884,
+    "kind": "Public version-tagged primary source only; no executable dependency or owner artifact",
+    "sha256": "b220bdbca196f6f7b62ebd60e8772148ec3f5b68fd6fc4f926782a975c5c20f3",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-boot/v3.3.3/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/StartupInfoLogger.java"
+  }
+}

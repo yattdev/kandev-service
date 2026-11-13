@@ -1,0 +1,39 @@
+{
+  "accepted_V2_source_unchanged": true,
+  "application_worker_or_Maven_execution": 0,
+  "canonical_pins": {
+    "docs/worker-config-attribution-c6d0ed66-audit1/banner-parser-candidate.py.txt": {
+      "bytes": 2811,
+      "sha256": "b1f50bc505737a4246e5ce8e43aaff866f2a13b7bcd6ea390fa11ca4fafea162"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/test_banner_parser.py": {
+      "bytes": 5300,
+      "sha256": "240dfdac2c5120a6d4c96e650b87edc2bc610ef7dcd8480eda49c8f4ce5866da"
+    },
+    "scripts/kandev-test-worker-guest.py": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 12716,
+      "sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31"
+    }
+  },
+  "errors": 0,
+  "failures": 0,
+  "fixtures": "owned in-memory synthetic bytes only; no temporary roots/resources created",
+  "forbidden_live_attempts": 0,
+  "guest_argv_forwarding_static_check": true,
+  "header_environment_field_present": false,
+  "historical_runtime_causality_proven": false,
+  "old_test_suites_repeated": false,
+  "private_owner_files_read": false,
+  "public_primary_sources_pinned": 5,
+  "recorded_at": "2026-11-13T03:37:35.057510+00:00",
+  "skips": 0,
+  "synthetic_tests": 15
+}
