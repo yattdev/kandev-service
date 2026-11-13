@@ -1,0 +1,95 @@
+{
+  "authentication_qualified": false,
+  "automatic_review_boundary": {
+    "executed_by_reviewer": false,
+    "meaning": "New Human permission is acknowledged; rejected access remains an effective boundary. No alternate DB/API/process/environment/task lookup was attempted.",
+    "rejected_action": "Proposed installed-worker exact-task metadata identity readback, initially also fixed SSH-reference stat; second narrower metadata readback also rejected before execution.",
+    "reported_rejections": 2,
+    "retry_or_workaround_by_reviewer": false
+  },
+  "capacity": "Independent advisory source reviewer, not native Kandev Review, authenticated runtime owner, operator or new maintenance assignee.",
+  "complete_discovery_operation_qualified": false,
+  "created_at": "2026-11-13T02:11:07.140012+00:00",
+  "independent_tests": {
+    "errors": 0,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_attempts": [],
+    "guarded_events": [
+      "socket.connect",
+      "socket.bind",
+      "socket.getaddrinfo",
+      "subprocess.Popen",
+      "os.system",
+      "os.exec",
+      "os.posix_spawn",
+      "sqlite3.connect",
+      "open/scandir under /proc or /data/tasks"
+    ],
+    "scope": "Only test_ansible_staging_admission.py; synthetic in-memory fixtures. Not the separate operator 99-test run.",
+    "skips": 0,
+    "temporary_files_or_roots_created_by_tests": 0,
+    "tests": 22
+  },
+  "installation_go": false,
+  "mandatory_future_dependencies": [
+    "A trusted existing transport must authenticate current launch/kernel/registered-root identity and separately bind expected source pins and approved reference descriptors/hashes. The pure library must not be treated as proof when both approved/current JSON or both reference dictionaries are caller-supplied.",
+    "admit() validates setting grammar only; it does not authenticate or authorize values. A future check executor must bind all settings to the independently authenticated exact approval/reference record before consumption, just as discovery_references requires. No general path access is authorized by SOURCE_GO.",
+    "Actual current execution/incarnation/environment/generation/kernel binding and independent pinned runtime remain NOT_QUALIFIED. No historical predecessor admission may supply them.",
+    "The canonical operator route still needs a reviewed current-launch/provision lease, isolated runtime/configuration, fixed SSH/host-key reference qualification, journaling and preserving install transaction before any activation or current-owner acceptance."
+  ],
+  "native_acceptance": "NOT_RUN",
+  "negative_scope": [
+    "no task roots or product source read",
+    "no runtime identity lookup",
+    "no SSH/key/credential read",
+    "no database/API/process/environment lookup",
+    "no native task acceptance",
+    "no Ansible/Jinja evaluation",
+    "no host/staging/production contact",
+    "no install/lifecycle/restart",
+    "no source changes by reviewer; only this exclusive review receipt created"
+  ],
+  "network_contact_go": false,
+  "request_id": "39107831-9159-40cc-aa7d-6ada5705698b",
+  "reviewed_files": {
+    "docs/ansible-staging-39107831/README.md": {
+      "bytes": 4904,
+      "sha256": "415fd9630b6b3e1efa665cd659c35b8a2e1227db1f8d6b438c06b465a6416128"
+    },
+    "docs/ansible-staging-39107831/source-audit.json": {
+      "bytes": 1966,
+      "sha256": "d5fd4c1f96ea43354ec7a26c3f693cbd7da62ba279a6ef8396bb59e7b68cf2a5"
+    },
+    "docs/ansible-staging-39107831/test-receipt.json": {
+      "bytes": 447,
+      "sha256": "e2846c8ffe36987c0bd40fec4d95902996dbf17c25f37441e7541c3724d9c9dc"
+    },
+    "docs/ansible-staging-39107831/tests.log": {
+      "bytes": 13385,
+      "sha256": "70c0edbe308a04b73a4ee56ef6bbffc09c7e5a8aa70489e479d0af0b003bd1d2"
+    },
+    "scripts/kandev-ansible-staging-admission.py": {
+      "bytes": 7748,
+      "sha256": "b80e7751110229ffeb901c22f3c014d4a9643e888565f37a3356f28fce8e35dc"
+    },
+    "tests/test_ansible_staging_admission.py": {
+      "bytes": 9082,
+      "sha256": "0deae8ada8bbbecc6ea5d3f418c3f597c8a84848a6c346eb8454948ce3838faa"
+    }
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "source_findings": [
+    "Pure module contains no network, subprocess, credential reader, filesystem reader/writer, installer, runtime or SSH executor. Source GO approves its bounded validation/proposal structure, not an operational capability.",
+    "Exact cwd and exact check vector are closed to staging10/coup-docker-staging.yml/--check. Production aliases, broader target patterns, other playbooks, extra options/extra-vars and predecessor session are denied by synthetic regressions.",
+    "Task, session, workspace and registered-root ceiling are explicit. Execution/incarnation/environment/generation shapes and approved/current tuple equality are validated. Source HEAD, seven exact source labels, per-file 128KiB limit and supplied SHA256 pins are checked. These inputs are not authenticated by this module.",
+    "Settings reject unknown keys, injected expressions/whitespace, invalid port types/bounds, invalid network syntax and forbidden path forms. Missing six site inputs receive no fabricated defaults. Path grammar alone is explicitly not staging authority.",
+    "The identified discovery-reference gap is addressed structurally: supplied values must exactly equal separately trusted operator-reviewed values before discovery references are derived. A caller-authored duplicate of both arguments remains insufficient evidence and must be rejected by a future authenticated transport.",
+    "The identified metadata-projection gap is addressed: exact trusted label-set equality, closed boolean fields, link rejection and consistent absent/regular/directory states are required. No file content or arbitrary scalar is projected. Port and network runtime state remain explicitly UNKNOWN.",
+    "README correctly says no new public executable, current-owner acceptance, SSH login, become, remote reference availability or complete discovery operation is established. Proposed argv are schemas rather than supported acceptance commands.",
+    "source-audit.json is separately attributed operator evidence about seven selected public staging files/index and check-mode/no_log guards. This advisory review did not independently read any task source or runtime to reauthenticate those facts."
+  ],
+  "source_go": true,
+  "staging_or_production_execution_go": false,
+  "verdict": "SOURCE_GO_FOR_INERT_PURE_VALIDATION_LIBRARY_ONLY"
+}

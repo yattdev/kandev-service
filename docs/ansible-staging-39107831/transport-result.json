@@ -1,0 +1,18 @@
+{
+  "all_file_readbacks_equal": true,
+  "capabilities_provisioned": 0,
+  "control_invocations": 0,
+  "delivered_payload_files": 9,
+  "delivery_bytes": 573,
+  "delivery_sha256": "1da761016e839fca03e8e60253b2e3ae17b884a44dd94760d7e7dd0c20ea4fe4",
+  "file_mode": "0400",
+  "gid": 999,
+  "manifest_bytes": 2410,
+  "manifest_sha256": "22427cf1072b2e3125f277a78421bf3f1b29294209582e93c527fd89aa2f9bf0",
+  "original_caller_qualification": "NOT_RUN",
+  "original_files_modified": false,
+  "payload_bytes": 49830,
+  "request_id": "39107831-9159-40cc-aa7d-6ada5705698b",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-ansible-staging-39107831",
+  "uid": 1000
+}

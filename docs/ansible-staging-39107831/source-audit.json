@@ -1,0 +1,48 @@
+{
+  "controller_lookups_rejected": true,
+  "credential_or_host_key_reference_qualification": "NOT_PERFORMED",
+  "existing_source_writes": 0,
+  "full_legacy_vars_imported": false,
+  "head": "b019a832aad09b068d41f759d93dc5a347c3d40f",
+  "implicit_facts_must_be_disabled_by_future_isolated_config": true,
+  "index_sha256_before_after": "0252864036a073e110c95b3776eae845ea6a8cfb44c8f1f4370ea16b714b37f0",
+  "new_native_launch_tuple": "NOT_QUALIFIED",
+  "private_slurp_and_comparison_literal_no_log": true,
+  "production_source_or_server_inspections": 0,
+  "request_id": "39107831-9159-40cc-aa7d-6ada5705698b",
+  "selected_files_match_index": true,
+  "source_files": {
+    "coup-docker-staging.yml": {
+      "bytes": 1121,
+      "sha256": "9990c6136a66b2e1ee334ceebccfbc6d8f1f99758a74e8af4436d9087fdc862d"
+    },
+    "inventory": {
+      "bytes": 1048,
+      "sha256": "ae6ca83b028957b1179ffa8925d3f390654827b96ba9ee9e868c48162bf039be"
+    },
+    "tasks/co-up-inatrace-deploy.yml": {
+      "bytes": 3376,
+      "sha256": "116a42dcc1a6b178dec734243f1e7de28272b88d76e24551ef94e282cedc5815"
+    },
+    "tasks/co-up-inatrace-preflight.yml": {
+      "bytes": 7461,
+      "sha256": "0324d7fe11f0be3079a1d71bf283845263660b6dca0200520fc622a855ff634f"
+    },
+    "tasks/inatrace-origin-preflight.yml": {
+      "bytes": 607,
+      "sha256": "2bb97f479be2a0b8f83db7e2393295b8bcfa3404d265d10e061db5c3427016aa"
+    },
+    "templates/co-up-inatrace/compose-co-up.yml.j2": {
+      "bytes": 958,
+      "sha256": "efff90c7ddb4832e8de53cab99ffe3ad1eefde14be577520cc07229fa7a2a080"
+    },
+    "vars/co-up-inatrace.yml": {
+      "bytes": 393,
+      "sha256": "4ceded9cf7c8cfba708412fe10b1d6a3c3d17b477935845e9fec1a3acd022c58"
+    }
+  },
+  "source_only": "Read only seven selected public staging files and index hashes; no private source/config/key content.",
+  "ssh_contacts": 0,
+  "staging_target_and_user_match_request": true,
+  "state_changing_tasks_literal_false_in_check_block": true
+}

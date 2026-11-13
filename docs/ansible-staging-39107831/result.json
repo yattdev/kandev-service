@@ -1,0 +1,49 @@
+{
+  "approval_review": {
+    "commands_executed": 0,
+    "first_scope": "Installed exact-root/task/session metadata helper plus fixed runtime/SSH-reference path metadata",
+    "reason": "SQLite-backed task metadata lookup prohibited by retained restrictions; no workaround or alternative lookup used",
+    "rejections": 2,
+    "second_scope": "Same installed helper, exact current task/session only; no key/reference stat; explicit binding grant supplied for re-review"
+  },
+  "approval_source": "Current broker request supplied Root-delegated scoped Human approval; no new originating Human message read or historical attestation claimed",
+  "certified_current_owner_acceptance_argv": null,
+  "created_at": "2026-11-13T02:11:03.674174+00:00",
+  "current_owner_acceptance": "NOT_RUN",
+  "current_owner_public_document_delivery": "NOT_PROVISIONED; only Root inert evidence delivery requested",
+  "eta": "UNKNOWN",
+  "executing_source_worker": "This host Support /root; no native maintainer assignment claimed",
+  "focused_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "tests": 99
+  },
+  "independent_review": {
+    "independent_tests": 22,
+    "installation_go": false,
+    "review_sha256": "d9b49d658f54f716315f0f9b8ce6cc9ef561090aff524e0b966844a8cd83042d",
+    "reviewer": "/root/description_transport_review",
+    "source_go": true,
+    "verdict": "SOURCE_GO_FOR_INERT_PURE_VALIDATION_LIBRARY_ONLY"
+  },
+  "installation": "NOT_RUN",
+  "loaded_current_owner_binding": "NOT_ATTESTED",
+  "missing_supported_integration": [
+    "Authenticated current-session launch record with exact execution/incarnation/environment/ownership generation/root and revocation recheck",
+    "Independent pinned runtime and qualified pre-existing staging SSH/host-key references without using predecessor private context",
+    "Reviewed current-session retained-root provision/execution gateway; old provisioner binds predecessor admission",
+    "Read-only staging discovery executor with exact operator-approved references; actual port/network discovery remains unsupported in this source-only library"
+  ],
+  "new_launch_record": "NOT_QUALIFIED",
+  "new_runtime": "NOT_PROVISIONED; predecessor private context not read or copied",
+  "new_ssh_reference_qualification": "NOT_PERFORMED",
+  "next_action": "Canonical instance operator provides a supported authenticated current-launch record/root-descriptor lease and completes independent execution/discovery integration; tool approval review must release exact identity diagnostic if it is to run",
+  "remote_staging_and_production_contacts": 0,
+  "request_id": "39107831-9159-40cc-aa7d-6ada5705698b",
+  "source_and_index_rechecked_unchanged": true,
+  "source_candidate": "INERT_PURE_ADMISSION_LIBRARY",
+  "source_owner_route": "01a1c739-a14c-7922-a1b7-9d92ee9b579f (documented source thread only; no task/assignee mapping)",
+  "source_runtime_session_queue_lifecycle_changes": 0,
+  "status": "BLOCKED"
+}
