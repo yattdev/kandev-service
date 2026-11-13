@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "files": 14,
+  "payload_sha256": "a4e449c855f023a453f219ffe4be39b9bd4d72841e67d172bba934d1d37d142b",
+  "request_id": "c6d0ed66-46f6-4acf-949e-11ae07149b2c",
+  "state": "REQUESTED_OUTCOME_UNKNOWN",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-worker-config-attribution-c6d0ed66"
+}

@@ -1,0 +1,15 @@
+{
+  "actual_historical_resolved_POM_plugins_or_filtered_resource_proven": false,
+  "declared_framework_version": "6.1.12",
+  "declared_managed_resources_version": "3.3.1",
+  "declared_managed_surefire_version": "3.2.5",
+  "descriptor_version": "3.3.3",
+  "owner_cache_settings_or_sources_read": false,
+  "parent_testResources_declaration_present": false,
+  "public_parent_chain": {
+    "parent_version": "3.3.3",
+    "starter_parent_parent": "spring-boot-dependencies"
+  },
+  "resource_delimiter": "@",
+  "resources_plugin_useDefaultDelimiters": "false"
+}

@@ -1,0 +1,9 @@
+{
+  "Maven_or_JVM_or_application_executions": 0,
+  "accepted_owner_helper_source_pin_still_matches": true,
+  "new_generic_regression_tests": "NOT_APPLICABLE: no demonstrated reusable defect or executable change",
+  "private_owner_files_read": false,
+  "public_pinned_sources_verified": 5,
+  "super_pom_test_resource_and_output_defaults_verified": true,
+  "unchanged_historical_tests_repeated": false
+}

@@ -1,0 +1,32 @@
+{
+  "boot-3.3.3-external-config.adoc": {
+    "bytes": 60293,
+    "kind": "Public primary descriptor/source only; no owner cache/settings or executable artifact",
+    "sha256": "9d221cde7789e81e1f822550f02d0c754081e07e3d40b2fe13de2e2d0aa16023",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-boot/v3.3.3/spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/features/external-config.adoc"
+  },
+  "maven-3.9.9-super-pom.xml": {
+    "bytes": 4524,
+    "kind": "Public primary model descriptor only; no Maven execution",
+    "sha256": "ce6ed00f600fdbba815ec03e1797382bcbbcbf154b1b7311a5f5750100dec704",
+    "url": "https://raw.githubusercontent.com/apache/maven/maven-3.9.9/maven-model-builder/src/main/resources/org/apache/maven/model/pom-4.0.0.xml"
+  },
+  "spring-boot-dependencies-3.3.3.pom": {
+    "bytes": 99635,
+    "kind": "Public primary descriptor/source only; no owner cache/settings or executable artifact",
+    "sha256": "36e4aea86a949a07238411c01688dd49dcac85d34253a90ba20fb72fdc97316a",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/3.3.3/spring-boot-dependencies-3.3.3.pom"
+  },
+  "spring-boot-starter-parent-3.3.3.pom": {
+    "bytes": 13329,
+    "kind": "Public primary descriptor/source only; no owner cache/settings or executable artifact",
+    "sha256": "202bbeb1a05fcbadabab3a1767ab8991f90d719fe0d07e45ea90774eb78ec786",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/3.3.3/spring-boot-starter-parent-3.3.3.pom"
+  },
+  "surefire-3.2.5-test-goal.html": {
+    "bytes": 135072,
+    "kind": "Public primary goal parameter reference only; no Surefire/Maven execution",
+    "sha256": "37a7ab9356e68e5ae182759ff890d39f2e88f506a8334d1bae54c76c60d0edd1",
+    "url": "https://maven.apache.org/surefire-archives/surefire-3.2.5/maven-surefire-plugin/test-mojo.html"
+  }
+}

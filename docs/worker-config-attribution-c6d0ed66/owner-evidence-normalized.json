@@ -1,0 +1,108 @@
+{
+  "accepted_capture": {
+    "capture_attempts": 1,
+    "changed_identity_or_environment": false,
+    "helper_bytes": 12716,
+    "helper_exit": 0,
+    "helper_sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31",
+    "job_replayed": false,
+    "receive_exit": 1,
+    "status_exit": 0
+  },
+  "child_jvm_classes": {
+    "active_profiles_or_spring_boot_test_class_annotations": false,
+    "constructed_selector_names": [
+      "spring.profiles.active",
+      "spring.config.location"
+    ],
+    "effective_location_shape_and_classpath_coverage": "UNKNOWN",
+    "effective_selector_argument_form": "UNKNOWN",
+    "names": [
+      "FreshInstallMigrationTest",
+      "DatabaseUpgradeTest"
+    ]
+  },
+  "deduplication_key": "worker-b66bf8d2-config-attribution-owner-evidence-v2-20261113",
+  "job": {
+    "errors": 52,
+    "failures": 1,
+    "id": "b66bf8d2-a1a2-4892-98ef-133a6f7ee6c2",
+    "session_id": "a8f5343a-d7f8-49ec-a338-d7f76af2191e",
+    "skips": 0,
+    "source_head": "87b881c3af71704d899c181b502a41c1bd976e11",
+    "state": "FAILED",
+    "task_id": "63034467-16d2-40bf-8bf4-404e06a60297",
+    "tests": 53,
+    "tree": "8934ded6485cb0cb392a9b822a1accc58f33c967"
+  },
+  "later_acceptance_separate": {
+    "reported_normal_results": [
+      "175 PASS",
+      "full519 PASS",
+      "French UI local acceptance PASS"
+    ],
+    "source_prefixes": [
+      "970",
+      "903"
+    ],
+    "used_as_matched_control_for_old87_failure": false
+  },
+  "marker_counts": {
+    "known_unresolved_cookie": 3,
+    "known_unresolved_email": 6,
+    "literal_test_active": 153,
+    "marker_stream": "stdout",
+    "no_active": 0,
+    "other_redacted_profiles": 0,
+    "per_context_association_proven": false
+  },
+  "maven_structure": {
+    "actual_resolved_inherited_plugins_or_filtering": "UNKNOWN",
+    "boot_parent": "3.3.3",
+    "child_surefire_declaration": false,
+    "explicit_test_resource_filter_include_exclude_override": false,
+    "test_resources_directory_exists": true
+  },
+  "native_context": {
+    "JAVA_HOME": "PRESENT_VALUE_WITHHELD",
+    "effective_native_distribution_global_settings_historical_inheritance": "UNKNOWN",
+    "enumerated_Spring_JVM_Maven_override_names": "ABSENT",
+    "known_project_ancestor_mvn_configs": "ABSENT",
+    "native_launcher_explicit_env_settings_flags_or_requested_selectors": false,
+    "native_launcher_inherits_environment": true,
+    "native_launcher_sha256": "b9bd45b9d8722c7b4192b893b94638355f4477e5c3fff4fcd013cac8fa11a1cf",
+    "native_maven_entry": "mise shim",
+    "owner_m2_settings_xml": "ABSENT",
+    "standard_owner_system_maven_RC": "ABSENT",
+    "withdrawn_preliminary_maven_version_used": false
+  },
+  "normalized_generated_record_not_byte_exact_owner_payload": true,
+  "procedural_breach": {
+    "breach_proves_configuration_or_data_cause": false,
+    "late_reread_is_compliance": false,
+    "owner_helper_and_initial_audit_preceded_mandatory_outer_FIRST": true
+  },
+  "reported_original_payload_hashes_not_recomputed_by_Support": {
+    "owner_structural_export_v2": "034d50ac9b195fd248c50e823c2448655f00f2840f02b3551750c00bd9b169e8",
+    "private_capture_receipt": "6cf4137e8aa54e7b0f3479fe5cca259bdfefa52d67648d735b71b4591de99bef"
+  },
+  "request_id": "c6d0ed66-46f6-4acf-949e-11ae07149b2c",
+  "selected_test_properties": {
+    "bytes": 3562,
+    "historical_runtime_consumption_proven": false,
+    "sha256": "04dd73d950198fd03bcb574cd960ce71af7ca7fd888d61418928ca7ab1581e26",
+    "two_keys_declared": true
+  },
+  "source_envelope": "Current broker request: Root-read original owner native plan43d1386b/section Support3220 original-owner final audit receipt/offset191212, as supplied by Root; Support did not read private plan/capture/source",
+  "spring_managed_classes": {
+    "active_profiles_literal_test": true,
+    "inline_property_keys": false,
+    "names": [
+      "FrenchLanguageMigrationTest",
+      "LegacyUniqueIndexMigrationTest",
+      "UserAuthApiTest"
+    ],
+    "spring_boot_test": true,
+    "test_property_source_in_inspected_chains": false
+  }
+}

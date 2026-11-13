@@ -1,0 +1,39 @@
+"""Deliver this request's nonsecret evidence to requesting Root only."""
+import ast,base64,hashlib,json,os,stat,subprocess
+from pathlib import Path
+ROOT=Path('/home/ayattara/Code/kandev')
+EVIDENCE=ROOT/'docs/worker-config-attribution-c6d0ed66'
+TARGET='/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-worker-config-attribution-c6d0ed66'
+REQUEST='c6d0ed66-46f6-4acf-949e-11ae07149b2c'
+def capture(path):
+    assert path.resolve(strict=True)==path
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+    with os.fdopen(fd,'rb') as stream:
+        s=os.fstat(stream.fileno());assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=1024*1024
+        raw=stream.read(1024*1024+1)
+        key=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_uid,x.st_gid,x.st_nlink,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+        assert len(raw)==s.st_size and key(s)==key(os.fstat(stream.fileno()))==key(path.lstat())
+    raw.decode('utf-8')
+    return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'terminal_lf':raw.endswith(b'\n'),'base64':base64.b64encode(raw).decode()}
+prior=Path('/tmp/support-03a65ae7-deliver.py').read_bytes()
+assert len(prior)==7799 and hashlib.sha256(prior).hexdigest()=='c3072bedcdf5d80348253a56ef6516d7c71ffabf403d1a46863cecb7464047d8'
+tree=ast.parse(prior)
+writer=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='WRITER' for t in n.targets))
+writer=writer.replace('03a65ae7-9ed1-4719-9b79-53126e0d6ff7',REQUEST).replace('support-human-approved-03a65ae7','support-worker-config-attribution-c6d0ed66')
+names=['ATTRIBUTION.md','OWNER-EXPORT-V3.md','owner-evidence-normalized.json',
+ 'public-sources.json','public-parent-findings.json','verification.json','review.json','result.json',
+ 'spring-boot-starter-parent-3.3.3.pom','spring-boot-dependencies-3.3.3.pom',
+ 'maven-3.9.9-super-pom.xml','surefire-3.2.5-test-goal.html','boot-3.3.3-external-config.adoc',
+ 'delivery-source.py.txt']
+files={name:capture(EVIDENCE/name) for name in names}
+payload=json.dumps({'request_id':REQUEST,'target':TARGET,'files':files}).encode()
+journal={'request_id':REQUEST,'target':TARGET,'state':'REQUESTED_OUTCOME_UNKNOWN',
+         'payload_sha256':hashlib.sha256(payload).hexdigest(),'files':len(files),'automatic_retry':False}
+with (EVIDENCE/'delivery-operation.json').open('x') as f:
+    f.write(json.dumps(journal,indent=2,sort_keys=True)+'\n');f.flush();os.fsync(f.fileno())
+p=subprocess.run(['docker','exec','--user','kandev','-i','kandev','/usr/bin/python3','-I','-B','-c',writer],
+                 input=payload,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+if p.returncode:raise RuntimeError('inert delivery failed or unknown; preserve outcome; no automatic replay')
+receipt=json.loads(p.stdout)
+with (EVIDENCE/'transport-result.json').open('x') as f:f.write(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+print(json.dumps(receipt,sort_keys=True))

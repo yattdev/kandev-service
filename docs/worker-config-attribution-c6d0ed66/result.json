@@ -1,0 +1,42 @@
+{
+  "accepted_V2_capture_preserved_separately_from_failed_job": true,
+  "application_config_defect_demonstrated": false,
+  "deduplication_key": "worker-b66bf8d2-config-attribution-owner-evidence-v2-20261113",
+  "historical_per_context_resource_consumption": "UNKNOWN",
+  "if_not_retained": "Close historical per-context attribution as unobserved under no-replay scope; never substitute current-source passes, staleXML or reconstructed state",
+  "live_actions": {
+    "Maven_JVM_goals_or_execution": 0,
+    "XML_or_volume_recovery": 0,
+    "application_worker_probe_preflight_manifest_run_or_tests": 0,
+    "identity_environment_source_index_queue_session_or_lifecycle_changes": 0,
+    "install_activation_service_changes": 0,
+    "metadata_DB_reads": 0,
+    "private_source_cache_settings_rawlogs_read": false,
+    "staging_production_or_business_server_contacts": 0
+  },
+  "new_conclusions": [
+    "The known153test-active markers and suppliedannotations do not support a blanket never-activated-test explanation, but do not associate profiles with each failing context",
+    "ThreeSpring-managedclasses and twochild-launchingclasses have different configuration paths; childselector names alone are not effectivebinding/location evidence",
+    "PublicBoot3.3.3 config.location replaces defaults when effective: a conditional childresource-consumption mechanism, not proof of the actualjob or explanation of managedcontexts",
+    "Public3.3.3POMs manageSurefire3.2.5/resources3.3.1/Framework6.1.12; parentmainfiltering and absenttestResourceoverride do not prove missingtestkeys or historicaleffectiveconfig"
+  ],
+  "new_owner_V2_facts_consumed": true,
+  "new_owner_response_received_as_of_record": false,
+  "ownership": {
+    "Root": "Routes and qualifies original-owner evidence; not a Human relay or new consent gate",
+    "Support": "Public platform/dependency contract and any later demonstrated reusable defect",
+    "original_MAIN_QA": "Interpret and sanitize existing retained context/selector evidence from own source/logs"
+  },
+  "patch_or_profile_default_environment_injection_justified": false,
+  "precise_missing_evidence": "OWNER-EXPORT-V3.md: two first-known-key context association rows plus two child-selector delivery/resource-coverage rows, from existing owner logs and unchanged source only; UNKNOWN allowed",
+  "procedure": "Owner-FIRST ordering breach retained; late reread is not compliance. Breach alone is not data/root-cause proof.",
+  "public_descriptor_fetches": "Only explicit publicprimary Spring/Maven URLs in public-sources.json; bounded bytes/SHA, no executable dependency artifacts",
+  "recorded_at": "2026-11-13T03:13:17.616905+00:00",
+  "request_id": "c6d0ed66-46f6-4acf-949e-11ae07149b2c",
+  "requested_via_async_question": true,
+  "reusable_worker_defect_demonstrated": false,
+  "separate_current_success": "Current970/903 normal175/full519/FrenchUI PASS remains separate and unblocked",
+  "source_change_scope": "Only nonsecret attribution/evidence documentation and public descriptors; no executable change",
+  "status": "BLOCKED",
+  "supported_owner_acceptance": "V2 capture alreadyaccepted; no further capture/replay/worker operation requested; only closed existing-evidence export"
+}

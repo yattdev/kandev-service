@@ -1,0 +1,110 @@
+{
+  "actions_performed": {
+    "DB_process_container_SSH_or_runtime_calls": 0,
+    "job_probe_manifest_preflight_Maven_JVM_or_test_executions": 0,
+    "new_files": "Only this exclusive review JSON.",
+    "private_files_or_raw_logs_read": 0,
+    "source_platform_or_environment_changes": 0,
+    "task_or_cache_or_settings_reads": 0
+  },
+  "analysis_go": true,
+  "capacity": "Independent advisory evidence/causal review only; not native Kandev Review/QA, application owner, operator or an independent observer of private payloads.",
+  "causal_diagnosis_proven": false,
+  "causal_findings": [
+    "The accepted owner V2 capture records one existing exact-job retrieval, helper/status exit0 and receive exit1. The 153 literal-test markers and known-key counts are reported retained-log observations. They do not establish 153 distinct contexts or correlate a profile observation with each failed context. A zero marker count is not proof of inactivity.",
+    "The three supplied Spring-managed test classes and the two child-JVM classes must remain separate. Declared ActiveProfiles/SpringBootTest facts concern managed contexts; they cannot be assumed to configure separately launched JVMs. Selector-name construction in child source alone does not establish effective argument delivery or early Boot property binding.",
+    "Boot3.3.3 documentation supplies a concrete conditional mechanism: an effective spring.config.location replaces default search locations. A child can therefore use the known test profile without including the selected classpath resource. Actual child selector form, effective locations/classpath and corresponding first exception context remain UNKNOWN; this mechanism is not an attribution and cannot explain the managed classes by itself.",
+    "Selected resource bytes/hash, owner assertion that both keys are declared and the eleven-resource copy message do not prove a particular failing JVM consumed that property source. No resource deletion/filtering or missing-default defect follows from the unresolved-key messages alone.",
+    "The supplied public POMs establish declared parent/plugin/framework management and resource configuration only. The public Super POM establishes baseline test-resource/output directories; the archived Surefire test parameter selects tests rather than requesting a Spring profile. These public baselines are not historical effective-POM, artifact-resolution, filtered-output or runtime-classpath observations.",
+    "Known absence of project/RC/user-settings/override inputs narrows alternatives but leaves the declared native distribution/global settings and historical effective resolution UNKNOWN. Ordinary native launcher environment inheritance differs from the public guest synthesis; that difference alone does not demonstrate a missing native value or authorize forwarding secrets/configuration.",
+    "OWNER-EXPORT-V3 requests only four closed existing-evidence rows: first known-key exception/class/process association with a same-context observation, and effective child-selector delivery/resource coverage. It forbids broad dumps, values, paths, arbitrary profiles and replay. UNKNOWN is required when retained evidence cannot establish the association. A NO log observation is explicitly not proof of an inactive profile.",
+    "The normalized owner record truthfully attributes facts to the Root-supplied owner envelope and marks the original private payload hashes as reported, not independently recomputed. This reviewer did not read the private native plan/capture/application source/cache/settings.",
+    "The FIRST ordering breach remains procedural noncompliance and is not cured by a later reread. It does not by itself prove configuration cause or invalidate measured job results. Later175/full519/French-UI passes on different source populations remain separate and are not a matched causal control for this failed historical job."
+  ],
+  "created_at": "2026-11-13T03:13:28.240184+00:00",
+  "deduplication_key": "worker-b66bf8d2-config-attribution-owner-evidence-v2-20261113",
+  "generic_worker_defect_demonstrated": false,
+  "independent_public_checks": {
+    "Boot_version_tagged_replacement_semantics_read": true,
+    "POM_parent_chain_and_declared_versions_parsed": true,
+    "Super_POM_test_resource_and_output_defaults_parsed": true,
+    "Surefire_archived_test_parameter_selection_semantics_read": true,
+    "all_source_byte_counts_and_SHA256_pins_match": true,
+    "new_tests_or_executable_regressions_run": 0,
+    "parent_testResources_absence_checked": true,
+    "provided_primary_sources": 5,
+    "reason_no_tests": "No demonstrated executable defect or proposed code change. Replaying a test or probing the historical environment would not be authorized."
+  },
+  "prohibited_inferences": [
+    "No blanket all-context test-profile inactivity diagnosis.",
+    "No claim that copied/selected resource was consumed by each JVM.",
+    "No use of child selectors as explanation for all managed contexts.",
+    "No runtime test-resource filtering claim from public main-resource settings.",
+    "No native configuration/default injection or test mutation.",
+    "No historical effective context reconstructed from later passes.",
+    "No XML search/recovery or replay of the stopped job."
+  ],
+  "remaining_evidence": "Actual existing per-context exception/profile/child-selector/resource-coverage associations from the same owner/QA, or explicit UNKNOWN if unavailable. No generic operator/permission/install dependency is introduced by this analysis.",
+  "request_id": "c6d0ed66-46f6-4acf-949e-11ae07149b2c",
+  "reviewed_files": {
+    "docs/worker-config-attribution-c6d0ed66/ATTRIBUTION.md": {
+      "bytes": 7457,
+      "sha256": "c7c9e537fe82d0af316f4b69ef081499cb4a30dbce37009bd83a0e9e14e5a3bf"
+    },
+    "docs/worker-config-attribution-c6d0ed66/OWNER-EXPORT-V3.md": {
+      "bytes": 2326,
+      "sha256": "c80e6449ab6ff4341ec0fea108ccbb8194cbc0794460f0eacc30e9d99278cdc6"
+    },
+    "docs/worker-config-attribution-c6d0ed66/boot-3.3.3-external-config.adoc": {
+      "bytes": 60293,
+      "sha256": "9d221cde7789e81e1f822550f02d0c754081e07e3d40b2fe13de2e2d0aa16023"
+    },
+    "docs/worker-config-attribution-c6d0ed66/maven-3.9.9-super-pom.xml": {
+      "bytes": 4524,
+      "sha256": "ce6ed00f600fdbba815ec03e1797382bcbbcbf154b1b7311a5f5750100dec704"
+    },
+    "docs/worker-config-attribution-c6d0ed66/owner-evidence-normalized.json": {
+      "bytes": 4040,
+      "sha256": "4d647b03d18a43fba6e097288358afcd314dc3dc83a7d7f4e94da9a4057a9802"
+    },
+    "docs/worker-config-attribution-c6d0ed66/public-parent-findings.json": {
+      "bytes": 556,
+      "sha256": "484f6e0295b4dd67ede62d4c978ed80c5d5e372abb29c4641f7852d45f7f6f86"
+    },
+    "docs/worker-config-attribution-c6d0ed66/public-sources.json": {
+      "bytes": 1928,
+      "sha256": "5f7bc0fc612ed3cb558bf75f58c0d21fb673b6a71c4730bfb01836b4a90d0b2c"
+    },
+    "docs/worker-config-attribution-c6d0ed66/spring-boot-dependencies-3.3.3.pom": {
+      "bytes": 99635,
+      "sha256": "36e4aea86a949a07238411c01688dd49dcac85d34253a90ba20fb72fdc97316a"
+    },
+    "docs/worker-config-attribution-c6d0ed66/spring-boot-starter-parent-3.3.3.pom": {
+      "bytes": 13329,
+      "sha256": "202bbeb1a05fcbadabab3a1767ab8991f90d719fe0d07e45ea90774eb78ec786"
+    },
+    "docs/worker-config-attribution-c6d0ed66/surefire-3.2.5-test-goal.html": {
+      "bytes": 135072,
+      "sha256": "37a7ab9356e68e5ae182759ff890d39f2e88f506a8334d1bae54c76c60d0edd1"
+    },
+    "docs/worker-config-attribution-c6d0ed66/verification.json": {
+      "bytes": 402,
+      "sha256": "36cd3ec9930f3b3351705606f9df6ea21e1147684fbcebe5eafeeae7bf891445"
+    },
+    "scripts/kandev-test-worker-guest.py": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 12716,
+      "sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31"
+    }
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "source_platform_environment_or_install_change_go": false,
+  "verdict": "ANALYSIS_FIDELITY_GO; HISTORICAL_CAUSE_UNKNOWN; NO_GENERIC_WORKER_FIX_DEMONSTRATED"
+}
