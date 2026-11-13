@@ -1,0 +1,86 @@
+{
+  "current_tool_metadata_search": "kandev|maintenance|host escalation|operator|staffing; no matching callable tool",
+  "deployment_branch": "main",
+  "deployment_head": "148afc32ddf42e410cd684b47efee917c09bc8fe",
+  "historical_installer_helper_pin": {
+    "bytes": 8833,
+    "literal": "HELPER",
+    "sha256": "8d9be8645a3dd04dcdbdff9375f79886150e91a3584c266a305734c9e7172045",
+    "source": "/home/ayattara/Code/kandev/scripts/install-test-worker-combined.py"
+  },
+  "host_staging_production_contact": false,
+  "limits": "Static source proof of these inspected paths only; no current consumer inventory, loaded-process attestation, external work-order lookup or live negative test was performed.",
+  "live_metadata_process_grant_job_or_task_lookup": false,
+  "new_dynamic_tests": 0,
+  "prior_reviewed_source_and_canonical_control_pins_match": true,
+  "recorded_at": "2026-11-13T03:44:38.517215+00:00",
+  "registrar_export_bind_lease_or_acceptance": false,
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "route_contract_findings": {
+    "adapter_handler_covered_by_cache_lock": false,
+    "budget_handover_requires_missing_owner_transaction": true,
+    "core_quiesce_stops_and_fails_execution": true,
+    "dynamic_ops_dispatch": true,
+    "installer_binding_uses_direct_support_snapshot": true,
+    "installer_disables_shared_policy": true,
+    "installer_uses_job_and_other_grant_observation": true,
+    "snapshot_drift_can_revoke_grant": true,
+    "support_notify_assigns_canonical_maintainer": false,
+    "transport_hash_part_of_finite_snapshot": true
+  },
+  "runtime_installation_or_activation": false,
+  "source_branch": "main",
+  "source_function_pins": [
+    {
+      "bytes": 7183,
+      "function": "handle_request",
+      "sha256": "3be9832dc667c3e93a8a332d6a3acb713df073f6a63e3f02518480ffc8482f48",
+      "source": "/home/ayattara/Code/kandev/scripts/kandev-agent-docker-broker",
+      "start_line": 2833
+    },
+    {
+      "bytes": 3668,
+      "function": "native_worker",
+      "sha256": "ca148479665f824242e0a02106ab8629eabc9979d3bf67376f8f5ee151c7c98a",
+      "source": "/home/ayattara/Code/kandev/scripts/kandev-agent-docker-operations.py",
+      "start_line": 855
+    },
+    {
+      "bytes": 2877,
+      "function": "native_binding_snapshot",
+      "sha256": "5b24a244b90b9b5a48f16445ae2b367072a8266d77d12821a86b5b6c37ac80fb",
+      "source": "/home/ayattara/Code/kandev/scripts/kandev-test-worker.py",
+      "start_line": 343
+    },
+    {
+      "bytes": 3422,
+      "function": "AcceptedNativeLaunches.bind",
+      "sha256": "c5033b0232eea35416ba3daf6b99155e4b66d2bbabb360c6ad98cae0f0623ee1",
+      "source": "/home/ayattara/Code/kandev/scripts/kandev-test-worker.py",
+      "start_line": 447
+    },
+    {
+      "bytes": 4831,
+      "function": "activate_from_authenticated_owner",
+      "sha256": "a876ef9d6de3fb5ac0a2d4f4b6d3010e13fdc563c2c20139b5e7ce71f472ba56",
+      "source": "/home/ayattara/Code/kandev/scripts/kandev-budget-handover.py",
+      "start_line": 47
+    },
+    {
+      "bytes": 1988,
+      "function": "notify_coordinator",
+      "sha256": "c230fda148d1352f10eca1d3aa37020a08f237a82b5246bf0e30fc89257dd387",
+      "source": "/home/ayattara/Code/kandev/scripts/kandev-support-worker",
+      "start_line": 280
+    },
+    {
+      "bytes": 917,
+      "function": "Service.quiesceSessionExecutionBeforeDeletion",
+      "sha256": "c90b31840f4615bf111ae37cf41545d0519fc4e0563e1708abfe1ad509c018d5",
+      "source": "/home/ayattara/Code/kandev-source/apps/backend/internal/orchestrator/task_operations.go",
+      "start_line": 3266
+    }
+  ],
+  "source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "unchanged_40_or_124_suites_repeated": false
+}

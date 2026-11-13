@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "files": 7,
+  "payload_sha256": "d19ae28937cea4f03e43351cbb968003f045240d71ac22b4a6ffd56672dd9e55",
+  "request_id": "cd17684f-c5d1-4f1e-af33-15125581dfd3",
+  "state": "REQUESTED_OUTCOME_UNKNOWN",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-current-launch-provision-cd17684f-audit2"
+}

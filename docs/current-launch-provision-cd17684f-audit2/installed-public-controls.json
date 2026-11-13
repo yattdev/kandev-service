@@ -1,0 +1,41 @@
+{
+  "fixed_public_installed_controls": {
+    "/usr/local/bin/kandev-agent-docker-broker": {
+      "bytes": 141219,
+      "matches_canonical_source": true,
+      "mode": "0555",
+      "present": true,
+      "sha256": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+      "uid": 0
+    },
+    "/usr/local/bin/kandev-agent-docker-client": {
+      "bytes": 10272,
+      "matches_canonical_source": true,
+      "mode": "0555",
+      "present": true,
+      "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+      "uid": 0
+    },
+    "/usr/local/bin/kandev-agent-docker-operations.py": {
+      "bytes": 57463,
+      "matches_canonical_source": true,
+      "mode": "0555",
+      "present": true,
+      "sha256": "e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33",
+      "uid": 0
+    },
+    "/usr/local/bin/kandev-current-launch.py": {
+      "present": false
+    },
+    "/usr/local/bin/kandev-test-worker.py": {
+      "bytes": 145338,
+      "matches_canonical_source": true,
+      "mode": "0555",
+      "present": true,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+      "uid": 0
+    }
+  },
+  "live_loaded_revision_attested": false,
+  "task_or_registry_metadata_read": false
+}
