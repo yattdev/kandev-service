@@ -3,9 +3,11 @@
 Broker request: `ff08949d-13ad-4a08-9ec4-5d2a570048a3`.
 Coordinator: `8ace1738-e080-47a8-85f4-f4d2e0f133db`.
 
-The exact failure is diagnosed. An existing supported saved-repository-ID
-correction is available. Live acceptance is **BLOCKED pending the original
-owner's single native attachment under a NEW Root contract**. Support did not
+The exact failure is diagnosed and the supported saved-repository-ID correction
+is established and verified. **Support outcome: RESOLVED for the requested
+supported correction; native attachment acceptance remains unexecuted.** The
+request explicitly reserves that acceptance to the original owner under a NEW
+Root contract. Support did not
 invoke an attachment, create a source-implementation branch/task, change app
 files, change connections, or activate platform code. No new Human consent is
 required. This report does not certify a successful attachment.
@@ -53,10 +55,20 @@ At the pinned image source revision, this is the deterministic path:
    sentence. `mcp/handlers/handlers.go:classifyAddBranchError` has no case for
    this typed error, so it falls through to `INTERNAL_ERROR`.
 
-This is a generic-URL/legacy-GitHub-field resolver defect, with a secondary
-error-classification defect. The URL is a valid HTTPS GitLab locator. The
-deployed generic `RemoteURL` preflight can select GitLab through the workspace
-verifier, but this add-branch alias does not use that path. It fails **before**
+Escalation audit corrected the first pass's classification of the locator:
+`server.go:registerAddBranchToTaskTool` explicitly describes `repository_url`
+as **"GitHub repository URL"**. It also documents `repository_id` as the
+alternative for an already registered repository, and omission of
+`checkout_branch` as creation of a fresh feature branch from `base_branch`.
+Thus this is a valid HTTPS GitLab locator supplied through an unsupported
+GitHub-only URL argument, not a malformed URL or proof that the documented
+generic remote resolver regressed. The first pass's "generic-URL resolver
+defect" label was too broad. The secondary error-classification defect remains:
+this rejected selection is surfaced as `INTERNAL_ERROR`.
+
+The deployed generic `RemoteURL` preflight can select GitLab through the
+workspace verifier, but this legacy add-branch URL argument does not use that
+path. It fails **before**
 existing-repository selection, repository insertion, host cloning, or GitLab
 credential resolution. Neither a GitLab authorization denial nor successful
 current cloner authentication can be inferred from this failure. Support made
@@ -202,10 +214,33 @@ must not execute the attachment on the owner's behalf.
    state comparison. On error/partial effects, stop and return that exact
    receipt for reconciliation. Do not reset/retry/clean up speculatively.
 
-Until that owner-produced receipt exists, live acceptance remains BLOCKED.
-The smallest next action is Root's corrected contract to SAME owner/session
-for this single supported-ID call and readback. No restart, installer,
+Until that owner-produced receipt exists, live attachment acceptance is
+**pending and unverified**. The smallest next action is Root's corrected
+contract to SAME owner/session for this single supported-ID call and readback.
+No restart, installer,
 shared-control publication or repair of the separate cd17684f preservation
 mechanism is needed for this existing route. If a later failure identifies a
 different cloner/identity boundary, that new evidence must be diagnosed without
 treating this locator diagnosis as authorization to bypass it.
+
+## Automatic escalation pass 1 audit
+
+The initial Support response used BLOCKED solely because the original owner
+had not yet performed the future native acceptance. That was an incorrect
+completion boundary for this intake: the request explicitly permits establishing
+the supported repository-ID correction and supplying the precise owner-only
+acceptance recipe, while prohibiting Support or Root from executing it.
+
+The audit inspected both checkouts again and reviewed the pinned tool schema,
+workspace-membership enforcement and preserved test evidence. The tool schema
+settles the missing distinction between a valid GitLab URL and a supported URL
+argument. No new live diagnostic, provider request, attachment, source-owner
+creation, publication or runtime change was needed or performed. No additional
+host escalation or Human approval is missing for the established ID route.
+
+The supported correction is complete as a Support deliverable. This does not
+assert that the immutable commit is locally available, that current cloner
+credentials succeed, or that a new worktree already exists. Those claims
+require the SAME owner/session's receipt specified above. The original source
+implementation ownership is unchanged; no platform source patch is required
+to use the already documented saved-registration route.
