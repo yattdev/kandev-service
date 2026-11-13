@@ -1,0 +1,8 @@
+{
+  "automatic_retry": false,
+  "files": 4,
+  "payload_sha256": "f93ed2e768c0297066f57504c9f50e05f457fe5585b5b197fc1ee1517094d0ce",
+  "request_id": "39107831-9159-40cc-aa7d-6ada5705698b",
+  "state": "REQUESTED_OUTCOME_UNKNOWN",
+  "target": "/data/tasks/coordinator-long-liv_v2zo75ld/coordinator/.kandev/support-ansible-staging-39107831-audit1"
+}

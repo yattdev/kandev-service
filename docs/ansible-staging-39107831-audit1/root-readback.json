@@ -1,0 +1,13 @@
+{
+  "capabilities_provisioned": 0,
+  "directory_mode": "0700",
+  "file_mode": "0400",
+  "independent_readback_equal": true,
+  "manifest_bytes": 1240,
+  "manifest_sha256": "e92b5930ac10e21cd85a2a08c62feafdff34f370ce776923415490e8e6b265d8",
+  "namespace_equivalence_claimed": false,
+  "observed_gid": 999,
+  "payload_bytes": 19079,
+  "payload_files": 4,
+  "uid": 1000
+}
