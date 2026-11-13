@@ -1,0 +1,72 @@
+{
+  "actual_original_owner_acceptance": "NOT_RUN",
+  "canonical_executables_unchanged": {
+    "scripts/kandev-test-worker-guest.py": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 12716,
+      "sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31"
+    }
+  },
+  "checkout_inspection": {
+    "deployment_head": "898d6fc364d981c32276cdb89475d8bfa379ff41",
+    "source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3"
+  },
+  "completed_reporting_component": "Additive fixed-scope exact-existing-capture summary source with reused custody guards, exact receipt pin and embedded reviewed stricter parser; no fetch/writer/broker interface",
+  "deduplication_key": "worker-b66bf8d2-config-attribution-owner-evidence-v2-20261113",
+  "historical_evidence": "Accepted a99 V2 helper/receipt/counts and original failed53/1F/52E remain unchanged and distinct; no XML or volume recovery",
+  "live_actions": {
+    "SSH_staging_production_or_other_server_contact": 0,
+    "application_probe_preflight_manifest_job_test_or_Maven": 0,
+    "live_metadata_DB_or_process_environment_scan": 0,
+    "owner_private_source_cache_settings_or_rawlog_reads": 0,
+    "source_index_queue_session_lifecycle_install_service_change": 0
+  },
+  "new_helper": {
+    "bytes": 9207,
+    "sha256": "bb955f1012a26bc245390b47b0d79823f0638423ec4305fcadb2d8bf8ac5e2cb"
+  },
+  "new_synthetic_verification": {
+    "actual_owner_acceptance": "NOT_RUN",
+    "canonical_V2_helper_unchanged": true,
+    "canonical_runtime_worker_or_service_changes": false,
+    "errors": 0,
+    "failures": 0,
+    "forbidden_live_or_private_read_attempts": 0,
+    "old_15_or_40_suites_repeated": false,
+    "own_fixture_roots_created": 20,
+    "own_fixture_roots_removed": 20,
+    "recorded_at": "2026-11-13T03:51:52.095146+00:00",
+    "skips": 0,
+    "source_pins": {
+      "owner-existing-summary-candidate.py.txt": {
+        "bytes": 9207,
+        "sha256": "bb955f1012a26bc245390b47b0d79823f0638423ec4305fcadb2d8bf8ac5e2cb"
+      },
+      "test_existing_summary.py": {
+        "bytes": 10578,
+        "sha256": "3114b1fca55b11aa9d9fc86dbfaad1dee60b4a16e3ec483efb892aad645b458f"
+      }
+    },
+    "tests": 20
+  },
+  "newer_passes": "970/903 normal175/full519/FrenchUI PASS separate and unblocked",
+  "next_smallest_action": "SAME original MAIN/QA supplies the same four existing closed context/selector/import/classpath rows or explicit UNKNOWN; no new execution or capture required",
+  "operator_installation_or_new_consent_dependency": false,
+  "optional_local_acceptance": "OWNER-ACCEPTANCE.md; exact reviewed source on stdin to python3 -I -B - --summarize-existing, original owner only after Root review; optional and not a gate",
+  "pass": 2,
+  "procedural_breach": "FIRST breach retained; late reread not compliance; not configuration/data cause proof",
+  "recorded_at": "2026-11-13T03:53:07.306562+00:00",
+  "remaining_cause": "Historical per-context profile/configuration/resource or child-JVM selection UNKNOWN; no worker configuration/resource defect demonstrated",
+  "request_id": "c6d0ed66-46f6-4acf-949e-11ae07149b2c",
+  "runtime_installation_or_activation": "NOT_RUN; not needed for local source execution",
+  "scope": "New public Support evidence/candidate/tests only, no canonical executable or application mutation",
+  "status": "BLOCKED",
+  "task_path_provisioned": false
+}

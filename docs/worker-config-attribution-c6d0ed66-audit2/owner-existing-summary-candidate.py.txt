@@ -1,0 +1,121 @@
+"""Additive exact-owner EXISTING capture summary candidate, version 1.
+
+No fetch, capture, subprocess, socket, worker/job operation, application source,
+cache, settings, environment override or file write. Actual acceptance belongs
+only to SAME original MAIN after Root reviews these bytes. This is a local
+read-only evidence tool, not fresh caller/broker attestation or causal proof.
+Accepted V2 source/receipt/counts remain unchanged.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import sys
+
+ROOT=Path('/data/tasks/8353-establish-the-i_lmgwxk88')
+TASK='63034467-16d2-40bf-8bf4-404e06a60297'
+SESSION='a8f5343a-d7f8-49ec-a338-d7f76af2191e'
+JOB='b66bf8d2-a1a2-4892-98ef-133a6f7ee6c2'
+DIRECTORY='worker-job-b66bf8d2-3220efdb'
+MAX_CAPTURE=32*1024*1024+64*1024
+RECEIPT_SHA='6cf4137e8aa54e7b0f3479fe5cca259bdfefa52d67648d735b71b4591de99bef'
+V2_HELPER_SHA='a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31'
+PARSER_SHA='b1f50bc505737a4246e5ce8e43aaff866f2a13b7bcd6ea390fa11ca4fafea162'
+PARSER_SOURCE=b'"""Inert reporting-only candidate. Pure bytes -> closed nonsecret counters.\n\nNo file, socket, subprocess, environment, caller, worker or configuration API.\nV2\'s accepted source/receipt stays unchanged. A syntactically matching banner\ncan be echoed; this is candidate text, never an authenticated event/context.\n"""\nimport re\n\nMAX_STREAM_BYTES = 32 * 1024 * 1024 + 64 * 1024\nACTIVE = re.compile(rb\'(?:^|[ \\t])The following ([1-9][0-9]*) (profile is|profiles are) active: ("[^"\\r\\n]*"(?:, "[^"\\r\\n]*")*)$\')\nFALLBACK = re.compile(rb\'(?:^|[ \\t])No active profile set, falling back to ([1-9][0-9]*) default (profile|profiles): ("[^"\\r\\n]*"(?:, "[^"\\r\\n]*")*)$\')\n\n\ndef _valid(match, singular, plural):\n    if match is None:\n        return None\n    # Length-bounded decimal parse: no unbounded integer conversion from logs.\n    number = match.group(1)\n    if len(number) > 6:\n        return None\n    count = int(number)\n    names = re.findall(rb\'"[^"\\r\\n]*"\', match.group(3))\n    if count != len(names) or match.group(2) != (singular if count == 1 else plural):\n        return None\n    return names\n\n\ndef markers(raw):\n    if type(raw) is not bytes or len(raw) > MAX_STREAM_BYTES:\n        raise ValueError(\'bounded bytes required\')\n    result = {\'known_test_active_banner_text_candidates\': 0,\n              \'other_active_banner_text_candidates_redacted\': 0,\n              \'default_profile_banner_text_candidates_redacted\': 0}\n    for line in raw.splitlines():\n        names = _valid(ACTIVE.search(line), b\'profile is\', b\'profiles are\')\n        if names is not None:\n            key = (\'known_test_active_banner_text_candidates\' if b\'"test"\' in names else\n                   \'other_active_banner_text_candidates_redacted\')\n            result[key] += 1\n        if _valid(FALLBACK.search(line), b\'profile\', b\'profiles\') is not None:\n            result[\'default_profile_banner_text_candidates_redacted\'] += 1\n    return result\n\n\ndef project(stdout, stderr):\n    if type(stdout) is not bytes or type(stderr) is not bytes or len(stdout) + len(stderr) > MAX_STREAM_BYTES:\n        raise ValueError(\'bounded bytes required\')\n    streams = {\'stdout\': markers(stdout), \'stderr\': markers(stderr)}\n    totals = {key: sum(value[key] for value in streams.values()) for key in streams[\'stdout\']}\n    return {\'schema\': \'boot-profile-banner-text-candidates-v1\', \'totals\': totals,\n            \'by_stream\': streams, \'input_scope\': \'already-owned captured bytes only\',\n            \'matching_text_is_authenticated_boot_event\': False,\n            \'per_context_profile_activation_proven\': False,\n            \'resource_consumption_proven\': False,\n            \'zero_count_proves_inactive_profile\': False,\n            \'root_cause_proven\': False, \'raw_lines_names_or_values_exported\': False,\n            \'writes_fetches_or_broker_operations\': 0}\n'
+assert hashlib.sha256(PARSER_SOURCE).hexdigest()==PARSER_SHA
+_parser={"__name__":"inert_strict_banner_projection"}
+exec(compile(PARSER_SOURCE,"reviewed-banner-parser","exec"),_parser)
+
+def require(ok):
+    if not ok:raise RuntimeError('exact-owned report capture precondition failed')
+
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+
+def private_read(fd,name,maximum):
+    streamfd=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=fd)
+    with os.fdopen(streamfd,'rb') as f:
+        info=os.fstat(f.fileno())
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink==1 and info.st_uid==os.getuid()
+                and stat.S_IMODE(info.st_mode)==0o600 and info.st_size<=maximum)
+        raw=f.read(maximum+1)
+        identity=lambda s:(s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+        require(len(raw)==info.st_size and identity(info)==identity(os.fstat(f.fileno()))
+                ==identity(os.stat(name,dir_fd=fd,follow_symlinks=False)))
+        return raw
+
+def _summarize_existing(root,env,cwd):
+    """Read-only additive summary of the exact already accepted private capture.
+
+    Verify every existing stream against its private receipt, then project only
+    fixed counts from BOTH receive streams. Never replace that receipt or replay
+    a consumed capture. This is not a fresh broker/caller attestation.
+    """
+    env=os.environ if env is None else env;cwd=Path.cwd() if cwd is None else cwd
+    require(env.get('KANDEV_TASK_ID')==TASK and env.get('KANDEV_SESSION_ID')==SESSION)
+    require(root.resolve(strict=True)==root and cwd.resolve(strict=True).is_relative_to(root))
+    descriptors=[]
+    try:
+        parent=None;anchors=[]
+        for name,path in ((None,root),('.kandev',root/'.kandev'),(DIRECTORY,root/'.kandev'/DIRECTORY)):
+            fd=os.open(path if parent is None else name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,
+                       **({} if parent is None else {'dir_fd':parent}))
+            descriptors.append(fd);info=os.fstat(fd)
+            require(info.st_uid==os.getuid() and stat.S_ISDIR(info.st_mode))
+            anchors.append((path,info));parent=fd
+        require(stat.S_IMODE(anchors[-1][1].st_mode)==0o700)
+        def verify():
+            require(root.resolve(strict=True)==root)
+            for path,anchor in anchors:
+                named=path.lstat()
+                require(stat.S_ISDIR(named.st_mode) and named.st_uid==os.getuid()
+                  and (named.st_dev,named.st_ino,named.st_mode)==(anchor.st_dev,anchor.st_ino,anchor.st_mode))
+        verify()
+        receipt_raw=private_read(parent,'receipt.json',65536)
+        require(sha(receipt_raw)==RECEIPT_SHA)
+        receipt=json.loads(receipt_raw)
+        require(receipt['job_id']==JOB and receipt['state']=='RETAINED_FAILED_JOB_OUTPUT_CAPTURED_NOT_REEXECUTED')
+        streams={};pins={}
+        for op,code in (('status',0),('receive',1)):
+            evidence=receipt[op]
+            require(evidence['operation']==op and evidence['exit']==code
+              and set(evidence['files'])=={op+'.stdout',op+'.stderr'})
+            total=0
+            for name,pin in evidence['files'].items():
+                raw=private_read(parent,name,65536 if name=='status.stdout' else MAX_CAPTURE)
+                require(len(raw)==pin['bytes'] and sha(raw)==pin['sha256'])
+                total+=len(raw);require(total<=MAX_CAPTURE)
+                streams[name]=raw;pins[name]={'bytes':len(raw),'sha256':sha(raw)}
+        metadata=json.loads(streams['status.stdout'])
+        require(metadata['id']==JOB and metadata['state']=='FAILED' and metadata['cleaned'] is True)
+        projection=_parser['project'](streams['receive.stdout'],streams['receive.stderr'])
+        for name,pin in pins.items():
+            raw=private_read(parent,name,MAX_CAPTURE)
+            require(len(raw)==pin['bytes'] and sha(raw)==pin['sha256'])
+        require(private_read(parent,'receipt.json',65536)==receipt_raw)
+        verify()
+        return {'schema':'exact-owned-existing-banner-text-summary-v1','job_id':JOB,
+          'input_receipt_sha256':sha(receipt_raw),'verified_private_streams':pins,
+          'accepted_V2_helper_sha256':V2_HELPER_SHA,'accepted_V2_receipt_preserved':True,
+          'candidate_banner_text_summary':projection,'files_written':0,'broker_operations':0,
+          'probe_preflight_manifest_job_or_tests_executed':0,'original_test_pass':False,
+          'fresh_broker_binding_asserted':False,'profile_root_cause_proved':False}
+    finally:
+        for fd in reversed(descriptors):os.close(fd)
+
+
+def summarize_existing():
+    """Fixed public scope: callers supply no identity/root/environment options."""
+    return _summarize_existing(ROOT,os.environ,Path.cwd())
+
+def main(argv=None):
+    try:
+        require((sys.argv[1:] if argv is None else argv)==['--summarize-existing'])
+        print(json.dumps(summarize_existing(),sort_keys=True))
+        return 0
+    except (OSError,ValueError,KeyError,TypeError,RuntimeError):
+        print('Existing exact-job summary unavailable; preserve capture; no fetch or automatic retry.',file=sys.stderr)
+        return 78
+
+if __name__=='__main__':
+    raise SystemExit(main())

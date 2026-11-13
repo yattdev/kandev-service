@@ -1,0 +1,122 @@
+{
+  "actions_performed": {
+    "application_tests_jobs_probe_preflight_manifest_Maven_or_JVM": 0,
+    "live_DB_process_container_SSH_socket_or_broker_calls": 0,
+    "new_files": "Only this exclusive advisory review receipt.",
+    "original_owner_private_files_or_raw_logs_read": 0,
+    "source_index_environment_runtime_install_lifecycle_changes": 0
+  },
+  "actual_owner_acceptance": "NOT_RUN",
+  "capacity": "Independent advisory source/security reviewer only; not native Kandev Review/QA, application owner, runtime observer or operator.",
+  "created_at": "2026-11-13T03:55:04.035417+00:00",
+  "findings": [
+    "The additive wrapper provides only --summarize-existing. Its fixed public CLI has no root/task/session/job/environment/path override, fetch/capture function, broker request, subprocess/socket/DB import or file-write interface. The internal synthetic fixture function does not create public runtime authority.",
+    "Local fixed task/session/root/cwd checks are evidence-scope admission ceilings, not fresh caller or broker authentication. The wrapper explicitly asserts fresh_broker_binding_asserted=false. Actual original-owner consumption remains reserved and was not performed by Support/reviewer.",
+    "The exact previously reported6cf4137e receipt SHA256 is required before JSON parsing. This narrows the read to the accepted capture without pretending Support independently read or reauthenticated its private payload. Wrong or unavailable bytes deny rather than repair, refresh, fetch or retry.",
+    "Canonical no-follow retained root/metadata/capture directory descriptors, exact private0700 capture, regular0600 same-UID single-link bounded files and descriptor/named identity checks are preserved. Receipt mapping is exactly the four status/receive streams; every byte count/hash is checked, each operation has a cumulative byte budget, and final rereads plus receipt/directory fences precede output.",
+    "Status must identify the exact job as FAILED and cleaned, with original status exit0/receive exit1. The wrapper cannot convert retrieval success into test success and retains original_test_pass=false. It does not run a test, refresh the worker or search for XML.",
+    "The exact prior reviewed2811-byte b1f parser is embedded and hash-checked. It receives only the already-verified two private receive streams and emits closed candidate-banner counters. Raw lines, arbitrary profile names, property values, private error bodies or configuration are not exported.",
+    "Candidate counts remain separate from accepted V2 heuristic153; exact banner text may be echoed, zero proves no inactivity, and event/context/resource/causality flags remain false. The reporting correction does not establish a worker configuration/resource defect or actual historical false-positive count.",
+    "The documented python3 -I -B - --summarize-existing vector consumes the hash-verified public source on stdin and needs no task file provision, private interpreter/context, platform installation or activation. This is a scoped optional owner-local source operation, not a claim that a new runtime capability was installed.",
+    "Failure has a fixed nonsecret exit78 message and preserves the capture without automatic retry. New fixtures exercise wrong scope/pin/state/exit, linked/hardlinked/FIFO/nonprivate files, unexpected names, byte budgets, post-projection changes, directory replacement, descriptor closure, closed CLI and private exception redaction.",
+    "The same four closed owner context/selector/import/classpath rows remain needed or UNKNOWN. This optional recount is not a gate for those rows or newer normal-route tests. FIRST procedural breach, original53/1F/52E/0skip job and later-source passes remain separate."
+  ],
+  "generic_worker_configuration_fix_go": false,
+  "historical_cause_proven": false,
+  "independent_verification": {
+    "V2_private_read_AST_identical": true,
+    "canonical_V2_12716_a99_source_unchanged": true,
+    "embedded_parser_matches_prior_exact_2811_bytes_and_b1f_SHA": true,
+    "errors": 0,
+    "exit": 0,
+    "failures": 0,
+    "forbidden_live_or_private_path_attempts": [],
+    "guarded_actions": [
+      "socket.connect/bind/getaddrinfo",
+      "subprocess.Popen/os.system/exec/posix_spawn",
+      "sqlite3.connect",
+      "open/scandir under /data/tasks or /proc including os.open audit events"
+    ],
+    "new_wrapper_tests": 20,
+    "own_temporary_roots_created": 20,
+    "own_temporary_roots_remaining": 0,
+    "skips": 0,
+    "test_scope": "Only new test_existing_summary.py with owned temporary captures. No previous15/40 suite or original owner capture."
+  },
+  "installation_or_runtime_activation_go": false,
+  "limitations": [
+    "Source review/synthetic tests do not establish actual original-owner execution, task-native readability, actual receipt bytes or new counts.",
+    "Read checks provide consistent bounded snapshots, not permanent immutability or an OS sandbox.",
+    "Canonical V2/worker/guest remain unchanged; this is additive Support evidence source only.",
+    "If accepted private evidence is unavailable/changed or historical context associations were not retained, attribution remains UNKNOWN under the no-replay constraint."
+  ],
+  "owner_acceptance_conditions": "Root verifies these exact public bytes/review, then only SAME existing task63034467/sessiona8f executes its optional local existing-capture read under unchanged native identity/environment. No Support proxy or fake environment.",
+  "owner_local_read_only_acceptance_go": true,
+  "pass": "automatic escalation audit 2",
+  "request_id": "c6d0ed66-46f6-4acf-949e-11ae07149b2c",
+  "reviewed_files": {
+    "docs/worker-config-attribution-c6d0ed66-audit1/banner-parser-candidate.py.txt": {
+      "bytes": 2811,
+      "sha256": "b1f50bc505737a4246e5ce8e43aaff866f2a13b7bcd6ea390fa11ca4fafea162"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit1/review.json": {
+      "bytes": 9007,
+      "sha256": "769e436dcc1bfbe065123e4ba105a5f64258e1f976fd2fd191fbd0c087f2c70e"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit2/OWNER-ACCEPTANCE.md": {
+      "bytes": 2340,
+      "sha256": "d00428497f32f7b506ba4cc64ba40f99b01e20d3ba0c33efda1324bf9578c81b"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit2/README.md": {
+      "bytes": 4085,
+      "sha256": "de288f3acbfc887bb079287242431bd80f050d77cf9fb05c686c62eaaf5405bb"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit2/owner-existing-summary-candidate.py.txt": {
+      "bytes": 9207,
+      "sha256": "bb955f1012a26bc245390b47b0d79823f0638423ec4305fcadb2d8bf8ac5e2cb"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit2/result.json": {
+      "bytes": 3633,
+      "sha256": "80abd3ea68734d62bf26a5644e535821e5e73ff0d521ad9c2cbe6b5d14211067"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit2/run-verification.py": {
+      "bytes": 2992,
+      "sha256": "d8d23cb8177ea0690d4549edda5b366a6c60a105ff005dcabe1bca4c6d37fcde"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit2/test_existing_summary.py": {
+      "bytes": 10578,
+      "sha256": "3114b1fca55b11aa9d9fc86dbfaad1dee60b4a16e3ec483efb892aad645b458f"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit2/tests.log": {
+      "bytes": 3039,
+      "sha256": "fa7a766e33c9b61838469ed7b85f184536035b585e1081b7616baa011cce3212"
+    },
+    "docs/worker-config-attribution-c6d0ed66-audit2/verification.json": {
+      "bytes": 742,
+      "sha256": "a07c999065d594fbd1fbc57de5aeb558abebec2ab0cd14e835595c5815c35f3f"
+    },
+    "scripts/kandev-test-worker-guest.py": {
+      "bytes": 24289,
+      "sha256": "6ff0ded763107cb48988e6925cc36b6492316e4ab1bfb45dfe33a013702af3fc"
+    },
+    "scripts/kandev-test-worker.py": {
+      "bytes": 145338,
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    "scripts/kandev-worker-job-evidence.py": {
+      "bytes": 12716,
+      "sha256": "a99cb2f670afaba54d744c21af9db558863fb235e79bcb5bdee6fb8cb4d09e31"
+    }
+  },
+  "reviewer_identity": "/root/description_transport_review",
+  "source_go": true,
+  "stdin_contract": "Only exact9207-byte public source SHA256 bb955f1012a26bc245390b47b0d79823f0638423ec4305fcadb2d8bf8ac5e2cb, independently reviewed by Root. No private input stream or identity injection.",
+  "supported_optional_owner_local_argv": [
+    "python3",
+    "-I",
+    "-B",
+    "-",
+    "--summarize-existing"
+  ],
+  "verdict": "SOURCE_GO_AND_SCOPED_OWNER_LOCAL_READ_ONLY_ACCEPTANCE_GO; NO_RUNTIME_OR_CAUSE_GO"
+}

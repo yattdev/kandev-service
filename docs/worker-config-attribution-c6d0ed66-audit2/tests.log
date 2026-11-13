@@ -1,0 +1,25 @@
+test_cli_failure_never_prints_private_exception_body (test_existing_summary.ExistingSummaryTests.test_cli_failure_never_prints_private_exception_body) ... ok
+test_combined_stream_budget_remains_bounded (test_existing_summary.ExistingSummaryTests.test_combined_stream_budget_remains_bounded) ... ok
+test_exact_receipt_pin_is_required_before_decode_or_projection (test_existing_summary.ExistingSummaryTests.test_exact_receipt_pin_is_required_before_decode_or_projection) ... ok
+test_fifo_stream_denies_without_blocking (test_existing_summary.ExistingSummaryTests.test_fifo_stream_denies_without_blocking) ... ok
+test_hardlinked_stream_denies (test_existing_summary.ExistingSummaryTests.test_hardlinked_stream_denies) ... ok
+test_missing_capture_does_not_create_it (test_existing_summary.ExistingSummaryTests.test_missing_capture_does_not_create_it) ... ok
+test_no_capture_fetch_process_network_or_environment_mutation_surface (test_existing_summary.ExistingSummaryTests.test_no_capture_fetch_process_network_or_environment_mutation_surface) ... ok
+test_nonprivate_capture_directory_denies (test_existing_summary.ExistingSummaryTests.test_nonprivate_capture_directory_denies) ... ok
+test_nonprivate_stream_or_receipt_mode_denies (test_existing_summary.ExistingSummaryTests.test_nonprivate_stream_or_receipt_mode_denies) ... ok
+test_only_explicit_read_only_cli_is_admitted (test_existing_summary.ExistingSummaryTests.test_only_explicit_read_only_cli_is_admitted) ... ok
+test_owned_descriptors_close_after_success_and_denial (test_existing_summary.ExistingSummaryTests.test_owned_descriptors_close_after_success_and_denial) ... ok
+test_post_projection_stream_or_receipt_change_denies (test_existing_summary.ExistingSummaryTests.test_post_projection_stream_or_receipt_change_denies) ... ok
+test_replaced_named_capture_directory_denies (test_existing_summary.ExistingSummaryTests.test_replaced_named_capture_directory_denies) ... ok
+test_status_state_cleaned_and_receive_exit_preserved (test_existing_summary.ExistingSummaryTests.test_status_state_cleaned_and_receive_exit_preserved) ... ok
+test_symlink_parent_directory_denies (test_existing_summary.ExistingSummaryTests.test_symlink_parent_directory_denies) ... ok
+test_symlink_stream_denies (test_existing_summary.ExistingSummaryTests.test_symlink_stream_denies) ... ok
+test_tampered_stream_digest_denies (test_existing_summary.ExistingSummaryTests.test_tampered_stream_digest_denies) ... ok
+test_unexpected_file_names_reject_before_private_read (test_existing_summary.ExistingSummaryTests.test_unexpected_file_names_reject_before_private_read) ... ok
+test_verified_both_stream_summary_is_additive_read_only_and_redacted (test_existing_summary.ExistingSummaryTests.test_verified_both_stream_summary_is_additive_read_only_and_redacted) ... ok
+test_wrong_task_session_or_cwd_denies_before_open (test_existing_summary.ExistingSummaryTests.test_wrong_task_session_or_cwd_denies_before_open) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.043s
+
+OK

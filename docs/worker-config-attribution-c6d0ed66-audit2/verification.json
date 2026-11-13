@@ -1,0 +1,24 @@
+{
+  "actual_owner_acceptance": "NOT_RUN",
+  "canonical_V2_helper_unchanged": true,
+  "canonical_runtime_worker_or_service_changes": false,
+  "errors": 0,
+  "failures": 0,
+  "forbidden_live_or_private_read_attempts": 0,
+  "old_15_or_40_suites_repeated": false,
+  "own_fixture_roots_created": 20,
+  "own_fixture_roots_removed": 20,
+  "recorded_at": "2026-11-13T03:51:52.095146+00:00",
+  "skips": 0,
+  "source_pins": {
+    "owner-existing-summary-candidate.py.txt": {
+      "bytes": 9207,
+      "sha256": "bb955f1012a26bc245390b47b0d79823f0638423ec4305fcadb2d8bf8ac5e2cb"
+    },
+    "test_existing_summary.py": {
+      "bytes": 10578,
+      "sha256": "3114b1fca55b11aa9d9fc86dbfaad1dee60b4a16e3ec483efb892aad645b458f"
+    }
+  },
+  "tests": 20
+}
