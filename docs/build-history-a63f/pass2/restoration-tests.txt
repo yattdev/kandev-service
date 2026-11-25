@@ -7,9 +7,10 @@ test_insecure_claim_denied (__main__.RestoreTests.test_insecure_claim_denied) ..
 test_model_only_reference_never_proves_success (__main__.RestoreTests.test_model_only_reference_never_proves_success) ... ok
 test_native_proof_negative_cases (__main__.RestoreTests.test_native_proof_negative_cases) ... ok
 test_restored_record_accepted_by_installed_reader_without_engine (__main__.RestoreTests.test_restored_record_accepted_by_installed_reader_without_engine) ... ok
+test_root_migration_preserves_broker_uid1000 (__main__.RestoreTests.test_root_migration_preserves_broker_uid1000) ... skipped 'root-only private custody qualification'
 test_symlink_model_denied (__main__.RestoreTests.test_symlink_model_denied) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.032s
+Ran 11 tests in 0.034s
 
-OK
+OK (skipped=1)

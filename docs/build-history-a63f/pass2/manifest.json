@@ -1,5 +1,5 @@
 {
-  "README.md": "de36edb8415420345d369d49035ffd980e08114e641c9c941c0561f932a45635",
+  "README.md": "a020c1e72bfca46165e32ef14218314aceb656a3e1e346f2f7694e4a9967eb91",
   "apply-restoration.py": "254c2c290a96c674795ea546c90f4a4d534fb53e3743773ab76449881a77262f",
   "client-reference-discovery-v2.json": "666b26e3db3cc1f0c1835b2454b504b4e1c3f698703a03cf758810d40a287999",
   "client-reference-discovery.json": "b010144f0edb948ca086c820070171e47078933a127b43cb935ade45cb90128b",
@@ -16,9 +16,12 @@
   "native-record.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
   "native-record.json": "01b7e6cff73d2ad8abf01f908b85c593d3e7764f71b01a32b4184cd1a9695fb3",
   "native-record.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "restoration-custody-api-error.json": "605aeb9b848bbca321404bc7471f3814a8a2a2a20d4ebd716a80343fb85b19d1",
   "restoration-preflight-stats.json": "adbd18d28b1a5d3fcba3d51317cd79ac0af5a6761026afe27bdbf8b38654d67e",
-  "restoration-tests.txt": "5054e469bf2c4323c9902906b52c9fafcbb5c56644977714d33be7688d7cafd0",
-  "restore-known-output.py": "116e7377b0a4b6406fdc334b5371be76bab1f52ce041a563d283a360d472fa7f",
-  "reviewed.json": "63d79eb2c8f691f2a94c0701c4c9c92a43208271fb9f76913dcdf1ae460fb060",
-  "test_restore.py": "71c8b320818a56227e9d36fb7a2ff12e70da029ccc8d00af44a10940970095ff"
+  "restoration-tests.txt": "90c0cb61fc0cdf48f6d871b2a177f4eccdcc1c23218647a47a9ae26c6b06ee32",
+  "restore-known-output.py": "9a50dbc2d5b8acc9cadea93f0fcf5022e479450caac74e4ab091b00126d794de",
+  "reviewed.json": "139ec4bd133488994d24eb1504f16723cf8c12ce38412cc0367fc667ab6ffabc",
+  "root-custody-tests.txt": "5eb5098d66c8184573e881b57d2c5036720204458501884294ea21ae7e03d54b",
+  "settle-partial-directory.py": "7ea63812a6bc709487f6b5adf4620485e5aa08ee3ff32a3fb5772babbb6145e7",
+  "test_restore.py": "b57165ad2d3a0cba66c84b538fc75b10a820a446734481dd62975b8c7194cde8"
 }

@@ -73,7 +73,7 @@ receipt independently of subsequent runtime-model replacement.
 
 ## Qualification and acceptance boundary
 
-Sixteen native reader tests and ten synthetic migration tests pass. They cover
+Sixteen native reader tests and eleven root synthetic migration tests pass. They cover
 exact Ref/command bounds, missing/foreign/malformed/error records, distinct
 config/index identities, private-field suppression, content hash/size/status
 checks, exact claim/clone, no model-only bootstrap, no overwrite, custody and
@@ -119,3 +119,12 @@ it does not change the task, caller, token or running broker identity. The
 installed reader requires the receipt owner to equal its existing process UID.
 No existing claim/model permission or owner is modified. The exact receipt was
 confirmed absent before continuing; this is not a repeated owner operation.
+
+The custody branch also exposed an unsupported `Path.chown` call before any
+receipt publication. It was corrected to `os.chown(..., follow_symlinks=False)`
+and qualified under actual root with UID1000 synthetic broker metadata: all
+eleven tests pass, including existing receipt preservation. Only the exact
+migration-created empty `successful-builds` directory requires custody settlement;
+its inode, empty state, root ownership and0700 mode are checked, then its UID/GID
+is restored to the existing parent broker custody. No existing owner resource or
+claim/model is modified. The failed attempt stderr is retained as evidence.

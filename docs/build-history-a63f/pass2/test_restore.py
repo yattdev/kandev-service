@@ -46,6 +46,15 @@ class RestoreTests(unittest.TestCase):
         self.assertEqual(paths[0].stat().st_mode & 0o777, 0o600)
         self.assertEqual(paths[0].stat().st_nlink, 1)
 
+    @unittest.skipUnless(os.getuid() == 0, 'root-only private custody qualification')
+    def test_root_migration_preserves_broker_uid1000(self):
+        for path in (self.directory, self.projects, self.task, self.claim, self.model):
+            os.chown(path, 1000, 999, follow_symlinks=False)
+        self.apply()
+        path = next(self.task.glob('successful-builds/*/*.json'))
+        for item in (path.parent.parent, path.parent, path):
+            self.assertEqual((item.stat().st_uid, item.stat().st_gid), (1000, 999))
+
     def test_native_proof_negative_cases(self):
         for field, value in [('ref', 'foreign-ref'), ('event_type', 0), ('error_present', True),
                              ('external_error_present', True), ('completed_at', None),

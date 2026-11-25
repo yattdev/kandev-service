@@ -101,7 +101,7 @@ def restore(directory, proof_bytes, *, apply=False):
         if not path.exists():
             path.mkdir(mode=0o700)
             if path.stat().st_uid != owner:
-                path.chown(owner, group)
+                os.chown(path, owner, group, follow_symlinks=False)
         s = path.stat(follow_symlinks=False)
         assert stat.S_ISDIR(s.st_mode) and s.st_uid == owner and not s.st_mode & 0o022
     assert len(list(output_directory.glob('*.json'))) < 64
