@@ -10,6 +10,6 @@ test_restored_record_accepted_by_installed_reader_without_engine (__main__.Resto
 test_symlink_model_denied (__main__.RestoreTests.test_symlink_model_denied) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.041s
+Ran 10 tests in 0.032s
 
 OK

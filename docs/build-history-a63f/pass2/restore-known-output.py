@@ -60,7 +60,9 @@ def validate_proof(proof):
 
 
 def restore(directory, proof_bytes, *, apply=False):
-    owner = os.getuid()
+    owner = directory.stat(follow_symlinks=False).st_uid
+    group = directory.stat(follow_symlinks=False).st_gid
+    assert os.getuid() in (0, owner)
     proof = json.loads(proof_bytes)
     validate_proof(proof)
     for path in (directory, directory / 'projects', directory / sha(ROOT.encode())):
@@ -98,6 +100,8 @@ def restore(directory, proof_bytes, *, apply=False):
     for path in (directory, task_directory, output_directory.parent, output_directory):
         if not path.exists():
             path.mkdir(mode=0o700)
+            if path.stat().st_uid != owner:
+                path.chown(owner, group)
         s = path.stat(follow_symlinks=False)
         assert stat.S_ISDIR(s.st_mode) and s.st_uid == owner and not s.st_mode & 0o022
     assert len(list(output_directory.glob('*.json'))) < 64
@@ -106,6 +110,8 @@ def restore(directory, proof_bytes, *, apply=False):
     fd, temporary = tempfile.mkstemp(prefix='.restored-', dir=output_directory)
     try:
         with os.fdopen(fd, 'wb') as stream:
+            if os.fstat(stream.fileno()).st_uid != owner:
+                os.fchown(stream.fileno(), owner, group)
             stream.write(payload); stream.flush(); os.fsync(stream.fileno())
         # Atomic no-replace publication; never overwrite any existing receipt.
         os.link(temporary, target, follow_symlinks=False)
@@ -133,7 +139,9 @@ def main():
     assert sha(proof_bytes) == header['proof_sha256']
     for name, digest in DEPENDENCIES.items():
         assert sha(read(Path('/usr/local/bin') / name, 0, 1024 * 1024)) == digest
-    print(json.dumps(restore(Path('/data/agent-docker-models'), proof_bytes, apply=True)))
+    directory = Path('/data/agent-docker-models')
+    assert directory.stat(follow_symlinks=False).st_uid == 1000, 'existing broker custody differs'
+    print(json.dumps(restore(directory, proof_bytes, apply=True)))
 
 
 if __name__ == '__main__':

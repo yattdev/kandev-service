@@ -53,7 +53,7 @@ broker/module pair and checks the Kandev container identity before/after.
 
 The migration validates the pre-existing exact immutable task/clone/project
 claim and saved-model ownership envelope; neither model reference nor a `build`
-key supplies ownership proof. It publishes **one** mode0600 successful-output
+key supplies ownership proof. It publishes **one** broker-owned mode0600 successful-output
 receipt, with native proof hash/ref/config-index distinction, by atomic
 no-replace linking. Any existing receipt, foreign/missing claim, foreign clone,
 unsafe custody, changed model or incompatible installed pair stops the action.
@@ -107,3 +107,15 @@ read-only native schema, without exposing a new route to tasks:
 The diagnostic uses only the existing host engine connection, exact native Ref
 and linked manifest metadata. It does not select latest, change builder/context,
 export broad bundles, request provenance/logs/source or perform owner commands.
+
+## Custody preflight correction
+
+The first restoration attempt stopped before any receipt/directory write because
+it incorrectly expected root-owned broker metadata. Exact custody-only stat
+readback confirms the installed broker uses UID1000 and mode0700/0600 private
+storage, while its public scripts remain root-owned0555. The corrected migration
+preserves that existing UID/GID on newly created receipt directories and files;
+it does not change the task, caller, token or running broker identity. The
+installed reader requires the receipt owner to equal its existing process UID.
+No existing claim/model permission or owner is modified. The exact receipt was
+confirmed absent before continuing; this is not a repeated owner operation.

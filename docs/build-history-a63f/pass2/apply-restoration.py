@@ -16,7 +16,10 @@ assert subprocess.run(['git','branch','--show-current'],cwd=repo,capture_output=
 def identity():
     return subprocess.run(['docker','inspect','kandev','--format','{{.Id}} {{.Image}} {{.State.StartedAt}}'],capture_output=True,text=True,check=True).stdout.strip()
 before = identity()
-result = subprocess.run(['docker','exec','-i','--user','0',before.split()[0],'/usr/bin/python3','-I','-B','-c',source.decode(),'--apply'],input=json.dumps(review).encode()+b'\n'+proof,capture_output=True,check=True)
+result = subprocess.run(['docker','exec','-i','--user','0',before.split()[0],'/usr/bin/python3','-I','-B','-c',source.decode(),'--apply'],input=json.dumps(review).encode()+b'\n'+proof,capture_output=True)
+(HERE/'restoration-attempt.json').write_text(json.dumps(dict(returncode=result.returncode,stdout=result.stdout.decode(),stderr=result.stderr.decode()),indent=2)+'\n')
+if result.returncode:
+    raise SystemExit(result.stderr.decode())
 receipt=json.loads(result.stdout)
 after=identity(); receipt.update(container_identity_before=before,container_identity_after=after,unchanged_container=before==after,restart=False)
 (HERE/'restoration.json').write_text(json.dumps(receipt,indent=2)+'\n')
