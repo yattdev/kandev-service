@@ -616,6 +616,90 @@ class Operations:
             raise self.b.BrokerError("container must identify one of this task's containers; use docker ps")
         return next(iter(valid.items()))
 
+    def build_images_here(self):
+        """Existing registered build ownership, restricted to this exact clone."""
+        images = {}
+        for directory, project, model in self.models():
+            if directory != self.cwd:
+                continue
+            for service, config in (model.get('services') or {}).items():
+                image = config.get('image')
+                if (config.get('build') and isinstance(image, str)
+                        and image == self.b.scoped_build_image(image, project, service)):
+                    images[image] = project
+        if len(images) > 64:
+            raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: too many registered build candidates')
+        return images
+
+    def image_id_metadata(self, requested, options):
+        # A service merely citing an arbitrary host image ID is NOT ownership.
+        # Resolve only local tags already covered by the existing own-build
+        # admission, never inspect an unproven requested ID or a sibling clone.
+        formats = [v for k, v in options if k in {'--format', '-f'}]
+        permitted = {'{{.Id}}', '{{json .Id}}', '{{json .RepoTags}}',
+                     '{{json .RepoDigests}}', '{{.Config.WorkingDir}}', '{{json .}}'}
+        if (len(formats) > 1 or (formats and formats[0] not in permitted)
+                or any(k not in {'--format', '-f', '--type'} for k, _ in options)):
+            raise self.b.BrokerError('IMAGE_METADATA_FORMAT: use a supported bounded image metadata format')
+        candidates = self.build_images_here()
+        matches = []
+        for tag in sorted(candidates):
+            result = self.execute(['image', 'inspect', '--format', '{{json .Id}}', tag])
+            if result['returncode'] != 0:
+                continue
+            try:
+                identity = json.loads(result['stdout'])
+            except (ValueError, TypeError):
+                raise self.b.BrokerError('IMAGE_METADATA_UNAVAILABLE: invalid registered image identity') from None
+            if identity == requested:
+                matches.append(tag)
+        if not matches:
+            raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: ID must resolve from this clone\'s registered build tag')
+        current = self.build_images_here()
+        if any(current.get(tag) != candidates[tag] for tag in matches):
+            raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: registered image ownership changed')
+        # Fixed projection: neither image environment nor command/entrypoint
+        # fields enter the broker response. Id is an engine config ID, never
+        # substituted for a registry manifest digest or RepoDigest.
+        template = ('{"Id":{{json .Id}},"RepoDigests":{{json .RepoDigests}},'
+                    '"Os":{{json .Os}},"Architecture":{{json .Architecture}},'
+                    '"Created":{{json .Created}},"Size":{{json .Size}},'
+                    '"Config":{"WorkingDir":{{json .Config.WorkingDir}}}}')
+        result = self.execute(['image', 'inspect', '--format', template, requested])
+        if result['returncode'] != 0:
+            raise self.b.BrokerError('IMAGE_METADATA_UNAVAILABLE: admitted local image is unavailable')
+        try:
+            data = json.loads(result['stdout'])
+            if (not isinstance(data, dict) or data.get('Id') != requested
+                    or set(data) != {'Id', 'RepoDigests', 'Os', 'Architecture', 'Created', 'Size', 'Config'}
+                    or not isinstance(data['Config'], dict) or set(data['Config']) != {'WorkingDir'}):
+                raise ValueError('image projection differs')
+            data['RepoTags'] = matches
+            if len(json.dumps(data).encode()) > 65536:
+                raise ValueError('image projection exceeds limit')
+        except (ValueError, TypeError):
+            raise self.b.BrokerError('IMAGE_METADATA_UNAVAILABLE: invalid admitted image metadata') from None
+        current = self.build_images_here()
+        if any(current.get(tag) != candidates[tag] for tag in matches):
+            raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: registered image ownership changed')
+        project = candidates[matches[0]]
+        self.b.audit_compose(self.root, self.cwd, project, project, 'image inspect', 'allow', 'ok',
+                             audit_id=str(uuid.uuid4()), command_class='read-only')
+        if not formats:
+            output = json.dumps([data])
+        elif formats[0] == '{{json .}}':
+            output = json.dumps(data)
+        elif formats[0] == '{{.Id}}':
+            output = requested
+        elif formats[0] == '{{.Config.WorkingDir}}':
+            output = data['Config']['WorkingDir']
+            if not isinstance(output, str):
+                raise self.b.BrokerError('IMAGE_METADATA_UNAVAILABLE: invalid image working directory')
+        else:
+            field = formats[0][len('{{json .'):-2]
+            output = json.dumps(data[field])
+        return {'returncode': 0, 'stdout': output + '\n', 'stderr': ''}
+
     def options(self, args, values, flags):
         result, index = [], 0
         while index < len(args) and args[index].startswith("-"):
@@ -730,6 +814,7 @@ class Operations:
         return result
 
     def handle(self, args):
+        resource_type = None
         if args[:2] == ['kandev', 'volume']:
             return VolumePreservation(self).handle(args)
         if len(args) == 2 and args[1] == "--help" and args[0] in {"build", "run", "ps", "images", "inspect", "logs", "exec", "start", "stop", "restart", "rm", "pull", "version"}:
@@ -745,11 +830,16 @@ class Operations:
         if args[:1] == ["version"] or args == ["--version"]:
             return self.execute(args)
         if args[0] in {"container", "image"}:
+            resource_type = args[0]
             args = args[1:]
             if not args:
                 return self.handle(["--help"])
+            allowed = ({'ls', 'inspect', 'pull'} if resource_type == 'image' else
+                       {'ls', 'inspect', 'logs', 'exec', 'start', 'stop', 'restart', 'rm'})
+            if args[0] not in allowed:
+                raise self.b.BrokerError('unsupported typed Docker resource operation')
             if args[:1] == ["ls"]:
-                args = ["ps" if "container" in self.original_prefix else "images", *args[1:]]
+                args = ["ps" if resource_type == "container" else "images", *args[1:]]
         if args[:1] in (["ps"], ["images"]):
             options, tail = self.options(args[1:], {"--format", "--filter", "-f"}, {"-a", "--all", "-q", "--quiet", "--no-trunc", "--digests"})
             if tail:
@@ -786,10 +876,20 @@ class Operations:
                 raise self.b.BrokerError("docker exec requires a command")
             options_args = [a for k,v in options for a in ([k] if v is None else [k,v])]
             if args[0] == "inspect":
+                kinds = [v for k, v in options if k == '--type']
+                if (len(kinds) > 1 or any(k not in {'image', 'container'} for k in kinds)
+                        or (kinds and resource_type and kinds[0] != resource_type)):
+                    raise self.b.BrokerError('Docker inspect resource type must match image or container')
+                kind = resource_type or (kinds[0] if kinds else None)
+                if kind == 'image' and re.fullmatch(r'sha256:[0-9a-f]{64}', tail[0]):
+                    return self.image_id_metadata(tail[0], options)
                 try:
+                    if kind == 'container':
+                        raise self.b.BrokerError('container inspection requires a container')
                     _, _, image = self.b.owned_build_image(self.root, self.cwd, tail[0])
                 except self.b.BrokerError:
-                    pass
+                    if kind == 'image':
+                        raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: select this checkout\'s registered build tag or exact local ID') from None
                 else:
                     if any(k == "--type" and v != "image" for k,v in options):
                         raise self.b.BrokerError("requested resource is a task image")
