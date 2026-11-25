@@ -1,4 +1,4 @@
-{"installed": true, "source_sha256": {"/usr/local/bin/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91", "/usr/local/bin/kandev-agent-docker-operations.py": "83f8461d32ab08c30ab221451d8904bc6fdc669eb57e45b03915229a34c6c3fa"}, "live_task_operations": 0, "real_engine_calls": 0, "builds": 0, "pulls": 0}
+{"installed": true, "source_sha256": {"/usr/local/bin/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91", "/usr/local/bin/kandev-agent-docker-operations.py": "d176a1794af1f5138a9b77d3594f09b9063277f6ea2183877891bb49c7abe7e4"}, "live_task_operations": 0, "real_engine_calls": 0, "builds": 0, "pulls": 0}
 test_arbitrary_or_unknown_image_id_is_never_inspected (__main__.ImageTests.test_arbitrary_or_unknown_image_id_is_never_inspected) ... ok
 test_bare_id_does_not_implicitly_change_resource_type (__main__.ImageTests.test_bare_id_does_not_implicitly_change_resource_type) ... ok
 test_conflicting_or_unsupported_type_is_denied (__main__.ImageTests.test_conflicting_or_unsupported_type_is_denied) ... ok
@@ -19,6 +19,6 @@ test_registry_digest_is_not_an_image_id_alias (__main__.ImageTests.test_registry
 test_sibling_clone_build_cannot_authorize_id (__main__.ImageTests.test_sibling_clone_build_cannot_authorize_id) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.571s
+Ran 18 tests in 0.577s
 
 OK

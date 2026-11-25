@@ -53,7 +53,7 @@ a live target lookup or 27-record census. G1 remains Root's reconciliation.
 
 ## Installed result
 
-Installed from deployment source commit `f7f74059804d28af0aff1a9b428273f26525fe5c`.
+Initial route implementation source commit `f7f74059804d28af0aff1a9b428273f26525fe5c`.
 Operations SHA256 is `d176a1794af1f5138a9b77d3594f09b9063277f6ea2183877891bb49c7abe7e4`.
 The original broker/client/wrapper/guard and pinned validator hashes match the
 review manifest. All 22 installed lifecycle cases and 18 installed image cases
@@ -72,3 +72,6 @@ authorization. It returns typed `METADATA_UNAVAILABLE`, preserving uncertainty.
 The first installed revision passed the same 22 cases; `initial-*` receipts
 retain its exact provenance. Final receipts bind the subsequent one-line error
 mapping correction and expanded assertion within the storage-fault case.
+
+Final installed correction source commit `b8d4e3db1e826f7867fc2403d157c58b1fa4e57e`; installed
+operations SHA256 `d176a1794af1f5138a9b77d3594f09b9063277f6ea2183877891bb49c7abe7e4`. Final 22 lifecycle and 18 image cases pass.
