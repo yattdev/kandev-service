@@ -99,3 +99,24 @@ qualification, with no review rejection. No service restart, new trust grant,
 provider/target/customer operation, claim/data mutation or live owner proxy is
 performed. This result returns through the existing Support broker notification
 path; no human message relay or task polling is requested.
+
+## Installed result
+
+The decoupled reader is installed from deployment source commit `cb2ba9121d75190bb140538ac6149787731a848e`.
+Operations SHA256: `d60ccdfeb55ea4cca64e10d1e68639f7f1cafa0d6705b8cb78be6a20bc6d59ee`.
+The broker stays `9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91`;
+wrapper/client/guard hashes match the review. Container identity, image and start
+time match before/after in `installation.json`; no restart or binary/image
+replacement occurred. The existing module backup is retained privately.
+
+All three reader compatibility cases pass against the **actual installed pair**,
+including real wrapper/client and protected synthetic success receipts. All
+three installed boundary cases also pass: no receipt does not recover a tag,
+and native `buildx history` remains outside the owner catalog. The installed
+image suite passes 18 cases and lifecycle suite 22. All fixtures hide live task
+state and use a fake engine; these are not affected-owner acceptance.
+
+The forward Compose completion hook is still not installed. No Build365 receipt
+is seeded, no project claim/model is restored, and no owner image is inspected.
+Actual recovery remains unverified and blocked on the separately bound authentic
+historical-proof/restoration operation. Root must not retry on installation alone.
