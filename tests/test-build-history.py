@@ -15,19 +15,22 @@ import shutil
 import subprocess
 import sys
 import threading
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--candidate', action='store_true')
 parser.add_argument('--baseline', action='store_true')
+parser.add_argument('--reader-candidate', action='store_true')
+parser.add_argument('--reader-installed', action='store_true')
 parser.add_argument('--isolated', action='store_true')
 config, remaining = parser.parse_known_args()
 ROOT=Path(__file__).resolve().parents[1]
-if not config.isolated and (config.candidate or config.baseline):
+if not config.isolated and (config.candidate or config.baseline or config.reader_candidate or config.reader_installed):
     bootstrap='''import pathlib,sys,os,shutil
 p=pathlib.Path('/tmp/test-build-history.py');p.write_bytes(sys.stdin.buffer.read())
-if '--candidate' in sys.argv:
+if '--candidate' in sys.argv or '--reader-candidate' in sys.argv:
  for name in ('kandev-agent-docker-broker','kandev-agent-docker-operations.py','docker','kandev-agent-docker-client'):
   target=pathlib.Path('/usr/local/bin')/name;shutil.copyfile('/fixture-inputs/'+name,target);target.chmod(0o555)
 os.execv('/usr/bin/python3',['python3','-I',str(p),'--isolated',*sys.argv[1:]])
@@ -38,13 +41,16 @@ os.execv('/usr/bin/python3',['python3','-I',str(p),'--isolated',*sys.argv[1:]])
           '--ro-bind','/etc/ld.so.cache','/etc/ld.so.cache','--dir','/run','--dir','/tmp',
           '--die-with-parent','--clearenv','--setenv','PATH','/usr/local/bin:/usr/bin:/bin','--chdir','/tmp',
           '--ro-bind',str(ROOT/'tests/test-fresh-build-bootstrap.py'),'/tmp/test-fresh-build-bootstrap.py']
-    if config.candidate:
+    if config.candidate or config.reader_candidate:
         argv+=['--tmpfs','/usr/local/bin']
         for name in ('kandev-agent-docker-broker','kandev-agent-docker-operations.py'):
-            argv+=['--ro-bind',str(ROOT/'scripts'/name),'/fixture-inputs/'+name]
+            source=Path('/usr/local/bin')/name if config.reader_candidate and name=='kandev-agent-docker-broker' else ROOT/'scripts'/name
+            argv+=['--ro-bind',str(source),'/fixture-inputs/'+name]
         for name in ('docker','kandev-agent-docker-client'):
             argv+=['--ro-bind','/usr/local/bin/'+name,'/fixture-inputs/'+name]
-    argv+=['/usr/bin/python3','-I','-c',bootstrap,'--candidate' if config.candidate else '--baseline']
+    mode=('--candidate' if config.candidate else '--reader-candidate' if config.reader_candidate
+          else '--reader-installed' if config.reader_installed else '--baseline')
+    argv+=['/usr/bin/python3','-I','-c',bootstrap,mode]
     raise SystemExit(subprocess.run(argv,input=Path(__file__).read_bytes()).returncode)
 
 # Reuse the existing private fixture and real installed parser/transport harness.
@@ -89,6 +95,7 @@ class BaselineCharacterization(RuntimeModelMixin,fixture.FreshBuildTests):
         self.assertFalse(hasattr(broker,'successful_build_images'))
         self.execute()
         self.assertEqual(self.inspect(self.tag)['returncode'],0)
+        self.assertEqual(self.inspect(NEW_ID)['returncode'],0)
         self.runtime()
         before=len(self.image_queries)
         with self.assertRaisesRegex(broker.BrokerError,'IMAGE_NOT_AUTHORIZED'):
@@ -97,6 +104,80 @@ class BaselineCharacterization(RuntimeModelMixin,fixture.FreshBuildTests):
         with self.assertRaisesRegex(broker.BrokerError,'IMAGE_NOT_AUTHORIZED'):
             self.inspect(NEW_ID)
         self.assertEqual(len(self.image_queries),before)
+
+    def test_native_history_is_not_an_installed_guarded_route(self):
+        for args in (['buildx','history','ls'],
+                     ['buildx','history','inspect','default/default/synthetic-ref']):
+            with self.assertRaisesRegex(broker.BrokerError,'unsupported task Docker command'):
+                self.execute(args=args)
+        self.assertEqual(self.renders,[])
+        self.assertEqual(self.replays,[])
+        self.assertEqual(self.image_queries,[])
+
+    def test_real_wrapper_rejects_native_history_without_engine_call(self):
+        endpoint=self.base/'history-private.sock'
+        with broker.ThreadedUnixServer(str(endpoint),broker.BrokerHandler) as server:
+            server.broker_key=self.key
+            thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+            try:
+                env={'PATH':'/usr/local/bin:/usr/bin:/bin','HOME':str(self.base),
+                     'KANDEV_AGENT_GUARD_ACTIVE':'1','KANDEV_AGENT_GUARD_SCOPE':'project',
+                     'KANDEV_TASK_DOCKER_ACCESS':'restricted','COMPOSE_PROJECT_NAME':self.project,
+                     'KANDEV_AGENT_DOCKER_ROOT':str(self.root),'KANDEV_AGENT_DOCKER_SOCKET':str(endpoint),
+                     'KANDEV_AGENT_DOCKER_TOKEN':self.request['token']}
+                result=subprocess.run(['/usr/local/bin/docker','buildx','history','ls'],
+                    cwd=self.root,env=env,input='',capture_output=True,text=True,timeout=15)
+                self.assertEqual(result.returncode,78,result.stderr)
+                self.assertIn('unsupported task Docker command',result.stderr)
+                self.assertEqual(self.renders+self.replays+self.image_queries,[])
+            finally:server.shutdown();thread.join(timeout=5);self.assertFalse(thread.is_alive())
+class ReaderCompatibility(RuntimeModelMixin,fixture.FreshBuildTests):
+    def capture_fixture_success(self):
+        # A private platform-side capture after the synthetic engine build's
+        # zero exit. This is not a live legacy-receipt import or agent API.
+        fixture.operations['record_successful_build_output'](
+            SimpleNamespace(**vars(broker)),self.root,self.root,self.project,'app',self.tag)
+
+    def test_old_broker_new_reader_retains_proven_output(self):
+        self.assertFalse(hasattr(broker,'successful_build_images'))
+        self.execute();self.capture_fixture_success();self.runtime()
+        endpoint=self.base/'reader-private.sock'
+        with broker.ThreadedUnixServer(str(endpoint),broker.BrokerHandler) as server:
+            server.broker_key=self.key
+            thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+            try:
+                env={'PATH':'/usr/local/bin:/usr/bin:/bin','HOME':str(self.base),
+                     'KANDEV_AGENT_GUARD_ACTIVE':'1','KANDEV_AGENT_GUARD_SCOPE':'project',
+                     'KANDEV_TASK_DOCKER_ACCESS':'restricted','COMPOSE_PROJECT_NAME':self.project,
+                     'KANDEV_AGENT_DOCKER_ROOT':str(self.root),'KANDEV_AGENT_DOCKER_SOCKET':str(endpoint),
+                     'KANDEV_AGENT_DOCKER_TOKEN':self.request['token']}
+                for target in (self.tag,NEW_ID):
+                    result=subprocess.run(['/usr/local/bin/docker','image','inspect','--format','{{.Id}}',target],
+                        cwd=self.root,env=env,input='',capture_output=True,text=True,timeout=15)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    self.assertEqual(result.stdout.strip(),NEW_ID)
+                env['KANDEV_AGENT_DOCKER_TOKEN']='wrong';before=len(self.image_queries)
+                result=subprocess.run(['/usr/local/bin/docker','image','inspect',self.tag],
+                    cwd=self.root,env=env,input='',capture_output=True,text=True,timeout=15)
+                self.assertEqual(result.returncode,78)
+                self.assertEqual(len(self.image_queries),before)
+            finally:server.shutdown();thread.join(timeout=5);self.assertFalse(thread.is_alive())
+
+    def test_old_broker_without_success_receipt_stays_denied(self):
+        self.execute();self.runtime();self.image_queries.clear()
+        with self.assertRaisesRegex(broker.BrokerError,'IMAGE_NOT_AUTHORIZED'):self.inspect(self.tag)
+        self.assertEqual(self.image_queries,[])
+
+    def test_old_broker_reader_rejects_changed_output(self):
+        self.execute();self.capture_fixture_success();self.runtime();self.image_queries.clear()
+        original=self.command
+        def retarget(argv,cwd,**kwargs):
+            if argv[1:3]==['image','inspect'] and argv[-1]==self.tag:
+                self.image_queries.append(argv);return 0,json.dumps(OLD_ID),''
+            return original(argv,cwd,**kwargs)
+        with mock.patch.object(broker,'run_command',side_effect=retarget):
+            with self.assertRaisesRegex(broker.BrokerError,'IMAGE_NOT_AUTHORIZED'):self.inspect(self.tag)
+        self.assertTrue(all(call[-1]==self.tag for call in self.image_queries))
 
 
 class HistoryTests(RuntimeModelMixin,fixture.FreshBuildTests):
@@ -263,13 +344,22 @@ class HistoryTests(RuntimeModelMixin,fixture.FreshBuildTests):
 
 if __name__=='__main__':
     print(json.dumps({'candidate':config.candidate or not config.baseline,'baseline':config.baseline,
+        'reader_only_candidate':config.reader_candidate,
+        'reader_only_installed':config.reader_installed,
         'broker_sha256':hashlib.sha256(fixture.BROKER.read_bytes()).hexdigest(),
         'operations_sha256':hashlib.sha256(fixture.OPS.read_bytes()).hexdigest(),
         'parser':'actual installed Compose' if config.isolated else 'normalized fixture',
         'engine':'mocked only','live_owner_operations':0,'real_builds':0,'registry_contacts':0,'installs_restarts':0}),flush=True)
     suite=unittest.TestSuite()
-    if config.baseline:
+    if config.reader_candidate or config.reader_installed:
+        for name in ('test_old_broker_new_reader_retains_proven_output',
+                     'test_old_broker_without_success_receipt_stays_denied',
+                     'test_old_broker_reader_rejects_changed_output'):
+            suite.addTest(ReaderCompatibility(name))
+    elif config.baseline:
         suite.addTest(BaselineCharacterization('test_actual_current_model_replacement_loses_build_admission'))
+        suite.addTest(BaselineCharacterization('test_native_history_is_not_an_installed_guarded_route'))
+        suite.addTest(BaselineCharacterization('test_real_wrapper_rejects_native_history_without_engine_call'))
     else:suite=unittest.defaultTestLoader.loadTestsFromTestCase(HistoryTests)
     result=unittest.TextTestRunner(verbosity=2).run(suite)
     raise SystemExit(not result.wasSuccessful())

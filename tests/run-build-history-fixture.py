@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 parser=argparse.ArgumentParser()
-parser.add_argument('mode',choices=['baseline','candidate'])
+parser.add_argument('mode',choices=['baseline','candidate','reader-candidate','reader-installed'])
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 names=['tests/test-build-history.py','tests/test-fresh-build-bootstrap.py',
