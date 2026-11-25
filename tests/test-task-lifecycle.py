@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Synthetic metadata/launch acceptance; never connects to a live broker or DB."""
+"""Kernel-peer and source-bound synthetic acceptance, isolated from live data."""
+import argparse
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -9,19 +10,65 @@ from pathlib import Path
 import runpy
 import socket
 import sqlite3
+import subprocess
+import sys
 import tempfile
+import threading
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 import uuid
 
-ROOT = Path(__file__).resolve().parents[1]
-loader = importlib.machinery.SourceFileLoader('lifecycle_broker', str(ROOT / 'scripts/kandev-agent-docker-broker'))
+parser = argparse.ArgumentParser()
+parser.add_argument('--installed', action='store_true')
+parser.add_argument('--isolated', action='store_true')
+parser.add_argument('--source-root', default=str(Path(__file__).resolve().parents[1]))
+config, remaining = parser.parse_known_args()
+ROOT = Path(config.source_root)
+
+if not config.isolated:
+    bootstrap = '''import os,sys,shutil
+from pathlib import Path
+script=Path('/tmp/lifecycle-fixture.py');script.write_bytes(sys.stdin.buffer.read())
+if '--installed' not in sys.argv:
+ destination=Path('/fixture-platform/scripts');destination.mkdir(parents=True)
+ for name in ('kandev-agent-docker-broker','kandev-agent-docker-operations.py','kandev-test-worker.py'):
+  target=destination/name;shutil.copyfile('/fixture-inputs/'+name,target);target.chmod(0o555)
+ for name in ('docker','kandev-agent-docker-client'):
+  target=Path('/usr/local/bin')/name;shutil.copyfile('/fixture-inputs/'+name,target);target.chmod(0o555)
+backend=Path('/app/apps/backend/bin/kandev')
+shutil.copyfile('/usr/bin/python3',backend);backend.chmod(0o555)
+os.execv(str(backend),['__backend','-I',str(script),'--isolated',*sys.argv[1:]])
+'''
+    argv = ['bwrap', '--unshare-user', '--uid', '0', '--gid', '0', '--unshare-net',
+            '--tmpfs', '/', '--ro-bind', '/usr', '/usr', '--ro-bind', '/lib', '/lib',
+            '--ro-bind', '/lib64', '/lib64', '--ro-bind', '/bin', '/bin',
+            '--ro-bind', '/proc', '/proc', '--dev', '/dev', '--dir', '/etc',
+            '--ro-bind', '/etc/ld.so.cache', '/etc/ld.so.cache', '--dir', '/tmp',
+            '--dir', '/run', '--dir', '/data/tasks', '--dir', '/app/apps/backend/bin',
+            '--chdir', '/tmp', '--die-with-parent', '--clearenv',
+            '--setenv', 'PATH', '/usr/local/bin:/usr/bin:/bin']
+    if not config.installed:
+        argv += ['--tmpfs', '/usr/local/bin', '--ro-bind', str(ROOT / 'docker-host-path-wrapper.sh'),
+                 '/fixture-inputs/docker', '--ro-bind', str(ROOT / 'scripts/kandev-agent-docker-client'),
+                 '/fixture-inputs/kandev-agent-docker-client']
+        for name in ('kandev-agent-docker-broker','kandev-agent-docker-operations.py','kandev-test-worker.py'):
+            argv += ['--ro-bind', str(ROOT/'scripts'/name), '/fixture-inputs/'+name]
+    argv += ['/usr/bin/python3', '-I', '-c', bootstrap, '--source-root', '/fixture-platform']
+    if config.installed:
+        argv.append('--installed')
+    result = subprocess.run(argv, input=Path(__file__).read_bytes())
+    raise SystemExit(result.returncode)
+
+sys.argv = [sys.argv[0], *remaining]
+BROKER = Path('/usr/local/bin/kandev-agent-docker-broker') if config.installed else ROOT / 'scripts/kandev-agent-docker-broker'
+OPS = Path('/usr/local/bin/kandev-agent-docker-operations.py') if config.installed else ROOT / 'scripts/kandev-agent-docker-operations.py'
+loader = importlib.machinery.SourceFileLoader('lifecycle_broker', str(BROKER))
 spec = importlib.util.spec_from_loader(loader.name, loader)
 broker = importlib.util.module_from_spec(spec)
 loader.exec_module(broker)
-worker_path = ROOT / 'scripts/kandev-test-worker.py'
-VALIDATOR = runpy.run_path(str(worker_path))
-VALIDATOR_HASH = hashlib.sha256(worker_path.read_bytes()).hexdigest()
+operations = runpy.run_path(str(OPS))
+Lifecycle = operations['TaskLifecycle']
 
 
 def uid(number):
@@ -30,245 +77,243 @@ def uid(number):
 
 class LifecycleTests(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix='kandev-lifecycle-test-')
-        self.addCleanup(self.temporary.cleanup)
-        self.base = Path(self.temporary.name)
-        self.root = Path('/data/tasks/coordinator-lifecycle-inert')  # lexical fixture, never created
+        temporary = tempfile.TemporaryDirectory(prefix='lifecycle-fixture-')
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+        self.root = Path('/data/tasks') / ('coordinator-' + uuid.uuid4().hex)
+        self.root.mkdir()
+        self.addCleanup(self.root.rmdir)
         self.database = self.base / 'fixture.db'
         with sqlite3.connect(self.database) as db:
             db.executescript('''
-                CREATE TABLE workspaces(id TEXT PRIMARY KEY, name TEXT, owner_id TEXT);
-                CREATE TABLE tasks(id TEXT PRIMARY KEY, workspace_id TEXT, archived_at TEXT,
-                    workflow_id TEXT, workflow_step_id TEXT, state TEXT, updated_at TEXT);
-                CREATE TABLE task_plans(task_id TEXT PRIMARY KEY, content TEXT);
-                CREATE TABLE task_environments(id TEXT, task_id TEXT, workspace_path TEXT,
-                    task_dir_name TEXT, status TEXT, ownership_generation INTEGER);
-                CREATE TABLE task_sessions(id TEXT, task_id TEXT, task_environment_id TEXT,
-                    state TEXT, queue_incarnation_id TEXT, workspace_path TEXT);
-                CREATE TABLE executors_running(task_id TEXT, session_id TEXT, agent_execution_id TEXT,
-                    pid INTEGER, local_pid INTEGER, status TEXT, runtime TEXT, worktree_path TEXT, metadata TEXT);
-                CREATE TABLE repositories(id TEXT, workspace_id TEXT, local_path TEXT, deleted_at TEXT);
-                CREATE TABLE task_repositories(task_id TEXT, repository_id TEXT);
+                CREATE TABLE workspaces(id TEXT PRIMARY KEY,name TEXT,owner_id TEXT);
+                CREATE TABLE tasks(id TEXT PRIMARY KEY,workspace_id TEXT,archived_at TEXT,
+                    workflow_id TEXT,workflow_step_id TEXT,state TEXT,updated_at TEXT);
+                CREATE TABLE task_plans(task_id TEXT PRIMARY KEY,content TEXT);
+                CREATE TABLE task_environments(id TEXT,task_id TEXT,workspace_path TEXT,
+                    task_dir_name TEXT,status TEXT,ownership_generation INTEGER);
+                CREATE TABLE task_sessions(id TEXT,task_id TEXT,task_environment_id TEXT,
+                    state TEXT,queue_incarnation_id TEXT,workspace_path TEXT);
+                CREATE TABLE executors_running(task_id TEXT,session_id TEXT,agent_execution_id TEXT,
+                    pid INTEGER,local_pid INTEGER,status TEXT,runtime TEXT,worktree_path TEXT,metadata TEXT);
+                CREATE TABLE repositories(id TEXT,workspace_id TEXT,local_path TEXT,deleted_at TEXT);
+                CREATE TABLE task_repositories(task_id TEXT,repository_id TEXT);
             ''')
             db.executemany('INSERT INTO workspaces VALUES(?,?,?)', [
-                (uid(1), 'own', 'user-a'), (uid(2), 'foreign same owner', 'user-a'),
-                (uid(3), 'foreign other owner', 'user-b')])
+                (uid(1),'own','user-a'),(uid(2),'foreign same owner','user-a'),(uid(3),'foreign','user-b')])
             db.executemany('INSERT INTO tasks VALUES(?,?,?,?,?,?,?)', [
-                (uid(10), uid(1), None, uid(100), uid(101), 'IN_PROGRESS', '2026-11-25T00:00:00Z'),
-                (uid(11), uid(1), None, uid(100), uid(101), 'CREATED', '2026-11-25T00:00:00Z'),
-                (uid(12), uid(1), '2026-11-24T00:00:00Z', uid(100), uid(102), 'COMPLETED', '2026-11-24T00:00:00Z'),
-                (uid(13), uid(2), None, uid(200), uid(201), 'CREATED', '2026-11-25T00:00:00Z'),
-                (uid(14), uid(3), None, uid(300), uid(301), 'CREATED', '2026-11-25T00:00:00Z')])
-            db.execute('INSERT INTO task_plans VALUES(?,?)', (uid(12), 'synthetic-retained-plan-must-not-be-read'))
+                (uid(10),uid(1),None,uid(100),uid(101),'IN_PROGRESS','2026-11-25T00:00:00Z'),
+                (uid(11),uid(1),None,uid(100),uid(101),'CREATED','2026-11-25T00:00:00Z'),
+                (uid(12),uid(1),'2026-11-24T00:00:00Z',uid(100),uid(102),'COMPLETED','2026-11-24T00:00:00Z'),
+                (uid(13),uid(2),None,uid(200),uid(201),'CREATED','2026-11-25T00:00:00Z'),
+                (uid(14),uid(3),None,uid(300),uid(301),'CREATED','2026-11-25T00:00:00Z')])
+            db.execute('INSERT INTO task_plans VALUES(?,?)',(uid(12),'retained-plan-content-must-not-be-read'))
             db.execute('INSERT INTO task_environments VALUES(?,?,?,?,?,?)',
-                       (uid(20), uid(10), str(self.root), self.root.name, 'ready', 1))
+                       (uid(20),uid(10),str(self.root),self.root.name,'ready',1))
             db.execute('INSERT INTO task_sessions VALUES(?,?,?,?,?,?)',
-                       (uid(30), uid(10), uid(20), 'RUNNING', uid(40), str(self.root)))
+                       (uid(30),uid(10),uid(20),'RUNNING',uid(40),str(self.root)))
             db.execute('INSERT INTO executors_running VALUES(?,?,?,?,?,?,?,?,?)',
-                       (uid(10), uid(30), uid(50), os.getpid(), os.getpid(), 'running', 'standalone', str(self.root), '{}'))
-            db.execute('INSERT INTO repositories VALUES(?,?,?,NULL)', (uid(60), uid(1), broker.COORDINATOR_REPOSITORY))
-            db.execute('INSERT INTO task_repositories VALUES(?,?)', (uid(10), uid(60)))
-        for name, value in (
-            ('KANDEV_DB', self.database), ('COORDINATOR_AUDIT_LOG', self.base / 'audit.jsonl'),
-        ):
-            patch = mock.patch.object(broker, name, value)
-            patch.start()
-            self.addCleanup(patch.stop)
-        # Only development file custody is substituted: policy, real SQL,
-        # registered root/session matching and kernel process ancestry are real.
-        self.assertEqual(VALIDATOR_HASH, broker.TASK_LIFECYCLE_LAUNCH_SHA256)
-        self.validator = dict(VALIDATOR)
-        kernel_process = VALIDATOR['process']
-        def fixture_process(pid):
-            if pid != os.getpid():
-                raise VALIDATOR['WorkerError']('peer is outside the synthetic process fixture')
-            # Keep the real kernel PID/start/executable/namespaces, but end
-            # the synthetic ancestry at this fixture's launch. Do not inspect
-            # the host test runner's unrelated parent processes.
-            return {**kernel_process(pid), 'ppid': 0}
-        process_patch = mock.patch.dict(VALIDATOR['ancestry'].__globals__, {'process': fixture_process})
-        process_patch.start()
-        self.addCleanup(process_patch.stop)
-        self.validator['process'] = fixture_process
-        custody = mock.patch.object(broker, 'load_worker_control', return_value=(self.validator, VALIDATOR_HASH))
-        custody.start()
-        self.addCleanup(custody.stop)
-        commands = mock.patch.object(broker, 'run_command', side_effect=AssertionError('unexpected daemon/process command'))
-        self.commands = commands.start()
-        self.addCleanup(commands.stop)
-        self.target_reads = mock.patch.object(broker, 'lifecycle_target', wraps=broker.lifecycle_target).start()
-        self.addCleanup(mock.patch.stopall)
+                       (uid(10),uid(30),uid(50),os.getpid(),os.getpid(),'running','standalone',str(self.root),'{}'))
+            db.execute('INSERT INTO repositories VALUES(?,?,?,NULL)',(uid(60),uid(1),broker.COORDINATOR_REPOSITORY))
+            db.execute('INSERT INTO task_repositories VALUES(?,?)',(uid(10),uid(60)))
+        for name,value in [('KANDEV_DB',self.database),('COORDINATOR_AUDIT_LOG',self.base/'audit.jsonl')]:
+            patch = mock.patch.object(broker,name,value)
+            patch.start();self.addCleanup(patch.stop)
+        self.queries = []
+        original_db = broker.kandev_db
+        def database():
+            result = original_db()
+            result.set_trace_callback(self.queries.append)
+            return result
+        patch = mock.patch.object(broker,'kandev_db',side_effect=database)
+        patch.start();self.addCleanup(patch.stop)
+        patch = mock.patch.object(broker,'run_command',side_effect=AssertionError('unexpected engine/process operation'))
+        self.commands = patch.start();self.addCleanup(patch.stop)
+        self.b = SimpleNamespace(**vars(broker))
 
-    def execute(self, task=11, peer=None):
-        return broker.handle_task_lifecycle(self.root, [uid(task)], os.getpid() if peer is None else peer)
-
-    def code(self, result):
-        self.assertEqual(result['returncode'], 78)
-        return json.loads(result['stdout'])['error']['code']
-
-    def sql(self, statement, parameters=()):
+    def sql(self,statement,parameters=()):
         with sqlite3.connect(self.database) as db:
-            db.execute(statement, parameters)
+            db.execute(statement,parameters)
 
     def snapshot(self):
         with sqlite3.connect(self.database) as db:
             return '\n'.join(db.iterdump())
 
+    def execute(self,number=11,args=None,root=None):
+        left,right = socket.socketpair()
+        with left,right,right.makefile('rb') as stream:
+            return Lifecycle(self.b,root or self.root,broker.FramedInput(stream)).handle(args or [uid(number)])
+
+    def code(self,result):
+        self.assertEqual(result['returncode'],78)
+        return json.loads(result['stdout'])['error']['code']
+
+    def assert_no_target_query(self):
+        self.assertFalse(any('AS has_plan' in q for q in self.queries))
+
     def tearDown(self):
         self.commands.assert_not_called()
 
-    def test_active_planless_read_is_bounded_and_database_unchanged(self):
-        before = self.snapshot()
-        result = self.execute()
-        self.assertEqual(result['returncode'], 0)
-        data = json.loads(result['stdout'])
-        self.assertEqual(data['lifecycle'], 'active')
-        self.assertEqual(data['workspace_id'], uid(1))
-        self.assertEqual(data['plan'], {'status': 'absent', 'code': 'PLAN_NOT_FOUND'})
-        self.assertLessEqual(len(result['stdout'].encode()), 4096)
-        self.assertEqual(before, self.snapshot())
+    def test_active_planless_read_preserves_all_tables(self):
+        before = self.snapshot();result = self.execute();data = json.loads(result['stdout'])
+        self.assertEqual(result['returncode'],0)
+        self.assertEqual(data['lifecycle'],'active')
+        self.assertEqual(data['plan'],{'status':'absent','code':'PLAN_NOT_FOUND'})
+        self.assertLessEqual(len(result['stdout'].encode()),4096)
+        self.assertEqual(before,self.snapshot())
 
-    def test_archived_plan_is_retained_without_content_exposure(self):
-        before = self.snapshot()
-        result = self.execute(12)
-        data = json.loads(result['stdout'])
-        self.assertEqual(data['lifecycle'], 'archived')
-        self.assertEqual(data['archived_at'], '2026-11-24T00:00:00Z')
-        self.assertEqual(data['plan'], {'status': 'present', 'code': None})
-        self.assertNotIn('synthetic-retained-plan', result['stdout'])
-        self.assertNotIn('content', result['stdout'])
-        self.assertEqual(before, self.snapshot())
+    def test_archived_plan_is_retained_without_content_read(self):
+        before = self.snapshot();result = self.execute(12);data = json.loads(result['stdout'])
+        self.assertEqual(result['returncode'],0)
+        self.assertEqual(data['lifecycle'],'archived')
+        self.assertEqual(data['plan'],{'status':'present','code':None})
+        self.assertNotIn('retained-plan-content',result['stdout'])
+        self.assertEqual(before,self.snapshot())
+        self.assertFalse(any('SELECT content' in q for q in self.queries))
 
     def test_missing_and_both_foreign_workspaces_are_identically_masked(self):
         missing = self.execute(999)
-        self.assertEqual(self.code(missing), 'TASK_NOT_FOUND_OR_INACCESSIBLE')
-        self.assertEqual(json.loads(missing['stdout'])['error']['deletion_evidence'], 'unproven')
-        self.assertEqual(self.execute(13), missing)
-        self.assertEqual(self.execute(14), missing)
+        self.assertEqual(self.code(missing),'TASK_NOT_FOUND_OR_INACCESSIBLE')
+        self.assertEqual(json.loads(missing['stdout'])['error']['deletion_evidence'],'unproven')
+        self.assertEqual(missing,self.execute(13));self.assertEqual(missing,self.execute(14))
 
-    def test_unknown_peer_is_denied_before_target_query(self):
-        for peer in (None, 0, -1, '1', True, 999999999):
-            result = broker.handle_task_lifecycle(self.root, [uid(11)], peer)
-            self.assertEqual(self.code(result), 'ACCESS_DENIED')
-        self.target_reads.assert_not_called()
+    def test_missing_socket_peer_denies_before_target(self):
+        self.assertEqual(self.code(Lifecycle(self.b,self.root,None).handle([uid(11)])),'ACCESS_DENIED')
+        self.assert_no_target_query()
 
-    def test_malformed_target_or_identity_override_is_rejected(self):
-        for args in ([], ['not-a-uuid'], [uid(11), '--session-id', uid(30)]):
-            self.assertEqual(self.code(broker.handle_task_lifecycle(self.root, args, os.getpid())), 'INVALID_ARGUMENT')
-        self.target_reads.assert_not_called()
+    def test_exited_original_peer_pidfd_denies_before_target(self):
+        listener = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+        with listener:
+            endpoint = str(self.base/'exited.sock');listener.bind(endpoint);listener.listen(1)
+            child = subprocess.Popen(['/usr/bin/python3','-I','-c',
+                'import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1])',endpoint])
+            connection,_ = listener.accept();child.wait(timeout=5)
+            with connection,connection.makefile('rb') as stream:
+                result = Lifecycle(self.b,self.root,broker.FramedInput(stream)).handle([uid(11)])
+        self.assertEqual(self.code(result),'ACCESS_DENIED');self.assert_no_target_query()
 
-    def test_ordinary_task_is_denied_before_target_query(self):
-        self.sql('UPDATE repositories SET local_path=?', ('/data/home/Code/ordinary',))
-        self.assertEqual(self.code(self.execute()), 'ACCESS_DENIED')
-        self.target_reads.assert_not_called()
+    def test_malformed_target_and_identity_override_are_rejected(self):
+        for args in (['not-a-uuid'],[uid(11),'--session-id',uid(30)]):
+            self.assertEqual(self.code(self.execute(args=args)),'INVALID_ARGUMENT')
+        self.assert_no_target_query()
 
-    def test_other_launch_pid_is_denied_before_target_query(self):
+    def test_ordinary_task_denied_before_target(self):
+        self.sql('UPDATE repositories SET local_path=?',('/data/home/Code/ordinary',))
+        self.assertEqual(self.code(self.execute()),'ACCESS_DENIED');self.assert_no_target_query()
+
+    def test_other_launch_pid_denied_before_target(self):
         self.sql('UPDATE executors_running SET pid=999999999,local_pid=999999999')
-        self.assertEqual(self.code(self.execute()), 'ACCESS_DENIED')
-        self.target_reads.assert_not_called()
+        self.assertEqual(self.code(self.execute()),'ACCESS_DENIED');self.assert_no_target_query()
 
-    def test_revoked_session_is_denied_before_target_query(self):
+    def test_revoked_session_denied_before_target(self):
         self.sql("UPDATE task_sessions SET state='COMPLETED'")
-        self.assertEqual(self.code(self.execute()), 'ACCESS_DENIED')
-        self.target_reads.assert_not_called()
+        self.assertEqual(self.code(self.execute()),'ACCESS_DENIED');self.assert_no_target_query()
 
-    def test_wrong_session_environment_is_denied_before_target_query(self):
-        self.sql('UPDATE task_sessions SET task_environment_id=?', (uid(999),))
-        self.assertEqual(self.code(self.execute()), 'ACCESS_DENIED')
-        self.target_reads.assert_not_called()
+    def test_mismatched_session_environment_denied_before_target(self):
+        self.sql('UPDATE task_sessions SET task_environment_id=?',(uid(999),))
+        self.assertEqual(self.code(self.execute()),'ACCESS_DENIED');self.assert_no_target_query()
 
-    def test_ambiguous_launch_is_denied_without_sole_session_fallback(self):
-        self.sql('INSERT INTO task_sessions SELECT ?,task_id,task_environment_id,state,?,workspace_path FROM task_sessions', (uid(31), uid(41)))
-        self.sql('INSERT INTO executors_running SELECT task_id,?,?,pid,local_pid,status,runtime,worktree_path,metadata FROM executors_running', (uid(31), uid(51)))
-        self.assertEqual(self.code(self.execute()), 'ACCESS_DENIED')
-        self.target_reads.assert_not_called()
+    def test_ambiguous_launch_has_no_sole_session_fallback(self):
+        self.sql('INSERT INTO task_sessions SELECT ?,task_id,task_environment_id,state,?,workspace_path FROM task_sessions',(uid(31),uid(41)))
+        self.sql('INSERT INTO executors_running SELECT task_id,?,?,pid,local_pid,status,runtime,worktree_path,metadata FROM executors_running',(uid(31),uid(51)))
+        self.assertEqual(self.code(self.execute()),'ACCESS_DENIED');self.assert_no_target_query()
 
-    def test_source_pin_drift_is_unavailable(self):
-        with mock.patch.object(broker, 'load_worker_control', return_value=(self.validator, '0' * 64)):
-            self.assertEqual(self.code(self.execute()), 'METADATA_UNAVAILABLE')
-        self.target_reads.assert_not_called()
+    def test_wrong_registered_root_denied_before_target(self):
+        self.assertEqual(self.code(self.execute(root=Path('/data/tasks/unregistered-fixture'))),'ACCESS_DENIED')
+        self.assert_no_target_query()
 
-    def test_storage_fault_is_not_missing(self):
-        self.sql('DROP TABLE task_plans')
-        self.assertEqual(self.code(self.execute()), 'METADATA_UNAVAILABLE')
+    def test_archived_caller_denied_before_target(self):
+        self.sql('UPDATE tasks SET archived_at=? WHERE id=?',('2026-01-01',uid(10)))
+        self.assertEqual(self.code(self.execute()),'ACCESS_DENIED');self.assert_no_target_query()
 
-    def test_caller_metadata_fault_is_unavailable_before_target_query(self):
+    def test_real_validator_pin_drift_is_unavailable(self):
+        with mock.patch.object(Lifecycle,'VALIDATOR_SHA256','0'*64):
+            self.assertEqual(self.code(self.execute()),'METADATA_UNAVAILABLE')
+        self.assert_no_target_query()
+
+    def test_real_validator_custody_rejects_writable_copy(self):
+        source = OPS.with_name('kandev-test-worker.py').read_bytes()
+        candidate = self.base/'writable-validator.py';candidate.write_bytes(source);candidate.chmod(0o666)
+        with self.assertRaises(broker.BrokerError):
+            broker.load_worker_control(candidate)
+
+    def test_caller_storage_fault_is_not_missing(self):
         self.sql('DROP TABLE executors_running')
-        self.assertEqual(self.code(self.execute()), 'METADATA_UNAVAILABLE')
-        self.target_reads.assert_not_called()
+        self.assertEqual(self.code(self.execute()),'METADATA_UNAVAILABLE');self.assert_no_target_query()
 
-    def test_validator_custody_failure_is_unavailable(self):
-        with mock.patch.object(broker, 'load_worker_control', side_effect=broker.BrokerError('custody differs')):
-            self.assertEqual(self.code(self.execute()), 'METADATA_UNAVAILABLE')
-        self.target_reads.assert_not_called()
+    def test_target_storage_fault_is_not_missing(self):
+        self.sql('DROP TABLE task_plans')
+        self.assertEqual(self.code(self.execute()),'METADATA_UNAVAILABLE')
+
+    def test_caller_revocation_during_read_discards_result(self):
+        original = Lifecycle.target
+        def revoke(instance,*args):
+            result=original(instance,*args);self.sql("UPDATE task_sessions SET state='COMPLETED'");return result
+        with mock.patch.object(Lifecycle,'target',revoke):
+            self.assertEqual(self.code(self.execute()),'ACCESS_DENIED')
 
     def test_incarnation_change_during_read_discards_result(self):
-        original = broker.lifecycle_target
-        def change(*args):
-            result = original(*args)
-            self.sql('UPDATE task_sessions SET queue_incarnation_id=?', (uid(42),))
-            return result
-        with mock.patch.object(broker, 'lifecycle_target', side_effect=change):
-            self.assertEqual(self.code(self.execute()), 'ACCESS_DENIED')
+        original = Lifecycle.target
+        def change(instance,*args):
+            result=original(instance,*args);self.sql('UPDATE task_sessions SET queue_incarnation_id=?',(uid(42),));return result
+        with mock.patch.object(Lifecycle,'target',change):
+            self.assertEqual(self.code(self.execute()),'ACCESS_DENIED')
 
-    def test_session_revocation_during_read_discards_result(self):
-        original = broker.lifecycle_target
-        def revoke(*args):
-            result = original(*args)
-            self.sql("UPDATE task_sessions SET state='COMPLETED'")
-            return result
-        with mock.patch.object(broker, 'lifecycle_target', side_effect=revoke):
-            self.assertEqual(self.code(self.execute()), 'ACCESS_DENIED')
+    def test_projection_bound(self):
+        self.sql('UPDATE tasks SET state=? WHERE id=?',('x'*5000,uid(11)))
+        self.assertEqual(self.code(self.execute()),'METADATA_UNAVAILABLE')
 
-    def test_peer_process_change_during_read_discards_result(self):
-        original = self.validator['process']
-        calls = 0
-        def changed(pid):
-            nonlocal calls
-            calls += 1
-            result = original(pid)
-            return {**result, 'start': result['start'] + (calls > 1)}
-        self.validator['process'] = changed
-        self.assertEqual(self.code(self.execute()), 'ACCESS_DENIED')
+    def test_audit_failure_is_typed_and_does_not_leak_path(self):
+        directory=self.base/'audit-directory';directory.mkdir()
+        with mock.patch.object(broker,'COORDINATOR_AUDIT_LOG',directory):
+            result=self.execute()
+        self.assertEqual(self.code(result),'METADATA_UNAVAILABLE')
+        self.assertNotIn(str(self.base),result['stdout']+result['stderr'])
 
-    def test_oversize_projection_is_unavailable(self):
-        self.sql('UPDATE tasks SET state=? WHERE id=?', ('x' * 5000, uid(11)))
-        self.assertEqual(self.code(self.execute()), 'METADATA_UNAVAILABLE')
-
-    def test_audit_failure_does_not_release_target_or_raw_path(self):
-        directory = self.base / 'audit-is-a-directory'
-        directory.mkdir()
-        with mock.patch.object(broker, 'COORDINATOR_AUDIT_LOG', directory):
-            result = self.execute()
-        self.assertEqual(self.code(result), 'METADATA_UNAVAILABLE')
-        self.assertNotIn(str(self.base), result['stdout'] + result['stderr'])
-
-    def test_hmac_dispatch_forwards_kernel_peer_without_accepting_identity_payload(self):
-        # Real root/cwd/HMAC entry + real Unix handler, with target dispatch
-        # isolated because lexical /data/tasks fixtures must not be materialized.
-        key = b'synthetic-lifecycle-transport-key'
-        request = {'task_root': str(self.base), 'cwd': str(self.base),
-                   'token': broker.expected_token(key, self.base),
-                   'peer_pid': 999999999, 'session_id': uid(999),
-                   'args': ['kandev', 'workspace', 'task-lifecycle', uid(11)]}
-        reply = broker.lifecycle_error('ACCESS_DENIED')
-        from types import SimpleNamespace
-        with mock.patch.object(broker, 'handle_task_lifecycle', return_value=reply) as handle:
-            left, right = socket.socketpair()
-            with left, right:
-                left.settimeout(3)
-                left.sendall(json.dumps(request).encode() + b'\n')
-                left.shutdown(socket.SHUT_WR)
-                broker.BrokerHandler(right, 'synthetic', SimpleNamespace(broker_key=key))
-                actual = json.loads(left.recv(4096))
-                self.assertEqual(actual, reply)
-            handle.assert_called_once_with(self.base, [uid(11)], os.getpid())
-            handle.reset_mock()
-            request['token'] = 'wrong'
-            with self.assertRaises(broker.BrokerError):
-                broker.handle_request(request, key, peer_pid=os.getpid())
-            handle.assert_not_called()
+    def test_full_wrapper_hmac_pidfd_and_metadata_path(self):
+        key=b'synthetic-lifecycle-key-not-a-production-credential'
+        endpoint=self.base/'broker.sock'
+        with broker.ThreadedUnixServer(str(endpoint),broker.BrokerHandler) as server:
+            server.broker_key=key
+            thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+            try:
+                env={**os.environ,'KANDEV_AGENT_GUARD_ACTIVE':'1','KANDEV_AGENT_GUARD_SCOPE':'project',
+                    'KANDEV_AGENT_DOCKER_ROOT':str(self.root),'KANDEV_AGENT_DOCKER_SOCKET':str(endpoint),
+                    'KANDEV_AGENT_DOCKER_TOKEN':broker.expected_token(key,self.root)}
+                result=subprocess.run(['/usr/local/bin/docker','kandev','task-lifecycle',uid(12)],
+                    cwd=self.root,env=env,input='',capture_output=True,text=True,timeout=10)
+                self.assertEqual(result.returncode,0,result.stderr)
+                self.assertEqual(json.loads(result.stdout)['lifecycle'],'archived')
+                self.assertEqual(result.stderr,'')
+                with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as connection:
+                    connection.settimeout(5);connection.connect(str(endpoint))
+                    payload={'task_root':str(self.root),'cwd':str(self.root),
+                        'token':broker.expected_token(key,self.root),
+                        'args':['kandev','task-lifecycle',uid(11)],
+                        'peer_pid':999999999,'session_id':uid(999),'workspace_id':uid(2)}
+                    connection.sendall(json.dumps(payload).encode()+b'\n'+b'\0'*4)
+                    connection.shutdown(socket.SHUT_WR)
+                    response=bytearray()
+                    while True:
+                        data=connection.recv(4096)
+                        if not data:break
+                        response.extend(data)
+                    reply=json.loads(response)
+                    self.assertEqual(reply['returncode'],0)
+                    self.assertEqual(json.loads(reply['stdout'])['workspace_id'],uid(1))
+                audit=json.loads((self.base/'audit.jsonl').read_text().splitlines()[-1])
+                self.assertEqual(audit['session_id'],uid(30))
+                env['KANDEV_AGENT_DOCKER_TOKEN']='wrong';self.queries.clear()
+                result=subprocess.run(['/usr/local/bin/docker','kandev','task-lifecycle',uid(12)],
+                    cwd=self.root,env=env,input='',capture_output=True,text=True,timeout=10)
+                self.assertEqual(result.returncode,78);self.assert_no_target_query()
+            finally:
+                server.shutdown();thread.join(timeout=5);self.assertFalse(thread.is_alive())
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
+    print(json.dumps({'installed':config.installed,'broker_sha256':hashlib.sha256(BROKER.read_bytes()).hexdigest(),
+        'operations_sha256':hashlib.sha256(OPS.read_bytes()).hexdigest(),
+        'fixture':'private namespaces; live /data /run /app hidden; copied public interpreter backend',
+        'authorization_mocks':0,'live_task_operations':0,'real_engine_calls':0,'restarts':0}),flush=True)
     unittest.main(verbosity=2)

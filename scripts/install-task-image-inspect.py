@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Hash-gated, restart-free installation of the reviewed image metadata repair."""
+"""Hash-gated, restart-free installation of a reviewed per-request operations module."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -59,11 +60,17 @@ def docker(*args, **kwargs):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--review', type=Path, default=REVIEW)
+    args = parser.parse_args()
+    review_path = args.review.resolve(strict=True)
+    if not review_path.is_relative_to(ROOT / 'docs') or review_path.name != 'reviewed.json':
+        raise SystemExit('Review manifest must be a versioned docs reviewed.json')
     branch = subprocess.run(['git', 'branch', '--show-current'], cwd=ROOT,
                             capture_output=True, text=True, check=True).stdout.strip()
     if branch != 'main':
         raise SystemExit('Install only from deployment main')
-    review = json.loads(REVIEW.read_text())
+    review = json.loads(review_path.read_text())
     source = (ROOT / 'scripts/kandev-agent-docker-operations.py').read_bytes()
     if hashlib.sha256(source).hexdigest() != review['candidate_sha256']:
         raise SystemExit('Candidate differs from reviewed source')
@@ -78,7 +85,7 @@ def main():
     after = docker('inspect', container, '--format', '{{.Id}} {{.Image}} {{.State.StartedAt}}').stdout.decode().strip()
     receipt.update(request_id=review['request_id'], container_identity_before=identity,
                    container_identity_after=after, unchanged_container=identity == after)
-    output = REVIEW.with_name('installation.json')
+    output = review_path.with_name('installation.json')
     output.write_text(json.dumps(receipt, indent=2) + '\n')
     if identity != after:
         raise SystemExit('Container identity changed; investigate the saved receipt')

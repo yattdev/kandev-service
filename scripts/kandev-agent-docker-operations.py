@@ -536,6 +536,133 @@ class VolumePreservation:
             self.b.EXPORT_LOCK.release()
 
 
+class TaskLifecycle:
+    """Read-only Coordinator metadata over the existing authenticated stream."""
+    VALIDATOR_SHA256 = '6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96'
+
+    def __init__(self, broker, root, stdin):
+        self.b, self.root, self.stdin = broker, root, stdin
+
+    @staticmethod
+    def error(code):
+        error = {'code': code}
+        if code == 'TASK_NOT_FOUND_OR_INACCESSIBLE':
+            error['deletion_evidence'] = 'unproven'
+        return {'returncode': 78, 'stdout': json.dumps({
+            'schema': 'task-lifecycle/v1', 'error': error}, sort_keys=True) + '\n',
+            'stderr': 'kandev-agent-docker: ' + code + '\n'}
+
+    def peer(self):
+        if self.stdin is None or not hasattr(self.stdin, 'stream'):
+            raise ValueError('missing kernel peer')
+        with socket.fromfd(self.stdin.stream.fileno(), socket.AF_UNIX, socket.SOCK_STREAM) as peer:
+            if (peer.getsockopt(socket.SOL_SOCKET, socket.SO_DOMAIN) != socket.AF_UNIX
+                    or peer.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) != socket.SOCK_STREAM):
+                raise ValueError('invalid peer transport')
+            pid, uid, _ = struct.unpack('3i', peer.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+            if pid <= 0 or uid != os.getuid():
+                raise ValueError('invalid kernel peer')
+            # Bind the original connection peer; no payload PID, environment
+            # identity, numeric pidfd_open fallback, or worker lease is used.
+            descriptor = peer.getsockopt(socket.SOL_SOCKET, 77)  # SO_PEERPIDFD
+        return pid, descriptor
+
+    @staticmethod
+    def check_peer(descriptor):
+        if select.select([descriptor], [], [], 0)[0]:
+            raise ValueError('original peer exited')
+
+    @staticmethod
+    def peer_identity(validator, pid):
+        process = validator['process'](pid)
+        exe = process['exe']
+        return (process['pid'], process['start'], process['mnt'], process['pidns'],
+                process['userns'], exe.st_dev, exe.st_ino)
+
+    def caller(self, validator, pid):
+        owner = validator['metadata'](self.b.KANDEV_DB, self.root,
+                                      ancestors=validator['ancestry'](pid))
+        coordinator = self.b.coordinator_context(self.root)
+        if any(owner[k] != coordinator[k] for k in ('task_id', 'workspace_id')):
+            raise ValueError('Coordinator launch differs from registration')
+        return owner
+
+    def target(self, workspace_id, task_id):
+        with self.b.kandev_db() as database:
+            database.execute('BEGIN')
+            row = database.execute('''
+                SELECT t.id,t.workspace_id,t.workflow_id,t.workflow_step_id,
+                       t.state,t.updated_at,t.archived_at,
+                       EXISTS(SELECT 1 FROM task_plans p WHERE p.task_id=t.id) AS has_plan
+                FROM tasks t WHERE t.id=? AND t.workspace_id=?
+            ''', (task_id, workspace_id)).fetchone()
+        if row is None:
+            return None
+        return {'schema': 'task-lifecycle/v1', 'task_id': row['id'],
+                'workspace_id': row['workspace_id'], 'state': row['state'],
+                'workflow_id': row['workflow_id'], 'workflow_step_id': row['workflow_step_id'],
+                'updated_at': row['updated_at'], 'archived_at': row['archived_at'],
+                'lifecycle': 'archived' if row['archived_at'] is not None else 'active',
+                'plan': {'status': 'present' if row['has_plan'] else 'absent',
+                         'code': None if row['has_plan'] else 'PLAN_NOT_FOUND'}}
+
+    def handle(self, args):
+        if len(args) != 1 or not self.b.TASK_ID_RE.fullmatch(args[0]):
+            return self.error('INVALID_ARGUMENT')
+        descriptor = None
+        try:
+            try:
+                pid, descriptor = self.peer()
+                self.check_peer(descriptor)
+            except (OSError, ValueError, AttributeError):
+                return self.error('ACCESS_DENIED')
+            try:
+                validator, digest = self.b.load_worker_control(Path(__file__).with_name('kandev-test-worker.py'))
+                if digest != self.VALIDATOR_SHA256:
+                    return self.error('METADATA_UNAVAILABLE')
+            except (self.b.BrokerError, OSError, ValueError):
+                return self.error('METADATA_UNAVAILABLE')
+            try:
+                peer = self.peer_identity(validator, pid)
+                caller = self.caller(validator, pid)
+            except (OSError, self.b.sqlite3.Error):
+                return self.error('METADATA_UNAVAILABLE')
+            except (self.b.BrokerError, RuntimeError, ValueError, KeyError):
+                return self.error('ACCESS_DENIED')
+            try:
+                target = self.target(caller['workspace_id'], args[0])
+                output = json.dumps(target, sort_keys=True) + '\n'
+                if len(output.encode()) > 4096:
+                    return self.error('METADATA_UNAVAILABLE')
+            except (OSError, self.b.sqlite3.Error, ValueError, TypeError):
+                return self.error('METADATA_UNAVAILABLE')
+            try:
+                self.check_peer(descriptor)
+                if (self.caller(validator, pid) != caller or self.peer_identity(validator, pid) != peer):
+                    return self.error('ACCESS_DENIED')
+                self.check_peer(descriptor)
+            except (OSError, self.b.sqlite3.Error):
+                return self.error('METADATA_UNAVAILABLE')
+            except (self.b.BrokerError, RuntimeError, ValueError, KeyError):
+                return self.error('ACCESS_DENIED')
+            try:
+                self.b.audit_source(caller, 'task-lifecycle', target_task_id=args[0],
+                                    session_id=caller['session_id'], execution_id=caller['execution_id'],
+                                    result='ok' if target is not None else 'not-found-or-inaccessible')
+            except (self.b.BrokerError, OSError, ValueError):
+                return self.error('METADATA_UNAVAILABLE')
+            try:
+                self.check_peer(descriptor)
+            except (OSError, ValueError):
+                return self.error('ACCESS_DENIED')
+            if target is None:
+                return self.error('TASK_NOT_FOUND_OR_INACCESSIBLE')
+            return {'returncode': 0, 'stdout': output, 'stderr': ''}
+        finally:
+            if descriptor is not None:
+                os.close(descriptor)
+
+
 class Operations:
     def __init__(self, broker, root: Path, cwd: Path, stdin=None):
         self.b, self.root, self.cwd, self.stdin = broker, root, cwd, stdin
@@ -826,7 +953,7 @@ class Operations:
         if args[:1] == ["run"]:
             return self.run(args[1:])
         if args in ([], ["--help"], ["help"]):
-            return {"returncode": 0, "stdout": "Task Docker: compose, build, buildx build, run, ps, images, inspect, logs, exec, start, stop, restart, rm, pull, version, scout. Resources are scoped automatically.\n", "stderr": ""}
+            return {"returncode": 0, "stdout": "Task Docker: compose, build, buildx build, run, ps, images, inspect, logs, exec, start, stop, restart, rm, pull, version, scout. Resources are scoped automatically.\nCoordinator metadata: docker kandev task-lifecycle <task-UUID>.\n", "stderr": ""}
         if args[:1] == ["version"] or args == ["--version"]:
             return self.execute(args)
         if args[0] in {"container", "image"}:
@@ -1015,6 +1142,8 @@ def native_worker(broker, root, cwd, args, stdin, registered=False):
 
 
 def handle(broker, root, cwd, args, stdin=None):
+    if args[:2] == ['kandev', 'task-lifecycle']:
+        return TaskLifecycle(broker, root, stdin).handle(args[2:])
     if args[:1] in (['kandev-worker-v6'], ['kandev-worker-v6-registered']):
         return native_worker(broker, root, cwd, args[1:], stdin, registered=args[0] == 'kandev-worker-v6-registered')
     operations = Operations(broker, root, cwd, stdin)

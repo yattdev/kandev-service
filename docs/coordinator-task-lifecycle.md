@@ -1,15 +1,15 @@
 # Guarded Coordinator task lifecycle metadata
 
 Support request `5e629b49-3b50-472f-85d6-54a8382fa515`.
-Status: implemented and synthetically tested in deployment source on `main`;
-**not installed or loaded**. This request prohibits restart/exposure. Do not
-run the proposed command until a separately reviewed activation and Root-bound
-acceptance operation have been authorized.
+Status: escalation pass 1 qualifies a restart-free per-request module route.
+Installation and installed synthetic acceptance are recorded in
+[the activation evidence](task-lifecycle-pass1/README.md). Root owns the one
+separately bound live acceptance read; Support performs no target census.
 
 ## Contract
 
 ```sh
-docker kandev workspace task-lifecycle <task-UUID>
+docker kandev task-lifecycle <task-UUID>
 ```
 
 Uses the existing wrapper, task-scoped HMAC and broker Unix transport. Accepts
@@ -54,20 +54,25 @@ Its custody must be root-owned, non-writable by agents, single-link and stable
 during loading. No worker service, policy, lease or registration is activated.
 Dependency drift fails closed and requires source/test review.
 
-`python3 tests/test-task-lifecycle.py` passes 20 synthetic cases, including
+`python3 tests/test-task-lifecycle.py` passes 22 synthetic cases, including
 active/archived/planless/missing, both foreign-workspace cases, caller
-revocation/mismatch/ambiguity, HMAC plus kernel-peer dispatch, PID/incarnation
-changes, bounded output and storage/audit failures. Tests run real fixture SQL,
-real launch metadata matching and real process identity; synthetic ancestry
-ends at the test's own process instead of traversing host-runner parents.
-Development tests substitute only platform-file custody and that synthetic
-ancestry boundary. Before/after fixture dumps prove read preservation.
-No live broker/board/database/task lookup is performed by these tests.
+revocation/mismatch/ambiguity, the real wrapper/client/HMAC/socket-peer dispatch,
+exited-peer pidfd denial, PID/incarnation changes, bounded output and
+storage/audit failures. Spoofed peer/session/workspace payload fields do not
+supply identity. Before/after fixture dumps prove read preservation.
 
-The existing broker policy regression suite also passes. The installed
-validator's real custody, hash and callable interface were checked through the
-existing installed loader without calling metadata or starting its service.
-Installed-route/caller-bound acceptance of the new dispatch is still pending.
+Tests run in private user and network namespaces with an empty filesystem root.
+Live `/data`, `/run` and `/app` are hidden. Public platform scripts and a copied
+public Python interpreter form a synthetic backend/agent ancestry boundary.
+The fixture uses the actual launch validator, process ancestry, file custody,
+registered Coordinator proof and read-only SQLite queries, with zero
+substitutions for those authorization functions. The engine boundary is an
+assertion that no command executes. Installed mode uses the installed files,
+including their real ownership/modes; source mode stages reviewed source into
+private root-owned files. This is synthetic qualification, not owner acceptance.
+
+Existing image metadata, volume preservation, broker policy and task-access
+regressions pass. See the recorded test outputs and preserving-superset check.
 
 ## Source and installed status
 
@@ -82,8 +87,10 @@ is not an available task-bound Coordinator tool. `list_tasks` omits archived,
 ephemeral and automation-origin records. The current Coordinator item tool
 supports `proposal` and `stall`, not `task`. Native plan read error mapping
 still turns missing/inaccessible-task and permission failures into
-`INTERNAL_ERROR`; a plan-error implementation continuation remains required
-under the source repository's design gate. No live-ID status was inferred.
+`INTERNAL_ERROR`; this MCP reader is unchanged. The new typed lifecycle reader
+supplies the guarded metadata and `PLAN_NOT_FOUND` alternative without changing
+document permissions or inferring any live-ID status. The product-native error
+mapper follow-up remains separately designed, not required to use this route.
 
 Observed deployment, unchanged by this request:
 
@@ -96,19 +103,27 @@ Observed deployment, unchanged by this request:
 - Backend SHA256: `6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b`.
 - Agentctl SHA256: `933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917`.
 - Linux helper SHA256: `98d7dba49bbbc0ef6571fa201915c052940ff79f4959903b508445a124d15675`.
-- **Installed old broker** SHA256:
+- **Unchanged installed broker** SHA256:
   `9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91`.
 
-No candidate binary was built, no overlay replaced, and no broker file copied
-or restarted. Merely copying source would not change loaded dispatch. Future
-exposure must review the source/test patch and all still-required installed
-fixes, authorize the broker lifecycle operation separately, then allow Root's
-one read in its unchanged session/workspace. Any Kandev image deployment must
-use `scripts/kandev-safe-deploy`; none is authorized or required here yet.
+The earlier source-only prototype added `workspace task-lifecycle` to the
+long-running broker, which would have required a prohibited restart. Escalation
+identified that the unchanged broker already forwards unknown operations with
+its original `FramedInput` Unix stream to a per-request module. The revised
+`kandev task-lifecycle` route derives the actual peer using `SO_PEERCRED` and
+`SO_PEERPIDFD` on that stream. No caller PID from payload, numeric pidfd fallback,
+identity repinning, worker service or new credential is used.
 
-The request's Coordinator task/session/workspace IDs are supplied context only;
-Support did not read its private worktree, enumerate the 27 targets, inspect
-their records, repin an identity or clear G1. The finite next action is a
-reviewed exposure request bound to the published source patch and current
-broker/dependency hashes, followed by Root-owned acceptance. Native MCP plan
-error repair is separately planned in the pushed source package.
+The dormant broker prototype is removed; source broker SHA256 now equals the
+unchanged installed broker. Only the root-owned operations module is replaced
+atomically through the existing hash-gated installer. The candidate preserves
+all preexisting handlers, including the installed immutable-image-ID fix,
+volume preservation and worker routes. The source AST comparison and regression
+results are retained with the review manifest. No backend/agentctl/helper binary
+or image is rebuilt or replaced, and no process is restarted.
+
+The request's Coordinator task/session/workspace IDs are supplied context only.
+Support does not read its private worktree, enumerate the 27 targets, inspect
+their records, repin an identity or clear G1. The finite next action is Root's
+one separately bound read with the command above in its unchanged authenticated
+Coordinator session. A missing/inaccessible result remains deletion-unproven.
