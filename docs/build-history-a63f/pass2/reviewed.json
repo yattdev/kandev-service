@@ -1,0 +1,13 @@
+{
+  "request_id": "a63f09f3-5213-4a87-add9-a983718059eb",
+  "scope": "Support-only restore of ONE native-success-proven legacy Build365 output receipt. No public import, owner command, model/claim/image/resource mutation, restart or candidate exposure.",
+  "proof_sha256": "d54c040a5895e780b8635c7eb9874b49b7cf5bb765112cfebde4fe99b15f0e20",
+  "restore_sha256": "ce1bb77b63c46798b136cad0fa216d913f917cd017922363f1668244fafdb8a6",
+  "native_reader_source_sha256": "8b0a3015e2ad142c46f50d81d4e31fc70d9529187cf3b39849af264a8f950060",
+  "tests": {
+    "native_reader": 16,
+    "restoration": 10
+  },
+  "installed_operations_sha256": "d60ccdfeb55ea4cca64e10d1e68639f7f1cafa0d6705b8cb78be6a20bc6d59ee",
+  "mode": "exact-output legacy repair; preserve all claims and resources"
+}
