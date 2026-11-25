@@ -244,6 +244,12 @@ class LifecycleTests(unittest.TestCase):
     def test_target_storage_fault_is_not_missing(self):
         self.sql('DROP TABLE task_plans')
         self.assertEqual(self.code(self.execute()),'METADATA_UNAVAILABLE')
+        original = Lifecycle.target
+        def remove_and_read(instance, *args):
+            self.database.unlink()
+            return original(instance, *args)
+        with mock.patch.object(Lifecycle, 'target', remove_and_read):
+            self.assertEqual(self.code(self.execute()), 'METADATA_UNAVAILABLE')
 
     def test_caller_revocation_during_read_discards_result(self):
         original = Lifecycle.target

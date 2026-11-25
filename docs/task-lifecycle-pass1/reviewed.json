@@ -1,8 +1,8 @@
 {
   "request_id": "5e629b49-3b50-472f-85d6-54a8382fa515",
   "scope": "Read-only exact registered Coordinator same-workspace metadata; existing kernel socket peer and active launch/session proof. No new principal, session grant, worker lease or service restart.",
-  "base_sha256": "b0e635bd1b3eb8091845d814cfae159f77764ba5b68d68c8401057e1d41a76bc",
-  "candidate_sha256": "83f8461d32ab08c30ab221451d8904bc6fdc669eb57e45b03915229a34c6c3fa",
+  "base_sha256": "83f8461d32ab08c30ab221451d8904bc6fdc669eb57e45b03915229a34c6c3fa",
+  "candidate_sha256": "d176a1794af1f5138a9b77d3594f09b9063277f6ea2183877891bb49c7abe7e4",
   "dependencies": {
     "kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
     "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
@@ -11,7 +11,7 @@
   },
   "validator_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
   "tests_sha256": {
-    "tests/test-task-lifecycle.py": "74d602189960edff8e586032e49dd13ae7455cd18ae39955748de069bee80404",
+    "tests/test-task-lifecycle.py": "8939b9d6596a924802beca202c04e741f7efcdb2f9ec7853106d45dc01c03254",
     "tests/test-task-image-inspect.py": "674aceb61649fac0c31c53163928e61471f6399b67f243698cbf83dc2c73704b",
     "tests/test-volume-preservation.py": "518e8994ebecf66ee9520b31ccf50bb9a854fa61a9fea9ed1a3187896c04b833",
     "tests/test-agent-docker-broker.py": "4acfd625d3bd5a5876aec16b698531992f9191a5308e0c422ff892842a82e7d9",

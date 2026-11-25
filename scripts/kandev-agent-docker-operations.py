@@ -634,7 +634,7 @@ class TaskLifecycle:
                 output = json.dumps(target, sort_keys=True) + '\n'
                 if len(output.encode()) > 4096:
                     return self.error('METADATA_UNAVAILABLE')
-            except (OSError, self.b.sqlite3.Error, ValueError, TypeError):
+            except (self.b.BrokerError, OSError, self.b.sqlite3.Error, ValueError, TypeError):
                 return self.error('METADATA_UNAVAILABLE')
             try:
                 self.check_peer(descriptor)

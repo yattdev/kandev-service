@@ -54,7 +54,7 @@ a live target lookup or 27-record census. G1 remains Root's reconciliation.
 ## Installed result
 
 Installed from deployment source commit `f7f74059804d28af0aff1a9b428273f26525fe5c`.
-Operations SHA256 is `83f8461d32ab08c30ab221451d8904bc6fdc669eb57e45b03915229a34c6c3fa`.
+Operations SHA256 is `d176a1794af1f5138a9b77d3594f09b9063277f6ea2183877891bb49c7abe7e4`.
 The original broker/client/wrapper/guard and pinned validator hashes match the
 review manifest. All 22 installed lifecycle cases and 18 installed image cases
 pass. The unchanged broker dispatches the new module on each request; the full
@@ -66,3 +66,9 @@ start time observed before and after is `2026-11-25T20:31:11.237656793Z`, with
 restart count zero at final readback. This supersedes the earlier historical
 November 18 observation; Support performed no restart. No image or binaries
 were built, deployed or replaced. The result manifest records all evidence.
+
+Final review also tests loss of private fixture metadata after successful caller
+authorization. It returns typed `METADATA_UNAVAILABLE`, preserving uncertainty.
+The first installed revision passed the same 22 cases; `initial-*` receipts
+retain its exact provenance. Final receipts bind the subsequent one-line error
+mapping correction and expanded assertion within the storage-fault case.
