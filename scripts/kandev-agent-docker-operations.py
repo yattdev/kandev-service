@@ -745,7 +745,8 @@ class Operations:
 
     def build_images_here(self):
         """Existing registered build ownership, restricted to this exact clone."""
-        images = {}
+        history = self.b.successful_build_images(self.root, self.cwd)
+        images = {image: (record['project'], record['image_id']) for image, record in history.items()}
         for directory, project, model in self.models():
             if directory != self.cwd:
                 continue
@@ -753,7 +754,7 @@ class Operations:
                 image = config.get('image')
                 if (config.get('build') and isinstance(image, str)
                         and image == self.b.scoped_build_image(image, project, service)):
-                    images[image] = project
+                    images[image] = (project, None)
         if len(images) > 64:
             raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: too many registered build candidates')
         return images
@@ -778,7 +779,8 @@ class Operations:
                 identity = json.loads(result['stdout'])
             except (ValueError, TypeError):
                 raise self.b.BrokerError('IMAGE_METADATA_UNAVAILABLE: invalid registered image identity') from None
-            if identity == requested:
+            project, expected_id = candidates[tag]
+            if identity == requested and (expected_id is None or identity == expected_id):
                 matches.append(tag)
         if not matches:
             raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: ID must resolve from this clone\'s registered build tag')
@@ -809,7 +811,7 @@ class Operations:
         current = self.build_images_here()
         if any(current.get(tag) != candidates[tag] for tag in matches):
             raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: registered image ownership changed')
-        project = candidates[matches[0]]
+        project = candidates[matches[0]][0]
         self.b.audit_compose(self.root, self.cwd, project, project, 'image inspect', 'allow', 'ok',
                              audit_id=str(uuid.uuid4()), command_class='read-only')
         if not formats:
@@ -870,6 +872,12 @@ class Operations:
         model = {"services": {"image": {"build": {"context": str(self.b.translate_to_host(context))}, "image": image, "x-kandev-image-aliases": tags}}}
         self.b.save_scoped_model(self.root, self.cwd, project, model)
         result = self.execute([*argv, str(self.b.translate_to_host(context))])
+        if result['returncode'] == 0:
+            try:
+                self.b.record_successful_build_output(self.root, self.cwd, project, 'image', image)
+            except (self.b.BrokerError, OSError):
+                result['returncode'] = 78
+                result['stderr'] += '\nBUILD_COMPLETED_RECEIPT_UNAVAILABLE: build exited zero; stop before retry\n'
         result["stdout"] = f"task_image={image}\n" + result["stdout"]
         return result
 
@@ -1016,6 +1024,9 @@ class Operations:
                     _, _, image = self.b.owned_build_image(self.root, self.cwd, tail[0])
                 except self.b.BrokerError:
                     if kind == 'image':
+                        record = self.b.successful_build_images(self.root, self.cwd).get(tail[0])
+                        if record is not None:
+                            return self.image_id_metadata(record['image_id'], options)
                         raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: select this checkout\'s registered build tag or exact local ID') from None
                 else:
                     if any(k == "--type" and v != "image" for k,v in options):

@@ -154,7 +154,8 @@ class FreshBuildTests(unittest.TestCase):
         self.assertFalse(broker.MODEL_DIR.exists())
         self.assertEqual(self.execute()['returncode'], 0)
         self.assertEqual(len(self.replays), 1)
-        self.assertEqual(self.image_queries, [])
+        expected = [self.tag] if hasattr(broker, 'successful_build_images') else []
+        self.assertEqual([call[-1] for call in self.image_queries], expected)
         saved = broker.load_scoped_model(self.root, self.root, self.project)
         self.assertTrue(saved['services']['app']['build']['pull'])
         self.assertNotIn('network', saved['services']['app']['build'])

@@ -52,6 +52,11 @@ with tempfile.TemporaryDirectory() as temporary:
             return 1, '', 'No such object'
         if args[1:3] == ['ps', '-aq']:
             return 0, own_id + '\n', ''
+        if args[1:3] == ['image', 'inspect']:
+            assert args[3:-1] == ['--format', '{{json .Id}}']
+            build = next(command for command, _ in reversed(calls) if command[1:2] == ['build'])
+            assert args[-1] == build[3]
+            return 0, json.dumps('sha256:' + own_id), ''
         return 0, 'fixture output\n', ''
 
     broker.run_command = run
@@ -75,8 +80,10 @@ with tempfile.TemporaryDirectory() as temporary:
 
     result = op.handle(['build', '-t', 'shared-name:latest', '.'])
     assert result['returncode'] == 0
-    build = calls[-1][0]
+    build = next(command for command, _ in reversed(calls) if command[1:2] == ['build'])
     assert build[1] == 'build' and build[3].startswith('kd_')
+    assert calls[-1][0][1:] == ['image', 'inspect', '--format', '{{json .Id}}', build[3]]
+    assert broker.successful_build_images(task, repo)[build[3]]['image_id'] == 'sha256:' + own_id
     assert 'shared-name:latest' not in build
     assert op.image('shared-name:latest') == build[3]
     denied(lambda: op.handle(['build', '-t', 'image', str(other)]))
