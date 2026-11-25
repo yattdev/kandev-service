@@ -1,0 +1,45 @@
+{
+  "request_id": "6b30baeb-458d-4382-a38b-693f0f82f2be",
+  "source_commit": "46867816144ee689b310b710cdfddb4ee36e88e9",
+  "installed_operations_sha256": "b0e635bd1b3eb8091845d814cfae159f77764ba5b68d68c8401057e1d41a76bc",
+  "broker_sha256_unchanged": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+  "installed": true,
+  "per_request_module_reload": true,
+  "broker_restart": false,
+  "container_unchanged": true,
+  "candidate_image_build": false,
+  "new_binary_overlay": false,
+  "source_product_edit": false,
+  "affected_owner_acceptance": false,
+  "affected_owner_operations": 0,
+  "real_image_inspections": 0,
+  "builds": 0,
+  "pulls": 0,
+  "networks_created": 0,
+  "tests": {
+    "source_image_cases": 18,
+    "installed_image_cases": 18,
+    "volume_preservation": 24,
+    "broker_policy": "PASS; 16 + 11 subordinate suites",
+    "automatic_task_access": "PASS",
+    "installed_compose_admission": "PASS; real parser, mocked engine"
+  },
+  "limits": [
+    "ID requires an existing exact-clone registered build tag; a model-only image reference is insufficient",
+    "No current-source, vendor, autoload or offline engine build acceptance; these remain in Root-bound owner work"
+  ],
+  "next_action": "Root binds one preserving owner metadata operation in the unchanged Work session; stop on IMAGE_NOT_AUTHORIZED. Build only after the separate frozen-source/dependency/resolver gates are bound.",
+  "evidence_sha256": {
+    "README.md": "ec69d668134d21841e17a434b8b2cadc186966672e29852a6775d9676c7479d1",
+    "baseline.json": "b15c73e23dbb25fcfc65538b9dfe9d6374d8fe6659e15eac929cfa04ab725d2a",
+    "broker-regression.txt": "6fa9f2a61b565399f01111d2d1f2b27a179498f93b17a16951826fff007eed40",
+    "installation.json": "c2e7c0fc9ae510fca00bd411f159b3e4d13db65ac82ce9ab0a8b5b2b9a98773a",
+    "installed-image-tests.txt": "c42357099838beca97be02cbfc641cb7f69072204149bd8f79fd45cc9ffb3f17",
+    "installed-offline-admission.json": "287f338aa8881f3c2b96fc635a40f6f75b85a549c1d22b642c7645d132af43c0",
+    "reviewed.json": "ee6576066fa70f90485e03649c4b96261ef3dc221f733fa087982453cd5df968",
+    "source-image-tests.txt": "cfbed668157d624130ec9016e12d727f5b79463f453d8daf6e3d45a877728fff",
+    "source-offline-admission.json": "bed687fa68b737b88959151908684d6c209460453cffce3dcc292a8c8db8aae8",
+    "task-access.txt": "c2f18a1d8be402b79e1e6584bd2f5a498b902861797195712441ed46e02f04aa",
+    "volume-regression.txt": "1a843b1ce5aa8ef06933c75421364a00332104a612b51c2f8ed8238f4fb9499f"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "installed_parser": false,
+  "broker_sha256": "064c4ef4869c7a80f9374eab567a73d90e6259b5ab1acb5377df8d62d87a64cc",
+  "qualified": [
+    "same-root alias and explicit project directory",
+    "two-file model render",
+    "local inline Dockerfile, literal args, network none and pull false retained",
+    "selected app-only replay with --pull=false --no-cache",
+    "forbidden inputs and wrong caller denied"
+  ],
+  "real_engine_calls": 0,
+  "builds": 0,
+  "pulls": 0,
+  "live_task_operations": 0,
+  "limit": "source/installed-parser admission only; no actual base resolution or vendor/autoload acceptance"
+}

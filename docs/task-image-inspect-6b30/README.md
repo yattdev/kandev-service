@@ -16,6 +16,9 @@ Both checkouts were inspected. This is deployment-owned Docker policy code;
 no product source edit, new task identity or upstream-only classification is
 needed. All unrelated dirty/untracked files remain untouched. The queued
 task-lifecycle broker candidate is not installed by this change.
+The inspected product checkout remains at
+`cfd6bdf65ae6f631d7701c105791a099c0325cc3`; no new product worktree or
+product-source change was required.
 
 The repair retains the image/container discriminator. An explicit image
 inspection can resolve a full engine image ID only through **existing registered
@@ -176,3 +179,16 @@ and a private exact backup; there is no server restart, binary replacement or
 image deployment. See `reviewed.json`, `installation.json` and installed test
 receipts for actual status. Candidate and installed hashes are recorded rather
 than inferred from successful Codex execution. Root still owns task acceptance.
+
+The repair was installed from deployment commit
+`46867816144ee689b310b710cdfddb4ee36e88e9`. The installed operations SHA256 is
+`b0e635bd1b3eb8091845d814cfae159f77764ba5b68d68c8401057e1d41a76bc`,
+replacing exactly
+`e5c86b82f43135d9f661018d221ab16a5430e9bedf5b34de094f3b6322860a33`.
+All 18 installed synthetic cases pass, including actual wrapper/client
+framing. The unchanged live broker remains
+`9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91`;
+its per-request module dispatch will read the installed repair. No affected
+owner request was sent to the production broker. Container/image/start identity
+is unchanged and restart count remains zero. No image build or binary overlay
+replacement was performed.
