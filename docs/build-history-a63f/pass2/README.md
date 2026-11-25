@@ -128,3 +128,20 @@ migration-created empty `successful-builds` directory requires custody settlemen
 its inode, empty state, root ownership and0700 mode are checked, then its UID/GID
 is restored to the existing parent broker custody. No existing owner resource or
 claim/model is modified. The failed attempt stderr is retained as evidence.
+
+## Applied result
+
+The corrected recovery is applied. Receipt SHA256:
+`517ab65da7da14ba04a34af76dd3cc109e2362b70e67d71c1489dbefd75d38c0`.
+The claim and saved runtime model hashes remain exactly those recorded in
+`restoration.json`; the Kandev container ID/image/start time are unchanged.
+The actual installed receipt reader recognizes the restored exact output and
+rechecks its existing immutable claim, with engine execution replaced by a hard
+failure in the readback diagnostic. Three installed real-wrapper/client/parser
+synthetic cases also pass (retained success, no-receipt denial, changed-output
+denial). No live owner metadata acceptance or workload operation was performed.
+
+The current base image is now supported by an independent historical-success
+receipt instead of model-only registration. Root may bind its one unchanged-owner
+metadata acceptance. This result does not claim that a later build captures
+Compose output automatically; that forward hook remains source-only.
