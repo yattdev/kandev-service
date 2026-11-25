@@ -50,3 +50,19 @@ Kandev image deployment, board mutation or owner acceptance is part of it.
 
 Root then binds one read in its unchanged session/workspace. Support never runs
 a live target lookup or 27-record census. G1 remains Root's reconciliation.
+
+## Installed result
+
+Installed from deployment source commit `f7f74059804d28af0aff1a9b428273f26525fe5c`.
+Operations SHA256 is `83f8461d32ab08c30ab221451d8904bc6fdc669eb57e45b03915229a34c6c3fa`.
+The original broker/client/wrapper/guard and pinned validator hashes match the
+review manifest. All 22 installed lifecycle cases and 18 installed image cases
+pass. The unchanged broker dispatches the new module on each request; the full
+installed fixture tests that actual dispatch with its private metadata and
+kernel-authenticated caller. This is no claim of affected-owner acceptance.
+
+Container identity and start time are unchanged across the install. The current
+start time observed before and after is `2026-11-25T20:31:11.237656793Z`, with
+restart count zero at final readback. This supersedes the earlier historical
+November 18 observation; Support performed no restart. No image or binaries
+were built, deployed or replaced. The result manifest records all evidence.

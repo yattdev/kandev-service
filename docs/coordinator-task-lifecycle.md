@@ -92,11 +92,12 @@ supplies the guarded metadata and `PLAN_NOT_FOUND` alternative without changing
 document permissions or inferring any live-ID status. The product-native error
 mapper follow-up remains separately designed, not required to use this route.
 
-Observed deployment, unchanged by this request:
+Deployment observed during this activation (identity/start time unchanged across
+module replacement; restart count zero):
 
 - Container: `8409b870b5ce55ce6e1a74203c0844d15085785a4a30fe944c5088c424983b57`.
 - Image: `sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4`.
-- Start: `2026-11-18T16:39:05.618274966Z`; restart count zero.
+- Start: `2026-11-25T20:31:11.237656793Z`; restart count zero.
 - Version: `v0.101.0`; official source tag resolves to
   `f4484e17d99b805cd980ade543dbd4e2c5d6c4f8`. Version/tag association alone is
   not an independent build attestation for these binary hashes.
