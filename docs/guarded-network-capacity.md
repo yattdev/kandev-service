@@ -8,10 +8,36 @@ or existing task networks to the agent.
 From the task's own project directory, with a fresh `kd_` Compose project name:
 
 ```sh
+export KANDEV_TASK_DOCKER_ACCESS=restricted
 export COMPOSE_PROJECT_NAME=kd_<unique-task-project>
 docker compose config >/dev/null
 docker kandev network reserve
 docker compose up -d db
+```
+
+The explicit `restricted` compatibility mode is required for this broker
+recipe. Standard task Docker access sends ordinary `docker compose config`
+and `ps` directly to Compose; those commands can succeed without registering
+a broker model. `docker kandev network reserve` always uses the broker and
+therefore rejects such a project with `no saved Compose model is authorized
+for this task project`. Keep the compatibility setting for this recipe's
+Compose commands. It selects the existing curated policy and does not grant
+additional Docker authority or change task/session identity.
+
+When the model lives in a private subdirectory, explicitly select the task
+root as project directory, and run the reservation from that same root:
+
+```sh
+cd "$KANDEV_AGENT_DOCKER_ROOT"
+export KANDEV_TASK_DOCKER_ACCESS=restricted
+# Retain an already selected alias; do not generate a replacement on retry.
+export COMPOSE_PROJECT_NAME=kd_<unique-task-project>
+docker compose --project-directory "$KANDEV_AGENT_DOCKER_ROOT" \
+  -f "$KANDEV_AGENT_DOCKER_ROOT/.kandev/docker-compose.task.yml" config --format json
+docker compose --project-directory "$KANDEV_AGENT_DOCKER_ROOT" \
+  -f "$KANDEV_AGENT_DOCKER_ROOT/.kandev/docker-compose.task.yml" ps -a --format json
+# Only when the owner's operation separately authorizes a reservation:
+docker kandev network reserve
 ```
 
 The `config` call binds the rendered Compose model to the authenticated task

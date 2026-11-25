@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "installed": true,
+  "source_sha256": {
+    "/usr/local/bin/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "/usr/local/bin/docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "/usr/local/bin/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+  },
+  "verified": [
+    "standard route leaves no claim",
+    "restricted config registers model",
+    "restricted ps loads same model",
+    "reservation model lookup succeeds",
+    "wrong token/task/clone and privileged model denied"
+  ],
+  "daemon_calls": 0,
+  "reservation_dispatches": 0,
+  "live_task_operations": 0
+}

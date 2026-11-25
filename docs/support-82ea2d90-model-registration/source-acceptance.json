@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "installed": false,
+  "source_sha256": {
+    "/home/ayattara/Code/kandev/scripts/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91"
+  },
+  "verified": [
+    "config registers model",
+    "ps loads same model",
+    "wrong token/task/clone and privileged model denied"
+  ],
+  "daemon_calls": 0,
+  "reservation_dispatches": 0,
+  "live_task_operations": 0
+}
