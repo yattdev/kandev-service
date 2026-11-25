@@ -192,7 +192,7 @@ The wrapper took its non-guarded path and the real Compose frontend failed on
 an absent socket inside the empty namespace. No engine connected or build,
 registry/package traffic occurred. The fixture was corrected to supply the
 existing marker (as the real owner already has); production policy was unchanged.
-`initial-fixture-framing.txt` retains that failed attempt. Final source and
+`initial-fixture-framing.json` retains that failed attempt. Final source and
 installed outputs are stored separately; no failing run is called acceptance.
 
 **Finite next action:** Root issues one fresh, explicitly bound owner build

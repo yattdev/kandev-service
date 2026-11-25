@@ -23,8 +23,8 @@
   "evidence_sha256": {
     "source-tests.txt": "5ecfa0f241717c19ed5833546b2278fe89104a2497e1877ab9d628cf24b765ce",
     "installed-tests.txt": "f4e431476ca46f4f1320e43b26fe0105024c7311e3067a10a6a3cc8bca73da7c",
-    "initial-fixture-framing.txt": "adf96aba5944a7564497636d9d2df9da200580fb4342c574b234efe0998bb653",
-    "README.md": "55947d0fb120019b1cde152455602f3a83b5b7754d67d02a42fd8cf8e04d1553",
+    "initial-fixture-framing.json": "5f32d41aaad1b5e95792659c7421648ebabf3f2fecd06b8c4450543e08f8b021",
+    "README.md": "2b541bba9794b291175cee2b73b1db35f6542f25f1009a7de348d3a05d5b0937",
     "installed-public-files.json": "24badbd9dc7cc44887d163c35b4e5581c90a93f8021ea637bae3c5be3043cd4a"
   },
   "test_source_sha256": "783cc3271985ebe9236425b748e7f1486e62b1b165e5b6bedfe5676f003dd8fa"
