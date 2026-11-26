@@ -10,9 +10,9 @@
   "installed-provenance.json": "66545af210fdd937000fb8f19764b6aa4c76c4a98ca5f738ea33b799a5829120",
   "red.txt": "2aaa19fcbce877ee5815da1a2bed403f056f9591de19ccf5d5b2f53e7de5889f",
   "result.json": "0adf5df710a1386b140cd9473c48c96bb2bd96acdc506e566edad6c62c383675",
-  "source-candidate.patch": "a8ee157e93c9e7a7b56e6683fb1767132e25a4454ba925a30864038d3fe08776",
+  "source-candidate.patch": "07ab62759549652219c2b02bbfb749c64c52b16a268b7dcdf1d1a967724ff739",
   "source-commit-hooks-2.txt": "e1397932ed7bcdf3e37770986c9f913a1988af00c210f9c5532ac7d73f481e57",
-  "source-commit.json": "26a55f9df9afe298cc7c8021eaf175c4175818b3f63865b51251fdc02865357e",
+  "source-commit.json": "5ad478953de120c4d9f6485725ff9160221c3fc7e75bb1fdefd035f9ae0d4747",
   "source-file-hashes.json": "b8fb202316be4e74a88894f2e64ba7e7a837e2f773bb565a4102379a756ccc9f",
   "spec.md": "81fb1d40243c388abd87a0badd078cdbb08c15ddd35b8218fa6c1707bf158cf1"
 }

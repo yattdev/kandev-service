@@ -1191,6 +1191,3 @@ index 0000000000..70c0da706a
 +The implementation remains fail-closed/unregistered until real authenticated lease and atomic-domain adapters are reviewed. Current BackgroundWorkSnapshot lacks a collection revision, completeness attestation and freeze lease; a timed process probe or empty list cannot satisfy this contract. No source candidate may advertise a working live command without those prerequisites.
 +
 +Rollback before commit is the store transaction's full abort. After durable commit or dispatch attempt, never blindly reverse terminal/workflow history or requeue an accepted message: retain the journal and reconcile exact outcome under a separate bound operation. Audit contains metadata hashes/identities, not prompt, plan, credentials or workload content. Root's later acceptance requires canonical full settlement, one original-entry-linked compaction receipt and a supported bounded current plan read <200000 bytes.
--- 
-2.43.0
-
