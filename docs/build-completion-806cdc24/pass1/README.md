@@ -5,12 +5,28 @@ This source candidate adds a narrow adapter in the existing per-request module.
 Installation and installed qualification are recorded separately in
 `installation.json` and the installed test logs when those files exist.
 
+**Installed result:** the hash-gated installation passed automatic approval
+review and replaced only the hot module. Source commit
+`c4f5b4e` installs operations SHA256
+`1f075423e4c89e32caa359e2b27e12086aad4d0adc1f5e4eafe54052a1e7608a`.
+All 87 installed private cases pass without skips. Broker, wrapper, client,
+guard, container/image identity, start time and restart count are unchanged.
+No rollback was needed. See [result.json](result.json),
+[installation.json](installation.json) and
+[installed-public-hashes.json](installed-public-hashes.json).
+Actual owner acceptance has not run; Root owns the separately bound procedure
+below. No historical receipt or real task/model/resource was inspected or
+modified by Support.
+
 The first pass correctly identified two defects in the previous candidate:
 the unchanged `compose` branch does not call the hot module, and post-build tag
 inspection alone is not output provenance. Its activation conclusion was too
 broad: a selected-build adapter can use the existing authenticated module route
 without replacing or restarting the broker. Bare `docker compose build` remains
 unchanged and does not automatically retain an output receipt.
+The older uninstalled broker forward-hook candidate remains unqualified and is
+excluded from this exposure; its archived failing test is not a test of the new
+adapter. Do not activate that broker candidate as part of this fix.
 
 ## Supported command
 
