@@ -1,0 +1,20 @@
+Harness file lint........................................................Passed
+Documentation catalog validation.....................(no files to check)Skipped
+Architecture lint and compatibility expiry...............................Passed
+Specification structure and size lint................(no files to check)Skipped
+gofmt (backend)..........................................................Passed
+Go lint (changed packages)...............................................Failed
+- hook id: go-lint
+- exit code: 1
+
+internal/orchestrator/messagequeue/exact_head_transaction.go:69:79: string `sqlite3` has 3 occurrences, make it a constant (goconst)
+	if !ok || writer == nil || writer != repository.db || writer.DriverName() != "sqlite3" || apply == nil {
+	                                                                             ^
+1 issues:
+* goconst: 1
+
+Prettier format (web/cli/packages)...................(no files to check)Skipped
+Web lint (changed files only)........................(no files to check)Skipped
+i18n guard (new code only)...........................(no files to check)Skipped
+E2E sleep guard (new code only)......................(no files to check)Skipped
+Public copy em-dash guard................................................Passed

@@ -1,0 +1,370 @@
+[
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCommitsOriginalClaimAndDomainTogether"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionRollsBackDomainAndReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCommitFailureRollsBackEverything"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/tail"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/claim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/policy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/incarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/session"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/entry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/position"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload-drift"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionDoesNotSkipHeadOrConsumeTwice"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionRequiresSameWriterAndCallback"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionMissingSchemaNeverInstallsIt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/auto-run-off"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/archived"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/reserved"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/attempted"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionPanicAbortsAndReleasesAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionRejectsUnqualifiedDriver"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases/local"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases/durable"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionLeaseTimestampQualification"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionLeaseTimestampQualification/expired-offset"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionLeaseTimestampQualification/unreadable"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceDeferredCommitFailureIsAtomic"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceRestartPreservesFenceAndLookupOnly"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceStartupPreservesFencedClaimsIncludingLegacy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionNoReservationAndRepeat"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/journal_update"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/journal_delete"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/original"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/policy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/claim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/domain_error"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceFenceOrdinaryAndBypassAdmissions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/session"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/incarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/uuid"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/hash"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceConcurrentOperationsOneFence"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputFIFOBoundary"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputFIFOBoundary/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputFIFOBoundary/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrenceRetryReturnsReceipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrenceRetryReturnsReceipt/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrenceRetryReturnsReceipt/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrencePayloadConflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrencePayloadConflict/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrencePayloadConflict/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputListAndGetAreIdentityScoped"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputListAndGetAreIdentityScoped/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputListAndGetAreIdentityScoped/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCancellationOnlyCancelsAccepted"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCancellationOnlyCancelsAccepted/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCancellationOnlyCancelsAccepted/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputAcceptedUncertainSettlement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputAcceptedUncertainSettlement/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputAcceptedUncertainSettlement/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputRecovery"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputRecovery/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputRecovery/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/memory-periodic"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/sqlite-periodic"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCannotAutoMergeWithOrdinaryMessages"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputAttemptedReservationSurvivesRestartAndReserve"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTransferSessionMovesOrdinaryDispatchClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteQueueDispatchClaimMigratesLegacyAttemptID"
+  }
+]

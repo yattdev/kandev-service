@@ -1,0 +1,4154 @@
+[
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldTargetLatestAndBarriers/plan-comment"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldTargetLatestAndBarriers/managed"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldTargetLatestAndBarriers/workflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldTargetLatestAndBarriers/server"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldTargetLatestAndBarriers/move"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldTargetLatestAndBarriers/reserved"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldTargetLatestAndBarriers/lifecycle"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldTargetLatestAndBarriers"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptRevokesOnlyTheMarker/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptRevokesOnlyTheMarker/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptRevokesOnlyTheMarker"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptRejectsStaleOrForeignEntries/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptRejectsStaleOrForeignEntries/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptRejectsStaleOrForeignEntries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptIsAllOrNothing/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptIsAllOrNothing/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClearDeliveryAttemptIsAllOrNothing"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresClearDeliveryAttemptRevokesOnlyTheMarker"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionAllocationIsLinearInBacklogBytes"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionAdmissionProvenanceIsLinear"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionValidatesKeptAttachmentOnce"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedAdmissionScansPastOneMetadataBatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedAdmissionFindsTargetAcrossTiedBatchBoundary"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIncompatibleAutoMergeDoesNotDecodeTargetAttachment"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionAttachmentCountOverflowDoesNotDecodeTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/empty_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/different_text"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/text"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/empty_target"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/attachments"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/admission_ids"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/context_files"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/entity_refs"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge/bad_admission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionFoldMatchesSingleAutoMerge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedWalkBatchSeeksSessionOrderIndex"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsSuppressesLogOnlyForCanceledContext/canceled_request_returns_original_error_without_error_log"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsSuppressesLogOnlyForCanceledContext/active_request_still_logs_the_repository_failure"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsSuppressesLogOnlyForCanceledContext/expired_deadline_still_logs_a_wrapped_deadline_failure"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsSuppressesLogOnlyForCanceledContext/unrelated_repository_failure_concurrent_with_cancellation_still_logs"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsSuppressesLogOnlyForCanceledContext"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMessageQueueDepthMetricPublished"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMessageQueueDepthGaugeCountsVisibleEntries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryCountQueueDepthSkipsReservedRowsWithoutDecodingAttachments"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsAccumulatesAcrossSessions/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsAccumulatesAcrossSessions/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsAccumulatesAcrossSessions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsExcludesReservedInFlight/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsExcludesReservedInFlight/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsExcludesReservedInFlight"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsReturnsZeroForEmptyAndMissing/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsReturnsZeroForEmptyAndMissing/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsReturnsZeroForEmptyAndMissing"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsIsolatesTasks/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsIsolatesTasks/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsIsolatesTasks"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCountPendingByTaskIDsIgnoresOrphanSessions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceCountPendingByTask"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInvalidateEditLeasesForTaskRejectsStaleUpdates"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseFencedOperationsHoldLeaseMutexBeforeRepositoryFence/end"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseFencedOperationsHoldLeaseMutexBeforeRepositoryFence/end_after_save"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseFencedOperationsHoldLeaseMutexBeforeRepositoryFence/renew"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseFencedOperationsHoldLeaseMutexBeforeRepositoryFence"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeasePreventsAutomaticMergeIntoTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeasePreventsManualMergeIntoTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseBlocksReorderOfTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseInvalidatedBySessionReplacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseBlocksAppendIntoTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseAllowsAppendToOtherEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPurgeTaskInvalidatesEditLeases"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditRevisionStateFollowsEntryLifecycle"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPurgeTaskPreservesOtherEditRevisions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLeaseUpdateFinalizerRunsBeforeSessionTransfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLeaseUpdateFinalizerReplayKeepsOriginalPreUpdateSnapshot"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseChecksPhysicalHeadAndTail/memory/reserved_head_does_not_expose_a_leased_visible_row"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseChecksPhysicalHeadAndTail/memory/reserved_tail_does_not_expose_a_leased_visible_row"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseChecksPhysicalHeadAndTail/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseChecksPhysicalHeadAndTail/sqlite/reserved_head_does_not_expose_a_leased_visible_row"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseChecksPhysicalHeadAndTail/sqlite/reserved_tail_does_not_expose_a_leased_visible_row"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseChecksPhysicalHeadAndTail/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseChecksPhysicalHeadAndTail"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPurgeTaskWaitsForInFlightQueueAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPurgeTaskBlocksBeginEditUntilLeaseInvalidation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseProtectsTargetWithoutPausingQueuePolicy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseRejectsOperationHashMismatchWithoutMutation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReserveQueuedWithAutoRunReportsPolicyWhenEditBlocksHead"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseRejectsForeignReleaseAndUpdate"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseEndRejectsExpiredLease"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseBlocksTargetedDrains"
+  },
+  {
+    "status": "PASS",
+    "test": "TestClaimSendNowClearsOrdinaryEditState"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseReleaseForDisconnectedConnectionUnblocksTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueuedIfAutoRunDoesNotDeleteDurableLifecycleEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLeasedUpdateRollsBackPreparedStateOnPreparationError"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueCoalesceReplacementInvalidatesEditLease"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEndEditAfterSaveReportsOnlyFinalizedUpdates"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCommitsOriginalClaimAndDomainTogether"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionRollsBackDomainAndReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCommitFailureRollsBackEverything"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/tail"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/claim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/policy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/session"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/entry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/position"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload-drift"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/incarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionDoesNotSkipHeadOrConsumeTwice"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionRequiresSameWriterAndCallback"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionMissingSchemaNeverInstallsIt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/auto-run-off"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/archived"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/reserved"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/attempted"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionPanicAbortsAndReleasesAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionRejectsUnqualifiedDriver"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases/local"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases/durable"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionLeaseTimestampQualification/unreadable"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionLeaseTimestampQualification/expired-offset"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactHeadTransactionLeaseTimestampQualification"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoFoldSkipsTaskManagementFencedTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceDeferredCommitFailureIsAtomic"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceLegacyStaticAdmissionBeforeSchema"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceRestartPreservesFenceAndLookupOnly"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceStartupPreservesFencedClaimsIncludingLegacy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionNoReservationAndRepeat"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/owner_task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/replace_operation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/original"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/policy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/claim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/journal_update"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/owner_incarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/replace_fence"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/journal_delete"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/domain_error"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceFenceOrdinaryAndBypassAdmissions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/session"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/incarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/uuid"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/hash"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMaintenanceConcurrentOperationsOneFence"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceManagedInputStorage/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceManagedInputStorage/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceManagedInputStorage"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputFIFOBoundary/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputFIFOBoundary/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputFIFOBoundary"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrenceRetryReturnsReceipt/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrenceRetryReturnsReceipt/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrenceRetryReturnsReceipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrencePayloadConflict/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrencePayloadConflict/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputOccurrencePayloadConflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputListAndGetAreIdentityScoped/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputListAndGetAreIdentityScoped/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputListAndGetAreIdentityScoped"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCancellationOnlyCancelsAccepted/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCancellationOnlyCancelsAccepted/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCancellationOnlyCancelsAccepted"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputAcceptedUncertainSettlement/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputAcceptedUncertainSettlement/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputAcceptedUncertainSettlement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputRecovery/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputRecovery/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputRecovery"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/memory-periodic"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/sqlite-periodic"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputCannotAutoMergeWithOrdinaryMessages"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestManagedInputAttemptedReservationSurvivesRestartAndReserve"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt/well_inside_ttl"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt/exactly_at_ttl_is_not_yet_stale"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt/just_past_ttl"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt/long_past_ttl"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt/zero_queued_at_is_never_stale"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt/future_queued_at_is_never_stale"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt/zero_ttl_disables_expiry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt/nil_move_is_never_stale"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove_IsStaleAt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMoveTTL_IsGenerouslyAboveAnyRealTurn"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_ListPendingMoves/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_ListPendingMoves/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_ListPendingMoves"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_DeletePendingMoveIfMatch/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_DeletePendingMoveIfMatch/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_DeletePendingMoveIfMatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_DeletePendingMoveIfMatchPreservesReplacement/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_DeletePendingMoveIfMatchPreservesReplacement/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_DeletePendingMoveIfMatchPreservesReplacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_DeletePendingMoveIfMatchRollsBackPromptFailure"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePendingMoveOriginRoundtrip"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresPendingMoveOriginRoundtrip"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePendingMoveOriginUpgradeAndReplay"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresPendingMoveOriginUpgradeAndReplay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryIdentityFreeFoldHonorsLeasesAndSortedFolds"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionSwitchReadsGlobalPolicyOnlyWhenInheriting"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_PurgeTaskRemovesPendingMove/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_PurgeTaskRemovesPendingMove/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_PurgeTaskRemovesPendingMove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePurgeTaskInTransactionRemovesPendingMove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteQueueAdmissionReplaysAfterQueueRowRemoval"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueWorkflowAdmissionRejectsStaleExactTaskVersion"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactQueueAdmissionRecoversAndFencesWorkflowEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactQueueMessageCannotDispatchAfterManagerChange/same_manager_generation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactQueueMessageCannotDispatchAfterManagerChange/transferred_to_another_plugin"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactQueueMessageCannotDispatchAfterManagerChange/transferred_to_a_human"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactQueueMessageCannotDispatchAfterManagerChange/released_after_admission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactQueueMessageCannotDispatchAfterManagerChange"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactQueueAdmissionSupportsVersionFencedWorkflowlessTask"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteQueueAdmissionReceiptSurvivesRepositoryRestart"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryQueueAdmissionBindsReceiptToSessionIncarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryQueueAdmissionConflictIsNotReplay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueAdmissionConcurrentReplayIsAtMostOnce"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteQueueAdmissionAutoMergeStoresSurvivingQueueID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueAdmissionStagedAttachmentFullQueueRejects"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryQueueAdmissionStagedAttachmentFullQueueRejects"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryQueueAdmissionRejectsStagedClaimWithoutAttachmentStore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryQueueAdmissionAutoMergeAdvancesQueuedAtAndReplayKeepsIt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueAdmissionAttachmentReplay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueAdmissionLifecycleCleanup"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryAutoMergeOverridePersistsTriStateAndRejectsTextualReuse"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteAutoMergeOverrideReadRejectsReplacedSessionIdentity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteAutoMergeOverrideClaimsExistingUnboundSessionState"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_UserHappyPath/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_UserHappyPath/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeIntoAbove_UserHappyPath/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_UserHappyPath"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_PreservesIdentityAndCombinesAdditiveData/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_PreservesIdentityAndCombinesAdditiveData/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeIntoAbove_PreservesIdentityAndCombinesAdditiveData/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_PreservesIdentityAndCombinesAdditiveData"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMergeEntryMetadataPreservesQueueAdmissionIDs"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuiltinIntentSurvivesQueueMerge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_AgentSameSender/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_AgentSameSender/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeIntoAbove_AgentSameSender/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_AgentSameSender"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/task_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/model_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/plan_mode_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/user_identity_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/user_agent_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/agent_clarification_missing_sender"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/agent_sender_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/agent_session_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/workflow_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/server_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/durable_target"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/durable_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/metadata_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/attachment_count_overflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/attachment_bytes_overflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/entity_reference_overflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/context_file_overflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory/malformed_context_files"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/task_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/model_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/plan_mode_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/user_identity_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/user_agent_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/agent_clarification_missing_sender"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/agent_sender_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/agent_session_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/workflow_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/server_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/durable_target"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/durable_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/metadata_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/attachment_count_overflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/attachment_bytes_overflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/entity_reference_overflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/context_file_overflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite/malformed_context_files"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_IncompatibilityLeavesRowsUntouched"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_UsesOnlyImmediatePredecessor/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_UsesOnlyImmediatePredecessor/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeIntoAbove_UsesOnlyImmediatePredecessor/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_UsesOnlyImmediatePredecessor"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_MissingAndHeadAreSafeSkips/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_MissingAndHeadAreSafeSkips/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeIntoAbove_MissingAndHeadAreSafeSkips/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_MissingAndHeadAreSafeSkips"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/memory/empty_target"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/memory/empty_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/memory/both_empty"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/sqlite/empty_target"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/sqlite/empty_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/sqlite/both_empty"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeIntoAbove_EmptyContentHasNoExtraSeparator"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_FoldsIntoTail/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_FoldsIntoTail/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_FoldsIntoTail/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_FoldsIntoTail"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_IncompatibleSkips/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_IncompatibleSkips/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_IncompatibleSkips/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_IncompatibleSkips"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_EmptyQueueSkips/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_EmptyQueueSkips/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_EmptyQueueSkips/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_AutoMergeCandidateIntoAbove_EmptyQueueSkips"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_AutoMergeCandidateIntoAbove_WriteFailureRollsBack"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_AutoMergeIntoAbove_WriteFailureRollsBack"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_AutoMergeIntoAbove_WriteFailureRollsBack"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuiltinIntentSurvivesSendAll"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatus_DefaultAutoRunOn"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatus_ProjectsPersistedAutoRunOff"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_AutoRunDefaultsOnAndPersistsExplicitState/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_AutoRunDefaultsOnAndPersistsExplicitState/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_AutoRunDefaultsOnAndPersistsExplicitState"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_ReserveHeadIfAutoRunDistinguishesPausedAndEmpty/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_ReserveHeadIfAutoRunDistinguishesPausedAndEmpty/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_ReserveHeadIfAutoRunDistinguishesPausedAndEmpty"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_AutoRunPolicyDoesNotLeakAcrossSessionIncarnations/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_AutoRunPolicyDoesNotLeakAcrossSessionIncarnations/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_AutoRunPolicyDoesNotLeakAcrossSessionIncarnations"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_ClaimSendNowResumesOnlyAcceptedClaim/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_ClaimSendNowResumesOnlyAcceptedClaim/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_ClaimSendNowResumesOnlyAcceptedClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_TransferSessionUsesPauseWinsAndReplacePreservesPolicy/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_TransferSessionUsesPauseWinsAndReplacePreservesPolicy/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_TransferSessionUsesPauseWinsAndReplacePreservesPolicy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_AutoRunSurvivesReconstruction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutomaticReserveHonorsAutoRun"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_PauseAutoRunOnlyWhenPending/empty_queue_preserves_ON"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_PauseAutoRunOnlyWhenPending/pending_queue_becomes_OFF"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_PauseAutoRunOnlyWhenPending"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergePolicyAndCompactionRaceAcrossConnections/sqlite/disable"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergePolicyAndCompactionRaceAcrossConnections/sqlite/enable-and-compact"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoMergePolicyAndCompactionRaceAcrossConnections/postgres/disable"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoMergePolicyAndCompactionRaceAcrossConnections/postgres/enable-and-compact"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergePolicyAndCompactionRaceAcrossConnections"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedAdmissionDoesNotDecodeBacklogPayloads/space"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedAdmissionDoesNotDecodeBacklogPayloads/full"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedAdmissionDoesNotDecodeBacklogPayloads"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/memory/latest-incompatible/two-tx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/memory/latest-incompatible/receipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/memory/barrier/two-tx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/memory/barrier/receipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/memory/local-lease/two-tx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/memory/local-lease/receipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/memory/merge-off/two-tx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/memory/merge-off/receipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/sqlite/latest-incompatible/two-tx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/sqlite/latest-incompatible/receipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/sqlite/barrier/two-tx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/sqlite/barrier/receipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/sqlite/local-lease/two-tx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/sqlite/local-lease/receipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/sqlite/merge-off/two-tx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/sqlite/merge-off/receipt"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/postgres/latest-incompatible/two-tx"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/postgres/latest-incompatible/receipt"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/postgres/barrier/two-tx"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/postgres/barrier/receipt"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/postgres/local-lease/two-tx"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/postgres/local-lease/receipt"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/postgres/merge-off/two-tx"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder/postgres/merge-off/receipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeAdmissionPreservesNonMergeableOrder"
+  },
+  {
+    "status": "FAIL",
+    "test": "TestAutoSortMergeDurableLeaseBlocksChosenTarget/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeDurableLeaseBlocksChosenTarget/postgres"
+  },
+  {
+    "status": "FAIL",
+    "test": "TestAutoSortMergeDurableLeaseBlocksChosenTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionKeepsMessagesFromDifferentManagementClaimsSeparate"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestCompactionPreservesLeasedSourceAgainstCompatiblePredecessor/postgres/control"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestCompactionPreservesLeasedSourceAgainstCompatiblePredecessor/postgres/leased"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionPreservesLeasedSourceAgainstCompatiblePredecessor/memory/control"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionPreservesLeasedSourceAgainstCompatiblePredecessor/memory/leased"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionPreservesLeasedSourceAgainstCompatiblePredecessor/sqlite/control"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionPreservesLeasedSourceAgainstCompatiblePredecessor/sqlite/leased"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionPreservesLeasedSourceAgainstCompatiblePredecessor"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionCrossesLeasedOtherSenderButNotHiddenBarrier/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestCompactionCrossesLeasedOtherSenderButNotHiddenBarrier/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionCrossesLeasedOtherSenderButNotHiddenBarrier/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionCrossesLeasedOtherSenderButNotHiddenBarrier"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestCompactionWriteFailureRollsBackPolicyAndQueue/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionWriteFailureRollsBackPolicyAndQueue/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompactionWriteFailureRollsBackPolicyAndQueue"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTransferSessionMovesOrdinaryDispatchClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteReplaceSessionInvalidatesOrdinaryDispatchClaims"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleOrdinarySettlementCannotResurrectAfterSessionMutation/transfer_before_restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleOrdinarySettlementCannotResurrectAfterSessionMutation/replace_before_requeue"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleOrdinarySettlementCannotResurrectAfterSessionMutation/clear_before_restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleOrdinarySettlementCannotResurrectAfterSessionMutation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDestructiveTakeSettlementIsFencedAfterTransfer/memory/head"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDestructiveTakeSettlementIsFencedAfterTransfer/memory/by_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDestructiveTakeSettlementIsFencedAfterTransfer/sqlite/head"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDestructiveTakeSettlementIsFencedAfterTransfer/sqlite/by_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDestructiveTakeSettlementIsFencedAfterTransfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLifecycleAcknowledgementRequiresCurrentReservation/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLifecycleAcknowledgementRequiresCurrentReservation/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLifecycleAcknowledgementRequiresCurrentReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteQueueDispatchClaimMigratesLegacyAttemptID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceExactTargetedOperationsRejectReplacementSession/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceExactTargetedOperationsRejectReplacementSession/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceExactTargetedOperationsRejectReplacementSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedDeliveryReservationLifecycle/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedDeliveryReservationLifecycle/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedDeliveryReservationLifecycle"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryPlanCommentReservationLeaseBlocksConcurrentOwner/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryPlanCommentReservationLeaseBlocksConcurrentOwner/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryPlanCommentReservationLeaseBlocksConcurrentOwner"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryExpiredPlanCommentLeaseRejectsStaleOwner/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryExpiredPlanCommentLeaseRejectsStaleOwner/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryExpiredPlanCommentLeaseRejectsStaleOwner"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresPlanCommentReservationLeaseBlocksSecondRepository"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePlanCommentDeliveryAttemptRejectsArchivedTask"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresPlanCommentDeliveryAttemptRejectsArchivedTask"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryLifecycleCoalescingPreservesInFlightReservation/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryLifecycleCoalescingPreservesInFlightReservation/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryLifecycleCoalescingPreservesInFlightReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryCoalescingReleasePrefersPendingSuccessor/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryCoalescingReleasePrefersPendingSuccessor/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryCoalescingReleasePrefersPendingSuccessor"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedOrdinaryReservationRejectsReplacementSession/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedOrdinaryReservationRejectsReplacementSession/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedOrdinaryReservationRejectsReplacementSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepositoryAuthorityReplacementClearsSessionState"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepositoryPurgeTaskClearsPendingMoves"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedDeliveryReservationRejectsUserMutation/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedDeliveryReservationRejectsUserMutation/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryRetainedDeliveryReservationRejectsUserMutation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryIdentityRestoreRejectsForeignTaskEntries/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryIdentityRestoreRejectsForeignTaskEntries/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoryIdentityRestoreRejectsForeignTaskEntries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoriesTransferSessionIdentitiesRejectCrossTaskStateMove/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoriesTransferSessionIdentitiesRejectCrossTaskStateMove/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositoriesTransferSessionIdentitiesRejectCrossTaskStateMove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryReplaceSessionOwnsQueueSnapshotData"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryReserveHeadUsesFIFOPositionAfterReplacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryInsertAndListOwnQueueSnapshotData"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryAppendInsertReturnsOwnedSnapshot"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryCoalesceReplacementPreservesTimestampAndPlanMode"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_AutoRunOffSerializesBeforeAutomaticReserve"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_DurableQueueRecoveryTables"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresQueueAdmissionReceiptSurvivesRowRemoval"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresAttachmentCleanupMigratesAndTransfersCurrentSession"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ReservationCapturesGenerationAfterConcurrentReplacement"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_TransferFenceOwnershipIsOperationScoped"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesMutationsAcrossInstances/edit"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesMutationsAcrossInstances/purge"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesMutationsAcrossInstances/purge_task"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesMutationsAcrossInstances/merge"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesMutationsAcrossInstances/reorder"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesMutationsAcrossInstances/take_pending_move"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesMutationsAcrossInstances/transfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesMutationsAcrossInstances"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesDispatchSettlementAcrossInstances/mark_accepted"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesDispatchSettlementAcrossInstances/delete"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesDispatchSettlementAcrossInstances"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesSendNowSettlementAcrossInstances/mark_accepted"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesSendNowSettlementAcrossInstances/delete"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesSendNowSettlementAcrossInstances"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_ActiveSessionTransferFencesEditLeaseAcrossInstances"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_AutoMergeCandidateIntoAbove_ConcurrentAdmissionCannotLoseContent"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_AutoMergeCandidateIntoAbove_RaceWithReorderSkips"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_AutoMergeCandidateIntoAbove_RaceWithInsertAbove"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_UpdateContentAndMetadata_RaceWithMerge"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_TransferSession_RaceWithSourceInsert"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_AcknowledgeReserved_RaceWithSessionLock"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_SetPendingMove_RaceWithSessionLock"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_TakePendingMove_TwoTakersSerialized"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_MergeDrainOrdering_DrainWins"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_MergeDrainOrdering_MergeWins"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_MergeIntoAbove_ReferenceOverflow"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresRepository_CancellationIncludesAllOriginsAndPreservesReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRewritesVisibleOrder/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRewritesVisibleOrder/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesRewritesVisibleOrder/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRewritesVisibleOrder"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesNoOpKeepsPositions/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesNoOpKeepsPositions/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesNoOpKeepsPositions/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesNoOpKeepsPositions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/memory/missing_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/memory/unknown_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/memory/duplicate_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/memory/empty_list"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/sqlite/missing_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/sqlite/unknown_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/sqlite/duplicate_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/sqlite/empty_list"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesRejectsDriftAtomically/postgres/missing_id"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesRejectsDriftAtomically/postgres/unknown_id"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesRejectsDriftAtomically/postgres/duplicate_id"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesRejectsDriftAtomically/postgres/empty_list"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesRejectsDriftAtomically"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesKeepsReservedRowInPlace/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesKeepsReservedRowInPlace/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesKeepsReservedRowInPlace/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesKeepsReservedRowInPlace"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesDrainOrderAfterReorder/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesDrainOrderAfterReorder/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesDrainOrderAfterReorder/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesDrainOrderAfterReorder"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesCrossInstanceStaleReorderRejected"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesDrainRaceRejected/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesDrainRaceRejected/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReorderEntriesDrainRaceRejected/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReorderEntriesDrainRaceRejected"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteLegacyTransferRejectsIdentityAwareSendNowClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableTransferRejectsIdentityAwareClaimWhenDestinationIdentityIsUnavailable"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransfersRejectReincarnatedIdentityAwareSendNowClaim/direct/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransfersRejectReincarnatedIdentityAwareSendNowClaim/direct/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransfersRejectReincarnatedIdentityAwareSendNowClaim/durable/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransfersRejectReincarnatedIdentityAwareSendNowClaim/durable/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransfersRejectReincarnatedIdentityAwareSendNowClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteSendNowClaimPersistsOrdinarySourceRecovery"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTransferSessionMovesPendingSendNowClaim/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTransferSessionMovesPendingSendNowClaim/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTransferSessionMovesPendingSendNowClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTransferSessionIdentitiesRebindsPendingSendNowClaim/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTransferSessionIdentitiesRebindsPendingSendNowClaim/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTransferSessionIdentitiesRebindsPendingSendNowClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=false/restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=false/acknowledge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=false/accept"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=false/startup_discard"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=true/restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=true/acknowledge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=true/accept"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=true/startup_discard"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/direct/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=false/restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=false/acknowledge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=false/accept"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=false/startup_discard"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=true/restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=true/acknowledge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=true/accept"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=true/startup_discard"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions/durable/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferredSendNowClaimFencesOriginalSourceActions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePurgeRemovesDurableSendNowClaims/session/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePurgeRemovesDurableSendNowClaims/session/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePurgeRemovesDurableSendNowClaims/task/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePurgeRemovesDurableSendNowClaims/task/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLitePurgeRemovesDurableSendNowClaims"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteSendNowAcknowledgeGenerationChangeRetiresClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleSendNowWorkerCannotSettleSuccessorClaim/restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleSendNowWorkerCannotSettleSuccessorClaim/acknowledge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleSendNowWorkerCannotSettleSuccessorClaim/acknowledge-unidentified"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleSendNowWorkerCannotSettleSuccessorClaim/mark-accepted"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleSendNowWorkerCannotSettleSuccessorClaim/startup-discard"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleSendNowWorkerCannotSettleSuccessorClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteSendNowClaimMigratesLegacyIdentity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionGenerationAdvancesForDestructiveQueueChanges/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionGenerationAdvancesForDestructiveQueueChanges/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionGenerationAdvancesForDestructiveQueueChanges"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIsExactAtomicAndRestorable/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIsExactAtomicAndRestorable/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestSendNowClaimIsExactAtomicAndRestorable/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIsExactAtomicAndRestorable"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundSendNowClaimRejectsRecreatedSession/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundSendNowClaimRejectsRecreatedSession/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundSendNowClaimRejectsRecreatedSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundSendNowClaimPersistsDurableReservationIncarnation/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundSendNowClaimPersistsDurableReservationIncarnation/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundSendNowClaimPersistsDurableReservationIncarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundPostClaimMutationsRejectRecreatedSession/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundPostClaimMutationsRejectRecreatedSession/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityBoundPostClaimMutationsRejectRecreatedSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimGenerationRejectsSupersededRestore/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimGenerationRejectsSupersededRestore/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimGenerationRejectsSupersededRestore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimRejectsMissingOrReservedSelectionWithoutMutation/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimRejectsMissingOrReservedSelectionWithoutMutation/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestSendNowClaimRejectsMissingOrReservedSelectionWithoutMutation/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimRejectsMissingOrReservedSelectionWithoutMutation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSameQueuedMessageContentIncludesStoredSnapshot"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreDiscardsSourcesFromPurgedTaskGeneration/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreDiscardsSourcesFromPurgedTaskGeneration/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreDiscardsSourcesFromPurgedTaskGeneration"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreDoesNotResurrectSourcesFromPurgedSession/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreDoesNotResurrectSourcesFromPurgedSession/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreDoesNotResurrectSourcesFromPurgedSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreFencesSessionTransferAndReplacement/memory/transfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreFencesSessionTransferAndReplacement/memory/replacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreFencesSessionTransferAndReplacement/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreFencesSessionTransferAndReplacement/sqlite/transfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreFencesSessionTransferAndReplacement/sqlite/replacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreFencesSessionTransferAndReplacement/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreFencesSessionTransferAndReplacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges/memory/transfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges/memory/replacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges/memory/purge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges/sqlite/transfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges/sqlite/replacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges/sqlite/purge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeFencesSessionChanges"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeIgnoresPurgedTaskGeneration/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeIgnoresPurgedTaskGeneration/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowAcknowledgeIgnoresPurgedTaskGeneration"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowRestoreKeepsCurrentDurableMetadataAndRecordedMarker"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRestoreKeepsPositionsUniqueAfterQueueWasEmptied/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRestoreKeepsPositionsUniqueAfterQueueWasEmptied/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRestoreKeepsPositionsUniqueAfterQueueWasEmptied"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOrdinaryRestoreKeepsPositionAheadOfLaterArrival/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOrdinaryRestoreKeepsPositionAheadOfLaterArrival/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOrdinaryRestoreKeepsPositionAheadOfLaterArrival"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferRestoreKeepsDestinationPositionHighWater/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferRestoreKeepsDestinationPositionHighWater/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferRestoreKeepsDestinationPositionHighWater"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOrdinaryRestoreKeepsPositionAfterDeleteEmptiesQueue/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOrdinaryRestoreKeepsPositionAfterDeleteEmptiesQueue/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOrdinaryRestoreKeepsPositionAfterDeleteEmptiesQueue"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteReplaceSessionRejectsArchivedSnapshotEntries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_ReferenceOverflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_ReferenceOverflow_DedupeWithinLimit"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeDrainOrdering_DrainWins"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeDrainOrdering_MergeWins"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_UserMergesIntoUser"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_EmptyTargetContent"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_HeadRejected"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_MismatchedKinds/agent_source_above_user_target"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_MismatchedKinds/user_source_above_agent_target"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_MismatchedKinds/workflow_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_MismatchedKinds/server_source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_MismatchedKinds"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_AgentSameSender"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_AgentDifferentSender"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_WrongCallerRejected"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_SourceOwnerMismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_SourceMissing"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_ReservedTargetRejected"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_MergeIntoAbove_Chain"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_InsertList"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_ListDurableLifecycleEntries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_HasTaskActivityIndex"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_InsertRejectsOverflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_TakeHeadFIFO"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_ReserveHeadMarksLifecycleRowInFlight"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_ReplacementIncarnationDiscardsStaleLifecycleReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_ReserveHeadUsesStoredMetadataGuard"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_ReserveAfterRestartReturnsRetryableLifecycleMetadata"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_AppendOrInsertTail"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_UpdateContent"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_UpdateContentAndMetadataPreservesUnrelatedKeys"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_ReplaceCoalescedDetectsMissingRow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_DeleteByID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_WorkflowEntryCanBeRemovedButNotEdited"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_DeletePreservesReservedLifecycleEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_CancellationReservationOrdering/individual_cancellation_wins_before_reservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_CancellationReservationOrdering/reservation_wins_before_clear"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_CancellationReservationOrdering"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_PurgeSessionRemovesReservedLifecycleAndPendingMove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_TakeByID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_DeleteAllBySession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_TransferSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_TransferRejectsSourceLifecycleReservation/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_TransferRejectsSourceLifecycleReservation/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepositories_TransferRejectsSourceLifecycleReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_ReplaceSessionPreservesQueuedIdentity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_PendingMove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_PendingMoveEntryOptions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_PendingMoveSenderSessionMigration"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepository_ConcurrentInsertCap"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTaskPurgeRemovesOrdinaryDispatchClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTaskPurgePreservesAttachmentCleanup"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTaskPurgePreservesOtherTaskRecoveryInSharedSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteTaskPurgeCreatesAbsentRecoveryTables"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryTaskPurgeDiscoversOrdinaryDispatchSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteAttachmentCleanupMigratesAndTransfersCurrentSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteStaleAttachmentCleanupUpsertPreservesTransferredSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteAttachmentCleanupUpsertReadsTransferredQueueEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier/memory/barrier_id_first/admission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier/memory/barrier_id_first/compaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier/memory/target_id_first/admission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier/memory/target_id_first/compaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier/sqlite/barrier_id_first/admission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier/sqlite/barrier_id_first/compaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier/sqlite/target_id_first/admission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier/sqlite/target_id_first/compaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSortedFoldsFollowListedOrderAcrossTiedBarrier"
+  },
+  {
+    "status": "PASS",
+    "test": "TestFoldsTreatTiedRowAboveSourceAsPredecessor/memory/automatic_fold_stops_at_tied_barrier"
+  },
+  {
+    "status": "PASS",
+    "test": "TestFoldsTreatTiedRowAboveSourceAsPredecessor/memory/manual_merge_uses_tied_row_above"
+  },
+  {
+    "status": "PASS",
+    "test": "TestFoldsTreatTiedRowAboveSourceAsPredecessor/sqlite/automatic_fold_stops_at_tied_barrier"
+  },
+  {
+    "status": "PASS",
+    "test": "TestFoldsTreatTiedRowAboveSourceAsPredecessor/sqlite/manual_merge_uses_tied_row_above"
+  },
+  {
+    "status": "PASS",
+    "test": "TestFoldsTreatTiedRowAboveSourceAsPredecessor"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGuardSessionTransferRejectsActiveTransfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_NormalizesHeadPosition/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_NormalizesHeadPosition/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_RequeuePreservingFIFO_NormalizesHeadPosition/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_NormalizesHeadPosition"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_ReplacesPendingCoalesceTarget/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_ReplacesPendingCoalesceTarget/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_RequeuePreservingFIFO_ReplacesPendingCoalesceTarget/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_ReplacesPendingCoalesceTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_RequeueAtHeadInvalidatesLeasedCoalesceTarget/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_RequeueAtHeadInvalidatesLeasedCoalesceTarget/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_RequeueAtHeadInvalidatesLeasedCoalesceTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_EmptyQueueStartsAtOne/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_EmptyQueueStartsAtOne/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestRepository_RequeuePreservingFIFO_EmptyQueueStartsAtOne/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_EmptyQueueStartsAtOne"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_RequeueAtHeadWaitsForSessionAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_PersistsShiftedHighWater/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_PersistsShiftedHighWater/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_RequeuePreservingFIFO_PersistsShiftedHighWater"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_TransferDrainedSourceResetsPositionCounter/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_TransferDrainedSourceResetsPositionCounter/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepository_TransferDrainedSourceResetsPositionCounter"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeuePreservingFIFO_InsertsAtHead"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeuePreservingFIFO_BoundedAcrossRepeatedSupersede"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeuePreservingFIFO_PreservesCoalesceReplace"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeuePreservingFIFO_DistinctMessageDoesNotCoalesce"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeuePreservingFIFO_EmptyQueueStartsAtOne"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeuePreservingFIFO_NilMessageGuards"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReserveQueuedUsesRepositoryAtomicGenerationSnapshot"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReserveQueuedWithAutoRunCapturesLifecycleGenerationBeforeReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseDoesNotBlockAppendByAnotherQueueOwner"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReserveQueuedWithAutoRunCapturesReservedHeadGeneration"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimOwnsItsSourcesAfterLeaseExpiry/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimOwnsItsSourcesAfterLeaseExpiry/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestSendNowClaimOwnsItsSourcesAfterLeaseExpiry/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimOwnsItsSourcesAfterLeaseExpiry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUnownedPlanCommentLeaseStillExpires/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUnownedPlanCommentLeaseStillExpires/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUnownedPlanCommentLeaseStillExpires"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReleaseSendNowClaimSettlesOwnedSources/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReleaseSendNowClaimSettlesOwnedSources/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestReleaseSendNowClaimSettlesOwnedSources/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReleaseSendNowClaimSettlesOwnedSources"
+  },
+  {
+    "status": "PASS",
+    "test": "TestReleaseSendNowClaimLeavesSuccessorOwnership"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemorySendNowKeepsEarlierClaimOwnership"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuildSendNowEnvelopeAggregatesInFIFOOrder"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuildSendNowEnvelopeRequiresCombinedTranscript"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuildSendNowEnvelopeCarriesHandoffFromNonHeadEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuildSendNowEnvelopeOmitsHandoffWhenNoEntryCarriesOne"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuildSendNowEnvelopeAllowsAttachmentOnlyEntries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuildSendNowEnvelopeRejectsAggregateLimits/attachments"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuildSendNowEnvelopeRejectsAggregateLimits/references"
+  },
+  {
+    "status": "PASS",
+    "test": "TestBuildSendNowEnvelopeRejectsAggregateLimits"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceQueueOperationsWaitForAdmission/get_entry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceQueueOperationsWaitForAdmission/restore_send-now_claim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceQueueOperationsWaitForAdmission/acknowledge_send-now_claim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceQueueOperationsWaitForAdmission/set_pending_move"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceQueueOperationsWaitForAdmission/get_pending_move"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceQueueOperationsWaitForAdmission/take_pending_move"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceQueueOperationsWaitForAdmission/get_status"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceQueueOperationsWaitForAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRestoreSendNowClaimUsesSourceSessionAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/restore/dispatch_session_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/restore/mixed_source_sessions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/restore/empty_source_session_with_dispatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/restore/empty_source_session_without_dispatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/acknowledge/dispatch_session_mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/acknowledge/mixed_source_sessions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/acknowledge/empty_source_session_with_dispatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/acknowledge/empty_source_session_without_dispatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository/acknowledge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSendNowClaimIdentityValidationRejectsBeforeRepository"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeUsersKeepOrderAndAdjacentMerge/memory/off"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeUsersKeepOrderAndAdjacentMerge/memory/on"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeUsersKeepOrderAndAdjacentMerge/sqlite/off"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeUsersKeepOrderAndAdjacentMerge/sqlite/on"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoMergeUsersKeepOrderAndAdjacentMerge/postgres/off"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoMergeUsersKeepOrderAndAdjacentMerge/postgres/on"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeUsersKeepOrderAndAdjacentMerge"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoMergeGlobalChangeDoesNotCompact/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeGlobalChangeDoesNotCompact/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeGlobalChangeDoesNotCompact/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeGlobalChangeDoesNotCompact"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceResolvesGlobalPolicyUntilSessionOverride"
+  },
+  {
+    "status": "PASS",
+    "test": "TestServiceReloadsSharedGlobalPolicyForIdentity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityAdmissionUsesOneEffectiveSessionPolicy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityAdmissionSkipsAutomaticMergeWhenPolicyReadFails"
+  },
+  {
+    "status": "PASS",
+    "test": "TestIdentityAdmissionRechecksPolicyChangedByAnotherConnection"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeCanBeDisabledWithoutChangingManualMerge/both_on"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeCanBeDisabledWithoutChangingManualMerge/auto_on_manual_off"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeCanBeDisabledWithoutChangingManualMerge/auto_off_manual_on"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeCanBeDisabledWithoutChangingManualMerge/both_off"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeCanBeDisabledWithoutChangingManualMerge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeChainsThreeAdmissions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeKeepsDifferentSenderSessionsSeparate"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeFoldsCompatibleAdmissionAtCapacity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeFoldsInlineAttachmentAdmissionAtCapacity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeAtFullQueueRejectsIncompatibleAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeDisabledAtFullQueueRejects"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeAtFullQueueSkipsAfterInsertHook"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeFullQueueRetriesInsertAfterFoldSkip"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeFullQueueCandidateMergeErrorDegradesToQueueFull"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeFullQueueTaskInactiveSurfacesContract"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeStorageErrorDegradesToSeparateAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeSerializesDeferredFinalizationAndLaterAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeSerializesFinalizationWithDrainAndRemoval/drain"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeSerializesFinalizationWithDrainAndRemoval/remove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeSerializesFinalizationWithDrainAndRemoval"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeSkipsExplicitMutationContracts/coalesce_insert"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeSkipsExplicitMutationContracts/restore"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeSkipsExplicitMutationContracts/retry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeSkipsExplicitMutationContracts"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_SetSessionAutoMergeWaitsForAdmissionGate"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_AutoMergeDefaultsOnAndFoldsCompatibleAdmissions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeSessionSwitchCompaction/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeSessionSwitchCompaction/sqlite"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeSessionSwitchCompaction/postgres"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeSessionSwitchCompaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeCompactionOnlyOnSessionEffectiveRise"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeDelayedLoaderFailureKeepsEarlierGeneration"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoFoldInsideRepositoryDoesNotAcquireEditLeaseMutex/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoFoldInsideRepositoryDoesNotAcquireEditLeaseMutex/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoFoldInsideRepositoryDoesNotAcquireEditLeaseMutex"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAdmissionUsesExplicitSessionPoliciesWhenGlobalLoaderFails/memory/adjacent_with_explicit_auto-merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAdmissionUsesExplicitSessionPoliciesWhenGlobalLoaderFails/memory/sorted_with_explicit_auto-merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAdmissionUsesExplicitSessionPoliciesWhenGlobalLoaderFails/memory/inherited_auto-merge_fails_closed"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAdmissionUsesExplicitSessionPoliciesWhenGlobalLoaderFails/sqlite/adjacent_with_explicit_auto-merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAdmissionUsesExplicitSessionPoliciesWhenGlobalLoaderFails/sqlite/sorted_with_explicit_auto-merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAdmissionUsesExplicitSessionPoliciesWhenGlobalLoaderFails/sqlite/inherited_auto-merge_fails_closed"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAdmissionUsesExplicitSessionPoliciesWhenGlobalLoaderFails"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoMergeAdmissionRetriesChangedOverride"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions/sqlite/two-tx/space"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions/sqlite/two-tx/full"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions/sqlite/receipt/space"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions/sqlite/receipt/full"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeInterleavedAdmissions/postgres/two-tx/space"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeInterleavedAdmissions/postgres/two-tx/full"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeInterleavedAdmissions/postgres/receipt/space"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestAutoSortMergeInterleavedAdmissions/postgres/receipt/full"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions/memory/two-tx/space"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions/memory/two-tx/full"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions/memory/receipt/space"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions/memory/receipt/full"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeInterleavedAdmissions"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeLegacyAdmissionUsesChosenTarget/sqlite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeLegacyAdmissionUsesChosenTarget/memory"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAutoSortMergeLegacyAdmissionUsesChosenTarget"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_MergeEnabledDefaultsToTrue"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_MergeIntoAbove_DisabledRejectsMerge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatus_ReflectsMergeEnabled"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessageWithPlanCommentsBuildsDurableNonMergeAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessageWithPlanCommentsRequiresAtomicRepository"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSnapshotProjectsIdentityAndEffectiveAutoMergePolicy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSnapshotGenerationIsSharedAcrossBackendServices"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSnapshotGenerationOrdersConcurrentSnapshotStarts"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSnapshotPreservesEntriesAndReportsUnavailablePolicy"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatusReturnsDetachedEntrySnapshots"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatusReturnsDetachedTypedMetadataSnapshots"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSnapshotSessionReturnsDetachedEntrySnapshots"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessage/appends_new_entries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessage/multiple_messages_produce_ordered_list"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessage/rejects_overflow_with_ErrQueueFull"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessage/queues_messages_with_attachments"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessage"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLoweredQueueCapacityBlocksAdmissionsWithoutPruning"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRestoreMessageBypassesLoweredCapacity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeueMessageBypassesLoweredCapacity/ordinary"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeueMessageBypassesLoweredCapacity/coalesced"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRequeueMessageBypassesLoweredCapacity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLifecycleRetryBypassesCurrentCapacity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLifecycleAdmissionCallbackRollbackRestoresInsertAndReplacement/insert"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLifecycleAdmissionCallbackRollbackRestoresInsertAndReplacement/replacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLifecycleAdmissionCallbackRollbackRestoresInsertAndReplacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueCapacityConcurrentReadWrite"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLiveCapacityCoversEveryNewAdmissionPath"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAppendContent/appends_to_tail_when_same_sender"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAppendContent/inserts_new_entry_when_tail_is_different_sender"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAppendContent/inserts_new_entry_when_queue_empty"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAppendContent"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessageWithCoalesceKey/replaces_matching_entry_without_changing_FIFO_position"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessageWithCoalesceKey/does_not_mutate_caller_metadata_or_retag_existing_entries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessageWithCoalesceKey/returns_entry_not_found_when_insert_disabled_and_no_match_exists"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueueMessageWithCoalesceKey"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueued/returns_entries_in_FIFO_order"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueued/returns_false_when_empty"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueued"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueuedEntry/removes_and_returns_the_targeted_entry_regardless_of_FIFO_position"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueuedEntry/takes_agent-authored_entries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueuedEntry/returns_false_for_a_missing_or_foreign-session_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueuedEntry/propagates_a_genuine_repository_error_instead_of_reporting_not-found"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueuedEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUpdateMessage/updates_content_and_survives_in_list"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUpdateMessage/rejects_update_from_foreign_sender"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUpdateMessage/rejects_update_from_foreign_session"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUpdateMessage/returns_ErrEntryNotFound_for_missing_id"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUpdateMessage"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepository_UpdateContentAndMetadataPreservesUnrelatedKeys"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUpdateMessageWithMetadataClearsEntityReferences"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoveEntry/removes_the_targeted_entry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoveEntry/invalidates_an_edit_lease_for_the_removed_entry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoveEntry/rejects_deletion_from_a_foreign_session"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoveEntry/removes_visible_entries_from_every_origin"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoveEntry/preserves_a_durable_entry_already_reserved_in_flight"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoveEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCancelAll"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCancelAllPreservesDurableEntryReservedInFlight"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatus/empty_queue_returns_zero_count_and_configured_max"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatus/returns_ordered_entries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatus/hides_a_lifecycle_row_already_reserved_for_delivery"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatus/does_not_label_a_destructive_lifecycle_take_as_a_reservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestGetStatus"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTakeQueuedDoesNotDeleteReservedLifecycleHead"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueuedMessageLegacyGitLabLifecycleOriginIsDurable"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferSession/moves_entries_and_pending_move"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferSession/no-op_when_source_empty"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRestoreSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove/set_then_take_returns_and_clears"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove/setting_twice_replaces_previous"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPendingMove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestConcurrentInsertCap"
+  },
+  {
+    "status": "PASS",
+    "test": "TestConcurrentTakeIdempotent"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueuedTimestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepository_MergeIntoAbove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepository_MergeIntoAbove_MixedKindsRejected"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepository_MergeIntoAbove_PlanCommentAdmissionRejected/source"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepository_MergeIntoAbove_PlanCommentAdmissionRejected/target"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepository_MergeIntoAbove_PlanCommentAdmissionRejected"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepository_MergeIntoAbove_ReferenceOverflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestService_MergeIntoAbove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMemoryRepository_MergeIntoAbove_UnsortedSlice"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTransferSessionWithPreparationRollsBackPreparationError"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferPersistsBeforeExternalPreparation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferIncludesInFlightOrdinaryAttachment"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferRebindsPendingSendNowClaimIdentity/accepted=false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferRebindsPendingSendNowClaimIdentity/accepted=true"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferRebindsPendingSendNowClaimIdentity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferRestoresPendingSendNowClaimAfterDestinationQueue"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferIncludesCleanupOnlyAttachmentClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferFencesConcurrentSourceInsert"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAttachmentCleanupFollowsActiveSessionTransfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAttachmentCleanupDeleteWaitsForActiveSessionTransfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesExistingQueueMutations/edit"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesExistingQueueMutations/purge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesExistingQueueMutations/purge_task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesExistingQueueMutations/merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesExistingQueueMutations/reorder"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesExistingQueueMutations/take_pending_move"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesExistingQueueMutations"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferRejectsNonOwnerQueueTransfer"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesDispatchSettlement/mark_accepted"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesDispatchSettlement/delete"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesDispatchSettlement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesSendNowSettlement/mark_accepted"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesSendNowSettlement/delete"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesSendNowSettlement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesEditLeaseLifecycle/begin"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesEditLeaseLifecycle/renew"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesEditLeaseLifecycle/end"
+  },
+  {
+    "status": "PASS",
+    "test": "TestActiveSessionTransferFencesEditLeaseLifecycle"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteSessionTransferRejectsStaleEditLeaseRenewal"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteSessionTransferRejectsDuplicateEditReplay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksHeadReservation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksTargetedDrain"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksSendNowClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksEntryRemoval"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteDisconnectReleasesDurableEditLease"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksUncoveredMutations/update"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksUncoveredMutations/append"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksUncoveredMutations/coalesce_replacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksUncoveredMutations/automatic_merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksUncoveredMutations/full_queue_candidate_merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRemoteEditLeaseBlocksUncoveredMutations"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionTransferCompensationRejectsActiveReplacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMaintainSessionTransferCompensationLeaseStopIsIdempotent"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferRetainsCompensationAfterLeaseLoss"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferKeepsCompensationAfterLeaseLossAndRollback"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseCleanupIsDurableAcrossSessionReplacement"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEditLeaseCleanupIsDurableAcrossTaskPurge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExpiredSessionTransferLeaseCannotDeleteCompensation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExpiredSessionTransferLeaseCannotRenew"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionTransferCommitRejectsExpiredLease"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDurableSessionTransferIncludesPendingSendNowClaimAttachments"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionActiveReflectsHeldAndWaitingGates"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionActiveIgnoresGenericQueueAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionFIFOWithCancelledWaiter"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionCancellationAtGrantHandsOff"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionRechecksImmediateGrant"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionBudgetAndErrorOwnership"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/insert"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/update"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/remove"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/reorder"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/auto_merge"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/begin_edit"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/end_edit"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/append"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/clear"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/auto_run"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences/renew_edit"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionSQLiteTimeoutDoesNotMutateOrLeakReferences"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionCallbackKeepsCallerContextAndDeadlineError"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionLifecycleBudgetOwnsOnlyAcquisitionTimeout"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionLifecycleBarrierHonorsCancellation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionTimeoutLogsHolder"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSessionAdmissionCallerDeadlineLogsHolder"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithPlanCommentsConsumesAtomically"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithPlanCommentsReplayIsIdempotent"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryPlanCommentReplaySurvivesDrainBeforeTranscript"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithPlanCommentsRejectsTerminalSession"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithPlanCommentsRejectsStaleSessionIncarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithPlanCommentsFailuresPreserveComments/stale_reference"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithPlanCommentsFailuresPreserveComments/queue_full"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithPlanCommentsFailuresPreserveComments/stale_primary"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithPlanCommentsFailuresPreserveComments"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresInsertWithPlanCommentsConcurrentQueueIDConflictIsTyped"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPostgresPlanCommentQueueAdmissionRejectsTerminalAndKeepsReplayUntilAck"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryInsertWithTaskFeedbackQueuesAndConsumesMixedContext"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSQLiteRepositoryTaskFeedbackReplaySurvivesQueueDrain"
+  }
+]

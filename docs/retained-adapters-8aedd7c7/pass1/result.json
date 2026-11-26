@@ -1,0 +1,23 @@
+{
+  "status": "BLOCKED",
+  "source_component": "SOURCE_QUALIFIED_QUEUE_SIDE_ONLY",
+  "complete_route": "NOT_IMPLEMENTED_OR_QUALIFIED",
+  "installed": false,
+  "registered_api_or_tool": false,
+  "target_access_or_mutation": false,
+  "acceptance": "NOT_ADMITTED",
+  "already_completed_compaction": {
+    "authority": "supplied Root evidence only, not refreshed",
+    "bytes": 168595,
+    "version": "5ef558ec-fd21-4f8f-9878-a258a7f8bee0",
+    "sha256": "19abcfd7f55d6d631ea2beecc2120babd544eb7860abe18d1241c8f6bf5b1b2c",
+    "original_entry_linkage": "UNKNOWN",
+    "replay_allowed": false
+  },
+  "remaining": [
+    "genuine complete original-controller per-execution custody producer, present from original execution admission",
+    "canonical same-writer terminal/workflow Store and immutable phase journal integration",
+    "direct prompt/runtime and canonical startup admission fencing",
+    "matching retained-pair source/build attestation and preserving exposure contract"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "status": "LIVE_PREPARATION_AND_ACCEPTANCE_NOT_ADMITTED",
+  "source_component": "QUEUE_SIDE_ONLY_SOURCE_QUALIFIED",
+  "source_validation": {
+    "worktree": "/home/ayattara/Code/kandev-source/.support-worktrees/terminal-reconcile-c120266e",
+    "commit": "6fdb7487743385495f6fa2a314ae1807729db900",
+    "review_manifest_sha256": "3b00528e4f7e641f43424677f2fcea06ab8be87d8291ac02efbf5473cf15709f",
+    "evidence": [
+      "source.json",
+      "reviewed-source-manifest.json",
+      "test-results.json",
+      "independent-review.json",
+      "source-contract.md"
+    ]
+  },
+  "maintainer_owner": "existing Kandev orchestrator/lifecycle maintainer",
+  "finite_next_action": "Disposition matching original-controller execution-admission custody/protocol/build provenance; if no compatible pre-existing mechanism, separately scope a work-preserving alternative resolving custody/birth incompatibility. No target probe is authorized by this artifact.",
+  "required_before_exposure": [
+    "genuine original-controller execution/background custody, complete from original admission",
+    "actual canonical same-writer Store and immutable phase journal, with no replay of completed/unknown instruction",
+    "all normal prompt/runtime/startup admission paths fenced and independently reviewed",
+    "complete deployed core/controller source/hotfix/build attestation and preserving handover/rollback",
+    "Root separately binds exact reviewed activation/reconciliation contract"
+  ],
+  "live_command": null,
+  "reserve_or_dispatch_original_entry": false,
+  "future_acceptance": [
+    "existing completed compaction preserved",
+    "original-entry causal linkage independently proven without payload replay",
+    "canonical full settlement independently read from persisted domain state",
+    "one supported complete current-plan read below200000 bytes",
+    "original caller/task/session/profile/cwd/runtime birth/source/FIFO/background resources preserved"
+  ],
+  "rollback": {
+    "now": "source-only revert may be reviewed; no installed rollback required",
+    "future": "retain immutable journal/fence and phase semantics; no rollback to code that ignores durable fences; preserve all still-needed hotfixes"
+  },
+  "conventional_deploy_if_separately_admitted": "scripts/kandev-safe-deploy; does not solve retained-birth incompatibility"
+}

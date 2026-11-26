@@ -1,0 +1,767 @@
+diff --git a/apps/backend/internal/orchestrator/messagequeue/maintenance_failure_test.go b/apps/backend/internal/orchestrator/messagequeue/maintenance_failure_test.go
+new file mode 100644
+index 0000000000..c5a391deea
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/maintenance_failure_test.go
+@@ -0,0 +1,49 @@
++package messagequeue
++
++import (
++	"context"
++	"testing"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/stretchr/testify/require"
++)
++
++func TestQueueMaintenanceManagedReceiptMutationRollsBack(t *testing.T) {
++	f := newExactHeadFixture(t)
++	input, _, err := f.repo.AdmitManagedInput(context.Background(), f.selection.Identity, managedInputRequest("managed-original", "managed-occurrence", "private fixture", ManagedInputOriginHuman, ""), 10)
++	require.NoError(t, err)
++	var before string
++	require.NoError(t, f.repo.db.Get(&before, `SELECT state FROM managed_input_receipts WHERE input_id=?`, input.ID))
++	_, _, err = runMaintenance(f, maintenanceSelection(f), func(ctx context.Context, tx *sqlx.Tx) error {
++		_, err := tx.ExecContext(ctx, `UPDATE managed_input_receipts SET outcome='fabricated'`)
++		return err
++	})
++	require.ErrorIs(t, err, ErrExactHeadMismatch)
++	var after, outcome string
++	require.NoError(t, f.repo.db.QueryRowx(`SELECT state,outcome FROM managed_input_receipts WHERE input_id=?`, input.ID).Scan(&after, &outcome))
++	require.Equal(t, before, after)
++	require.Empty(t, outcome)
++	var operations int
++	require.NoError(t, f.repo.db.Get(&operations, `SELECT COUNT(*) FROM queue_maintenance_operations`))
++	require.Zero(t, operations)
++}
++
++func TestQueueMaintenanceCancelledOrPanickedCallbackPreservesOriginal(t *testing.T) {
++	t.Run("cancelled", func(t *testing.T) {
++		f := newExactHeadFixture(t)
++		ctx, cancel := context.WithCancel(context.Background())
++		cancel()
++		called := false
++		_, _, err := f.queue.WithQueueMaintenanceTransaction(ctx, f.repo.db, maintenanceSelection(f), func(context.Context, *sqlx.Tx) error { called = true; return nil })
++		require.ErrorIs(t, err, context.Canceled)
++		require.False(t, called)
++		assertMaintenanceRolledBack(t, f)
++	})
++	t.Run("panic", func(t *testing.T) {
++		f := newExactHeadFixture(t)
++		require.Panics(t, func() {
++			_, _, _ = runMaintenance(f, maintenanceSelection(f), func(context.Context, *sqlx.Tx) error { panic("private fixture") })
++		})
++		assertMaintenanceRolledBack(t, f)
++	})
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/maintenance_recovery_test.go b/apps/backend/internal/orchestrator/messagequeue/maintenance_recovery_test.go
+new file mode 100644
+index 0000000000..0a24c1196e
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/maintenance_recovery_test.go
+@@ -0,0 +1,101 @@
++package messagequeue
++
++import (
++	"context"
++	"encoding/json"
++	"path/filepath"
++	"testing"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/stretchr/testify/require"
++)
++
++func TestQueueMaintenanceDeferredCommitFailureIsAtomic(t *testing.T) {
++	f := newExactHeadFixture(t)
++	_, err := f.repo.db.Exec(`CREATE TABLE maintenance_parent(id TEXT PRIMARY KEY);CREATE TABLE maintenance_deferred(id TEXT REFERENCES maintenance_parent(id) DEFERRABLE INITIALLY DEFERRED)`)
++	require.NoError(t, err)
++	callbackFinished := false
++	_, created, err := runMaintenance(f, maintenanceSelection(f), func(ctx context.Context, tx *sqlx.Tx) error {
++		_, err := tx.ExecContext(ctx, `UPDATE maintenance_domain_fixture SET state='completed';INSERT INTO maintenance_deferred VALUES('absent')`)
++		callbackFinished = err == nil
++		return err
++	})
++	require.True(t, callbackFinished)
++	require.Error(t, err)
++	require.False(t, created)
++	assertMaintenanceRolledBack(t, f)
++	f.assertUnchanged(t)
++}
++
++func TestQueueMaintenanceLegacyStaticAdmissionBeforeSchema(t *testing.T) {
++	f := newExactHeadFixture(t)
++	_, err := f.repo.db.Exec(`DROP TABLE queue_maintenance_operations`)
++	require.NoError(t, err)
++	tx, err := f.repo.db.BeginTxx(context.Background(), nil)
++	require.NoError(t, err)
++	err = InsertTaskOwnedInTransaction(context.Background(), tx, f.repo.db, &QueuedMessage{ID: "legacy-admission", SessionID: f.head.SessionID, TaskID: f.head.TaskID}, 10)
++	require.NoError(t, err)
++	require.NoError(t, tx.Rollback())
++	called := false
++	_, _, err = runMaintenance(f, maintenanceSelection(f), func(context.Context, *sqlx.Tx) error { called = true; return nil })
++	require.Error(t, err)
++	require.False(t, called)
++}
++
++func TestQueueMaintenanceRestartPreservesFenceAndLookupOnly(t *testing.T) {
++	f := newExactHeadFixture(t)
++	selection := maintenanceSelection(f)
++	_, _, err := runMaintenance(f, selection, noMaintenanceDomainChange)
++	require.NoError(t, err)
++	path := filepath.Join(t.TempDir(), "synthetic-maintenance.db")
++	_, err = f.repo.db.Exec(`VACUUM INTO ?`, path)
++	require.NoError(t, err)
++	writer, err := sqlx.Open("sqlite3", path)
++	require.NoError(t, err)
++	defer func() { require.NoError(t, writer.Close()) }()
++	repository, err := NewSQLiteRepository(writer, writer)
++	require.NoError(t, err)
++	queue := setupService(t)
++	queue.repo = repository
++	called := false
++	_, created, err := queue.WithQueueMaintenanceTransaction(context.Background(), writer, selection, func(context.Context, *sqlx.Tx) error { called = true; return nil })
++	require.NoError(t, err)
++	require.False(t, created)
++	require.False(t, called)
++	_, err = repository.ReserveHead(context.Background(), f.head.SessionID)
++	require.ErrorIs(t, err, ErrQueueMaintenanceFenced)
++}
++
++func TestQueueMaintenanceStartupPreservesFencedClaimsIncludingLegacy(t *testing.T) {
++	f := newExactHeadFixture(t)
++	encoded, err := json.Marshal(f.head)
++	require.NoError(t, err)
++	_, err = f.repo.db.Exec(`INSERT INTO queue_dispatch_claims(entry_id,session_id,attempt_id,message_json,created_at) VALUES(?,?,'',?,CURRENT_TIMESTAMP)`, f.head.ID, f.head.SessionID, string(encoded))
++	require.NoError(t, err)
++	_, err = f.repo.db.Exec(`INSERT INTO queue_send_now_claims VALUES(?,'','{}',0,CURRENT_TIMESTAMP)`, f.head.SessionID)
++	require.NoError(t, err)
++	_, _, err = runMaintenance(f, maintenanceSelection(f), noMaintenanceDomainChange)
++	require.NoError(t, err)
++	// A separate session's recovery remains visible. The fenced malformed/legacy
++	// claims must never be parsed, migrated, acknowledged, restored or deleted.
++	unrelated := *f.tail
++	unrelated.SessionID = "unrelated-session"
++	encoded, err = json.Marshal(unrelated)
++	require.NoError(t, err)
++	_, err = f.repo.db.Exec(`INSERT INTO queue_dispatch_claims(entry_id,session_id,attempt_id,message_json,created_at) VALUES(?,?,'unrelated-attempt',?,CURRENT_TIMESTAMP)`, unrelated.ID, unrelated.SessionID, string(encoded))
++	require.NoError(t, err)
++	pending, err := f.repo.ListPendingQueueDispatches(context.Background())
++	require.NoError(t, err)
++	require.Len(t, pending, 1)
++	require.Equal(t, unrelated.ID, pending[0].Message.ID)
++	sendNow, err := f.repo.ListPendingSendNowClaims(context.Background())
++	require.NoError(t, err)
++	require.Empty(t, sendNow)
++	for _, query := range []string{`SELECT attempt_id FROM queue_dispatch_claims WHERE session_id=?`, `SELECT claim_id FROM queue_send_now_claims WHERE session_id=?`} {
++		var original string
++		require.NoError(t, f.repo.db.Get(&original, query, f.head.SessionID))
++		require.Empty(t, original)
++	}
++	err = f.repo.DeletePendingQueueDispatch(context.Background(), f.head)
++	require.ErrorIs(t, err, ErrQueueMaintenanceFenced)
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go b/apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go
+new file mode 100644
+index 0000000000..a98a7eb659
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go
+@@ -0,0 +1,68 @@
++package messagequeue
++
++import (
++	"context"
++
++	"github.com/jmoiron/sqlx"
++	internaldb "github.com/kandev/kandev/internal/db"
++)
++
++const queueMaintenanceSQLiteDriver = "sqlite3"
++
++// No expiry/release column: a crash/restart cannot silently reopen admission.
++// A future release needs a separately reviewed canonical/custody disposition;
++// there is no release or public registration path in this source component.
++const queueMaintenanceSchema = `CREATE TABLE IF NOT EXISTS queue_maintenance_operations (
++	operation_id TEXT PRIMARY KEY,
++	task_id TEXT NOT NULL,
++	session_id TEXT NOT NULL UNIQUE,
++	incarnation_id TEXT NOT NULL,
++	selection_json TEXT NOT NULL,
++	audit_sha256 TEXT NOT NULL,
++	created_at TIMESTAMP NOT NULL
++)`
++
++func (r *sqliteRepository) ensureQueueMaintenanceSchema(ctx context.Context) error {
++	if _, err := r.db.ExecContext(ctx, queueMaintenanceSchema); err != nil {
++		return err
++	}
++	if r.db.DriverName() != queueMaintenanceSQLiteDriver {
++		return nil
++	}
++	_, err := r.db.ExecContext(ctx, `
++		CREATE TRIGGER IF NOT EXISTS queue_maintenance_no_replace
++		BEFORE INSERT ON queue_maintenance_operations WHEN EXISTS (
++			SELECT 1 FROM queue_maintenance_operations WHERE operation_id=NEW.operation_id OR session_id=NEW.session_id
++		) BEGIN SELECT RAISE(ABORT,'immutable queue maintenance journal'); END;
++		CREATE TRIGGER IF NOT EXISTS queue_maintenance_no_update
++		BEFORE UPDATE ON queue_maintenance_operations BEGIN SELECT RAISE(ABORT,'immutable queue maintenance journal'); END;
++		CREATE TRIGGER IF NOT EXISTS queue_maintenance_no_delete
++		BEFORE DELETE ON queue_maintenance_operations BEGIN SELECT RAISE(ABORT,'immutable queue maintenance journal'); END;`)
++	return err
++}
++
++func guardQueueMaintenanceTx(ctx context.Context, tx *sqlx.Tx, db *sqlx.DB, sessionID string) error {
++	// Static task lifecycle helpers deliberately operate before the optional
++	// queue store initializes. No maintenance operation can exist without its
++	// schema; its writer still fails closed on absence. Once initialized, the
++	// required-store readiness descriptor requires this table on every boot.
++	present, err := internaldb.TableExistsContext(ctx, tx, "queue_maintenance_operations")
++	if err != nil || !present {
++		return err
++	}
++	var count int
++	if err := tx.GetContext(ctx, &count, db.Rebind(`SELECT COUNT(*) FROM queue_maintenance_operations WHERE session_id=?`), sessionID); err != nil {
++		return err
++	}
++	if count != 0 {
++		return ErrQueueMaintenanceFenced
++	}
++	return nil
++}
++
++func (r *sqliteRepository) maintenanceQueueStateHashTx(ctx context.Context, tx *sqlx.Tx, session string) (string, error) {
++	queries := append(exactQueueStateQueries(),
++		`SELECT * FROM queue_send_now_claims WHERE session_id=? ORDER BY claim_id`,
++		`SELECT * FROM managed_input_receipts WHERE session_id=? ORDER BY input_id`)
++	return r.queueStateHashTx(ctx, tx, session, queries)
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/maintenance_transaction.go b/apps/backend/internal/orchestrator/messagequeue/maintenance_transaction.go
+new file mode 100644
+index 0000000000..62ac4faa8e
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/maintenance_transaction.go
+@@ -0,0 +1,166 @@
++package messagequeue
++
++import (
++	"context"
++	"crypto/sha256"
++	"database/sql"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"time"
++
++	"github.com/google/uuid"
++	"github.com/jmoiron/sqlx"
++)
++
++// ErrQueueMaintenanceFenced preserves the original queue and claims for a
++// separately qualified maintenance disposition. There is deliberately no TTL,
++// automatic release, resend, workflow receipt or public repair API.
++var ErrQueueMaintenanceFenced = errors.New("queue maintenance disposition required")
++
++// QueueMaintenanceSelection is backend-owned preparation, not an authority
++// grant. A future domain adapter must authenticate the caller and hold genuine
++// native custody before entering this queue-side transaction.
++type QueueMaintenanceSelection struct {
++	Identity                     QueueSessionIdentity
++	OperationID                  string
++	RequestSHA256, BindingSHA256 string
++}
++
++type QueueMaintenanceReceipt struct {
++	Selection   QueueMaintenanceSelection
++	AuditSHA256 string
++}
++
++// WithQueueMaintenanceTransaction is a SQLite same-writer NO-RESERVATION seam.
++// It preserves original entries, all dispatch/Send Now/managed claims and queue
++// policy. apply is synchronous bounded domain SQL on tx, without external I/O.
++// It must not Commit/Rollback, change schema or edit the maintenance journal;
++// this trusted domain seam is not a sandbox for arbitrary caller SQL.
++// A failure rolls everything back; an ambiguous commit grants no retry authority.
++// Repeated UUIDs are lookup-only, even after restart; changed identity is denied.
++// This is not a terminal Store, full prompt fence or a controller custody lease.
++func (s *Service) WithQueueMaintenanceTransaction(ctx context.Context, writer *sqlx.DB, selection QueueMaintenanceSelection, apply func(context.Context, *sqlx.Tx) error) (QueueMaintenanceReceipt, bool, error) {
++	var receipt QueueMaintenanceReceipt
++	var created bool
++	r, ok := s.repo.(*sqliteRepository)
++	if !ok || writer == nil || r.db != writer || writer.DriverName() != queueMaintenanceSQLiteDriver || apply == nil || !validQueueMaintenanceSelection(selection) {
++		return receipt, false, ErrExactHeadTransactionUnavailable
++	}
++	err := s.WithSessionAdmission(ctx, selection.Identity.SessionID, func(admitted context.Context) error {
++		var err error
++		receipt, created, err = r.withQueueMaintenanceTransaction(admitted, selection, apply)
++		return err
++	})
++	return receipt, created, err
++}
++
++func validQueueMaintenanceSelection(s QueueMaintenanceSelection) bool {
++	id, err := uuid.Parse(s.OperationID)
++	if err != nil || id.String() != s.OperationID || id == uuid.Nil || s.Identity.TaskID == "" || s.Identity.SessionID == "" || s.Identity.SessionIncarnationID == "" {
++		return false
++	}
++	for _, digest := range []string{s.RequestSHA256, s.BindingSHA256} {
++		bytes, err := hex.DecodeString(digest)
++		if err != nil || len(bytes) != sha256.Size || hex.EncodeToString(bytes) != digest {
++			return false
++		}
++	}
++	return true
++}
++
++func (r *sqliteRepository) withQueueMaintenanceTransaction(ctx context.Context, selection QueueMaintenanceSelection, apply func(context.Context, *sqlx.Tx) error) (QueueMaintenanceReceipt, bool, error) {
++	unlock := r.withSessionLock(selection.Identity.SessionID)
++	defer unlock()
++	tx, err := r.db.BeginTxx(ctx, nil)
++	if err != nil {
++		return QueueMaintenanceReceipt{}, false, err
++	}
++	defer func() { _ = tx.Rollback() }()
++	receipt, found, err := lookupQueueMaintenanceTx(ctx, tx, selection)
++	if err != nil || found {
++		return receipt, false, err
++	}
++	if err = r.guardQueueMaintenanceOwnerTx(ctx, tx, selection.Identity); err != nil {
++		return receipt, false, err
++	}
++	if err = r.applyQueueMaintenanceTx(ctx, tx, selection, apply); err != nil {
++		return receipt, false, err
++	}
++	receipt, found, err = lookupQueueMaintenanceTx(ctx, tx, selection)
++	if err != nil {
++		return QueueMaintenanceReceipt{}, false, err
++	}
++	if !found {
++		return QueueMaintenanceReceipt{}, false, ErrQueueMaintenanceFenced
++	}
++	if err = tx.Commit(); err != nil {
++		return QueueMaintenanceReceipt{}, false, err
++	}
++	return receipt, true, nil
++}
++
++func (r *sqliteRepository) guardQueueMaintenanceOwnerTx(ctx context.Context, tx *sqlx.Tx, identity QueueSessionIdentity) error {
++	if !r.tasksTablePresent || !r.taskSessionsTaskIDPresent {
++		return ErrSessionIdentityMismatch
++	}
++	if err := r.guardOptionalActiveTaskTx(ctx, tx, &identity); err != nil {
++		return err
++	}
++	if err := r.lockSessionTx(ctx, tx, identity.SessionID); err != nil {
++		return err
++	}
++	return r.validateSessionIdentityTx(ctx, tx, identity)
++}
++
++func (r *sqliteRepository) applyQueueMaintenanceTx(ctx context.Context, tx *sqlx.Tx, selection QueueMaintenanceSelection, apply func(context.Context, *sqlx.Tx) error) error {
++	before, err := r.maintenanceQueueStateHashTx(ctx, tx, selection.Identity.SessionID)
++	if err != nil {
++		return err
++	}
++	encoded, err := json.Marshal(selection)
++	if err != nil {
++		return err
++	}
++	digest := sha256.Sum256(encoded)
++	_, err = tx.ExecContext(ctx, r.db.Rebind(`INSERT INTO queue_maintenance_operations
++		(operation_id,task_id,session_id,incarnation_id,selection_json,audit_sha256,created_at)
++		VALUES(?,?,?,?,?,?,?)`), selection.OperationID, selection.Identity.TaskID,
++		selection.Identity.SessionID, selection.Identity.SessionIncarnationID, string(encoded), hex.EncodeToString(digest[:]), time.Now().UTC())
++	if err != nil {
++		return err
++	}
++	if err = apply(ctx, tx); err != nil {
++		return err
++	}
++	if err = r.guardOptionalActiveTaskTx(ctx, tx, &selection.Identity); err != nil {
++		return err
++	}
++	if err = r.validateSessionIdentityTx(ctx, tx, selection.Identity); err != nil {
++		return err
++	}
++	after, err := r.maintenanceQueueStateHashTx(ctx, tx, selection.Identity.SessionID)
++	if err == nil && before != after {
++		return ErrExactHeadMismatch
++	}
++	return err
++}
++
++func lookupQueueMaintenanceTx(ctx context.Context, tx *sqlx.Tx, selection QueueMaintenanceSelection) (QueueMaintenanceReceipt, bool, error) {
++	var receipt QueueMaintenanceReceipt
++	var encoded, audit string
++	var identity QueueSessionIdentity
++	err := tx.QueryRowxContext(ctx, tx.Rebind(`SELECT task_id,session_id,incarnation_id,selection_json,audit_sha256 FROM queue_maintenance_operations WHERE operation_id=?`), selection.OperationID).Scan(&identity.TaskID, &identity.SessionID, &identity.SessionIncarnationID, &encoded, &audit)
++	if errors.Is(err, sql.ErrNoRows) {
++		return receipt, false, nil
++	}
++	if err != nil {
++		return receipt, false, err
++	}
++	digest := sha256.Sum256([]byte(encoded))
++	if identity != selection.Identity || json.Unmarshal([]byte(encoded), &receipt.Selection) != nil || receipt.Selection != selection || audit != hex.EncodeToString(digest[:]) {
++		return QueueMaintenanceReceipt{}, false, ErrQueueMaintenanceFenced
++	}
++	receipt.AuditSHA256 = audit
++	return receipt, true, nil
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/maintenance_transaction_test.go b/apps/backend/internal/orchestrator/messagequeue/maintenance_transaction_test.go
+new file mode 100644
+index 0000000000..ce37faeadc
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/maintenance_transaction_test.go
+@@ -0,0 +1,179 @@
++package messagequeue
++
++import (
++	"context"
++	"errors"
++	"strings"
++	"sync"
++	"testing"
++
++	"github.com/google/uuid"
++	"github.com/jmoiron/sqlx"
++	"github.com/stretchr/testify/require"
++)
++
++func maintenanceSelection(f *exactHeadFixture) QueueMaintenanceSelection {
++	return QueueMaintenanceSelection{Identity: f.selection.Identity, OperationID: uuid.NewString(), RequestSHA256: strings.Repeat("a", 64), BindingSHA256: strings.Repeat("b", 64)}
++}
++
++func noMaintenanceDomainChange(context.Context, *sqlx.Tx) error { return nil }
++
++func runMaintenance(f *exactHeadFixture, selection QueueMaintenanceSelection, apply func(context.Context, *sqlx.Tx) error) (QueueMaintenanceReceipt, bool, error) {
++	return f.queue.WithQueueMaintenanceTransaction(context.Background(), f.repo.db, selection, apply)
++}
++
++func TestQueueMaintenanceTransactionNoReservationAndRepeat(t *testing.T) {
++	f := newExactHeadFixture(t)
++	selection := maintenanceSelection(f)
++	calls := 0
++	receipt, created, err := runMaintenance(f, selection, func(ctx context.Context, tx *sqlx.Tx) error {
++		calls++
++		_, err := tx.ExecContext(ctx, `UPDATE maintenance_domain_fixture SET state='completed' WHERE id='original'`)
++		return err
++	})
++	require.NoError(t, err)
++	require.True(t, created)
++	require.Equal(t, selection, receipt.Selection)
++	require.Len(t, receipt.AuditSHA256, 64)
++	assertMaintenanceNoReservation(t, f)
++	_, created, err = runMaintenance(f, selection, func(context.Context, *sqlx.Tx) error { calls++; return nil })
++	require.NoError(t, err)
++	require.False(t, created)
++	require.Equal(t, 1, calls)
++	selection.RequestSHA256 = strings.Repeat("c", 64)
++	_, _, err = runMaintenance(f, selection, noMaintenanceDomainChange)
++	require.ErrorIs(t, err, ErrQueueMaintenanceFenced)
++}
++
++func assertMaintenanceNoReservation(t *testing.T, f *exactHeadFixture) {
++	t.Helper()
++	rows, err := f.repo.ListBySession(context.Background(), f.head.SessionID)
++	require.NoError(t, err)
++	require.Len(t, rows, 2)
++	require.Equal(t, f.head.ID, rows[0].ID)
++	require.Equal(t, f.selection.PayloadSHA256, ExactHeadPayloadSHA256(&rows[0]))
++	require.Equal(t, f.tail.ID, rows[1].ID)
++	require.Equal(t, f.tail.Position, rows[1].Position)
++	var claims int
++	require.NoError(t, f.repo.db.Get(&claims, `SELECT COUNT(*) FROM queue_dispatch_claims`))
++	require.Zero(t, claims)
++}
++
++func TestQueueMaintenanceTransactionRollbackAndMutationDenials(t *testing.T) {
++	for name, query := range map[string]string{
++		"original": `DELETE FROM queued_messages`, "policy": `UPDATE queue_session_state SET auto_run=0`,
++		"claim":             `INSERT INTO queue_send_now_claims VALUES('session-exact','forged','{}',0,CURRENT_TIMESTAMP)`,
++		"journal_update":    `UPDATE queue_maintenance_operations SET audit_sha256='forged'`,
++		"journal_delete":    `DELETE FROM queue_maintenance_operations`,
++		"owner_incarnation": `UPDATE task_sessions SET queue_incarnation_id='wrong'`,
++		"owner_task":        `UPDATE task_sessions SET task_id='wrong'`,
++		"replace_fence":     `INSERT OR REPLACE INTO queue_maintenance_operations SELECT operation_id,task_id,'wrong-session',incarnation_id,selection_json,audit_sha256,created_at FROM queue_maintenance_operations`,
++		"replace_operation": `INSERT OR REPLACE INTO queue_maintenance_operations SELECT 'wrong-operation',task_id,session_id,incarnation_id,selection_json,audit_sha256,created_at FROM queue_maintenance_operations`,
++	} {
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			_, created, err := runMaintenance(f, maintenanceSelection(f), func(ctx context.Context, tx *sqlx.Tx) error {
++				_, err := tx.ExecContext(ctx, query)
++				return err
++			})
++			require.Error(t, err)
++			require.False(t, created)
++			assertMaintenanceRolledBack(t, f)
++		})
++	}
++	t.Run("domain_error", func(t *testing.T) {
++		f := newExactHeadFixture(t)
++		_, _, err := runMaintenance(f, maintenanceSelection(f), func(ctx context.Context, tx *sqlx.Tx) error {
++			_, err := tx.ExecContext(ctx, `UPDATE maintenance_domain_fixture SET state='completed'`)
++			if err != nil {
++				return err
++			}
++			return errSyntheticExactRollback
++		})
++		require.ErrorIs(t, err, errSyntheticExactRollback)
++		f.assertUnchanged(t)
++		assertMaintenanceRolledBack(t, f)
++	})
++}
++
++func assertMaintenanceRolledBack(t *testing.T, f *exactHeadFixture) {
++	t.Helper()
++	assertMaintenanceNoReservation(t, f)
++	var operations int
++	require.NoError(t, f.repo.db.Get(&operations, `SELECT COUNT(*) FROM queue_maintenance_operations`))
++	require.Zero(t, operations)
++}
++
++func TestQueueMaintenanceFenceOrdinaryAndBypassAdmissions(t *testing.T) {
++	f := newExactHeadFixture(t)
++	_, _, err := runMaintenance(f, maintenanceSelection(f), noMaintenanceDomainChange)
++	require.NoError(t, err)
++	_, err = f.repo.ReserveHead(context.Background(), f.head.SessionID)
++	require.ErrorIs(t, err, ErrQueueMaintenanceFenced)
++	_, _, err = f.repo.ReserveHeadIfAutoRun(context.Background(), f.head.SessionID)
++	require.ErrorIs(t, err, ErrQueueMaintenanceFenced)
++	_, err = f.repo.ClaimSendNow(context.Background(), f.head.SessionID, nil)
++	require.Error(t, err)
++	tx, err := f.repo.db.BeginTxx(context.Background(), nil)
++	require.NoError(t, err)
++	err = InsertTaskOwnedInTransaction(context.Background(), tx, f.repo.db, &QueuedMessage{ID: "new-original", SessionID: f.head.SessionID, TaskID: f.head.TaskID}, 10)
++	require.ErrorIs(t, err, ErrQueueMaintenanceFenced)
++	require.NoError(t, tx.Rollback())
++	_, _, err = f.repo.AdmitManagedInput(context.Background(), f.selection.Identity, managedInputRequest("new-managed", "new-occurrence", "new", ManagedInputOriginHuman, ""), 10)
++	require.ErrorIs(t, err, ErrQueueMaintenanceFenced)
++	assertMaintenanceNoReservation(t, f)
++}
++
++func TestQueueMaintenanceWrongIdentityAndPartialWriterDenied(t *testing.T) {
++	for _, field := range []string{"task", "session", "incarnation", "uuid", "hash"} {
++		t.Run(field, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			selection := maintenanceSelection(f)
++			switch field {
++			case "task":
++				selection.Identity.TaskID = "wrong"
++			case "session":
++				selection.Identity.SessionID = "wrong"
++			case "incarnation":
++				selection.Identity.SessionIncarnationID = "wrong"
++			case "uuid":
++				selection.OperationID = "not-uuid"
++			case "hash":
++				selection.BindingSHA256 = "unproven"
++			}
++			called := false
++			_, _, err := runMaintenance(f, selection, func(context.Context, *sqlx.Tx) error { called = true; return nil })
++			require.Error(t, err)
++			require.False(t, called)
++			assertMaintenanceRolledBack(t, f)
++		})
++	}
++	f := newExactHeadFixture(t)
++	_, _, err := f.queue.WithQueueMaintenanceTransaction(context.Background(), nil, maintenanceSelection(f), noMaintenanceDomainChange)
++	require.ErrorIs(t, err, ErrExactHeadTransactionUnavailable)
++}
++
++func TestQueueMaintenanceConcurrentOperationsOneFence(t *testing.T) {
++	f := newExactHeadFixture(t)
++	var group sync.WaitGroup
++	errorsByOperation := make([]error, 2)
++	for i := range errorsByOperation {
++		selection := maintenanceSelection(f)
++		group.Add(1)
++		go func() {
++			defer group.Done()
++			_, _, errorsByOperation[i] = runMaintenance(f, selection, noMaintenanceDomainChange)
++		}()
++	}
++	group.Wait()
++	winners := 0
++	for _, err := range errorsByOperation {
++		if err == nil {
++			winners++
++		} else {
++			require.True(t, errors.Is(err, ErrQueueMaintenanceFenced))
++		}
++	}
++	require.Equal(t, 1, winners)
++	assertMaintenanceNoReservation(t, f)
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/repository_dispatch_recovery.go b/apps/backend/internal/orchestrator/messagequeue/repository_dispatch_recovery.go
+index 0601771267..41d8cab537 100644
+--- a/apps/backend/internal/orchestrator/messagequeue/repository_dispatch_recovery.go
++++ b/apps/backend/internal/orchestrator/messagequeue/repository_dispatch_recovery.go
+@@ -63,7 +63,8 @@ func (r *sqliteRepository) ensureQueueDispatchRecoverySchema(ctx context.Context
+ 	`); err != nil && !internaldb.IsDuplicateColumnError(err) {
+ 		return fmt.Errorf("add queue dispatch payload hash: %w", err)
+ 	}
+-	rows, err := r.db.QueryxContext(ctx, `SELECT entry_id FROM queue_dispatch_claims WHERE attempt_id = ''`)
++	rows, err := r.db.QueryxContext(ctx, `SELECT entry_id FROM queue_dispatch_claims c WHERE attempt_id = '' AND NOT EXISTS (
++		SELECT 1 FROM queue_maintenance_operations m WHERE m.session_id=c.session_id)`)
+ 	if err != nil {
+ 		return fmt.Errorf("list queue dispatches without attempt ids: %w", err)
+ 	}
+@@ -86,7 +87,8 @@ func (r *sqliteRepository) ensureQueueDispatchRecoverySchema(ctx context.Context
+ 	for _, entryID := range entryIDs {
+ 		if _, err := r.db.ExecContext(ctx, r.db.Rebind(`
+ 			UPDATE queue_dispatch_claims SET attempt_id = ?
+-			WHERE entry_id = ? AND attempt_id = ''
++			WHERE entry_id = ? AND attempt_id = '' AND NOT EXISTS (
++				SELECT 1 FROM queue_maintenance_operations m WHERE m.session_id=queue_dispatch_claims.session_id)
+ 		`), uuid.NewString(), entryID); err != nil {
+ 			return fmt.Errorf("backfill queue dispatch attempt id: %w", err)
+ 		}
+@@ -122,7 +124,9 @@ func (r *sqliteRepository) ListPendingQueueDispatches(ctx context.Context) ([]Pe
+ 	}
+ 	rows, err := r.db.QueryxContext(ctx, `
+ 		SELECT attempt_id, message_json, accepted, protocol_mode, submission_id, payload_hash
+-		FROM queue_dispatch_claims ORDER BY created_at, entry_id
++		FROM queue_dispatch_claims c WHERE NOT EXISTS (
++			SELECT 1 FROM queue_maintenance_operations m WHERE m.session_id=c.session_id
++		) ORDER BY created_at, entry_id
+ 	`)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("list pending queue dispatch: %w", err)
+diff --git a/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go b/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go
+index 9e3849e79f..d61e51d8c0 100644
+--- a/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go
++++ b/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go
+@@ -143,11 +143,18 @@ func matchesExactOrdinaryHead(msg *QueuedMessage, s ExactHeadSelection) bool {
+ // domain callback cannot silently edit another entry or alter the claim it
+ // just received. Values never leave the writer; only the digest is compared.
+ func (r *sqliteRepository) exactQueueStateHashTx(ctx context.Context, tx *sqlx.Tx, session string) (string, error) {
+-	queries := []string{
++	return r.queueStateHashTx(ctx, tx, session, exactQueueStateQueries())
++}
++
++func exactQueueStateQueries() []string {
++	return []string{
+ 		`SELECT id,task_id,position,content,model,plan_mode,attachments_json,metadata_json,queued_at,queued_by FROM queued_messages WHERE session_id=? ORDER BY position,id`,
+ 		`SELECT entry_id,attempt_id,message_json,accepted,protocol_mode,submission_id,payload_hash,created_at FROM queue_dispatch_claims WHERE session_id=? ORDER BY entry_id`,
+ 		`SELECT * FROM queue_session_state WHERE session_id=?`,
+ 	}
++}
++
++func (r *sqliteRepository) queueStateHashTx(ctx context.Context, tx *sqlx.Tx, session string, queries []string) (string, error) {
+ 	digest := sha256.New()
+ 	for _, query := range queries {
+ 		rows, err := tx.QueryxContext(ctx, r.db.Rebind(query), session)
+diff --git a/apps/backend/internal/orchestrator/messagequeue/repository_send_now_recovery.go b/apps/backend/internal/orchestrator/messagequeue/repository_send_now_recovery.go
+index 830c19b346..aa48d15cf8 100644
+--- a/apps/backend/internal/orchestrator/messagequeue/repository_send_now_recovery.go
++++ b/apps/backend/internal/orchestrator/messagequeue/repository_send_now_recovery.go
+@@ -34,7 +34,8 @@ func (r *sqliteRepository) ensureSendNowClaimRecoverySchema(ctx context.Context)
+ 	if _, err := r.db.ExecContext(ctx, `ALTER TABLE queue_send_now_claims ADD COLUMN claim_id TEXT NOT NULL DEFAULT ''`); err != nil && !internaldb.IsDuplicateColumnError(err) {
+ 		return fmt.Errorf("add Send Now claim identity: %w", err)
+ 	}
+-	rows, err := r.db.QueryxContext(ctx, `SELECT session_id FROM queue_send_now_claims WHERE claim_id = ''`)
++	rows, err := r.db.QueryxContext(ctx, `SELECT session_id FROM queue_send_now_claims c WHERE claim_id = '' AND NOT EXISTS (
++		SELECT 1 FROM queue_maintenance_operations m WHERE m.session_id=c.session_id)`)
+ 	if err != nil {
+ 		return fmt.Errorf("list Send Now claims without identities: %w", err)
+ 	}
+@@ -57,7 +58,8 @@ func (r *sqliteRepository) ensureSendNowClaimRecoverySchema(ctx context.Context)
+ 	for _, sessionID := range sessionIDs {
+ 		if _, err := r.db.ExecContext(ctx, r.db.Rebind(`
+ 			UPDATE queue_send_now_claims SET claim_id = ?
+-			WHERE session_id = ? AND claim_id = ''
++			WHERE session_id = ? AND claim_id = '' AND NOT EXISTS (
++				SELECT 1 FROM queue_maintenance_operations m WHERE m.session_id=queue_send_now_claims.session_id)
+ 		`), uuid.NewString(), sessionID); err != nil {
+ 			return fmt.Errorf("backfill Send Now claim identity: %w", err)
+ 		}
+@@ -252,7 +254,9 @@ func (r *sqliteRepository) ListPendingSendNowClaims(ctx context.Context) ([]Pend
+ 	}
+ 	rows, err := r.db.QueryxContext(
+ 		ctx,
+-		`SELECT claim_id, claim_json, accepted FROM queue_send_now_claims ORDER BY created_at, session_id`,
++		`SELECT claim_id, claim_json, accepted FROM queue_send_now_claims c WHERE NOT EXISTS (
++			SELECT 1 FROM queue_maintenance_operations m WHERE m.session_id=c.session_id
++		) ORDER BY created_at, session_id`,
+ 	)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("list Send Now claims: %w", err)
+diff --git a/apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go b/apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go
+index 499b442986..5a102e55ca 100644
+--- a/apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go
++++ b/apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go
+@@ -44,6 +44,9 @@ type sqliteRepository struct {
+ // and reader are taken from the shared DB pool. initSchema runs idempotently.
+ func NewSQLiteRepository(writer, reader *sqlx.DB) (Repository, error) {
+ 	r := &sqliteRepository{db: writer, ro: reader, sessionLocks: make(map[string]*sync.Mutex)}
++	if err := r.ensureQueueMaintenanceSchema(context.Background()); err != nil {
++		return nil, fmt.Errorf("messagequeue: init maintenance schema: %w", err)
++	}
+ 	if err := r.initSchema(); err != nil {
+ 		return nil, fmt.Errorf("messagequeue: init schema: %w", err)
+ 	}
+@@ -597,7 +600,7 @@ func lockSessionTxIn(ctx context.Context, tx *sqlx.Tx, db *sqlx.DB, sessionID st
+ 		// SQLite has a single writer: the INSERT above already holds the
+ 		// database write lock for this transaction, serializing it against
+ 		// every other writer. FOR UPDATE is not valid SQLite syntax.
+-		return nil
++		return guardQueueMaintenanceTx(ctx, tx, db, sessionID)
+ 	}
+ 	var one int
+ 	if err := tx.GetContext(ctx, &one, db.Rebind(`
+@@ -605,7 +608,7 @@ func lockSessionTxIn(ctx context.Context, tx *sqlx.Tx, db *sqlx.DB, sessionID st
+ 	`), sessionID); err != nil {
+ 		return fmt.Errorf("acquire queue session lock: %w", err)
+ 	}
+-	return nil
++	return guardQueueMaintenanceTx(ctx, tx, db, sessionID)
+ }
+ 
+ func (r *sqliteRepository) withSessionLock(sessionID string) func() {
+diff --git a/apps/backend/internal/persistence/requiredstores/catalog.go b/apps/backend/internal/persistence/requiredstores/catalog.go
+index db12b2f835..5b9f7ea61d 100644
+--- a/apps/backend/internal/persistence/requiredstores/catalog.go
++++ b/apps/backend/internal/persistence/requiredstores/catalog.go
+@@ -82,7 +82,7 @@ var catalog = []Descriptor{
+ 	{ID: "auth-hostnames", OwnerPackage: "internal/auth/hostnames", RequiredTables: []string{"auth_hostname_cache"}, DependsOn: []string{"auth"}, Capabilities: []Capability{CapabilityTimestamp, CapabilityConflict}, Sweep: startup.StepStoresRepositories},
+ 	{ID: "organizations", OwnerPackage: "internal/org", RequiredTables: []string{"orgs"}, DependsOn: []string{storeIDUser}, Capabilities: []Capability{CapabilityBoolean, CapabilityTimestamp, CapabilityConflict}, Sweep: startup.StepStoresServices},
+ 	{ID: "organization-units", OwnerPackage: "internal/orgunit", RequiredTables: []string{"org_units"}, DependsOn: []string{"organizations"}, Capabilities: []Capability{CapabilityTimestamp, CapabilityConflict}, Sweep: startup.StepStoresServices},
+-	{ID: "message-queue", OwnerPackage: "internal/orchestrator/messagequeue", RequiredTables: []string{"queued_messages", "queue_admission_receipts"}, DependsOn: []string{storeIDTask}, Capabilities: []Capability{CapabilityBoolean, CapabilityTimestamp, CapabilityConflict, CapabilityTransaction}, Sweep: startup.StepStoresServices},
++	{ID: "message-queue", OwnerPackage: "internal/orchestrator/messagequeue", RequiredTables: []string{"queued_messages", "queue_admission_receipts", "queue_maintenance_operations"}, DependsOn: []string{storeIDTask}, Capabilities: []Capability{CapabilityBoolean, CapabilityTimestamp, CapabilityConflict, CapabilityTransaction}, Sweep: startup.StepStoresServices},
+ 	{ID: "task-share", OwnerPackage: "internal/task/share", RequiredTables: []string{"task_shares"}, DependsOn: []string{storeIDTask}, Capabilities: []Capability{CapabilityTimestamp, CapabilityConflict}, Sweep: startup.StepStoresServices},
+ 	{ID: "telemetry-contract", OwnerPackage: "internal/telemetrycontract", RequiredTables: []string{"telemetry_activations"}, DependsOn: []string{storeIDSchemaMeta}, Capabilities: []Capability{CapabilityTimestamp, CapabilityConflict}, Sweep: startup.StepStoresRepositories},
+ 	{ID: "delivery", OwnerPackage: "internal/delivery", RequiredTables: []string{"task_delivery_ledger"}, DependsOn: []string{storeIDTask}, Capabilities: []Capability{CapabilityTimestamp, CapabilityConflict, CapabilityTransaction}, Sweep: startup.StepStoresServices},
+diff --git a/docs/plans/terminal-wakeup-maintenance/n384-queue-fence.md b/docs/plans/terminal-wakeup-maintenance/n384-queue-fence.md
+new file mode 100644
+index 0000000000..65e3f9ebb3
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/n384-queue-fence.md
+@@ -0,0 +1,29 @@
++# N384 queue-side no-reservation source component
++
++Request 8aedd7c7-539e-43af-ae04-6f34afefd1df, escalation pass 1. This adds actual SQLite queue-side infrastructure; it does not activate or register a maintenance operation. The original compaction is already completed. Unknown original-entry linkage never permits another reservation, delivery or compaction.
++
++## Contract
++
++`messagequeue.Service.WithQueueMaintenanceTransaction` requires the exact queue writer, a current task/session/incarnation and a canonical operation UUID with request/binding hashes. Future callers must authenticate the unchanged principal, derive these hashes from real prepared evidence and hold genuine original-controller custody. Passing hashes does not supply that authority. No HTTP/MCP/tool route invokes this method.
++
++The existing service admission gate, repository lock and single SQLite writer serialize a bounded synchronous domain callback. That trusted callback must not commit/roll back, change schema, edit the journal or perform external I/O; this seam is not an arbitrary-SQL sandbox. No FIFO entry is reserved. An immutable operation row and its session fence commit with the callback or both roll back. The before/after digest covers original queue rows, dispatch claims, Send Now claims, managed-input receipts and queue policy. For new operations the original task/session/incarnation is checked again after the callback. Update, delete and replacement-insert triggers protect the journal, and readback verifies both indexed identity and encoded selection. Repeated UUIDs return matching immutable history before current-owner revalidation, without callback or dispatch authority; altered bindings or a competing operation for the same session fail closed. An ambiguous commit is not retry permission.
++
++The operation row is an immutable identity audit, not a canonical workflow/full-settlement receipt or a mutable phase journal. There is deliberately no release/expiry/dispatch API. A future reviewed disposition must justify release without deleting history. Do not install this component as a complete terminal Store.
++
++## Production queue integration and limits
++
++The shared `lockSessionTxIn` checks the fence, covering ordinary queue admission/mutation, external task-owned transaction insertion, managed inputs and queue claim mutations. Startup dispatch and Send Now enumeration omits fenced sessions without deleting their claims. Legacy attempt-ID migration also leaves those rows untouched. A stale enumerated claim cannot be mutated after a fence commits; the typed fence error is conservative and can still abort startup. Unrelated sessions present in a stable startup enumeration remain visible.
++
++Static task lifecycle helpers intentionally work before the optional queue store initializes. A missing maintenance table means no maintenance fence for that legacy composition; other SQL errors propagate. The maintenance writer itself requires the table and fails on absence. The existing required-store descriptor includes the new table after initialization. This is not protection against a database administrator dropping schema.
++
++SQLite schema replay retains fences and triggers. PostgreSQL gets the portable empty table through the existing schema owner, but the maintenance writer rejects non-SQLite drivers. PostgreSQL maintenance immutability and concurrency are not qualified here.
++
++Direct prompt/turn creation, conversation receipts, canonical workflow settlement and controller admissions do not all enter this queue guard. Startup canonical recovery-block writes are also outside this component. Consequently this is a **queue-side** fence, not the requested complete normal-intake/startup admission fence. No source review or fixture result establishes complete custody for the retained execution.
++
++## Required remaining mechanism
++
++A genuine producer needs complete versioned registration coverage from execution admission, and an original-controller lease that coherently prevents changes in prompt, cancellation/reset/route and foreground/background registration ownership. Runtime binding leases and legacy workload snapshots cannot supply it. A producer compiled for future controllers cannot retroactively attest unknown old-execution history. No new observer, actor replacement or teardown admission method is a preserving substitute.
++
++The production terminal Store must derive lawful causal instruction/workflow history, join canonical settlement and an append-only phase journal with the complete admission fence, and run independent canonical readback. For this incident, reconciliation must link the already-completed compaction without dispatch. Missing linkage stays unknown. This component writes no canonical terminal/workflow proof and exposes no live preparation or acceptance command.
++
++Before any exposure, independently qualify those remaining paths, obtain matching deployed-core/controller source and build provenance, and resolve the retained-birth activation incompatibility. Retain all Python image/capture/history/volume/lifecycle repairs. A Python module swap cannot activate these Go changes. A future rollback must preserve durable fences and history; reverting code that does not understand an existing fence is unsafe. No live installation, build for replacement, rollback or restart is authorized by this source work.

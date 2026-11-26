@@ -1,0 +1,170 @@
+[
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofReadsFullSettlementWithoutWrites"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsBlockResolvedOnly"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/block-resolved"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-completed-time"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/archived"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/unfinished-workflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/unfinished-turn"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-full"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/wrong-terminal"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-workflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/projection"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-wakeup"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/wrong-disposition"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/state-mismatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/foreign-workflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/execution"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/outcome"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/submission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/generation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/missing-task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/session"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/execution"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/incarnation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/stream"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/turn"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/sequence"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/missing-execution"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors/wakeup"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors/generation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors/submission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors/independent-block"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofSupportsRetiredEnvelopeOnlyWithCheckpoint"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofSupportsRetiredEnvelopeOnlyWithCheckpoint/unretired"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofSupportsRetiredEnvelopeOnlyWithCheckpoint/retired"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofUsesReaderSnapshotDuringWriter"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofReaderFailureIsNotProof"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofRefusesWriterAsReader"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalMaintenanceCanonicalProofNilRepositoryIsUnavailable"
+  }
+]

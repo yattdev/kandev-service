@@ -1,0 +1,26 @@
+{
+  "deployment_base_before_evidence": "b7ffb977bb23dcd373d0adc0b94dbe2fbd453d72",
+  "deployment_branch": "main",
+  "operations_deployment_source_sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+  "source_module_edited_by_this_request": false,
+  "operations_installed_sha256": "NOT_REFRESHED",
+  "historical_reported_installed_operations_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "fresh_binary_controller_or_target_access": false,
+  "source_candidate_preserves": [
+    "c120 guarded core",
+    "canonical SQLite reader",
+    "exact original FIFO transaction seam",
+    "custody copy and partial acquire safety",
+    "N384 completed/unknown instruction no-replay guard"
+  ],
+  "python_lineage_untouched": [
+    "1daf optional WorkingDir",
+    "0297 capture index",
+    "d6e9 curated tag ownership",
+    "native successful capture/history",
+    "image/volume/lifecycle",
+    "e880 source-only strict metadata candidate"
+  ],
+  "core_controller_hotfix_superset_build": "NOT_QUALIFIED: complete matching source/build/hotfix manifest missing",
+  "live_rollback": "NOT_APPLICABLE: nothing installed"
+}

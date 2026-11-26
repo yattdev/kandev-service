@@ -1,0 +1,1446 @@
+[
+  {
+    "status": "PASS",
+    "test": "TestCoordinatorConformanceRejectsUnpersistedNamePatch"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExecutorOwnershipStoreConformance"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExecutorOwnershipStoreConformance/sqlite3"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestExecutorOwnershipStoreConformance/pgx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExecutorProfileScriptsStoreConformance"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExecutorProfileScriptsStoreConformance/sqlite3"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine/run_insert"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine/run_update"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine/operation_insert"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine/operation_update"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreCatalogCompleteness"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAdapterIDsMatchExpectedCatalogSet"
+  },
+  {
+    "status": "PASS",
+    "test": "TestSchemaInitializerRejectsUnmappedDescriptor"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOwnerBehaviorCoverage"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/harness/sqlite3"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/harness/sqlite3/engine-behavior"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/harness/pgx"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/schema-meta"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/schema-meta/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/schema-meta/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/schema-meta/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/analytics"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/analytics/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/analytics/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/analytics/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/analytics/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/agent-settings"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/agent-settings/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/agent-settings/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/agent-settings/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/agent-settings/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/agent-settings/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/agent-settings/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/user"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/user/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/user/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/user/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/user/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/user/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/user/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/notification"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/notification/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/notification/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/notification/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/notification/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/notification/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/notification/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/editor"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/editor/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/editor/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/editor/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/editor/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/editor/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompts"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompts/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompts/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompts/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompts/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompts/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/utility"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/utility/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/utility/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/utility/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/utility/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/utility/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/utility/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/terminal"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/terminal/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/terminal/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/terminal/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/terminal/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/terminal/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/terminal/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/quick-terminal"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/quick-terminal/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/quick-terminal/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/quick-terminal/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/quick-terminal/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/quick-terminal/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/runtime-flags"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/runtime-flags/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/runtime-flags/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/runtime-flags/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/runtime-flags/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/runtime-flags/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/runtime-flags/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/secrets"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/secrets/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/secrets/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/secrets/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/secrets/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/secrets/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/secrets/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/system-settings"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/system-settings/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/system-settings/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/system-settings/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/system-settings/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/system-settings/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth-hostnames"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth-hostnames/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth-hostnames/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth-hostnames/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth-hostnames/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/auth-hostnames/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organizations"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organizations/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organizations/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organizations/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organizations/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organizations/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organizations/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organization-units"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organization-units/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organization-units/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organization-units/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organization-units/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/organization-units/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/message-queue"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/message-queue/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/message-queue/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/message-queue/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/message-queue/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/message-queue/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/message-queue/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/message-queue/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task-share"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task-share/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task-share/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task-share/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task-share/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/task-share/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/telemetry-contract"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/telemetry-contract/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/telemetry-contract/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/telemetry-contract/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/telemetry-contract/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/telemetry-contract/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/delivery"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/delivery/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/delivery/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/delivery/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/delivery/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/delivery/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/delivery/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/storage"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/storage/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/storage/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/storage/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/storage/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/storage/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/storage/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instances"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instances/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instances/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instances/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instances/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instances/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instances/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-marketplace"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-marketplace/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-marketplace/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-marketplace/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-marketplace/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-marketplace/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-marketplace/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-settings"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-settings/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-settings/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-settings/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-settings/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-settings/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-settings/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-state"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-state/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-state/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-state/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-state/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-state/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-state/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instance-state"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instance-state/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instance-state/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instance-state/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instance-state/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instance-state/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-instance-state/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-command-receipts"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-command-receipts/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-command-receipts/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-command-receipts/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-user-state"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-user-state/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-user-state/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-user-state/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-user-state/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-user-state/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/plugin-user-state/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/canvas"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/canvas/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/canvas/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/canvas/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/canvas/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/canvas/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/canvas/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/canvas/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/github"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/github/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/github/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/github/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/github/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/github/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/github/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/gitlab"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/gitlab/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/gitlab/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/gitlab/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/gitlab/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/gitlab/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/gitlab/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/jira"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/jira/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/jira/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/jira/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/jira/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/jira/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/jira/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/linear"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/linear/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/linear/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/linear/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/linear/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/linear/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/linear/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/sentry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/sentry/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/sentry/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/sentry/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/sentry/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/sentry/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/sentry/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow-sync"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow-sync/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow-sync/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow-sync/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow-sync/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow-sync/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/workflow-sync/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompt-sync"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompt-sync/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompt-sync/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompt-sync/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompt-sync/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompt-sync/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/prompt-sync/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office-config-sync"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office-config-sync/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office-config-sync/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office-config-sync/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office-config-sync/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office-config-sync/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/office-config-sync/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/automation"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/automation/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/automation/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/automation/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/automation/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/automation/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/automation/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/automation/transaction"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/coordinator"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/coordinator/fresh"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/coordinator/replay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/coordinator/crud"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/coordinator/boolean"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/coordinator/timestamp"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/coordinator/conflict"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreConformance/sqlite3/coordinator/transaction"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/schema-meta"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/task"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/workflow"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/analytics"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/agent-settings"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/user"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/notification"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/editor"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/prompts"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/utility"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/office"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/terminal"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/quick-terminal"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/runtime-flags"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/auth"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/secrets"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/system-settings"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/auth-hostnames"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/organizations"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/organization-units"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/message-queue"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/task-share"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/telemetry-contract"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/delivery"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/storage"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/plugin-instances"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/plugin-marketplace"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/plugin-settings"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/plugin-state"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/plugin-instance-state"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/plugin-command-receipts"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/plugin-user-state"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/canvas"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/github"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/gitlab"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/jira"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/linear"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/sentry"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/workflow-sync"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/prompt-sync"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/office-config-sync"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/automation"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestStoreConformance/pgx/coordinator"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUpgradeFixtureManifest"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPreviousStableUpgrade"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPreviousStableUpgrade/sqlite3/v0.93.0"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPreviousStableUpgrade/pgx/v0.93.0"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPreviousStableUpgrade_BackfillsLegacyActiveDynamicRoutes"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPreviousStableUpgrade_BackfillsLegacyActiveDynamicRoutes/sqlite3/v0.93.0"
+  },
+  {
+    "status": "SKIP",
+    "test": "TestPreviousStableUpgrade_BackfillsLegacyActiveDynamicRoutes/pgx/v0.93.0"
+  }
+]

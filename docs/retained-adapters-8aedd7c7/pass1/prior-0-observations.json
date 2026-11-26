@@ -1,0 +1,382 @@
+[
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackCannotBeReplacedByReceiptBooleans"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackCannotBeReplacedByReceiptBooleans/false"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackCannotBeReplacedByReceiptBooleans/error"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackCannotBeReplacedByReceiptBooleans/before-delivery"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMissingCanonicalReaderNeverCommits"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims/complete"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims/block-resolved"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims/missing-workflow"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims/wakeup-after-claim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInPlaceCustodyChangesCannotRewriteExpectedProof"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInPlaceCustodyChangesCannotRewriteExpectedProof/before-commit"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInPlaceCustodyChangesCannotRewriteExpectedProof/after-commit"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInPlaceCustodyChangesCannotRewriteExpectedProof/before-delivery"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStoreEvidenceCopyCannotRewriteCustodyBaseline"
+  },
+  {
+    "status": "PASS",
+    "test": "TestPartialCustodyAcquireFailureReleasesReturnedLease"
+  },
+  {
+    "status": "PASS",
+    "test": "TestMissingAdaptersNeverCreateAuthority"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExactOperationAcceptsOneOriginalEntry"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAuthenticatedRoleAndCallerAreRequired"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStrictSchemaRejectsAuthorityAndDuplicateKeys"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/CallerTaskID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/CallerSessionID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/WorkspaceID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/TaskID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/SessionID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/ProfileID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/ExecutionID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/IncarnationID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/HarnessGeneration"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/PromptGeneration"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/StreamID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/SubmissionID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/TerminalTurnID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/TerminalSequence"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/WakeupTurnID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/QueueEntryID"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/QueuePosition"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/QueuePayloadSHA256"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/RootIdentitySHA256"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/ControllerBirthSHA256"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/AgentBirthSHA256"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryBindingFieldIsFenced/PolicyRevisionSHA256"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/NativeCompleted"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/NativeAcknowledged"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/ForegroundIdle"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/NoAcceptedSuccessor"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/OrphanWakeupProven"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/NoCancelResetRoute"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/OriginalBirthVerified"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/BackgroundCoverageComplete"
+  },
+  {
+    "status": "PASS",
+    "test": "TestEveryRuntimeProofIsRequired/UnregisteredWorkAbsent"
+  },
+  {
+    "status": "PASS",
+    "test": "TestTerminalAckAndProjectionMustBeExact"
+  },
+  {
+    "status": "PASS",
+    "test": "TestQueuePresenceWithoutAdmissionNeverCommits"
+  },
+  {
+    "status": "PASS",
+    "test": "TestStaleOrUnknownSnapshotNeverCommits"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUnknownBackgroundCoverageNeverMeansEmpty"
+  },
+  {
+    "status": "PASS",
+    "test": "TestVerifiedLiveDetachedRegistrationsAreRetained"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUnqualifiedCanonicalOrReservationReceiptNeverDispatches"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCommitCrashBeforePublicationLeavesNoReceipt"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCommitCrashAfterPublicationDoesNotReplay"
+  },
+  {
+    "status": "PASS",
+    "test": "TestChangedLeaseAfterCommitNeverDispatches"
+  },
+  {
+    "status": "PASS",
+    "test": "TestExpiredLeaseDuringDispatchClaimNeverDispatches"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDispatchClaimCrashOrMismatchNeverDispatches"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDeliveryUnknownNeverRetries"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDeliveryIdentityMustMatchOriginalClaim"
+  },
+  {
+    "status": "PASS",
+    "test": "TestAcceptanceWriteCrashDoesNotResend"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRepeatedOperationIsLookupOnly"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOperationIDCannotChangeBinding"
+  },
+  {
+    "status": "PASS",
+    "test": "TestDependencyExceptionsNeverLeak"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCancelledOperationDoesNotBegin"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCommitCASRecognizesReplayDespiteStaleLookup"
+  },
+  {
+    "status": "PASS",
+    "test": "TestUnverifiedRegistrationNeverBecomesSettled"
+  },
+  {
+    "status": "PASS",
+    "test": "TestRuntimeRevisionAndRegistryCannotChangeDuringLease"
+  },
+  {
+    "status": "PASS",
+    "test": "TestConcurrentSameOperationHasOneDelivery"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletedInstructionDoesNotReserveOrRedeliver"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/required"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/#00"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/unknown"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/arbitrary"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/completed_linked"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/completed_unlinked"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/commit/"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/commit/completed_linked"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/commit/completed_unlinked"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/claim/"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/claim/completed_linked"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/claim/completed_unlinked"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInstructionDispositionCannotComeFromRequest"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal/commit/read-error"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal/commit/wrong-binding"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal/claim/read-error"
+  },
+  {
+    "status": "PASS",
+    "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal/claim/wrong-binding"
+  }
+]

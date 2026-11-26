@@ -1,0 +1,335 @@
+{
+  "all_evidence": "private source/synthetic SQLite; no live target data or operations",
+  "prior_focused": {
+    "top_level_passed": 69,
+    "named_passed": 180
+  },
+  "new_queue_component": {
+    "top_level_passed": 11,
+    "named_passed": 28
+  },
+  "combined_focused": {
+    "top_level_passed": 80,
+    "named_passed": 208
+  },
+  "logs": {
+    "conformance.txt": {
+      "bytes": 6045619,
+      "sha256": "f1c223575f7189d419c13c4bf6a0ba4ebc4581600ca1144ebed727d3136bbfec",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/conformance.txt",
+      "top_level_passed": 12,
+      "named_passed": 314,
+      "failed": [],
+      "skipped": 47
+    },
+    "prior-0.txt": {
+      "bytes": 12896,
+      "sha256": "9cba8d3d5748db9e54abd76973b0e3cc3fa3b720173c0100417f399325e95d20",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/prior-0.txt",
+      "top_level_passed": 38,
+      "named_passed": 95,
+      "failed": [],
+      "skipped": 0
+    },
+    "prior-1.txt": {
+      "bytes": 8056,
+      "sha256": "0bc5b06884b341b80d9a716d31a47e22264fbd8bf712769c2250e679879cfadd",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/prior-1.txt",
+      "top_level_passed": 10,
+      "named_passed": 42,
+      "failed": [],
+      "skipped": 0
+    },
+    "prior-3.txt": {
+      "bytes": 1587,
+      "sha256": "43f801340f2550f3313191476901e36dfa2f68b0310155c8a291972051a41bf0",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/prior-3.txt",
+      "top_level_passed": 4,
+      "named_passed": 8,
+      "failed": [],
+      "skipped": 0
+    },
+    "prior-4.txt": {
+      "bytes": 599,
+      "sha256": "552501759a2d1cf9ba37a2401c9a5c8df5ef816e10de19f1e672629bc315919f",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/prior-4.txt",
+      "top_level_passed": 4,
+      "named_passed": 4,
+      "failed": [],
+      "skipped": 0
+    },
+    "prior-5.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/prior-5.txt",
+      "top_level_passed": 0,
+      "named_passed": 0,
+      "failed": [],
+      "skipped": 0
+    },
+    "prior-6.txt": {
+      "bytes": 396,
+      "sha256": "5c158a1767aaef95d19d4870d830590b75dd0849708a3ae135b4196bfa809db5",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/prior-6.txt",
+      "top_level_passed": 0,
+      "named_passed": 0,
+      "failed": [],
+      "skipped": 0
+    },
+    "queue-final.txt": {
+      "bytes": 15071,
+      "sha256": "f6e52824358a0d6f4738dd6a44a766b531f7a1f20b4d5ec563b16959d0cdee3a",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/queue-final.txt",
+      "top_level_passed": 40,
+      "named_passed": 101,
+      "failed": [],
+      "skipped": 0
+    },
+    "queue-focused.txt": {
+      "bytes": 14425,
+      "sha256": "159005a912cadabbac4c8d093d232a46b03a19ae3881a785934e839b5e182ee9",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/queue-focused.txt",
+      "top_level_passed": 38,
+      "named_passed": 97,
+      "failed": [],
+      "skipped": 0
+    },
+    "queue-full.txt": {
+      "bytes": 1202601,
+      "sha256": "b62225d7dac2e1d5633a9be7e5614835a262c334d5ea5e22d678232a88ceb1d6",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/queue-full.txt",
+      "top_level_passed": 428,
+      "named_passed": 948,
+      "failed": [
+        "TestAutoSortMergeDurableLeaseBlocksChosenTarget/sqlite",
+        "TestAutoSortMergeDurableLeaseBlocksChosenTarget"
+      ],
+      "skipped": 88
+    },
+    "queue.txt": {
+      "bytes": 13575,
+      "sha256": "a8dde72f2dbb505215dd4771d6bf11a28ebea99e65f5c0c5ac20860e75230f4a",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/queue.txt",
+      "top_level_passed": 37,
+      "named_passed": 92,
+      "failed": [],
+      "skipped": 0
+    },
+    "source-commit-hooks-first-lint-failure.txt": {
+      "bytes": 1258,
+      "sha256": "9c2d6b2d641d31483865ecb547cb60af3da831903b43dc92c6899bf58a330899",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/source-commit-hooks-first-lint-failure.txt",
+      "top_level_passed": 0,
+      "named_passed": 0,
+      "failed": [],
+      "skipped": 0
+    },
+    "source-commit-hooks.txt": {
+      "bytes": 2570,
+      "sha256": "4b3b894f90a4b1f4df146e0c0a67b597725db1707ca6f56189cfaca96a920d84",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/source-commit-hooks.txt",
+      "top_level_passed": 0,
+      "named_passed": 0,
+      "failed": [],
+      "skipped": 0
+    },
+    "sqlguard-final.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/sqlguard-final.txt",
+      "top_level_passed": 0,
+      "named_passed": 0,
+      "failed": [],
+      "skipped": 0
+    },
+    "vet-final.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/vet-final.txt",
+      "top_level_passed": 0,
+      "named_passed": 0,
+      "failed": [],
+      "skipped": 0
+    },
+    "vet-queue.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass1/vet-queue.txt",
+      "top_level_passed": 0,
+      "named_passed": 0,
+      "failed": [],
+      "skipped": 0
+    }
+  },
+  "initial_checks": [
+    {
+      "name": "queue-focused",
+      "argv": [
+        "go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-v",
+        "-run",
+        "^(TestQueueMaintenance|TestExactHeadTransaction|TestManagedInput|TestSQLiteQueueDispatchClaimMigratesLegacyAttemptID|TestSQLiteTransferSessionMovesOrdinaryDispatchClaim)",
+        "./internal/orchestrator/messagequeue"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "queue-full",
+      "argv": [
+        "go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-json",
+        "./internal/orchestrator/messagequeue"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "conformance",
+      "argv": [
+        "go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-v",
+        "./internal/persistence/storeconformance"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "prior-0",
+      "argv": [
+        "go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-v",
+        "./internal/orchestrator/terminalmaintenance"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "prior-1",
+      "argv": [
+        "go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-v",
+        "./internal/task/repository/sqlite",
+        "-run",
+        "^TestTerminalMaintenance"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "prior-3",
+      "argv": [
+        "go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-v",
+        "./internal/agentctl/server/adapter/transport/codexappserver",
+        "-run",
+        "^(TestLegacyBackground|TestCodexBackgroundPaginationAndPartialFailure|TestCodexBackgroundSnapshotGeneration)"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "prior-4",
+      "argv": [
+        "go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-v",
+        "./internal/agentctl/server/process/probe",
+        "-run",
+        "^(TestOrphanScan_EnvironmentReadError_NeverUnknown|TestOrphanScan_NoEnvironmentCapability_DescendantOnlyResult|TestProbeWithReader_AllDescendantsPreTurn_Settled|TestProbeWithReader_RootAbsentYieldsUnknown)$"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "prior-5",
+      "argv": [
+        "go",
+        "vet",
+        "./internal/orchestrator/terminalmaintenance",
+        "./internal/task/repository/sqlite",
+        "./internal/orchestrator/messagequeue",
+        "./internal/agentctl/server/adapter/transport/codexappserver"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "prior-6",
+      "argv": [
+        "go",
+        "run",
+        "./cmd/sqlguard",
+        "./internal"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "vet-queue",
+      "argv": [
+        "go",
+        "vet",
+        "./internal/orchestrator/messagequeue"
+      ],
+      "exit": 0
+    }
+  ],
+  "final_checks": [
+    {
+      "name": "queue-final",
+      "argv": [
+        "go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-v",
+        "-run",
+        "^(TestQueueMaintenance|TestExactHeadTransaction|TestManagedInput|TestSQLiteQueueDispatchClaimMigratesLegacyAttemptID|TestSQLiteTransferSessionMovesOrdinaryDispatchClaim)",
+        "./internal/orchestrator/messagequeue"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "vet-final",
+      "argv": [
+        "go",
+        "vet",
+        "./internal/orchestrator/messagequeue",
+        "./internal/persistence/requiredstores"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "sqlguard-final",
+      "argv": [
+        "go",
+        "run",
+        "./cmd/sqlguard",
+        "./internal"
+      ],
+      "exit": 0
+    }
+  ],
+  "canonical_base_full_queue_failure": "TestAutoSortMergeDurableLeaseBlocksChosenTarget/sqlite, previously reproduced on canonical f675a554a5; full queue is NOT green",
+  "postgres_maintenance": "not qualified; writer rejects non-SQLite; PostgreSQL conformance cases skipped without DSN"
+}

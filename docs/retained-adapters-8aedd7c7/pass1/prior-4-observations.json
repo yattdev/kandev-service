@@ -1,0 +1,18 @@
+[
+  {
+    "status": "PASS",
+    "test": "TestOrphanScan_EnvironmentReadError_NeverUnknown"
+  },
+  {
+    "status": "PASS",
+    "test": "TestOrphanScan_NoEnvironmentCapability_DescendantOnlyResult"
+  },
+  {
+    "status": "PASS",
+    "test": "TestProbeWithReader_AllDescendantsPreTurn_Settled"
+  },
+  {
+    "status": "PASS",
+    "test": "TestProbeWithReader_RootAbsentYieldsUnknown"
+  }
+]

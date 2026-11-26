@@ -1,0 +1,34 @@
+[
+  {
+    "status": "PASS",
+    "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/missing-client"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/closed"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/wrong-session"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/healthy-empty"
+  },
+  {
+    "status": "PASS",
+    "test": "TestLegacyBackgroundSnapshotDoesNotHoldRegistrationAdmission"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCodexBackgroundPaginationAndPartialFailure"
+  },
+  {
+    "status": "PASS",
+    "test": "TestCodexBackgroundSnapshotGeneration"
+  }
+]

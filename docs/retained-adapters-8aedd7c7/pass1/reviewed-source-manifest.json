@@ -1,0 +1,13 @@
+{
+  "apps/backend/internal/orchestrator/messagequeue/maintenance_failure_test.go": "ba9b59e9167ddcb21767d2c74af0921d3929f55d21463e0f1717913290c02b26",
+  "apps/backend/internal/orchestrator/messagequeue/maintenance_recovery_test.go": "adcecccf5f673210903df7767bc916868089dc6bae506ec7e91a89c18093aa6e",
+  "apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go": "fcd7c92a0532bf5a6a8a3ff2b6d48469f85000d201bb1aec3923bfd19ca6caff",
+  "apps/backend/internal/orchestrator/messagequeue/maintenance_transaction.go": "05a7d5c821e2c2d6a534f319beeee69c3bf1f1965271968d94c6ab1292cd6866",
+  "apps/backend/internal/orchestrator/messagequeue/maintenance_transaction_test.go": "659239ae12b334a1a6d033af4d1076361af4e2a6e2db57cd23feaabeadcd0990",
+  "apps/backend/internal/orchestrator/messagequeue/repository_dispatch_recovery.go": "5e303eee7911ae48c65da1f15458b3d8da948cc83df1cb051fb6ecd91e89bed8",
+  "apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go": "6c1a59cc3844cb67061e1f1cb72edd8c5ee709c453f154f9d7ef5f23dae5899e",
+  "apps/backend/internal/orchestrator/messagequeue/repository_send_now_recovery.go": "6dca176abd38b52bf15b5a8d5b2d2e2974c13a55c5515357a35ebffad6749488",
+  "apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go": "70e0902daa30135749eb9b9c044c57b59eecd2383f248bef726c9804a297e6a4",
+  "apps/backend/internal/persistence/requiredstores/catalog.go": "7d66c7e05ab6f3f7e0c21d4fe1f5c8c2d911f1dc6325db74194c1e4bdf6fc0dd",
+  "docs/plans/terminal-wakeup-maintenance/n384-queue-fence.md": "2d655c724446c7044bb40c8ebe905f2703ce67068989e782d8b4846fedf123f8"
+}
