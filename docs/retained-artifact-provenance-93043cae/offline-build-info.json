@@ -1,0 +1,85 @@
+{
+  "extractor": "/usr/local/go/bin/go",
+  "extractor_sha256": "61e7455a40a2fdfcdab99e881cd30ba10e216e3d0f32ab5f8e59d10cac4ecf57",
+  "extractor_source_sha256": "9def4455ed3d2ca9ec30d1523d5da1b54e306af55b614c42d3b73dc7548f5ba7",
+  "source_readfile_implementation_sha256": "cbc672615b67d47a32ddb5b193edd31603bf6c5e30b3497e9d33c91760f2a003",
+  "records": {
+    "backend-current": {
+      "artifact_sha256": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+      "go_version": "go1.26.0",
+      "main_path": "github.com/kandev/kandev/cmd/kandev",
+      "main_module": {
+        "Path": "github.com/kandev/kandev",
+        "Version": "(devel)"
+      },
+      "dependency_count": 134,
+      "dependency_manifest_sha256": "110257e99d0655b84537068a63bca08fac18850740a4d33d0ba1dbe866d1dd89",
+      "allowlisted_settings": {
+        "-buildmode": "exe",
+        "-compiler": "gc",
+        "-trimpath": "true",
+        "CGO_ENABLED": "1",
+        "GOARCH": "amd64",
+        "GOOS": "linux",
+        "GOAMD64": "v1"
+      },
+      "omitted_setting_names": [
+        "-tags"
+      ],
+      "raw_build_info_bytes": 19250,
+      "raw_build_info_sha256": "e9d26752b354c31cf63a86f5b471e335558530c10017d8677c7690a2c43a66d7",
+      "artifact_executed": false,
+      "method": "Go tool version -m -json calls debug/buildinfo.ReadFile; target mode0400"
+    },
+    "agentctl-current": {
+      "artifact_sha256": "933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917",
+      "go_version": "go1.26.0",
+      "main_path": "github.com/kandev/kandev/cmd/agentctl",
+      "main_module": {
+        "Path": "github.com/kandev/kandev",
+        "Version": "(devel)"
+      },
+      "dependency_count": 72,
+      "dependency_manifest_sha256": "dbf87f71a041c43d876fe5a302701b79a984eb048ab72b649bfb1ebaa069827e",
+      "allowlisted_settings": {
+        "-buildmode": "exe",
+        "-compiler": "gc",
+        "-trimpath": "true",
+        "CGO_ENABLED": "1",
+        "GOARCH": "amd64",
+        "GOOS": "linux",
+        "GOAMD64": "v1"
+      },
+      "omitted_setting_names": [],
+      "raw_build_info_bytes": 10629,
+      "raw_build_info_sha256": "47159fb7beed7adbd1a42a9926147f16bed1c2f3f867f36c283e26b230310dab",
+      "artifact_executed": false,
+      "method": "Go tool version -m -json calls debug/buildinfo.ReadFile; target mode0400"
+    },
+    "agentctl-amd64-current": {
+      "artifact_sha256": "98d7dba49bbbc0ef6571fa201915c052940ff79f4959903b508445a124d15675",
+      "go_version": "go1.26.0",
+      "main_path": "github.com/kandev/kandev/cmd/agentctl",
+      "main_module": {
+        "Path": "github.com/kandev/kandev",
+        "Version": "(devel)"
+      },
+      "dependency_count": 72,
+      "dependency_manifest_sha256": "dbf87f71a041c43d876fe5a302701b79a984eb048ab72b649bfb1ebaa069827e",
+      "allowlisted_settings": {
+        "-buildmode": "exe",
+        "-compiler": "gc",
+        "-trimpath": "true",
+        "CGO_ENABLED": "0",
+        "GOARCH": "amd64",
+        "GOOS": "linux",
+        "GOAMD64": "v1"
+      },
+      "omitted_setting_names": [],
+      "raw_build_info_bytes": 10629,
+      "raw_build_info_sha256": "84cebe892948329a7488b7fd4eee375e00d9ff5cfced82c231caba20b524866c",
+      "artifact_executed": false,
+      "method": "Go tool version -m -json calls debug/buildinfo.ReadFile; target mode0400"
+    }
+  }
+}

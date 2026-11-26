@@ -1,0 +1,30 @@
+{
+  "independent_reviewers": [
+    {
+      "agent": "/root/binding_producer_70dc",
+      "scope": "Historical installation/retirement/source/build records and fresh curated artifact/build-info receipts",
+      "verdict": "Outcome C. Current byte hashes match historical pair; retired hashes differ; missing immutable source/patch/toolchain/assets/build identity mapping. Installer source commits are not core source.",
+      "limitations": "No artifact execution/build/fetch or target/process/config/DB/RPC query."
+    },
+    {
+      "agent": "/root/review_e880",
+      "scope": "Fresh metadata, effective dependency sums, source recipe and original-admission coverage semantics",
+      "verdict": "Outcome C; actual capability absence not demonstrated. Backend133 effective hash matches plus local pluginsdk, controller/helper72 each. Source association cannot establish exact main code/hotfixes or prior coverage.",
+      "coverage_requirement": "Continuous complete registration coverage beginning before original admission, separately from future held preserving lease. Snapshot, RuntimeLease, item revision or endpoint availability is insufficient.",
+      "limitations": "Read-only source/evidence review; no independently executed artifact parsing or live operation."
+    }
+  ],
+  "matching_source_or_protocol_certified": false,
+  "current_loaded_incarnation_certified": false,
+  "installation_or_live_acceptance_approved": false,
+  "final_artifact_review": {
+    "reviewer": "/root/review_e880",
+    "verdict": "No required correction; outcomeC and all scope/unknown distinctions retained",
+    "sha256": {
+      "README.md": "a2f239250c6a7d4ea77000508f818514fe231fbe2c252db9ae56b9412c83e31c",
+      "chain-assessment.json": "c09db339cfa5cca3fcd3852ab8d5dc0df4ce16ad6b5a2093d8e86d296f3d7ff7",
+      "future-qualification.json": "38f41dbd75fdf26f0e68b34f70d327105f17418dc7c1c6ca15091baf3591bfdd"
+    },
+    "reviewer_artifact_invocations_tests_builds_target_operations": 0
+  }
+}

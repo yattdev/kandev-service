@@ -1,0 +1,58 @@
+{
+  "README.md": {
+    "bytes": 13313,
+    "sha256": "a2f239250c6a7d4ea77000508f818514fe231fbe2c252db9ae56b9412c83e31c"
+  },
+  "build-info-comparison.json": {
+    "bytes": 10374,
+    "sha256": "b1964fce747249f58517899968d8e7904759251223a0df6dd9e4bf52f7988c3b"
+  },
+  "chain-assessment.json": {
+    "bytes": 3091,
+    "sha256": "c09db339cfa5cca3fcd3852ab8d5dc0df4ce16ad6b5a2093d8e86d296f3d7ff7"
+  },
+  "current-public-artifacts.json": {
+    "bytes": 1196,
+    "sha256": "9d3f9399283b4ffafa8368aa68d25acfcd5b9c16375ebc9eda690b91dcc5bc83"
+  },
+  "dependency-consistency.json": {
+    "bytes": 1155,
+    "sha256": "3c99c2faaf28fbe99142bb7efcb938ceda0377f5aa9214b221e0459754146fa1"
+  },
+  "future-qualification.json": {
+    "bytes": 2196,
+    "sha256": "38f41dbd75fdf26f0e68b34f70d327105f17418dc7c1c6ca15091baf3591bfdd"
+  },
+  "history-audit.json": {
+    "bytes": 3751,
+    "sha256": "912534f3b67fc6be465ceb2314fa1cb075dc2b586e5343d1f1b80dec4a1d776d"
+  },
+  "independent-review.json": {
+    "bytes": 1986,
+    "sha256": "f0a799d5585d134f3285e392e1ec8767fedf253b3a6b91ac68a41de231d71171"
+  },
+  "offline-build-info.json": {
+    "bytes": 3335,
+    "sha256": "2fcecff85a9fdd3ed4e48f0bc2437bd63bfbc21827dcf89dd758536bae30d915"
+  },
+  "preservation.json": {
+    "bytes": 1789,
+    "sha256": "2be55f9c13280b7933ab9229d9084e0b9c3a5d1e85a8f1bb12607969e2014b6a"
+  },
+  "public-dependency-manifests.json": {
+    "bytes": 42632,
+    "sha256": "547befe23b5c20082b4f4c83646467f16ede1b36cff5ecacaee1c8b2526e467d"
+  },
+  "retired-public-artifacts.json": {
+    "bytes": 1092,
+    "sha256": "801332e68032b05784d45b07ff28bed54e9e5bbb959d0349e6ca7cb6ea06f895"
+  },
+  "scope.json": {
+    "bytes": 1050,
+    "sha256": "d0a799cc4a6127dd95d1da528fffbd1551c9deea4a12be5db87bcef7985ed9bb"
+  },
+  "validation.json": {
+    "bytes": 433,
+    "sha256": "375e69169eff54e7e96f1a6bf37ebc6fe2afcb9e761f50a6c636eda0f94f9726"
+  }
+}

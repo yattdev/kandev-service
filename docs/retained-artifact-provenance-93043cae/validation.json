@@ -1,0 +1,10 @@
+{
+  "kind": "STATIC_METADATA_CONSISTENCY_CHECKS_NOT_APPLICATION_TESTS",
+  "public_pair_matches_historical_hashes": true,
+  "all_six_copied_artifacts_nonexecutable": true,
+  "current_copy_hashes_reverified": true,
+  "effective_dependency_comparison_reverified": true,
+  "ab0_source_manifest_preserved": true,
+  "source_protocol_or_original_coverage_attestation_inferred": false,
+  "new_application_tests_DB_operations_or_builds": 0
+}

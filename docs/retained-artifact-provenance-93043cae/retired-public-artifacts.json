@@ -1,0 +1,26 @@
+{
+  "kandev": {
+    "documented_public_path": "/home/ayattara/Code/kandev/.local-hotfix/kandev",
+    "present": true,
+    "bytes": 169524760,
+    "sha256": "dbec5779bcfafc858a41c6240cbebf3557b3613922150e6df4a1f85ed57cacc0",
+    "never_executed": true,
+    "purpose": "retired public artifact comparison; not current installation or retained process"
+  },
+  "agentctl": {
+    "documented_public_path": "/home/ayattara/Code/kandev/.local-hotfix/agentctl",
+    "present": true,
+    "bytes": 69657496,
+    "sha256": "4181384550bbe0d1c1f2f1f5157a4a819482417ed8789a8903155779292da8ec",
+    "never_executed": true,
+    "purpose": "retired public artifact comparison; not current installation or retained process"
+  },
+  "agentctl-linux-amd64": {
+    "documented_public_path": "/home/ayattara/Code/kandev/.local-hotfix/agentctl-linux-amd64",
+    "present": true,
+    "bytes": 67940514,
+    "sha256": "bc7f9d9494ff117bf2bd884fa10f6f4e0e92104fa8c75cd0063edcc81cfa7869",
+    "never_executed": true,
+    "purpose": "retired public artifact comparison; not current installation or retained process"
+  }
+}

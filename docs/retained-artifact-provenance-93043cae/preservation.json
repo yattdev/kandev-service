@@ -1,0 +1,21 @@
+{
+  "qualified_source_head": "ab0d1c1c49eeb628813371767d6339df7bac93ba",
+  "review_manifest_sha256": "5dd7d11cbe80a675e8026a60dba5507615508af90fc2ee8237815a2a3a8057fa",
+  "five_file_hashes": {
+    "apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go": "9f7e958a1ad6ea8cdf4e0d35521b96ee6f2286f9fe779d6460787f1a75a806d7",
+    "apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go": "6196cd4e3bd5b327dc8c4381640afb35f8ed9b65e28c371a70fb2a305a020398",
+    "apps/backend/internal/task/repository/sqlite/agent_delivery.go": "fef0c03fa9619396a534a3c68c6a3897b71827116c04c0449e2e863f342b8e3a",
+    "apps/backend/internal/task/repository/sqlite/maintenance_admission_test.go": "ce908d4842f9d81c49f3d99358ff0119447bcd45fa7b5327877cc925f217c3bb",
+    "apps/backend/internal/task/repository/sqlite/session.go": "2fd52013ade2a667a07aef7253fb34d0aa8fa10415afe0f32cd0f940e4eef7b8"
+  },
+  "ab0_c120_source_unchanged": true,
+  "ordinary_SQL_component_qualification": "Prior108focused/268named racePASS and persistence12/314 with47skips retained, NOT rerun in this static audit.",
+  "source_implementation_build_tests_DB_operation_or_installation": false,
+  "other_source_hashes": {
+    "scripts/kandev-agent-docker-operations.py": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+    "scripts/kandev-agent-docker-broker": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+    "tests/test-container-provenance.py": "7101a613ac768ac4a99ff841fde361afe8c97b9c94d002e4e5fdf88acbc093a2",
+    "tests/test-native-issuer-startup.py": "05b08ea754b6da4c308329870aa81b6dd4691ef22f0986146ad6975e258c217e"
+  },
+  "no_restore_or_replacement": "Retired overlays and all current artifacts read only; no future replacement/hotfix superset certified."
+}

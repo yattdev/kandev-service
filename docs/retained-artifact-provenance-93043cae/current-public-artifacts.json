@@ -1,0 +1,29 @@
+{
+  "scope": "three fixed documented public service files via read-only archive; no exec/process/runtime inspection or actor RPC",
+  "files": {
+    "backend-current": {
+      "documented_path": "/app/apps/backend/bin/kandev",
+      "bytes": 215459608,
+      "sha256": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+      "artifact_read": true,
+      "never_executed": true,
+      "record_kind": "CURRENT_PUBLIC_FILE_BYTES_ONLY_NOT_RETAINED_LOADED_ATTESTATION"
+    },
+    "agentctl-current": {
+      "documented_path": "/usr/local/bin/agentctl",
+      "bytes": 50806104,
+      "sha256": "933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917",
+      "artifact_read": true,
+      "never_executed": true,
+      "record_kind": "CURRENT_PUBLIC_FILE_BYTES_ONLY_NOT_RETAINED_LOADED_ATTESTATION"
+    },
+    "agentctl-amd64-current": {
+      "documented_path": "/app/apps/backend/bin/agentctl-linux-amd64",
+      "bytes": 49287330,
+      "sha256": "98d7dba49bbbc0ef6571fa201915c052940ff79f4959903b508445a124d15675",
+      "artifact_read": true,
+      "never_executed": true,
+      "record_kind": "CURRENT_PUBLIC_FILE_BYTES_ONLY_NOT_RETAINED_LOADED_ATTESTATION"
+    }
+  }
+}

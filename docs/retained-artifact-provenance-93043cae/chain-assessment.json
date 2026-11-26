@@ -1,0 +1,56 @@
+{
+  "request": "93043cae-695e-403b-b2da-cd5079392665",
+  "audit_outcome": "C_PRECISE_MISSING_IMMUTABLE_RECORD",
+  "reconciliation_qualification": "BLOCKED_UNKNOWN_CAPABILITY",
+  "static_audit_completed": true,
+  "proven_A_compatible": false,
+  "proven_B_exact_retained_binary_incompatible": false,
+  "edges": [
+    {
+      "from": "Fresh documented public file copies",
+      "to": "Historical exact artifact SHA256 pair",
+      "status": "VERIFIED_BYTE_HASH_EQUALITY",
+      "limitation": "Not current loaded identity or original-admission attestation"
+    },
+    {
+      "from": "Historical45c process/birth/hash record",
+      "to": "Supplied original retained binding",
+      "status": "HISTORICAL_REPORTED_EVIDENCE_ONLY",
+      "limitation": "No target refresh or proof of complete registration coverage"
+    },
+    {
+      "from": "Artifact embedded Go metadata/dependency sums",
+      "to": "Cached candidate3c2 source association",
+      "status": "CONSISTENT_NOT_ATTESTED",
+      "limitation": "Main source/hotfixes and local pluginsdk sum absent; flags/dependencies do not uniquely identify main tree or assets"
+    },
+    {
+      "from": "Retired overlays/source records",
+      "to": "Current6d/933 pair",
+      "status": "DOES_NOT_SUPPLY_CHAIN_DIFFERENT_ARTIFACTS"
+    },
+    {
+      "from": "Exact retained pair",
+      "to": "Complete source/build/protocol/hotfix manifest",
+      "status": "MISSING_IMMUTABLE_RECORD",
+      "owner": "Kandev release/build-artifact maintainer; deployment artifact-custody maintainer"
+    },
+    {
+      "from": "Exact original execution admission",
+      "to": "Complete historical foreground/background/detached coverage and preserving reversible lease",
+      "status": "NOT_ESTABLISHED",
+      "owner": "Kandev orchestrator/lifecycle maintainer"
+    }
+  ],
+  "record_fields_needed": [
+    "Exact backend/native-controller pair hashes and accepted immutable image/build execution identity; account for additional helpers where required by the claimed path",
+    "Complete source commit/tree and all additional patches, local replacements and assets",
+    "Exact compiler/toolchain/dependency inputs, build tags/flags and protocol implementation",
+    "Original-admission exact execution/incarnation/generation/birth binding to compatible pair/protocol",
+    "Gap-aware coverage beginning before first relevant registration and continuing through reconciliation",
+    "Preserving reversible lease over all relevant admission/registration paths with revalidation/revocation/release"
+  ],
+  "why_static_routes_exhausted": "Inspected named current/retired artifacts, public cached release recipe and installation/provenance histories supply no matching immutable build execution/complete source record or original-admission coverage certificate. More source-name/module/endpoint inference cannot create either missing record. Public fetch and target/process/RPC access are excluded, and a new observation cannot retroactively prove coverage.",
+  "no_claim_global_attestations_absent": true,
+  "no_claim_current_actor_or_endpoint_absent": true
+}

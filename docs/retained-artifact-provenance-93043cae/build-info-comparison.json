@@ -1,0 +1,310 @@
+{
+  "backend-current": {
+    "artifact_sha256": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+    "go_version": "go1.26.0",
+    "main_module_version": "(devel)",
+    "main_module_sum_present": false,
+    "main_module_path": "github.com/kandev/kandev",
+    "settings": {
+      "-buildmode": "exe",
+      "-compiler": "gc",
+      "-trimpath": "true",
+      "CGO_ENABLED": "1",
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "GOAMD64": "v1",
+      "-tags": "fts5"
+    },
+    "unexported_settings_keys": [],
+    "dependencies": 134,
+    "sums_match_cached_candidate_tag_count": 132,
+    "candidate_tag_sum_mismatches": [],
+    "candidate_source_association_only_not_attestation": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+    "artifact_executed": false
+  },
+  "agentctl-current": {
+    "artifact_sha256": "933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917",
+    "go_version": "go1.26.0",
+    "main_module_version": "(devel)",
+    "main_module_sum_present": false,
+    "main_module_path": "github.com/kandev/kandev",
+    "settings": {
+      "-buildmode": "exe",
+      "-compiler": "gc",
+      "-trimpath": "true",
+      "CGO_ENABLED": "1",
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "GOAMD64": "v1"
+    },
+    "unexported_settings_keys": [],
+    "dependencies": 72,
+    "sums_match_cached_candidate_tag_count": 71,
+    "candidate_tag_sum_mismatches": [],
+    "candidate_source_association_only_not_attestation": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+    "artifact_executed": false
+  },
+  "agentctl-amd64-current": {
+    "artifact_sha256": "98d7dba49bbbc0ef6571fa201915c052940ff79f4959903b508445a124d15675",
+    "go_version": "go1.26.0",
+    "main_module_version": "(devel)",
+    "main_module_sum_present": false,
+    "main_module_path": "github.com/kandev/kandev",
+    "settings": {
+      "-buildmode": "exe",
+      "-compiler": "gc",
+      "-trimpath": "true",
+      "CGO_ENABLED": "0",
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "GOAMD64": "v1"
+    },
+    "unexported_settings_keys": [],
+    "dependencies": 72,
+    "sums_match_cached_candidate_tag_count": 71,
+    "candidate_tag_sum_mismatches": [],
+    "candidate_source_association_only_not_attestation": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+    "artifact_executed": false
+  },
+  "retired-kandev": {
+    "artifact_sha256": "dbec5779bcfafc858a41c6240cbebf3557b3613922150e6df4a1f85ed57cacc0",
+    "go_version": "go1.26.0",
+    "main_module_version": "(devel)",
+    "main_module_sum_present": false,
+    "main_module_path": "github.com/kandev/kandev",
+    "settings": {
+      "-buildmode": "exe",
+      "-compiler": "gc",
+      "-trimpath": "true",
+      "CGO_ENABLED": "1",
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "GOAMD64": "v1",
+      "-tags": "fts5"
+    },
+    "unexported_settings_keys": [],
+    "dependencies": 129,
+    "sums_match_cached_candidate_tag_count": 117,
+    "candidate_tag_sum_mismatches": [
+      {
+        "path": "github.com/go-logr/logr",
+        "version": "v1.4.3",
+        "sum": "h1:CjnDlHq8ikf6E492q6eKboGOC0T8CDaOvkHCIg8idEI="
+      },
+      {
+        "path": "go.opentelemetry.io/otel",
+        "version": "v1.44.0",
+        "sum": "h1:JjwHmHpA4iZ3wBxluu2fbbE7j4kqlE8jXyAyPXH7HqU="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+        "version": "v1.44.0",
+        "sum": "h1:4YsVu3B8+3qtWYYrsUYgn0OG78pN0rnNPRGX4SbokQI="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+        "version": "v1.44.0",
+        "sum": "h1:lgh3PiVrRUWMLOVSkQicxzZll5NjF1r+AtsX1XRIHw0="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/metric",
+        "version": "v1.44.0",
+        "sum": "h1:1w0gILTcHdr3YI+ixLyjemwrVnsMURbTZFrSYCdDdmc="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/sdk",
+        "version": "v1.44.0",
+        "sum": "h1:nHYwb9lK+fJPU/dnT6s7W7Z8itMWyqrnVfbheVYrZ58="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/trace",
+        "version": "v1.44.0",
+        "sum": "h1:jxF5CsGYCe74MCRx2X4g7WsY/VBKRqqpNvXlX/6gtIk="
+      },
+      {
+        "path": "go.opentelemetry.io/proto/otlp",
+        "version": "v1.10.0",
+        "sum": "h1:IQRWgT5srOCYfiWnpqUYz9CVmbO8bFmKcwYxpuCSL2g="
+      },
+      {
+        "path": "google.golang.org/genproto/googleapis/api",
+        "version": "v0.0.0-20260526163538-3dc84a4a5aaa",
+        "sum": "h1:Kjn0N0tCrDgiAFW+lGO4JZ3ck44CehvJQMAwj9QF0G8="
+      },
+      {
+        "path": "google.golang.org/genproto/googleapis/rpc",
+        "version": "v0.0.0-20260526163538-3dc84a4a5aaa",
+        "sum": "h1:mZHHdPZl0dbGHCflZgAq/Q468DWVFcU2whhB2KAo8fk="
+      },
+      {
+        "path": "google.golang.org/grpc",
+        "version": "v1.83.1",
+        "sum": "h1:HIO0+BEtBP6soyqvqC8sNUjZ7bTs+0hFQuFF+RAy++Y="
+      }
+    ],
+    "candidate_source_association_only_not_attestation": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+    "artifact_executed": false
+  },
+  "retired-agentctl": {
+    "artifact_sha256": "4181384550bbe0d1c1f2f1f5157a4a819482417ed8789a8903155779292da8ec",
+    "go_version": "go1.26.0",
+    "main_module_version": "(devel)",
+    "main_module_sum_present": false,
+    "main_module_path": "github.com/kandev/kandev",
+    "settings": {
+      "-buildmode": "exe",
+      "-compiler": "gc",
+      "CGO_ENABLED": "1",
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "GOAMD64": "v1"
+    },
+    "unexported_settings_keys": [
+      "-ldflags",
+      "CGO_CFLAGS",
+      "CGO_CPPFLAGS",
+      "CGO_CXXFLAGS",
+      "CGO_LDFLAGS"
+    ],
+    "dependencies": 126,
+    "sums_match_cached_candidate_tag_count": 114,
+    "candidate_tag_sum_mismatches": [
+      {
+        "path": "github.com/go-logr/logr",
+        "version": "v1.4.3",
+        "sum": "h1:CjnDlHq8ikf6E492q6eKboGOC0T8CDaOvkHCIg8idEI="
+      },
+      {
+        "path": "go.opentelemetry.io/otel",
+        "version": "v1.44.0",
+        "sum": "h1:JjwHmHpA4iZ3wBxluu2fbbE7j4kqlE8jXyAyPXH7HqU="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+        "version": "v1.44.0",
+        "sum": "h1:4YsVu3B8+3qtWYYrsUYgn0OG78pN0rnNPRGX4SbokQI="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+        "version": "v1.44.0",
+        "sum": "h1:lgh3PiVrRUWMLOVSkQicxzZll5NjF1r+AtsX1XRIHw0="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/metric",
+        "version": "v1.44.0",
+        "sum": "h1:1w0gILTcHdr3YI+ixLyjemwrVnsMURbTZFrSYCdDdmc="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/sdk",
+        "version": "v1.44.0",
+        "sum": "h1:nHYwb9lK+fJPU/dnT6s7W7Z8itMWyqrnVfbheVYrZ58="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/trace",
+        "version": "v1.44.0",
+        "sum": "h1:jxF5CsGYCe74MCRx2X4g7WsY/VBKRqqpNvXlX/6gtIk="
+      },
+      {
+        "path": "go.opentelemetry.io/proto/otlp",
+        "version": "v1.10.0",
+        "sum": "h1:IQRWgT5srOCYfiWnpqUYz9CVmbO8bFmKcwYxpuCSL2g="
+      },
+      {
+        "path": "google.golang.org/genproto/googleapis/api",
+        "version": "v0.0.0-20260526163538-3dc84a4a5aaa",
+        "sum": "h1:Kjn0N0tCrDgiAFW+lGO4JZ3ck44CehvJQMAwj9QF0G8="
+      },
+      {
+        "path": "google.golang.org/genproto/googleapis/rpc",
+        "version": "v0.0.0-20260526163538-3dc84a4a5aaa",
+        "sum": "h1:mZHHdPZl0dbGHCflZgAq/Q468DWVFcU2whhB2KAo8fk="
+      },
+      {
+        "path": "google.golang.org/grpc",
+        "version": "v1.83.1",
+        "sum": "h1:HIO0+BEtBP6soyqvqC8sNUjZ7bTs+0hFQuFF+RAy++Y="
+      }
+    ],
+    "candidate_source_association_only_not_attestation": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+    "artifact_executed": false
+  },
+  "retired-agentctl-linux-amd64": {
+    "artifact_sha256": "bc7f9d9494ff117bf2bd884fa10f6f4e0e92104fa8c75cd0063edcc81cfa7869",
+    "go_version": "go1.26.0",
+    "main_module_version": "(devel)",
+    "main_module_sum_present": false,
+    "main_module_path": "github.com/kandev/kandev",
+    "settings": {
+      "-buildmode": "exe",
+      "-compiler": "gc",
+      "CGO_ENABLED": "0",
+      "GOARCH": "amd64",
+      "GOOS": "linux",
+      "GOAMD64": "v1"
+    },
+    "unexported_settings_keys": [
+      "-ldflags"
+    ],
+    "dependencies": 126,
+    "sums_match_cached_candidate_tag_count": 114,
+    "candidate_tag_sum_mismatches": [
+      {
+        "path": "github.com/go-logr/logr",
+        "version": "v1.4.3",
+        "sum": "h1:CjnDlHq8ikf6E492q6eKboGOC0T8CDaOvkHCIg8idEI="
+      },
+      {
+        "path": "go.opentelemetry.io/otel",
+        "version": "v1.44.0",
+        "sum": "h1:JjwHmHpA4iZ3wBxluu2fbbE7j4kqlE8jXyAyPXH7HqU="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+        "version": "v1.44.0",
+        "sum": "h1:4YsVu3B8+3qtWYYrsUYgn0OG78pN0rnNPRGX4SbokQI="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+        "version": "v1.44.0",
+        "sum": "h1:lgh3PiVrRUWMLOVSkQicxzZll5NjF1r+AtsX1XRIHw0="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/metric",
+        "version": "v1.44.0",
+        "sum": "h1:1w0gILTcHdr3YI+ixLyjemwrVnsMURbTZFrSYCdDdmc="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/sdk",
+        "version": "v1.44.0",
+        "sum": "h1:nHYwb9lK+fJPU/dnT6s7W7Z8itMWyqrnVfbheVYrZ58="
+      },
+      {
+        "path": "go.opentelemetry.io/otel/trace",
+        "version": "v1.44.0",
+        "sum": "h1:jxF5CsGYCe74MCRx2X4g7WsY/VBKRqqpNvXlX/6gtIk="
+      },
+      {
+        "path": "go.opentelemetry.io/proto/otlp",
+        "version": "v1.10.0",
+        "sum": "h1:IQRWgT5srOCYfiWnpqUYz9CVmbO8bFmKcwYxpuCSL2g="
+      },
+      {
+        "path": "google.golang.org/genproto/googleapis/api",
+        "version": "v0.0.0-20260526163538-3dc84a4a5aaa",
+        "sum": "h1:Kjn0N0tCrDgiAFW+lGO4JZ3ck44CehvJQMAwj9QF0G8="
+      },
+      {
+        "path": "google.golang.org/genproto/googleapis/rpc",
+        "version": "v0.0.0-20260526163538-3dc84a4a5aaa",
+        "sum": "h1:mZHHdPZl0dbGHCflZgAq/Q468DWVFcU2whhB2KAo8fk="
+      },
+      {
+        "path": "google.golang.org/grpc",
+        "version": "v1.83.1",
+        "sum": "h1:HIO0+BEtBP6soyqvqC8sNUjZ7bTs+0hFQuFF+RAy++Y="
+      }
+    ],
+    "candidate_source_association_only_not_attestation": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+    "artifact_executed": false
+  }
+}

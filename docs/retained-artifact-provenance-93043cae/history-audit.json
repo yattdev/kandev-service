@@ -1,0 +1,50 @@
+{
+  "inspected_record_hashes": {
+    ".local-hotfix/README.md": "35491c912be18a81be54c63fd04bf1c6fe0877a78a120e6a99eb5df4fba7b849",
+    "Dockerfile.local": "43ad541922b841f322cb886a398a226962ce92a6a5d388c1e72b2514ee85fda4",
+    "scripts/kandev-build-release": "02345e3d45afe32120d3816eed4cb85fb7a8e52ce72cade7aa3ee7872fd522e8",
+    "tests/test-release-binaries.sh": "82587a615556c601e6a0a6aa8bfbabc4fda042a1deb4711c0f708e6c053c7d2e",
+    "docs/profile-resume-4a895296/installed-public-binaries.json": "0b0950ea94deefac21edb299845a35f8c4c1cd40b8b009fa4b966c94ea49ac41",
+    "docs/stale-execution-45c4aa61/installed-public-binaries.json": "2960106bf4749f7af4851301a501b9f0478f000e57ddd5beeb63a7cc2e50528e",
+    "docs/stale-execution-45c4aa61/pass1/uid1000-read.json": "50b2ddd413d76085ab35d9683910ae6a873cacd086db73bc08555b3bedd3d06e",
+    "docs/stale-execution-45c4aa61/pass2/runtime-identity.json": "4c48a56f2918d576f227f8830d813fc38c8b6d49c0e4ef4c6fbc3ca09976c89a",
+    "docs/terminal-maintenance-c120266e/installed-provenance.json": "66545af210fdd937000fb8f19764b6aa4c76c4a98ca5f738ea33b799a5829120",
+    "docs/retained-adapters-8aedd7c7/pass2/historical-binding.json": "bee8316f7e80b95c3235931ccab9143bde4a8d6c287334d141bbb33d03f8ee15",
+    "docs/retained-adapters-8aedd7c7/pass2/preservation.json": "b5aeba035db4124bf1622cc7d4d16b1148508bd0fc198dec127188050a18627a",
+    "docs/installation-claim-ea8931e5/current-pins.json": "1208eaa4ed366bf5d0b73f81e352cb5cf7dd07f659ba36fd412a0512db9ab55e",
+    "docs/combined-budget-activation-1cd67088/before-pins.json": "167a18c7781c1c39d0439f082a60d14d63b8a4ce48ff52ae94ede98871ca70ee",
+    "docs/combined-budget-activation-1cd67088/after-pins.json": "10e56dceb61a9e56bf553a00c5ae5cb2596037f010723ba7e59a72528c49da4a",
+    "docs/test-worker-combined-evidence/installation.json": "3a9fca469a508930fbb3a7159ff7fb26ce7b610d7b7117214e7b7fa78dd7f0b1"
+  },
+  "retirement_commit": "349b4639260e65d2ac5f2ffb4182f99406393a55",
+  "retirement_effect": "Retires .local-hotfix installation, excludes overlay directory, adopts upstream release binaries with intended three-file hash comparison. Historical overlays do not attest current pair.",
+  "earlier_record_dated": "2026-11-12T18:14:18.300729+00:00 in current-pins.json; historical file observation only, not admission coverage",
+  "worker_installer_source_commit_is_not_core_build_source": true,
+  "matching_immutable_release_build_execution_record_found": false,
+  "current_runtime_or_admission_attestation_refreshed": false,
+  "historical_process_payloads_copied_to_this_report": false,
+  "selected_canonical_recipe": {
+    "commit": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+    "files": {
+      ".github/workflows/release.yml": {
+        "sha256": "f72cd0e375693f12574b06be957584541cae1659fa42045bbbe16fb1e62f8399"
+      },
+      "apps/backend/go.mod": {
+        "sha256": "dea80e104a1e0ee431d399ecb818c962f7dd3baa1716c9e06d3ae114e6e8f91f"
+      },
+      "apps/backend/go.sum": {
+        "sha256": "ec047a4dafcd17251c3f237491f4ba243efeee0ac2518c480e72aef3ea2b49e1"
+      },
+      "apps/backend/dockerfiles/Dockerfile": {
+        "sha256": "7b5a4abeef5ed4679c8359d29149a84ba6c8c3413817626c738784ce543563b8"
+      }
+    }
+  },
+  "no_public_fetch": true,
+  "recipe_observations": [
+    "Release backend builds fts5/trimpath/buildvcs=false, native controller trimpath/buildvcs=false; Version/Commit/BuildTime are linker variables.",
+    "Remote helper is separately built CGO0.",
+    "Selected image build jobs disable default BuildKit provenance and SBOM; source policy does not prove no other attestation exists.",
+    "Source workflow writes checksum files, but no inspected immutable run/output-image/source manifest binds these exact retained hashes."
+  ]
+}

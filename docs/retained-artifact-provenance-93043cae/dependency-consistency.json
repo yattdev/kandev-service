@@ -1,0 +1,35 @@
+{
+  "cached_source_candidate": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+  "cached_go_sum_sha256": "ec047a4dafcd17251c3f237491f4ba243efeee0ac2518c480e72aef3ea2b49e1",
+  "records": {
+    "backend-current": {
+      "declared_module_count": 134,
+      "effective_hashed_count": 133,
+      "effective_hash_matches_candidate_go_sum": 133,
+      "effective_hash_mismatches": [],
+      "unhashed_effective_local_sources": [
+        {
+          "Path": "../../pluginsdk",
+          "Version": "(devel)"
+        }
+      ]
+    },
+    "agentctl-current": {
+      "declared_module_count": 72,
+      "effective_hashed_count": 72,
+      "effective_hash_matches_candidate_go_sum": 72,
+      "effective_hash_mismatches": [],
+      "unhashed_effective_local_sources": []
+    },
+    "agentctl-amd64-current": {
+      "declared_module_count": 72,
+      "effective_hashed_count": 72,
+      "effective_hash_matches_candidate_go_sum": 72,
+      "effective_hash_mismatches": [],
+      "unhashed_effective_local_sources": []
+    }
+  },
+  "proves_exact_main_source_or_patches": false,
+  "proves_complete_toolchain_or_assets": false,
+  "not_a_compilation_or_attestation": true
+}

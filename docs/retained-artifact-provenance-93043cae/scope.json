@@ -1,0 +1,25 @@
+{
+  "allowed_public_service_paths": [
+    "/app/apps/backend/bin/kandev",
+    "/usr/local/bin/agentctl",
+    "/app/apps/backend/bin/agentctl-linux-amd64"
+  ],
+  "allowed_retired_paths": [
+    ".local-hotfix/kandev",
+    ".local-hotfix/agentctl",
+    ".local-hotfix/agentctl-linux-amd64"
+  ],
+  "public_service_archive_GETs": 3,
+  "distinct_public_executable_artifacts_read": 6,
+  "copies_mode": "0400",
+  "audited_artifact_invocations": 0,
+  "offline_parser": "Trusted Go tool version -m -json; inspected source calls debug/buildinfo.ReadFile, never execs target file",
+  "target_process_descriptor_proc_environment_cgroup_queue_DB_provider_RPC_or_capability_queries": 0,
+  "application_contact": 0,
+  "binary_or_source_builds": 0,
+  "public_fetches": 0,
+  "installation_or_source_implementation": false,
+  "writes": "Private copies/curated local evidence and authorized evidence commit only",
+  "diagnostic_collector_sha256": "a0ea1f8a7ed0aa4db9724cb0c2655bbfdd77f489150ecc53b06bc1ffa7188a0d",
+  "raw_secrets_or_execution_payload_exported": false
+}
