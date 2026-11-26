@@ -15,6 +15,7 @@ import stat
 import subprocess
 import sys
 import time
+MOUNT_POLICY = runpy.run_path(str(Path(__file__).with_name("mount_contract.py")))
 
 MAX_CAPTURE = 8 * 1024**2  # Six capture/transport/encoding copies fit under 50 MiB.
 MAX_APK = 256 * 1024**2
@@ -145,22 +146,13 @@ class LocalRuntime:
             except OSError:  # The now-closed directory enumeration FD.
                 continue
             require(fd in allowed_fds and not stat.S_ISSOCK(mode), "inherited_descriptor")
-        data_mounts = {}
-        for row in Path("/proc/self/mountinfo").read_text().splitlines():
-            fields = row.split()
-            point, options = fields[4], fields[5].split(",")
-            if point in ("/scratch", "/dev/shm"):
-                require("rw" in options and " - tmpfs " in row, "scratch_type")
-                fs = os.statvfs(point)
-                data_mounts[point] = fs.f_blocks * fs.f_frsize
-            elif point == "/dev/mqueue":
-                require(resource.getrlimit(resource.RLIMIT_MSGQUEUE) == (0, 0), "message_queue_storage")
-            elif os.access(point, os.W_OK):
-                require(not stat.S_ISREG(os.stat(point).st_mode)
-                        and point in ("/dev/null", "/proc/interrupts", "/proc/kcore", "/proc/keys", "/proc/timer_list"), "extra_writable_mount")
-            if point == "/":
-                require("ro" in options, "writable_root")
-        policy["check_writable_mounts"](data_mounts)
+        def capacity(point):
+            fs = os.statvfs(point)
+            return fs.f_blocks * fs.f_frsize
+        data_mounts = MOUNT_POLICY["collect"](policy, Path("/proc/self/mountinfo").read_text(), os.stat,
+            lambda point: os.access(point, os.W_OK), capacity,
+            {"nofile": resource.getrlimit(resource.RLIMIT_NOFILE),
+             "msgqueue": resource.getrlimit(resource.RLIMIT_MSGQUEUE)})
         for name in ("/tmp", "/run"):
             require(Path(name).is_symlink() and str(Path(name).resolve()).startswith("/scratch/"), "writable_alias")
         children = {}
@@ -325,6 +317,8 @@ def main():
     runtime.gate(policy)
     runtime.setup()
     lock = json.loads(Path(__file__).with_name("runtime.lock.json").read_text())
+    semantics = runpy.run_path(str(Path(__file__).with_name("semantics.py")))
+    semantics["check"](lock["semantics"])
     require(hashlib.sha256(policy_path.read_bytes()).hexdigest() == lock["policy_sha256"], "policy_changed")
     signal.signal(signal.SIGTERM, lambda *_: setattr(runtime, "cancelled", True))
     signal.signal(signal.SIGINT, lambda *_: setattr(runtime, "cancelled", True))

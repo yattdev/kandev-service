@@ -1,0 +1,21 @@
+{
+  "attempt": 1,
+  "base_commit": "1a2acc27c9d98b3580334e751eed11a57c01d396",
+  "command": [
+    "timeout",
+    "30s",
+    "python3",
+    "-I",
+    "-B",
+    "tests/test-android-envelope-n452.py"
+  ],
+  "elapsed_ns": 490894018,
+  "exit_code": 0,
+  "native_execution": "UNADMITTED",
+  "request_id": "5fd898e5-5c85-4884-bdaa-cbe4f69c0d79",
+  "stderr_bytes": 142,
+  "stderr_sha256": "8b6cf5f75af450b0824a40a454b96031c986a0c232b83a0ea40d88d33264610b",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "synthetic_only": true
+}

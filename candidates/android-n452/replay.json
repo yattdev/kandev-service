@@ -1,59 +1,101 @@
 {
-  "base_commit": "024bbc5d18be9512634bf2886f3d896e26b0470f",
+  "base_commit": "1a2acc27c9d98b3580334e751eed11a57c01d396",
   "files": [
     {
-      "bytes": 20200,
-      "path": "candidates/android-n452/adapter.py",
-      "role": "changed",
-      "sha256": "a004f9b868fabf861919d0c24e473ef09fb9e983a4bbf35c8b8d5cd54b69f631"
-    },
-    {
-      "bytes": 17450,
-      "path": "candidates/android-n452/entrypoint.py",
-      "role": "changed",
-      "sha256": "79ccbcc9fd2222ded7bcd5f5ca863b91623c693c575ce69f01a8b122bb9cbec8"
-    },
-    {
-      "bytes": 4795,
-      "path": "candidates/android-n452/sealing.py",
-      "role": "changed",
-      "sha256": "9f9a2a886aceba751db603403042d3589d2ff948b323403790b92a7c5719b0fd"
-    },
-    {
-      "bytes": 8960,
-      "path": "candidates/android-n452/provision.py",
-      "role": "changed",
-      "sha256": "0c5bdfeda19374d355f473d6ed29992af45af51c0f649fb88fe4f3c0a172f7cc"
-    },
-    {
-      "bytes": 562,
+      "bytes": 736,
       "path": "candidates/android-n452/Dockerfile",
       "role": "changed",
-      "sha256": "21459d96ba6cc41c0eac7937d64e3c2868becf80330f25981e2b32fb2d71f0b3"
+      "sha256": "a0fa684b42e4975f0ab55b47c547fa35ac0590e75268e0d650a620998f634f6a"
+    },
+    {
+      "bytes": 21768,
+      "path": "candidates/android-n452/adapter.py",
+      "role": "changed",
+      "sha256": "639595e2276717940ef71abd9afb68d5f7338c5e1ca92356880d46744a867858"
+    },
+    {
+      "bytes": 17103,
+      "path": "candidates/android-n452/entrypoint.py",
+      "role": "changed",
+      "sha256": "971d5b5b6588830cc62ec892e45bbd208ed99bd3689bc811506a6e14b8a1775f"
+    },
+    {
+      "bytes": 2299,
+      "path": "candidates/android-n452/inputs.lock.json",
+      "role": "changed",
+      "sha256": "fb55b44896243dcd2fb1fdaefa50a76b80b375bfc82496e8ffa16f20f5bb2134"
+    },
+    {
+      "bytes": 11567,
+      "path": "candidates/android-n452/provision.py",
+      "role": "changed",
+      "sha256": "ae950b857992528d200bbaa035eda6a01ca53ac1174fd40ff958bf01ea7113d6"
+    },
+    {
+      "bytes": 6545,
+      "path": "candidates/android-n452/sealing.py",
+      "role": "changed",
+      "sha256": "426937a83ad2fccd9bbbdb64e0917fb069c2168b7852cddf099769c889b6cd4a"
+    },
+    {
+      "bytes": 4276,
+      "path": "candidates/android-n452/mount_contract.py",
+      "role": "changed",
+      "sha256": "8d3c44179eae362bc0302df6bf733b8c4462ce9ab539f65dec786948b2b4ef13"
+    },
+    {
+      "bytes": 6227,
+      "path": "candidates/android-n452/semantics.py",
+      "role": "changed",
+      "sha256": "15964facdbc4e665414819c1e55b05940ff36a116e40aa96657e227eca1de940"
+    },
+    {
+      "bytes": 5111,
+      "path": "candidates/android-n452/seal_exec.py",
+      "role": "changed",
+      "sha256": "fb3284769653e19345758c5f6848dc0ae6fe3db884823846c0a6f4d69b8d9770"
+    },
+    {
+      "bytes": 46908,
+      "path": "tests/test-android-envelope-n452.py",
+      "role": "changed",
+      "sha256": "805a93f42727ba87ddebc813e4faca2e620d97c834c1ab22b6a48c67be6070dc"
+    },
+    {
+      "bytes": 14205,
+      "path": "docs/android-envelope-n452.md",
+      "role": "changed",
+      "sha256": "0e8e6ac18ea203a1ec554b9c0949857768f7b456d95caf7b393b7210d75100d7"
+    },
+    {
+      "bytes": 5000,
+      "path": "docs/android-envelope-source-repair-5fd898e5/README.md",
+      "role": "changed",
+      "sha256": "bf009bd34223ebe792b41843ae23317bc8a76ec2a9fdcf07b4707d499447e27a"
+    },
+    {
+      "bytes": 584,
+      "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.json",
+      "role": "changed",
+      "sha256": "52418fcc3cb52b968a18fb37ab4a673f7f1d0e31a1a887902f64bc01e983b297"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.stdout.txt",
+      "role": "changed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 142,
+      "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.stderr.txt",
+      "role": "changed",
+      "sha256": "8b6cf5f75af450b0824a40a454b96031c986a0c232b83a0ea40d88d33264610b"
     },
     {
       "bytes": 258,
       "path": "candidates/android-n452/avd-config.ini",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "275008046913944003e1d284f0b1c25c4b03dcfba0c20426b2dd1e639e27e3b0"
-    },
-    {
-      "bytes": 1403,
-      "path": "candidates/android-n452/inputs.lock.json",
-      "role": "changed",
-      "sha256": "271d7065a910d00c49a745142109970172f39480cc768dcae05f00819a643bfb"
-    },
-    {
-      "bytes": 32961,
-      "path": "tests/test-android-envelope-n452.py",
-      "role": "changed",
-      "sha256": "00704941dc1c88f466ff662281ffa5acfe337ca9e914660057ec111206604e65"
-    },
-    {
-      "bytes": 11732,
-      "path": "docs/android-envelope-n452.md",
-      "role": "changed",
-      "sha256": "498c824ee7307670f3580a12ab0d030c479da66915d7dae1c3f9c106402f8534"
     },
     {
       "bytes": 145338,
@@ -68,9 +110,19 @@
       "sha256": "d8e3f127d543ed396ff01063e4b675fb6f67019e3c253a485eb6ea7123c2968c"
     }
   ],
+  "intake_draft_reconciliation_required": true,
+  "later_native_prerequisites": [
+    "Root independent source review/replay at repaired head",
+    "Actual engine built-in mount roles, UID access, private devpts and kernel accounting",
+    "SDK liveness at fixed memory/CPU/FD limits",
+    "Exec helper lifetime/deadline behavior and exact teardown"
+  ],
   "launch_authorized": false,
   "native_execution": "UNADMITTED",
+  "request_id": "5fd898e5-5c85-4884-bdaa-cbe4f69c0d79",
   "runtime_attested": false,
+  "supersedes_replay_sha256": "2f2733289197502a41aabf8b94c85f42dc89551352518f0128bacfc3be3be6db",
+  "test_attempts": 1,
   "test_command": [
     "timeout",
     "30s",
@@ -79,6 +131,7 @@
     "-B",
     "tests/test-android-envelope-n452.py"
   ],
+  "tests_passed": 43,
   "unprovisioned_input_pins": [
     "artifacts.rootfs.tar",
     "artifacts.emulator.tar",
@@ -87,5 +140,5 @@
     "binaries.opt/android/system-image/userdata.img",
     "builder_sha256"
   ],
-  "version": 1
+  "version": 2
 }

@@ -51,7 +51,7 @@ def pins(record):
 def create_args(record, kvm_gid):
     pins(record)
     require(type(kvm_gid) is int and 0 < kvm_gid < 2**31, "kvm_group")
-    return ["--interactive", "--network", "none", "--ipc", "private", "--cgroupns", "private",
+    return ["--pull=never", "--interactive", "--network", "none", "--ipc", "private", "--cgroupns", "private",
             "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
             "--user", "1000:1000", "--group-add", str(kvm_gid), "--log-driver", "none",
             "--memory", str(4 * 1024**3), "--memory-swap", str(4 * 1024**3),
@@ -59,6 +59,7 @@ def create_args(record, kvm_gid):
             "--device", "/dev/kvm:/dev/kvm:rw", "--shm-size", str(64 * 1024**2),
             "--ulimit", "msgqueue=0:0",
             "--ulimit", "core=0:0",
+            "--ulimit", "nofile=128:128",
             "--tmpfs", "/scratch:rw,nosuid,nodev,noexec,uid=1000,gid=1000,mode=0700,size=7516192768",
             *[arg for value in ENV for arg in ("--env", value)], record["image"]]
 
@@ -82,7 +83,8 @@ def prove_config(info, image, kvm_gid):
         require(h.get(key) in (None, "", [], {}), "engine_extra_" + key)
     require(h.get("Runtime") == "runc" and h.get("AutoRemove") is False
             and h.get("Ulimits") == [{"Name": "msgqueue", "Hard": 0, "Soft": 0},
-                                    {"Name": "core", "Hard": 0, "Soft": 0}], "runtime_options")
+                                    {"Name": "core", "Hard": 0, "Soft": 0},
+                                    {"Name": "nofile", "Hard": 128, "Soft": 128}], "runtime_options")
     require(h.get("PublishAllPorts") is False, "published_ports")
     require(h.get("Devices") == [{"PathOnHost": "/dev/kvm", "PathInContainer": "/dev/kvm", "CgroupPermissions": "rw"}], "devices")
     require(h.get("Tmpfs") == {"/scratch": "rw,nosuid,nodev,noexec,uid=1000,gid=1000,mode=0700,size=7516192768"}, "tmpfs")
@@ -90,11 +92,20 @@ def prove_config(info, image, kvm_gid):
             and c.get("Entrypoint") == ["/usr/bin/python3", "-I", "-B", "/opt/kandev/android/entrypoint.py"]
             and not c.get("Cmd") and not c.get("Volumes") and not c.get("ExposedPorts")
             and c.get("Tty") is False and c.get("OpenStdin") is True, "image_config")
-    # Engine tmpfs entries may appear in Mounts; reject every other data mount.
+    # Accept only recognized built-ins. User-requested binds/mounts above stay
+    # prohibited. The child separately checks capacity, owner/mode and access.
+    targets = set()
+    engine_files = {"/etc/hosts": "HostsPath", "/etc/hostname": "HostnamePath", "/etc/resolv.conf": "ResolvConfPath"}
     for mount in info.get("Mounts", []):
-        require(set(mount) <= {"Type", "Source", "Destination", "Mode", "RW", "Propagation"}
-                and mount.get("Type") == "tmpfs" and mount.get("Destination") == "/scratch"
-                and not mount.get("Source"), "data_mount")
+        target = mount.get("Destination")
+        require(target not in targets and set(mount) <= {"Type", "Source", "Destination", "Mode", "RW", "Propagation"}, "data_mount")
+        targets.add(target)
+        if target in engine_files:
+            require(mount.get("Type") == "bind" and type(info.get(engine_files[target])) is str
+                    and bool(info[engine_files[target]]) and mount.get("Source") == info[engine_files[target]], "engine_file_source")
+        else:
+            require(mount.get("Type") == "tmpfs" and target in ("/scratch", "/dev", "/dev/shm")
+                    and not mount.get("Source"), "data_mount")
     require(set(info.get("NetworkSettings", {}).get("Networks", {})) <= {"none"}, "networks")
     require(info.get("NetworkSettings", {}).get("Ports") in (None, {}), "network_ports")
 
@@ -158,17 +169,25 @@ class AndroidAdapter:
         require(all(owner.get(k) == INPUT[k] for k in ("task_id", "session_id")), "original_caller")
         require(selection["document"]["version"] == 2 and selection["document"]["owner"] == owner,
                 "selection_owner")
-        job = self.r.reserve(owner)  # Existing ledger/concurrency rules, including unsettled jobs.
-        job["image"] = self.approved["image"]
-        job["android_pins"] = self.approved
-        self.r.save(job, "ANDROID_RESERVED")
-
         def guard(phase="prepare", start=origin):
             now = self.clock()
             self.p["remaining_ms"](phase, origin // 10**6, start // 10**6, now // 10**6)
             require(self.valid()["owner"] == owner, "caller_changed")
 
         transport = TimedDocker(self.r.docker, lambda: guard(), self.clock, origin + 90 * 10**9)
+        # Inspect only the exact local immutable image; inspect never acquires it.
+        image = transport.inspect("image", self.approved["image"])
+        semantics = runpy.run_path(str(Path(__file__).with_name("semantics.py")))
+        require(image.get("Id") == self.approved["image"] and image.get("Os") == "linux"
+                and image.get("Architecture") == "amd64"
+                and image.get("Config", {}).get("Labels", {}).get("com.kandev.android.payload") == self.approved["payload_sha256"]
+                and image.get("Config", {}).get("Labels", {}).get("com.kandev.android.semantics") == semantics["semantic_sha"](),
+                "local_image_unavailable_or_changed")
+        guard()
+        job = self.r.reserve(owner)  # No reservation/create if local image is absent.
+        job["image"] = self.approved["image"]
+        job["android_pins"] = self.approved
+        self.r.save(job, "ANDROID_RESERVED")
         original_docker = self.r.docker
         self.r.docker = transport
         started = False
@@ -182,7 +201,7 @@ class AndroidAdapter:
             source_class = self.w.get("android_source_copy_class")
             if source_class is None:
                 source_class = runpy.run_path(str(Path(__file__).with_name("sealing.py")))["SourceCopy"]
-            copy_worker = dict(self.w, android_read_apk=lambda path: read_apk(path, apk_member))
+            copy_worker = dict(self.w, android_apk_member=apk_member, android_prepare_deadline_ns=origin + 90 * 10**9)
             self.source_copy = source_class(copy_worker, root, archive, selection, self.clock)
             # Fail closed on broker restart if a source producer was unsettled.
             job["android_prepare_pending"] = True
@@ -236,7 +255,8 @@ class AndroidAdapter:
             require(type(boundary) is dict and set(boundary) == {"kernel", "writable_caps", "interfaces", "namespaces", "children"}
                     and boundary["interfaces"] == ["lo"], "boundary_receipt")
             self.p["check_kernel"](boundary["kernel"])
-            self.p["check_writable_mounts"](boundary["writable_caps"])
+            mount_policy = runpy.run_path(str(Path(__file__).with_name("mount_contract.py")))
+            mount_policy["check_caps"](self.p, boundary["writable_caps"])
             require(set(boundary["namespaces"]) == {"net", "pid", "mnt", "user", "cgroup"}
                     and all(type(v) is str and len(v) <= 128 for v in boundary["namespaces"].values())
                     and set(boundary["children"]) == {"adb", "emulator"}, "boundary_handles")

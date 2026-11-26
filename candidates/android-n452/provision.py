@@ -10,6 +10,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import tarfile
+import runpy
 from contextlib import ExitStack
 
 ARTIFACTS = ("rootfs.tar", "emulator.tar", "platform-tools.tar", "system-image.tar")
@@ -20,7 +21,10 @@ SOURCES = (
     "candidates/android-n452/avd-config.ini", "scripts/kandev-android-envelope-policy.py",
     "scripts/kandev-test-worker.py",
     "candidates/android-n452/sealing.py",
+    "candidates/android-n452/mount_contract.py", "candidates/android-n452/semantics.py",
+    "candidates/android-n452/seal_exec.py",
 )
+SEMANTICS = runpy.run_path(str(Path(__file__).with_name("semantics.py")))
 BINARY_PATHS = ("opt/android/emulator/emulator", "opt/android/platform-tools/adb",
                 "opt/android/system-image/userdata.img")
 MAX_EXPANDED = 16 * 1024**3
@@ -44,7 +48,8 @@ def canonical(value):
 
 
 def validate(lock):
-    require(type(lock) is dict and set(lock) == {"version", "architecture", "artifacts", "sources", "binaries", "builder_sha256"}, "lock_schema")
+    require(type(lock) is dict and set(lock) == {"version", "architecture", "artifacts", "sources", "binaries", "builder_sha256", "semantics"}, "lock_schema")
+    SEMANTICS["check"](lock["semantics"])
     require(type(lock["version"]) is int and lock["version"] == 1 and lock["architecture"] == "linux/amd64", "lock_platform")
     require(set(lock["artifacts"]) == set(ARTIFACTS) and set(lock["sources"]) == set(SOURCES)
             and set(lock["binaries"]) == set(BINARY_PATHS), "lock_closure")
@@ -149,11 +154,48 @@ def stage(repository, inputs, destination, lock):
             for chunk in iter(lambda: stream.read(1024**2), b""):
                 h.update(chunk)
         require(h.hexdigest() == lock["binaries"][path], "binary_changed:" + path)
+    def read_material(name):
+        parts = list(PurePosixPath(name).parts)
+        require(not PurePosixPath(name).is_absolute() and ".." not in parts, "material_path")
+        for _ in range(32):
+            changed = False
+            for index in range(len(parts)):
+                partial = "/".join(parts[:index + 1])
+                entry = entries.get(partial)
+                if entry and entry[2].issym():
+                    link = PurePosixPath(entry[2].linkname)
+                    proposed = ([] if link.is_absolute() else parts[:index]) + list(link.parts) + parts[index + 1:]
+                    normalized = []
+                    for component in proposed:
+                        if component in ("/", "."):
+                            continue
+                        if component == "..":
+                            require(bool(normalized), "material_external_link")
+                            normalized.pop()
+                        else:
+                            normalized.append(component)
+                    parts, changed = normalized, True
+                    break
+            if not changed:
+                break
+        else:
+            raise MissingPin("material_link_cycle")
+        entry = entries.get("/".join(parts))
+        require(entry is not None and entry[2].isreg() and entry[2].size <= 64 * 1024**2, "material_metadata_missing_or_large:" + name)
+        archive, _, member = entry
+        with tarfile.open(sealed / archive, "r:") as bundle:
+            raw = bundle.extractfile(member).read(64 * 1024**2 + 1)
+        require(len(raw) == member.size, "material_metadata_size")
+        return raw
+    rootfs_metadata = SEMANTICS["validate_materials"](read_material)
     addons = {
         "opt/kandev/android/entrypoint.py": raw_sources[SOURCES[1]],
         "opt/kandev/android/kandev-android-envelope-policy.py": raw_sources[SOURCES[5]],
         "opt/kandev/android/avd-config.ini": raw_sources[SOURCES[4]],
-        "opt/kandev/android/runtime.lock.json": canonical({"payload_sha256": payload_sha,
+        "opt/kandev/android/mount_contract.py": raw_sources["candidates/android-n452/mount_contract.py"],
+        "opt/kandev/android/semantics.py": raw_sources["candidates/android-n452/semantics.py"],
+        "opt/kandev/android/runtime.lock.json": canonical({"payload_sha256": payload_sha, "semantics": lock["semantics"],
+                                                           "rootfs_metadata": rootfs_metadata,
                                                            "policy_sha256": lock["sources"][SOURCES[5]]}),
     }
     require(not set(addons) & set(entries), "source_collision")
@@ -175,7 +217,9 @@ def stage(repository, inputs, destination, lock):
                 out.addfile(member, data)
                 if data is not None:
                     data.close()
-    (destination / "Dockerfile").write_bytes(raw_sources[SOURCES[3]])
+    dockerfile = raw_sources[SOURCES[3]].replace(b"ARG ANDROID_PAYLOAD_SHA256\n", ("ARG ANDROID_PAYLOAD_SHA256=" + payload_sha + "\n").encode())
+    dockerfile = dockerfile.replace(b"ARG ANDROID_SEMANTICS_SHA256\n", ("ARG ANDROID_SEMANTICS_SHA256=" + SEMANTICS["semantic_sha"]() + "\n").encode())
+    (destination / "Dockerfile").write_bytes(dockerfile)
     (destination / ".dockerignore").write_text("**\n!Dockerfile\n!rootfs.tar\n")
     (destination / "build.lock.json").write_bytes(canonical(lock))
     return {"payload_sha256": payload_sha, "oci_digest": None,

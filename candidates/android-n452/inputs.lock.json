@@ -12,13 +12,43 @@
     "opt/android/system-image/userdata.img": null
   },
   "builder_sha256": null,
+  "semantics": {
+    "emulator": {
+      "build_id": "13610412",
+      "revision": "35.6.11"
+    },
+    "platform_tools": {
+      "revision": "36.0.0"
+    },
+    "rootfs": {
+      "architecture": "amd64",
+      "elf_interpreter": "/lib64/ld-linux-x86-64.so.2",
+      "libc": "glibc",
+      "os": "linux",
+      "python_implementation": "CPython",
+      "python_minimum": [
+        3,
+        11,
+        0
+      ]
+    },
+    "system_image": {
+      "abi": "x86_64",
+      "api_level": 35,
+      "factory_userdata": true,
+      "tag": "default"
+    }
+  },
   "sources": {
-    "candidates/android-n452/Dockerfile": "21459d96ba6cc41c0eac7937d64e3c2868becf80330f25981e2b32fb2d71f0b3",
-    "candidates/android-n452/adapter.py": "a004f9b868fabf861919d0c24e473ef09fb9e983a4bbf35c8b8d5cd54b69f631",
+    "candidates/android-n452/Dockerfile": "a0fa684b42e4975f0ab55b47c547fa35ac0590e75268e0d650a620998f634f6a",
+    "candidates/android-n452/adapter.py": "639595e2276717940ef71abd9afb68d5f7338c5e1ca92356880d46744a867858",
     "candidates/android-n452/avd-config.ini": "275008046913944003e1d284f0b1c25c4b03dcfba0c20426b2dd1e639e27e3b0",
-    "candidates/android-n452/entrypoint.py": "79ccbcc9fd2222ded7bcd5f5ca863b91623c693c575ce69f01a8b122bb9cbec8",
-    "candidates/android-n452/provision.py": "0c5bdfeda19374d355f473d6ed29992af45af51c0f649fb88fe4f3c0a172f7cc",
-    "candidates/android-n452/sealing.py": "9f9a2a886aceba751db603403042d3589d2ff948b323403790b92a7c5719b0fd",
+    "candidates/android-n452/entrypoint.py": "971d5b5b6588830cc62ec892e45bbd208ed99bd3689bc811506a6e14b8a1775f",
+    "candidates/android-n452/mount_contract.py": "8d3c44179eae362bc0302df6bf733b8c4462ce9ab539f65dec786948b2b4ef13",
+    "candidates/android-n452/provision.py": "ae950b857992528d200bbaa035eda6a01ca53ac1174fd40ff958bf01ea7113d6",
+    "candidates/android-n452/seal_exec.py": "fb3284769653e19345758c5f6848dc0ae6fe3db884823846c0a6f4d69b8d9770",
+    "candidates/android-n452/sealing.py": "426937a83ad2fccd9bbbdb64e0917fb069c2168b7852cddf099769c889b6cd4a",
+    "candidates/android-n452/semantics.py": "15964facdbc4e665414819c1e55b05940ff36a116e40aa96657e227eca1de940",
     "scripts/kandev-android-envelope-policy.py": "d8e3f127d543ed396ff01063e4b675fb6f67019e3c253a485eb6ea7123c2968c",
     "scripts/kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
   },

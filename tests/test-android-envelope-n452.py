@@ -8,6 +8,7 @@ import copy
 import hashlib
 import io
 import json
+import struct
 from pathlib import Path
 import runpy
 import tarfile
@@ -23,6 +24,9 @@ P = runpy.run_path(str(REPO / "scripts/kandev-android-envelope-policy.py"))
 E = runpy.run_path(str(CANDIDATE / "entrypoint.py"))
 B = runpy.run_path(str(CANDIDATE / "provision.py"))
 S = runpy.run_path(str(CANDIDATE / "sealing.py"))
+M = runpy.run_path(str(CANDIDATE / "semantics.py"))
+MC = runpy.run_path(str(CANDIDATE / "mount_contract.py"))
+X = runpy.run_path(str(CANDIDATE / "seal_exec.py"))
 PNG = b"\x89PNG\r\n\x1a\nsynthetic-screen"
 APK = b"synthetic-apk-not-an-android-workload"
 SHA = hashlib.sha256(APK).hexdigest()
@@ -36,7 +40,7 @@ def kernel():
 
 
 def boundary():
-    return {"kernel": kernel(), "writable_caps": dict(P["WRITABLE_CAPS"]), "interfaces": ["lo"],
+    return {"kernel": kernel(), "writable_caps": dict(P["WRITABLE_CAPS"], **{"/dev": MC["DEV_BYTES"]}), "interfaces": ["lo"],
             "namespaces": {k: k + ":[123]" for k in ("net", "pid", "mnt", "user", "cgroup")},
             "children": {k: {"pid": n, "pidfd": n + 10, "start_ticks": "123"}
                          for k, n in (("adb", 2), ("emulator", 3))}}
@@ -66,14 +70,20 @@ def config(a, labels=None):
          "PidsLimit": 128, "ShmSize": 64 * 1024**2, "GroupAdd": ["993"],
          "LogConfig": {"Type": "none", "Config": {}}, "RestartPolicy": {"Name": "no", "MaximumRetryCount": 0},
          "SecurityOpt": ["no-new-privileges"], "Runtime": "runc", "AutoRemove": False,
-         "Ulimits": [{"Name": "msgqueue", "Hard": 0, "Soft": 0}, {"Name": "core", "Hard": 0, "Soft": 0}],
+         "Ulimits": [{"Name": "msgqueue", "Hard": 0, "Soft": 0}, {"Name": "core", "Hard": 0, "Soft": 0},
+                     {"Name": "nofile", "Hard": 128, "Soft": 128}],
          "PublishAllPorts": False,
          "Devices": [{"PathOnHost": "/dev/kvm", "PathInContainer": "/dev/kvm", "CgroupPermissions": "rw"}],
          "Tmpfs": {"/scratch": "rw,nosuid,nodev,noexec,uid=1000,gid=1000,mode=0700,size=7516192768"}}
-    return {"Id": "c" * 64, "Image": PINS["image"], "HostConfig": h,
+    paths = {"HostsPath": "/synthetic-engine/hosts", "HostnamePath": "/synthetic-engine/hostname", "ResolvConfPath": "/synthetic-engine/resolv.conf"}
+    return {"Id": "c" * 64, "Image": PINS["image"], "HostConfig": h, **paths,
             "Config": {"User": "1000:1000", "Env": a["ENV"], "Entrypoint": ["/usr/bin/python3", "-I", "-B", "/opt/kandev/android/entrypoint.py"],
                        "Cmd": None, "Tty": False, "OpenStdin": True, "Labels": labels or {}},
-            "Mounts": [], "NetworkSettings": {"Networks": {"none": {}}, "Ports": {}}}
+            "Mounts": [{"Type": "tmpfs", "Destination": path, "Source": "", "RW": True}
+                       for path in ("/scratch", "/dev", "/dev/shm")]
+                      + [{"Type": "bind", "Destination": path, "Source": paths[key], "RW": True}
+                         for path, key in (("/etc/hosts", "HostsPath"), ("/etc/hostname", "HostnamePath"), ("/etc/resolv.conf", "ResolvConfPath"))],
+            "NetworkSettings": {"Networks": {"none": {}}, "Ports": {}}}
 
 
 class FakeEngine:
@@ -82,12 +92,26 @@ class FakeEngine:
         self.info, self.removed, self.fail_remove, self.fail_absence = None, False, False, False
         self.create_hook, self.receipt_hook = lambda: None, lambda x: None
         self.short_writes = False
+        self.image_available, self.local_image_id = True, PINS["image"]
+        self.image_semantics = M["semantic_sha"]()
+        self.drop_after_inspect = False
 
     def exchange(self, args, timeout=30, limit=65536, valid=None, writer=None, **kwargs):
         self.calls.append(list(args))
         if valid:
             valid()
+        if args[:2] == ["image", "inspect"]:
+            if not self.image_available:
+                return 1, b"", b"missing synthetic local image"
+            output = json.dumps([{"Id": self.local_image_id, "Os": "linux", "Architecture": "amd64", "Config": {"Labels": {
+                "com.kandev.android.payload": PINS["payload_sha256"], "com.kandev.android.semantics": self.image_semantics}}}]).encode()
+            if self.drop_after_inspect:
+                self.image_available = False
+            return 0, output, b""
         if args[:2] == ["container", "create"]:
+            assert "--pull=never" in args
+            if not self.image_available:
+                return 125, b"", b"synthetic local image disappeared; pull prohibited"
             labels = {}
             for index, arg in enumerate(args):
                 if arg == "--label":
@@ -170,7 +194,7 @@ class AdapterTests(unittest.TestCase):
             def run(copy_, guard):
                 guard()
                 result = copy_.worker["seal_selected_source"](copy_.root, copy_.archive, copy_.selection)
-                apk = copy_.worker["android_read_apk"](copy_.archive)
+                apk = self.a["read_apk"](copy_.archive, copy_.worker["android_apk_member"])
                 guard()
                 return {"custody": result, "apk": apk}
             def stopped(copy_): return True
@@ -199,6 +223,26 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaises(W["WorkerError"]):
             self.run_job()
         self.assertEqual(self.engine.calls, [])
+
+    def test_f1_absent_or_mismatched_local_image_has_no_reservation_or_create(self):
+        for variant in ("absent", "id", "semantics"):
+            self.setUp()
+            if variant == "absent": self.engine.image_available = False
+            if variant == "id": self.engine.local_image_id = "sha256:" + "d" * 64
+            if variant == "semantics": self.engine.image_semantics = "wrong"
+            with self.subTest(variant=variant), self.assertRaises(self.a["Rejected"]):
+                self.run_job()
+            self.assertEqual(list(self.runner.ledger.jobs()), [])
+            self.assertEqual(self.engine.calls, [["image", "inspect", PINS["image"]]])
+    def test_f1_create_always_prohibits_pull_even_after_local_inspect(self):
+        self.run_job()
+        create = next(c for c in self.engine.calls if c[:2] == ["container", "create"])
+        self.assertIn("--pull=never", create)
+    def test_f1_image_disappearing_after_check_cannot_trigger_acquisition(self):
+        self.engine.drop_after_inspect = True
+        with self.assertRaises(self.a["Rejected"]): self.run_job()
+        self.assertIsNone(self.engine.info)
+        self.assertFalse(any(c[:2] in (["image", "pull"], ["container", "start"]) for c in self.engine.calls))
 
     def test_caller_race_after_create_cleans_owned_resource_without_start(self):
         self.engine.create_hook = lambda: setattr(self, "dead", True)
@@ -440,6 +484,9 @@ class KernelCollectorTests(unittest.TestCase):
     def setUp(self):
         self.interfaces, self.extra_fd, self.extra_mount = ["lo"], False, False
         self.values = kernel()
+        self.bad_file = None
+        self.writable_file = None
+        self.dev_size = MC["DEV_BYTES"]
         case = self
         class MemoryPath:
             def __init__(self, *parts):
@@ -457,10 +504,19 @@ class KernelCollectorTests(unittest.TestCase):
                 if self.path.startswith("/sys/fs/cgroup/"):
                     return case.values[self.name]
                 if self.path == "/proc/self/mountinfo":
-                    rows = ["1 0 0:1 / / ro - overlay root ro", "2 1 0:2 / /scratch rw - tmpfs tmpfs rw",
-                            "3 1 0:3 / /dev/shm rw - tmpfs shm rw", "4 1 0:4 / /dev/mqueue rw - mqueue mqueue rw"]
+                    # Representative engine-generated layout, NOT observed data.
+                    rows = ["1 0 0:1 / / ro - overlay root ro", "2 1 0:2 / /scratch rw,nosuid,nodev,noexec - tmpfs tmpfs rw",
+                            "3 1 0:3 / /dev/shm rw,nosuid,nodev,noexec - tmpfs shm rw",
+                            "4 1 0:4 / /dev/mqueue rw,nosuid,nodev,noexec - mqueue mqueue rw",
+                            "5 1 0:5 / /dev rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755",
+                            "6 5 0:6 / /dev/pts rw,nosuid,noexec - devpts devpts rw,gid=5,mode=620,ptmxmode=666",
+                            "7 1 0:7 / /proc rw,nosuid,nodev,noexec - proc proc rw",
+                            "8 7 0:7 /sys /proc/sys ro,nosuid,nodev,noexec - proc proc rw",
+                            "9 1 8:1 /synthetic/hosts /etc/hosts rw - ext4 disk rw",
+                            "10 1 8:1 /synthetic/hostname /etc/hostname rw - ext4 disk rw",
+                            "11 1 8:1 /synthetic/resolv.conf /etc/resolv.conf rw - ext4 disk rw"]
                     if case.extra_mount:
-                        rows.append("5 1 0:5 / /unexpected rw - ext4 disk rw")
+                        rows.append("12 1 0:8 / /unexpected rw - ext4 disk rw")
                     return "\n".join(rows)
                 raise AssertionError("unreviewed synthetic read " + self.path)
             def iterdir(self):
@@ -470,16 +526,23 @@ class KernelCollectorTests(unittest.TestCase):
                 return self.path in ("/tmp", "/run")
             def resolve(self):
                 return "/scratch" + self.path
+        def info(path):
+            mode, uid, gid = 0o40755, 0, 0
+            if path == "/scratch": mode, uid, gid = 0o40700, 1000, 1000
+            if path in ("/dev/shm", "/dev/mqueue"): mode = 0o41777
+            if path in MC["ENGINE_FILES"]: mode = 0o100666 if path == self.bad_file else 0o100644
+            return SimpleNamespace(st_mode=mode, st_uid=uid, st_gid=gid, st_size=32)
         fake_os = SimpleNamespace(getpid=lambda: 1, getuid=lambda: 1000, getgid=lambda: 1000, W_OK=2,
-                                  access=lambda path, mode: path == "/unexpected",
+                                  access=lambda path, mode: path in ("/scratch", "/dev/shm", self.writable_file),
                                   listdir=lambda path: ["0", "1", "2"] + (["3"] if self.extra_fd else []),
                                   fstat=lambda fd: SimpleNamespace(st_mode=0o140000 if fd == 3 else 0o010000),
-                                  stat=lambda path: SimpleNamespace(st_mode=0o100644),
-                                  statvfs=lambda path: SimpleNamespace(f_blocks=P["WRITABLE_CAPS"][path], f_frsize=1),
+                                  stat=info,
+                                  statvfs=lambda path: SimpleNamespace(f_blocks=self.dev_size if path == "/dev" else P["WRITABLE_CAPS"][path], f_frsize=1),
                                   readlink=lambda path: path.rsplit("/", 1)[-1] + ":[123]")
         self.globals = E["LocalRuntime"].gate.__globals__
         self.substitutes = {"Path": MemoryPath, "os": fake_os,
-                            "resource": SimpleNamespace(RLIMIT_MSGQUEUE=12, RLIMIT_CORE=4, getrlimit=lambda _: (0, 0))}
+                            "resource": SimpleNamespace(RLIMIT_MSGQUEUE=12, RLIMIT_CORE=4, RLIMIT_NOFILE=7,
+                                                        getrlimit=lambda key: (128, 128) if key == 7 else (0, 0))}
     def gate(self):
         with patch.dict(self.globals, self.substitutes):
             E["LocalRuntime"](Clock()).gate(P)
@@ -492,7 +555,16 @@ class KernelCollectorTests(unittest.TestCase):
             if change == "kernel": self.values["memory.max"] = "max"
             if change == "socket": self.extra_fd = True
             if change == "mount": self.extra_mount = True
-            with self.subTest(change=change), self.assertRaises((E["Rejected"], P["Rejected"])):
+            with self.subTest(change=change), self.assertRaises((E["Rejected"], P["Rejected"], ValueError)):
+                self.gate()
+
+    def test_f2_engine_files_must_be_effectively_readonly_and_dev_explicitly_bounded(self):
+        for variant in ("file_mode", "file_acl", "dev_size"):
+            self.setUp()
+            if variant == "file_mode": self.bad_file = "/etc/hosts"
+            if variant == "file_acl": self.writable_file = "/etc/resolv.conf"
+            if variant == "dev_size": self.dev_size += 1
+            with self.subTest(variant=variant), self.assertRaises(ValueError):
                 self.gate()
 
 
@@ -522,14 +594,14 @@ class ForcedChildCleanupTests(unittest.TestCase):
 class SourceCopyTests(unittest.TestCase):
     def test_finite_copy_pipe_framing_and_truncation_on_synthetic_descriptors(self):
         class SyntheticCopy(S["SourceCopy"]):
-            def start(self): self.pid, self.pipe, self.pidfd, self.status = 42, 43, 44, 0
+            def start(self, guard): self.pid, self.pipe, self.pidfd, self.status = 42, 43, 44, 0
             def stopped(self): self.reaped = True; return True
         for size in (len(APK), len(APK) + 1):
             chunks = [json.dumps({"custody": {"sha256": "synthetic"}, "apk_bytes": size}).encode() + b"\n" + APK, b""]
             child = SyntheticCopy(W, None, None, None, Clock())
             globals_ = S["SourceCopy"].run.__globals__
             substitutes = {"os": SimpleNamespace(read=lambda *_: chunks.pop(0), close=lambda _: None),
-                           "select": SimpleNamespace(select=lambda *args: ([43], [], []))}
+                           "select": fake_poll_module()}
             with patch.dict(globals_, substitutes):
                 if size == len(APK):
                     self.assertEqual(child.run(lambda: None)["apk"], APK)
@@ -537,7 +609,7 @@ class SourceCopyTests(unittest.TestCase):
                     with self.assertRaises(S["Unsettled"]): child.run(lambda: None)
     def test_blocked_source_producer_is_cancelled_on_original_caller_loss(self):
         class SyntheticCopy(S["SourceCopy"]):
-            def start(self): self.pid, self.pipe, self.pidfd = 42, 43, 44
+            def start(self, guard): self.pid, self.pipe, self.pidfd = 42, 43, 44
             def stopped(self): return False
             def abort(self): self.cancelled_at = self.clock(); return False
         child = SyntheticCopy({}, None, None, None, Clock())
@@ -547,7 +619,7 @@ class SourceCopyTests(unittest.TestCase):
             count += 1
             if count > 1: raise RuntimeError("synthetic peer death")
         globals_ = S["SourceCopy"].run.__globals__
-        with patch.dict(globals_, {"os": SimpleNamespace(close=lambda _: None)}):
+        with patch.dict(globals_, {"os": SimpleNamespace(close=lambda _: None), "select": fake_poll_module()}):
             with self.assertRaisesRegex(RuntimeError, "peer death"):
                 child.run(guard)
         self.assertIsNotNone(child.cancelled_at)
@@ -557,6 +629,109 @@ class SourceCopyTests(unittest.TestCase):
         self.assertFalse(a["recoverable"]({"android_prepare_pending": True}))
         self.assertFalse(a["recoverable"]({}))
         self.assertTrue(a["recoverable"]({"android_prepare_pending": False}))
+
+    def test_f4_exec_passes_only_three_pipes_and_never_runs_preexec_python(self):
+        closed, calls, writes = [], [], []
+        pairs = iter([(20, 21), (22, 23), (24, 25)])
+        process = SimpleNamespace(pid=42, poll=lambda: None)
+        def popen(argv, **kwargs):
+            calls.append((argv, kwargs))
+            return process
+        worker = {"__file__": S["WORKER"], "android_apk_member": "candidate.apk",
+                  "android_prepare_deadline_ns": 60 * 10**9,
+                  "native_file_hash": lambda path: S["HELPER_SHA256"] if str(path).endswith("seal_exec.py") else "d" * 64}
+        child = S["SourceCopy"](worker, "/data/tasks/synthetic", "/data/test-workers/synthetic/source.tar", {}, Clock())
+        fake_os = SimpleNamespace(O_CLOEXEC=1, pipe2=lambda _: next(pairs), close=closed.append,
+            pidfd_open=lambda _: 26, set_blocking=lambda *args: None,
+            write=lambda fd, raw: writes.append(bytes(raw)) or len(raw))
+        with patch.dict(S["SourceCopy"].start.__globals__, {"os": fake_os, "select": fake_poll_module(),
+                         "subprocess": SimpleNamespace(Popen=popen, DEVNULL=-3)}):
+            child.start(lambda: None)
+        argv, options = calls[0]
+        self.assertEqual(argv[:3], ["/usr/bin/python3", "-I", "-B"])
+        self.assertTrue(argv[3].endswith("/seal_exec.py"))
+        self.assertEqual(options["pass_fds"], (20, 23, 24))
+        self.assertIs(options["close_fds"], True)
+        self.assertNotIn("preexec_fn", options)
+        self.assertEqual(options["env"], {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"})
+        self.assertEqual(set(closed), {20, 21, 23, 24})
+        self.assertEqual(child.lifetime, 25)
+        self.assertEqual(json.loads(b"".join(writes))["deadline_ns"], 60 * 10**9)
+
+    def test_f4_helper_hash_drift_rejects_before_spawn(self):
+        worker = {"__file__": S["WORKER"], "native_file_hash": lambda _: "wrong"}
+        child = S["SourceCopy"](worker, None, None, None, Clock())
+        with patch.dict(S["SourceCopy"].start.__globals__, {"subprocess": SimpleNamespace(Popen=lambda *a, **k: self.fail("spawned"))}):
+            with self.assertRaisesRegex(S["Unsettled"], "helper_custody"):
+                child.start(lambda: None)
+
+    def test_f4_watchdog_parent_eof_or_absolute_deadline_exits_without_copy(self):
+        for expired in (False, True):
+            exits = []
+            with patch.dict(X["watchdog"].__globals__, {"select": fake_poll_module()}):
+                X["watchdog"](24, [0 if expired else 10**12], now=lambda: 1, terminate=exits.append)
+            self.assertEqual(exits, [78])
+
+    def test_f4_cancellation_closes_lifetime_and_uses_original_pidfd(self):
+        closed, signals, alive = [], [], [True]
+        child = S["SourceCopy"]({}, None, None, None, Clock())
+        child.pid, child.pidfd, child.lifetime = 42, 26, 25
+        child.process = SimpleNamespace(poll=lambda: None if alive[0] else 0)
+        def send(fd, sig):
+            signals.append((fd, sig)); alive[0] = False
+        with patch.dict(S["SourceCopy"].abort.__globals__, {"os": SimpleNamespace(close=closed.append),
+             "signal": SimpleNamespace(SIGKILL=9, pidfd_send_signal=send), "select": fake_poll_module()}):
+            self.assertTrue(child.abort())
+        self.assertEqual(closed, [25])
+        self.assertEqual(signals, [(26, 9)])
+
+
+def fake_poll_module():
+    class Poll:
+        def register(self, *args): pass
+        def poll(self, *args): return [(43, 1)]
+    return SimpleNamespace(poll=Poll, POLLIN=1, POLLOUT=4, POLLERR=8, POLLHUP=16)
+
+
+def elf_fixture(interpreter="/lib64/ld-linux-x86-64.so.2", machine=62, versions=(b"2.34",)):
+    raw = bytearray(256)
+    raw[:6] = b"\x7fELF\x02\x01"
+    struct.pack_into("<H", raw, 18, machine)
+    struct.pack_into("<Q", raw, 32, 64)
+    struct.pack_into("<HH", raw, 54, 56, 1)
+    if interpreter is not None:
+        path = interpreter.encode() + b"\0"
+        struct.pack_into("<I", raw, 64, 3)
+        struct.pack_into("<Q", raw, 72, 128)
+        struct.pack_into("<Q", raw, 96, len(path))
+        raw[128:128 + len(path)] = path
+    return bytes(raw) + b"".join(b"\0GLIBC_" + v + b"\0" for v in versions)
+
+
+def material_fixture():
+    def package(path, revision, details=""):
+        a, b, c = revision.split(".")
+        return (f'<repository><localPackage path="{path}"><revision><major>{a}</major><minor>{b}</minor><micro>{c}</micro></revision>{details}</localPackage></repository>').encode()
+    root = {"os": "linux", "architecture": "amd64", "libc": "glibc", "libc_version": [2, 36],
+            "libc_path": "/usr/lib/x86_64-linux-gnu/libc.so.6", "elf_interpreter": "/lib64/ld-linux-x86-64.so.2",
+            "python_implementation": "CPython", "python_version": [3, 11, 9]}
+    return {
+        "rootfs.tar": [("tmp", ("/scratch/tmp",)), ("run", ("/scratch/run",)),
+                       ("usr/bin/python3", ("python3.11",)), ("usr/bin/python3.11", elf_fixture()),
+                       ("usr/lib/x86_64-linux-gnu/libc.so.6", elf_fixture(None)),
+                       ("lib64/ld-linux-x86-64.so.2", elf_fixture(None)),
+                       ("etc/kandev-android-rootfs.json", json.dumps(root).encode())],
+        "emulator.tar": [("emulator/emulator", elf_fixture()),
+                         ("emulator/source.properties", b"Pkg.Revision=35.6.11\nPkg.BuildId=13610412\n"),
+                         ("emulator/package.xml", package("emulator", "35.6.11"))],
+        "platform-tools.tar": [("platform-tools/adb", elf_fixture()),
+                               ("platform-tools/source.properties", b"Pkg.Revision=36.0.0\n"),
+                               ("platform-tools/package.xml", package("platform-tools", "36.0.0"))],
+        "system-image.tar": [("system.img", b"synthetic"), ("userdata.img", b"synthetic-blank"),
+                             ("source.properties", b"AndroidVersion.ApiLevel=35\nSystemImage.Abi=x86_64\nSystemImage.TagId=default\n"),
+                             ("package.xml", package("system-images;android-35;default;x86_64", "1.0.0", '<type-details><api-level>35</api-level><abi>x86_64</abi><tag><id>default</id></tag></type-details>')),
+                             ("build.prop", b"ro.build.version.sdk=35\nro.product.cpu.abi=x86_64\n")],
+    }
 
 
 class ProvisionTests(unittest.TestCase):
@@ -570,25 +745,22 @@ class ProvisionTests(unittest.TestCase):
     def test_missing_real_artifact_pins_fail_before_staging(self):
         lock = {"version": 1, "architecture": "linux/amd64", "artifacts": dict.fromkeys(B["ARTIFACTS"]),
                 "sources": {key: "a" * 64 for key in B["SOURCES"]},
-                "binaries": {key: "a" * 64 for key in B["BINARY_PATHS"]}, "builder_sha256": None}
+                "binaries": {key: "a" * 64 for key in B["BINARY_PATHS"]}, "builder_sha256": None,
+                "semantics": copy.deepcopy(M["EXPECTED"])}
         with self.assertRaisesRegex(B["MissingPin"], "MISSING_OR_INVALID_PIN"):
             B["validate"](lock)
     def test_reproducible_context_from_complete_synthetic_pins_no_oci_claim(self):
         with tempfile.TemporaryDirectory(prefix="android-n452-build-fixture-") as folder:
             parent = Path(folder)
-            artifacts = {
-                "rootfs.tar": [("tmp", ("/scratch/tmp",)), ("run", ("/scratch/run",)), ("usr/bin/python3", b"synthetic")],
-                "emulator.tar": [("emulator/emulator", b"synthetic")],
-                "platform-tools.tar": [("platform-tools/adb", b"synthetic")],
-                "system-image.tar": [("system.img", b"synthetic"), ("userdata.img", b"synthetic-blank")],
-            }
+            artifacts = material_fixture()
             for name, entries in artifacts.items():
                 (parent / name).write_bytes(tar_bytes(entries))
             lock = {"version": 1, "architecture": "linux/amd64",
                     "builder_sha256": "e" * 64,
+                    "semantics": copy.deepcopy(M["EXPECTED"]),
                     "artifacts": {name: hashlib.sha256((parent / name).read_bytes()).hexdigest() for name in artifacts},
                     "sources": {name: hashlib.sha256((REPO / name).read_bytes()).hexdigest() for name in B["SOURCES"]},
-                    "binaries": {name: hashlib.sha256(b"synthetic-blank" if name.endswith("userdata.img") else b"synthetic").hexdigest()
+                    "binaries": {name: hashlib.sha256(b"synthetic-blank" if name.endswith("userdata.img") else elf_fixture()).hexdigest()
                                  for name in B["BINARY_PATHS"]}}
             first = B["stage"](REPO, parent, parent / "one", lock)
             second = B["stage"](REPO, parent, parent / "two", lock)
@@ -613,6 +785,53 @@ class ProvisionTests(unittest.TestCase):
         info.mode = 0o4755
         with self.assertRaises(B["MissingPin"]):
             B["check_member"](info)
+
+
+class SemanticPinTests(unittest.TestCase):
+    def material(self):
+        files = {}
+        for archive, entries in material_fixture().items():
+            prefix = B["PREFIX"][B["ARTIFACTS"].index(archive)]
+            for name, data in entries:
+                if not isinstance(data, tuple):
+                    files[str(Path(prefix) / name)] = data
+        files["usr/bin/python3"] = files["usr/bin/python3.11"]
+        return files
+    def test_f3_semantic_metadata_and_binary_contract_accepts_only_selected_materials(self):
+        files = self.material()
+        root = M["validate_materials"](files.__getitem__)
+        self.assertEqual(root["libc"], "glibc")
+        bad = [
+            ("opt/android/emulator/source.properties", b"Pkg.Revision=35.6.12\nPkg.BuildId=13610412\n", "sdk_revision"),
+            ("opt/android/emulator/source.properties", b"Pkg.Revision=35.6.11\nPkg.BuildId=99999999\n", "emulator_build"),
+            ("opt/android/platform-tools/source.properties", b"Pkg.Revision=37.0.0\n", "sdk_revision"),
+            ("opt/android/system-image/source.properties", b"AndroidVersion.ApiLevel=36\nSystemImage.Abi=x86_64\nSystemImage.TagId=default\n", "system_image_properties"),
+            ("opt/android/system-image/build.prop", b"ro.build.version.sdk=35\nro.product.cpu.abi=arm64-v8a\n", "system_image_build"),
+            ("opt/android/emulator/emulator", elf_fixture(machine=183), "elf_machine"),
+            ("opt/android/platform-tools/adb", elf_fixture("/lib/ld-musl-x86_64.so.1"), "elf_interp"),
+            ("usr/lib/x86_64-linux-gnu/libc.so.6", elf_fixture(None, versions=(b"2.17",)), "glibc_symbol_versions"),
+        ]
+        for path, raw, reason in bad:
+            values = dict(files, **{path: raw})
+            with self.subTest(path=path, reason=reason), self.assertRaisesRegex(ValueError, reason):
+                M["validate_materials"](values.__getitem__)
+        for key, value in [("libc", "musl"), ("architecture", "arm64"), ("python_version", [3, 10, 9]),
+                           ("libc_version", [2, 17])]:
+            values = dict(files)
+            root = json.loads(values["etc/kandev-android-rootfs.json"])
+            root[key] = value
+            values["etc/kandev-android-rootfs.json"] = json.dumps(root).encode()
+            with self.subTest(rootfs=key), self.assertRaises(ValueError):
+                M["validate_materials"](values.__getitem__)
+    def test_f3_lock_semantics_and_package_metadata_cannot_silently_substitute(self):
+        selected = copy.deepcopy(M["EXPECTED"])
+        selected["emulator"]["revision"] = "37.3.10"
+        with self.assertRaisesRegex(ValueError, "material_semantics_changed"):
+            M["check"](selected)
+        files = self.material()
+        files["opt/android/platform-tools/package.xml"] = files["opt/android/platform-tools/package.xml"].replace(b"36", b"37")
+        with self.assertRaisesRegex(ValueError, "package_revision"):
+            M["validate_materials"](files.__getitem__)
 
 
 if __name__ == "__main__":
