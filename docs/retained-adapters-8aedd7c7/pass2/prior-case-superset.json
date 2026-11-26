@@ -1,0 +1,35 @@
+{
+  "all_matching_prior_cases_retained": true,
+  "matched": [
+    {
+      "current_log": "core-final",
+      "missing": [],
+      "prior_named": 95,
+      "prior_raw": "/tmp/kandev-8aedd7c7-pass1/prior-0.txt"
+    },
+    {
+      "current_log": "admission-final",
+      "missing": [],
+      "prior_named": 42,
+      "prior_raw": "/tmp/kandev-8aedd7c7-pass1/prior-1.txt"
+    },
+    {
+      "current_log": "background-final",
+      "missing": [],
+      "prior_named": 8,
+      "prior_raw": "/tmp/kandev-8aedd7c7-pass1/prior-3.txt"
+    },
+    {
+      "current_log": "probe-final",
+      "missing": [],
+      "prior_named": 4,
+      "prior_raw": "/tmp/kandev-8aedd7c7-pass1/prior-4.txt"
+    },
+    {
+      "current_log": "queue-final",
+      "missing": [],
+      "prior_named": 101,
+      "prior_raw": "/tmp/kandev-8aedd7c7-pass1/queue-final.txt"
+    }
+  ]
+}

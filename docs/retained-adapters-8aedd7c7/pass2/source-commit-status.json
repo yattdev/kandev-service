@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "seconds": 154.887,
+  "no_bypass": true,
+  "source_paths": [
+    "apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go",
+    "apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go",
+    "apps/backend/internal/task/repository/sqlite/agent_delivery.go",
+    "apps/backend/internal/task/repository/sqlite/maintenance_admission_test.go",
+    "apps/backend/internal/task/repository/sqlite/session.go"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "HISTORICAL_ONLY_NOT_CURRENT_NOT_EXECUTABLE",
+  "provenance": "retained c120 template, no target refresh, no prefix guesses",
+  "binding": {
+    "caller_task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+    "caller_session_id": "0dfcb29c-813e-4751-a6b2-6e3e8071e352",
+    "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+    "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+    "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+    "profile_id": "c06ad00e-0da1-429a-8174-54f97164a289",
+    "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+    "incarnation_id": "c7e81a06-157e-4ec6-a169-11e92c223eb1",
+    "harness_generation": 2,
+    "prompt_generation": 1,
+    "stream_id": "c7e81a06-157e-4ec6-a169-11e92c223eb1:g2",
+    "submission_id": "prompt:internal:4c07f7a7-319c-4b06-bcb4-48fe9f749cba",
+    "terminal_turn_id": "dc06a11e-7895-42c2-8ff1-dcce491b1324",
+    "terminal_sequence": 23619,
+    "wakeup_turn_id": "1ec7817c-eba7-49db-b92e-bbe9d151f718",
+    "queue_entry_id": "bf551a7f-1ff0-4729-a334-10f4a0af3b07",
+    "queue_position": 121,
+    "queue_payload_sha256": null,
+    "root_identity_sha256": null,
+    "controller_birth_sha256": "22f7b63837f123ce7aae0656452d24bbb66b904c0f1a227b7be6e1e504dada98",
+    "agent_birth_sha256": "c2e8874cfe370a13ae96807e494f166dbf1191a9362a4b99228a901ebf66426c",
+    "policy_revision_sha256": null
+  },
+  "completed_compaction_supplied_context": {
+    "bytes": 168595,
+    "sha256": "19abcfd7f55d6d631ea2beecc2120babd544eb7860abe18d1241c8f6bf5b1b2c",
+    "version": "5ef558ec-fd21-4f8f-9878-a258a7f8bee0",
+    "independently_observed_in_this_request": false,
+    "entry_linkage": "UNKNOWN",
+    "canonical_full_settlement": "UNKNOWN"
+  },
+  "no_replay": true
+}

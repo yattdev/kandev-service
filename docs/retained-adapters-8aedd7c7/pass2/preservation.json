@@ -1,0 +1,19 @@
+{
+  "core_controller_hotfix_superset": "NOT_QUALIFIED: matching pair provenance missing; no replacement build/install proposed",
+  "deployment_head": "5527454797f6198eaaf7b898c8806852716471ab",
+  "deployment_source_hashes": {
+    "scripts/kandev-agent-docker-broker": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+    "scripts/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "scripts/kandev-agent-docker-operations.py": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+    "scripts/kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f"
+  },
+  "existing_hotfixes": "1daf/0297/d6e9/capture/history/lifecycle/image/volume/e880 and N385 source left untouched",
+  "external_publication": false,
+  "fresh_installed_or_process_reads": false,
+  "future_rollback_limit": "must preserve durable journal/fence and unknown effects; reverting to an unaware writer is unsafe",
+  "historical_installed_operations_report_pin": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "live_rollback": "none needed; nothing installed",
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "retained_binary_hashes_are_not_current_source_attestation": true,
+  "source_files_above_edited_by_request": false
+}

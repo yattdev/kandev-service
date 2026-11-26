@@ -1,0 +1,14 @@
+{
+  "cached_node_modules_symlink_removed": true,
+  "commit": "ab0d1c1c49eeb628813371767d6339df7bac93ba",
+  "complete_route": "UNQUALIFIED",
+  "files": 5,
+  "fresh_public_canonical_pin": "735a07998744ab2a697a56acd36dc49c17d0300d",
+  "inherited_base": "f675a554a5b984cdb6d141c6e9f6a91e50d33694",
+  "installed": false,
+  "no_new_worktree_rebase_or_fork_base": true,
+  "normal_commit_hooks_no_bypass": true,
+  "parent": "6fdb7487743385495f6fa2a314ae1807729db900",
+  "review_manifest_sha256": "5dd7d11cbe80a675e8026a60dba5507615508af90fc2ee8237815a2a3a8057fa",
+  "worktree_clean": true
+}

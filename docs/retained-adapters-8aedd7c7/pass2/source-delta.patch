@@ -1,0 +1,266 @@
+diff --git a/apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go b/apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go
+index a98a7eb659..6329b87ceb 100644
+--- a/apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go
++++ b/apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go
+@@ -44 +44,7 @@ func (r *sqliteRepository) ensureQueueMaintenanceSchema(ctx context.Context) err
+-func guardQueueMaintenanceTx(ctx context.Context, tx *sqlx.Tx, db *sqlx.DB, sessionID string) error {
++// GuardMaintenanceAdmissionTx checks new admission under the caller's existing
++// writer transaction. It does not grant custody, settle history or authorize a
++// dispatch. Existing completion and readback paths do not use this guard.
++func GuardMaintenanceAdmissionTx(ctx context.Context, tx *sqlx.Tx, db *sqlx.DB, sessionID string) error {
++	if tx == nil || db == nil {
++		return ErrExactHeadTransactionUnavailable
++	}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go b/apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go
+index 5a102e55ca..c6a8f89f0c 100644
+--- a/apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go
++++ b/apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go
+@@ -603 +603 @@ func lockSessionTxIn(ctx context.Context, tx *sqlx.Tx, db *sqlx.DB, sessionID st
+-		return guardQueueMaintenanceTx(ctx, tx, db, sessionID)
++		return GuardMaintenanceAdmissionTx(ctx, tx, db, sessionID)
+@@ -611 +611 @@ func lockSessionTxIn(ctx context.Context, tx *sqlx.Tx, db *sqlx.DB, sessionID st
+-	return guardQueueMaintenanceTx(ctx, tx, db, sessionID)
++	return GuardMaintenanceAdmissionTx(ctx, tx, db, sessionID)
+diff --git a/apps/backend/internal/task/repository/sqlite/agent_delivery.go b/apps/backend/internal/task/repository/sqlite/agent_delivery.go
+index 53cca90868..c97f9ff69a 100644
+--- a/apps/backend/internal/task/repository/sqlite/agent_delivery.go
++++ b/apps/backend/internal/task/repository/sqlite/agent_delivery.go
+@@ -14,0 +15 @@ import (
++	"github.com/kandev/kandev/internal/orchestrator/messagequeue"
+@@ -122,0 +124,3 @@ func (r *Repository) PrepareAgentDeliverySubmission(ctx context.Context, submiss
++	if err := messagequeue.GuardMaintenanceAdmissionTx(ctx, tx, r.db, submission.SessionID); err != nil {
++		return false, err
++	}
+@@ -211,0 +216,5 @@ func (r *Repository) TransitionAgentDeliverySubmission(ctx context.Context, id s
++	if to == models.DeliverySubmissionPrepared || to == models.DeliverySubmissionAccepted || to == models.DeliverySubmissionDispatching {
++		if err := messagequeue.GuardMaintenanceAdmissionTx(ctx, tx, r.db, sessionID); err != nil {
++			return false, err
++		}
++	}
+diff --git a/apps/backend/internal/task/repository/sqlite/maintenance_admission_test.go b/apps/backend/internal/task/repository/sqlite/maintenance_admission_test.go
+new file mode 100644
+index 0000000000..626dc6fe65
+--- /dev/null
++++ b/apps/backend/internal/task/repository/sqlite/maintenance_admission_test.go
+@@ -0,0 +1,202 @@
++package sqlite
++
++import (
++	"context"
++	"errors"
++	"strings"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/google/uuid"
++	"github.com/jmoiron/sqlx"
++	"github.com/kandev/kandev/internal/common/logger"
++	"github.com/kandev/kandev/internal/orchestrator/messagequeue"
++	"github.com/kandev/kandev/internal/task/models"
++	"github.com/stretchr/testify/require"
++)
++
++func maintenanceFixtureQueue(t *testing.T, repo *Repository) *messagequeue.Service {
++	t.Helper()
++	queueRepo, err := messagequeue.NewSQLiteRepository(repo.db, repo.ro)
++	require.NoError(t, err)
++	log, err := logger.NewLogger(logger.LoggingConfig{Level: "error", Format: "console"})
++	require.NoError(t, err)
++	queue := messagequeue.NewService(queueRepo, messagequeue.DefaultMaxPerSession, log)
++	_, err = queue.ListPendingQueueDispatches(t.Context())
++	require.NoError(t, err)
++	_, err = queue.ListPendingSendNowClaims(t.Context())
++	require.NoError(t, err)
++	return queue
++}
++
++func maintenanceFixtureSelection(f settledSessionStateFixture) messagequeue.QueueMaintenanceSelection {
++	return messagequeue.QueueMaintenanceSelection{
++		Identity:    messagequeue.QueueSessionIdentity{TaskID: f.taskID, SessionID: f.sessionID, SessionIncarnationID: f.incarnation},
++		OperationID: uuid.NewString(), RequestSHA256: strings.Repeat("a", 64), BindingSHA256: strings.Repeat("b", 64),
++	}
++}
++
++func fenceMaintenanceFixture(t *testing.T, repo *Repository, f settledSessionStateFixture) {
++	t.Helper()
++	queue := maintenanceFixtureQueue(t, repo)
++	_, created, err := queue.WithQueueMaintenanceTransaction(t.Context(), repo.db,
++		maintenanceFixtureSelection(f), func(context.Context, *sqlx.Tx) error { return nil })
++	require.NoError(t, err)
++	require.True(t, created)
++}
++
++func TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation(t *testing.T) {
++	for _, route := range []string{"plain", "step", "receipt", "step_receipt"} {
++		t.Run(route, func(t *testing.T) {
++			repo, _, _, _ := newCompletionGateReadTestRepo(t)
++			f := seedSettledSessionStateFixture(t, repo, "fenced-turn")
++			create := func(id string) error {
++				turn := &models.Turn{ID: id, TaskID: f.taskID, TaskSessionID: f.sessionID}
++				switch route {
++				case "plain":
++					return repo.CreateTurn(t.Context(), turn)
++				case "step":
++					_, err := repo.CreateTurnWithStepStamp(t.Context(), turn)
++					return err
++				case "receipt":
++					_, err := repo.CreateTurnWithConversationReceipt(t.Context(), turn)
++					return err
++				default:
++					_, _, err := repo.CreateTurnWithStepStampConversationReceipt(t.Context(), turn)
++					return err
++				}
++			}
++			require.NoError(t, create("positive-turn"))
++			fenceMaintenanceFixture(t, repo, f)
++			before := maintenanceProofRows(t, repo.db)
++			require.ErrorIs(t, create("denied-turn"), messagequeue.ErrQueueMaintenanceFenced)
++			require.Equal(t, before, maintenanceProofRows(t, repo.db), "denied admission changed canonical rows")
++			var count int
++			require.NoError(t, repo.db.Get(&count, `SELECT COUNT(*) FROM task_session_turns WHERE id='denied-turn'`))
++			require.Zero(t, count)
++		})
++	}
++}
++
++func TestMaintenanceFenceDeniesPromptAdmissionButPreservesHistory(t *testing.T) {
++	repo, _, _, _ := newCompletionGateReadTestRepo(t)
++	f := seedSettledSessionStateFixture(t, repo, "fenced-prompt")
++	row := &models.AgentDeliverySubmission{ID: "prepared-before-fence", SessionID: f.sessionID, IncarnationID: f.incarnation,
++		HarnessGeneration: 1, OwnerGeneration: 1, PayloadHash: "synthetic-hash", Payload: []byte("private synthetic prompt")}
++	created, err := repo.PrepareAgentDeliverySubmission(t.Context(), row)
++	require.NoError(t, err)
++	require.True(t, created)
++	fenceMaintenanceFixture(t, repo, f)
++	before := maintenanceProofRows(t, repo.db)
++	_, err = repo.PrepareAgentDeliverySubmission(t.Context(), row)
++	require.ErrorIs(t, err, messagequeue.ErrQueueMaintenanceFenced, "historical admission must not reopen dispatch")
++	newRow := *row
++	newRow.ID = "new-after-fence"
++	_, err = repo.PrepareAgentDeliverySubmission(t.Context(), &newRow)
++	require.ErrorIs(t, err, messagequeue.ErrQueueMaintenanceFenced)
++	for _, state := range []models.DeliverySubmissionState{models.DeliverySubmissionPrepared, models.DeliverySubmissionAccepted, models.DeliverySubmissionDispatching} {
++		changed, err := repo.TransitionAgentDeliverySubmission(t.Context(), row.ID, row.State, state, "synthetic", time.Time{})
++		require.ErrorIs(t, err, messagequeue.ErrQueueMaintenanceFenced)
++		require.False(t, changed)
++	}
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++	stored, err := repo.GetAgentDeliverySubmission(t.Context(), row.ID)
++	require.NoError(t, err)
++	require.Equal(t, row.Payload, stored.Payload)
++	changed, err := repo.TransitionAgentDeliverySubmission(t.Context(), row.ID, row.State, models.DeliverySubmissionInterruptedUnknown, "unknown", time.Time{})
++	require.NoError(t, err)
++	require.True(t, changed, "existing uncertainty evidence must remain recordable")
++}
++
++func TestMaintenanceFencePreservesExistingCompletionAndUnrelatedSession(t *testing.T) {
++	repo, _, _, _ := newCompletionGateReadTestRepo(t)
++	f := seedSettledSessionStateFixture(t, repo, "fenced-completion")
++	open := &models.Turn{ID: "existing-open", TaskID: f.taskID, TaskSessionID: f.sessionID}
++	require.NoError(t, repo.CreateTurn(t.Context(), open))
++	_, err := repo.PrepareAgentDeliverySubmission(t.Context(), &models.AgentDeliverySubmission{
++		ID: "existing-dispatch", SessionID: f.sessionID, IncarnationID: f.incarnation,
++		PayloadHash: "existing-hash", Payload: []byte("synthetic existing prompt"), State: models.DeliverySubmissionDispatching,
++	})
++	require.NoError(t, err)
++	fenceMaintenanceFixture(t, repo, f)
++	_, err = repo.CompleteTurnWithConversationReceipt(t.Context(), open.ID)
++	require.NoError(t, err)
++	changed, err := repo.TransitionAgentDeliverySubmission(t.Context(), "existing-dispatch", models.DeliverySubmissionDispatching,
++		models.DeliverySubmissionCompleted, "completed", time.Time{})
++	require.NoError(t, err)
++	require.True(t, changed)
++	// A separate session remains admitted even after the queue schema exists.
++	other := seedSettledSessionStateFixture(t, repo, "unrelated-completion")
++	require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: "unrelated-new", TaskID: other.taskID, TaskSessionID: other.sessionID}))
++}
++
++func TestMaintenanceFenceAdmissionSeesSameWriterCommitOrRollback(t *testing.T) {
++	for _, commit := range []bool{true, false} {
++		t.Run(map[bool]string{true: "commit", false: "rollback"}[commit], func(t *testing.T) {
++			repo, _, _, _ := newCompletionGateReadTestRepo(t)
++			f := seedSettledSessionStateFixture(t, repo, "concurrent-fence")
++			queue := maintenanceFixtureQueue(t, repo)
++			ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
++			defer cancel()
++			entered, release, attempted := make(chan struct{}), make(chan struct{}), make(chan struct{})
++			maintenanceDone, admissionDone := make(chan error, 1), make(chan error, 1)
++			var releaseOnce sync.Once
++			var workers sync.WaitGroup
++			defer func() { cancel(); releaseOnce.Do(func() { close(release) }); workers.Wait() }()
++			workers.Add(2)
++			go func() {
++				defer workers.Done()
++				_, _, err := queue.WithQueueMaintenanceTransaction(ctx, repo.db, maintenanceFixtureSelection(f), func(context.Context, *sqlx.Tx) error {
++					close(entered)
++					select {
++					case <-ctx.Done():
++						return ctx.Err()
++					case <-release:
++					}
++					if !commit {
++						return errors.New("synthetic rollback")
++					}
++					return nil
++				})
++				maintenanceDone <- err
++			}()
++			go func() {
++				defer workers.Done()
++				select {
++				case <-entered:
++				case <-ctx.Done():
++					admissionDone <- ctx.Err()
++					return
++				}
++				close(attempted)
++				admissionDone <- repo.CreateTurn(ctx, &models.Turn{ID: "concurrent-new", TaskID: f.taskID, TaskSessionID: f.sessionID})
++			}()
++			select {
++			case <-attempted:
++			case <-ctx.Done():
++				t.Fatal("maintenance did not acquire writer")
++			}
++			releaseOnce.Do(func() { close(release) })
++			maintenanceErr, admissionErr := <-maintenanceDone, <-admissionDone
++			if commit {
++				require.NoError(t, maintenanceErr)
++				require.ErrorIs(t, admissionErr, messagequeue.ErrQueueMaintenanceFenced)
++			} else {
++				require.Error(t, maintenanceErr)
++				require.NoError(t, admissionErr)
++			}
++		})
++	}
++}
++
++func TestMaintenanceFenceMalformedStorageStopsAdmission(t *testing.T) {
++	repo, _, _, _ := newCompletionGateReadTestRepo(t)
++	f := seedSettledSessionStateFixture(t, repo, "malformed-fence")
++	_, err := repo.db.Exec(`CREATE TABLE queue_maintenance_operations(invalid TEXT)`)
++	require.NoError(t, err)
++	before := maintenanceProofRows(t, repo.db)
++	err = repo.CreateTurn(t.Context(), &models.Turn{ID: "malformed-denied", TaskID: f.taskID, TaskSessionID: f.sessionID})
++	require.Error(t, err)
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
+diff --git a/apps/backend/internal/task/repository/sqlite/session.go b/apps/backend/internal/task/repository/sqlite/session.go
+index cc1d66e223..8cdd370d5f 100644
+--- a/apps/backend/internal/task/repository/sqlite/session.go
++++ b/apps/backend/internal/task/repository/sqlite/session.go
+@@ -52 +52 @@ func (r *Repository) CreateTurnWithStepStamp(ctx context.Context, turn *models.T
+-	tx, err := r.db.BeginTx(ctx, nil)
++	tx, err := r.db.BeginTxx(ctx, nil)
+@@ -126,3 +126,2 @@ func stampTurnDefaults(turn *models.Turn) {
+-// insertTurnRow inserts turn's row via execer, which is either r.db (a plain,
+-// non-transactional insert) or a *sql.Tx (participating in the caller's
+-// transaction). A new turn is session activity, so the same statement batch
++// insertTurnRow inserts turn's row in the caller's writer transaction.
++// A new turn is session activity, so the same statement batch
+@@ -133 +132,4 @@ func stampTurnDefaults(turn *models.Turn) {
+-func (r *Repository) insertTurnRow(ctx context.Context, execer taskSessionExecutor, turn *models.Turn) error {
++func (r *Repository) insertTurnRow(ctx context.Context, execer *sqlx.Tx, turn *models.Turn) error {
++	if err := messagequeue.GuardMaintenanceAdmissionTx(ctx, execer, r.db, turn.TaskSessionID); err != nil {
++		return err
++	}

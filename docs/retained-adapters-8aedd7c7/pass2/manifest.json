@@ -1,0 +1,98 @@
+{
+  "README.md": {
+    "bytes": 12629,
+    "sha256": "d86e9af08669c44645989cb1477cb592a9600f70837199a6a3b58856837e48c0"
+  },
+  "admission-initial-fixture-failure.txt": {
+    "bytes": 3877,
+    "sha256": "6828cf7223b07e5194c334a015b59f92b6872e96af7445659817a1708bd76d11"
+  },
+  "admission-red.json": {
+    "bytes": 210,
+    "sha256": "9c2f8e00b7a2050c6d2c816591c018906270ded7743b48ef3ca7ebf7224c6116"
+  },
+  "admission-red.txt": {
+    "bytes": 2890,
+    "sha256": "e935fad514d4bc1bce94118eaff31d2a5823b11e757865cee5d6a1ea1127947b"
+  },
+  "canonical-fetch.txt": {
+    "bytes": 89,
+    "sha256": "53446bb4fe11fdc85dffc43c673d7a7777569ccde1d4a90886449ba7b088c4c6"
+  },
+  "canonical-source-audit.json": {
+    "bytes": 7818,
+    "sha256": "00f397146539ec728a71bae422300851e11df3e240cdc72d87429d151f171e03"
+  },
+  "canonical-source.json": {
+    "bytes": 227,
+    "sha256": "3517300f2794f656d73187be212c3421bb7d35b7ba5b0d0caf63b1df00a05e02"
+  },
+  "completion-initial-fixture-failure.txt": {
+    "bytes": 66456,
+    "sha256": "781f6a56ded76994f2e09b0deb0093dffd98e8d2ce419440ee870abe16240ffa"
+  },
+  "final-checks.json": {
+    "bytes": 3679,
+    "sha256": "9e9ddcfdbde7cbcadf1114fd152a4e5a11971b9f23bd21e770a6389121f3f608"
+  },
+  "future-contract.json": {
+    "bytes": 1937,
+    "sha256": "6db76d996bd18b1056377c627238907c685e471b4f8382a7ac55b5f5b66f78c6"
+  },
+  "historical-binding.json": {
+    "bytes": 1735,
+    "sha256": "bee8316f7e80b95c3235931ccab9143bde4a8d6c287334d141bbb33d03f8ee15"
+  },
+  "historical-canonical-base-queue-failure.json": {
+    "bytes": 1527,
+    "sha256": "6b55f5f6207389e0d4cb66849289f82633ef349ce18b37d1e68bed12f2cda9b7"
+  },
+  "independent-review.json": {
+    "bytes": 1164,
+    "sha256": "b345360a13555fc60cb7f278fea607b460d0496e82107373e7148f65e30778cb"
+  },
+  "preservation.json": {
+    "bytes": 1348,
+    "sha256": "b5aeba035db4124bf1622cc7d4d16b1148508bd0fc198dec127188050a18627a"
+  },
+  "prior-case-superset.json": {
+    "bytes": 853,
+    "sha256": "aff56e56f481c5c2b370e370923983759565e13a42968b850a85d3f18d749358"
+  },
+  "result.json": {
+    "bytes": 740,
+    "sha256": "e3028309c104c6d8ad6a9bcb87cc126db3f8543267b13f7b4b08fac40587f6c3"
+  },
+  "reviewed-source-manifest.json": {
+    "bytes": 701,
+    "sha256": "12d2375e375f637e8694c2b4666e37b77f45e5192aa87136e0361d7f6082139a"
+  },
+  "run-checks.py": {
+    "bytes": 2623,
+    "sha256": "2907c24bac5b84016b29d3ca95e026be7e5feef721821213f66d0d8f266dc1f1"
+  },
+  "source-commit-hooks.txt": {
+    "bytes": 2103,
+    "sha256": "857f4cb0d88a2d330ecc5aa1a02f6d0477418e557ce9343c67bc2b6578698686"
+  },
+  "source-commit-status.json": {
+    "bytes": 451,
+    "sha256": "57c1d9a6dbe7499b210cb37785b21923eb1a2bd8c1c46a6a9d3274694a34915d"
+  },
+  "source-delta.patch": {
+    "bytes": 13275,
+    "sha256": "82ead8236e99a076b79f82a0b83b585d9c57c8f78340f2953f7996c5a415f7f4"
+  },
+  "source.json": {
+    "bytes": 583,
+    "sha256": "cc09fe4d989e07bac97c21b27e5dd9bc45d624a2b47f570b777ab4e24e04e989"
+  },
+  "test-results.json": {
+    "bytes": 113778,
+    "sha256": "81f1cf3f8e9ab556be01bd1a7f9a6164a8930805a9262477d1a6635f60b8ed36"
+  },
+  "transition-red.txt": {
+    "bytes": 1470,
+    "sha256": "c82e56c5631cdd2fd99db69383fea5e991c4de6ae886ff7c7305ef299cee2f19"
+  }
+}

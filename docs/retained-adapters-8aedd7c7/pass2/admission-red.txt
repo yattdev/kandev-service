@@ -1,0 +1,38 @@
+=== RUN   TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation
+=== RUN   TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/plain
+    maintenance_admission_test.go:61: 
+        	Error Trace:	github.com/kandev/kandev/internal/task/repository/sqlite/maintenance_admission_test.go:61
+        	Error:      	Expected error with "queue maintenance disposition required" in chain but got nil.
+        	Test:       	TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/plain
+=== RUN   TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/step
+    maintenance_admission_test.go:61: 
+        	Error Trace:	github.com/kandev/kandev/internal/task/repository/sqlite/maintenance_admission_test.go:61
+        	Error:      	Expected error with "queue maintenance disposition required" in chain but got nil.
+        	Test:       	TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/step
+=== RUN   TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/receipt
+    maintenance_admission_test.go:61: 
+        	Error Trace:	github.com/kandev/kandev/internal/task/repository/sqlite/maintenance_admission_test.go:61
+        	Error:      	Expected error with "queue maintenance disposition required" in chain but got nil.
+        	Test:       	TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/receipt
+=== RUN   TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/step_receipt
+    maintenance_admission_test.go:61: 
+        	Error Trace:	github.com/kandev/kandev/internal/task/repository/sqlite/maintenance_admission_test.go:61
+        	Error:      	Expected error with "queue maintenance disposition required" in chain but got nil.
+        	Test:       	TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/step_receipt
+--- FAIL: TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation (0.78s)
+    --- FAIL: TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/plain (0.22s)
+    --- FAIL: TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/step (0.19s)
+    --- FAIL: TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/receipt (0.19s)
+    --- FAIL: TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/step_receipt (0.18s)
+=== RUN   TestMaintenanceFenceDeniesPromptAdmissionButPreservesHistory
+    maintenance_admission_test.go:81: 
+        	Error Trace:	github.com/kandev/kandev/internal/task/repository/sqlite/maintenance_admission_test.go:81
+        	Error:      	Expected error with "queue maintenance disposition required" in chain but got nil.
+        	Test:       	TestMaintenanceFenceDeniesPromptAdmissionButPreservesHistory
+        	Messages:   	historical admission must not reopen dispatch
+--- FAIL: TestMaintenanceFenceDeniesPromptAdmissionButPreservesHistory (0.19s)
+=== RUN   TestMaintenanceFencePreservesExistingCompletionAndUnrelatedSession
+--- PASS: TestMaintenanceFencePreservesExistingCompletionAndUnrelatedSession (0.19s)
+FAIL
+FAIL	github.com/kandev/kandev/internal/task/repository/sqlite	1.239s
+FAIL

@@ -1,0 +1,2577 @@
+{
+  "checks": {
+    "admission-final": {
+      "argv": [
+        "/usr/local/go/bin/go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-json",
+        "-run",
+        "^(TestMaintenanceFence|TestTerminalMaintenance|TestCreateTurn|TestAgentDeliverySubmissionTransitions)",
+        "./internal/task/repository/sqlite"
+      ],
+      "exit": 0,
+      "failed": [],
+      "log_bytes": 64967,
+      "log_sha256": "0dce104d007854e2f21d155514bc58a92f4ec72d96afd39ce25e406359863827",
+      "name": "admission-final",
+      "named_observations": [
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofReadsFullSettlementWithoutWrites"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsBlockResolvedOnly"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/execution"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/outcome"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-full"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-completed-time"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/foreign-workflow"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/state-mismatch"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/unfinished-workflow"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/unfinished-turn"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/block-resolved"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/projection"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/archived"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/wrong-terminal"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-wakeup"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/wrong-disposition"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-workflow"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/session"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/stream"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/submission"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/generation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/missing-task"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/execution"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/incarnation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/turn"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/sequence"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/missing-execution"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity/task"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors/wakeup"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors/generation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors/submission"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors/independent-block"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofSupportsRetiredEnvelopeOnlyWithCheckpoint/unretired"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofSupportsRetiredEnvelopeOnlyWithCheckpoint/retired"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofSupportsRetiredEnvelopeOnlyWithCheckpoint"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofUsesReaderSnapshotDuringWriter"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofReaderFailureIsNotProof"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofRefusesWriterAsReader"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestTerminalMaintenanceCanonicalProofNilRepositoryIsUnavailable"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/plain"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/step"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/receipt"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation/step_receipt"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceDeniesEveryOrdinaryTurnCreation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceDeniesPromptAdmissionButPreservesHistory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFencePreservesExistingCompletionAndUnrelatedSession"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceAdmissionSeesSameWriterCommitOrRollback/commit"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceAdmissionSeesSameWriterCommitOrRollback/rollback"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceAdmissionSeesSameWriterCommitOrRollback"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestMaintenanceFenceMalformedStorageStopsAdmission"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestCreateTurnRoundTripsEveryFieldAndDefaultsTimestamps"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestCreateTurnRefreshesSessionUpdatedAt"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestCreateTurnRollsBackWhenSessionActivityRefreshFails"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestCreateTurnWithStepStampStampsCurrentStep"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestCreateTurnWithStepStampOmitsStampWhenTaskHasNoStep"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestCreateTurnWithStepStampOmitsStampWhenTaskNotFound"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/task/repository/sqlite",
+          "test": "TestCreateTurnWithStepStampPreservesCallerSuppliedMetadata"
+        }
+      ],
+      "named_pass": 60,
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass2/admission-final.txt",
+      "seconds": 62.351,
+      "skipped": [],
+      "top_level_pass": 22
+    },
+    "background-final": {
+      "argv": [
+        "/usr/local/go/bin/go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-json",
+        "-run",
+        "^(TestLegacyBackground|TestCodexBackgroundPaginationAndPartialFailure|TestCodexBackgroundSnapshotGeneration)",
+        "./internal/agentctl/server/adapter/transport/codexappserver"
+      ],
+      "exit": 0,
+      "failed": [],
+      "log_bytes": 10257,
+      "log_sha256": "1b7511348fd6a318b6ae105b6b8d92c51b2fd28d90bbd552aea77c5e9470a4e3",
+      "name": "background-final",
+      "named_observations": [
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver",
+          "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/missing-client"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver",
+          "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/closed"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver",
+          "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/wrong-session"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver",
+          "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/healthy-empty"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver",
+          "test": "TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver",
+          "test": "TestLegacyBackgroundSnapshotDoesNotHoldRegistrationAdmission"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver",
+          "test": "TestCodexBackgroundPaginationAndPartialFailure"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver",
+          "test": "TestCodexBackgroundSnapshotGeneration"
+        }
+      ],
+      "named_pass": 8,
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass2/background-final.txt",
+      "seconds": 2.894,
+      "skipped": [],
+      "top_level_pass": 4
+    },
+    "conformance-final": {
+      "argv": [
+        "/usr/local/go/bin/go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-json",
+        "./internal/persistence/storeconformance"
+      ],
+      "exit": 0,
+      "failed": [],
+      "log_bytes": 16396445,
+      "log_sha256": "1654dbdd2139ea84748c8859cacffb034ea44c74d86341f500c14c05d3f991a1",
+      "name": "conformance-final",
+      "named_observations": [
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestCoordinatorConformanceRejectsUnpersistedNamePatch"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestExecutorOwnershipStoreConformance/sqlite3"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestExecutorOwnershipStoreConformance"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestExecutorProfileScriptsStoreConformance/sqlite3"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestExecutorProfileScriptsStoreConformance"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine/run_insert"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine/run_update"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine/operation_insert"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine/operation_update"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestRecoveryBlockUpgradeWithAutomationQuarantine"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreCatalogCompleteness"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestAdapterIDsMatchExpectedCatalogSet"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestSchemaInitializerRejectsUnmappedDescriptor"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestOwnerBehaviorCoverage"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/harness/sqlite3/engine-behavior"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/harness/sqlite3"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/schema-meta/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/schema-meta/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/schema-meta/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/schema-meta"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/analytics/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/analytics/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/analytics/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/analytics/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/analytics"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/agent-settings/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/agent-settings/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/agent-settings/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/agent-settings/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/agent-settings/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/agent-settings/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/agent-settings"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/user/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/user/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/user/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/user/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/user/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/user/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/user"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/notification/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/notification/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/notification/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/notification/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/notification/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/notification/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/notification"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/editor/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/editor/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/editor/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/editor/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/editor/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/editor"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompts/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompts/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompts/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompts/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompts/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompts"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/utility/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/utility/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/utility/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/utility/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/utility/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/utility/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/utility"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/terminal/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/terminal/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/terminal/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/terminal/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/terminal/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/terminal/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/terminal"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/quick-terminal/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/quick-terminal/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/quick-terminal/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/quick-terminal/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/quick-terminal/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/quick-terminal"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/runtime-flags/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/runtime-flags/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/runtime-flags/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/runtime-flags/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/runtime-flags/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/runtime-flags/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/runtime-flags"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/secrets/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/secrets/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/secrets/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/secrets/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/secrets/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/secrets/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/secrets"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/system-settings/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/system-settings/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/system-settings/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/system-settings/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/system-settings/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/system-settings"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth-hostnames/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth-hostnames/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth-hostnames/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth-hostnames/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth-hostnames/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/auth-hostnames"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organizations/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organizations/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organizations/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organizations/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organizations/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organizations/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organizations"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organization-units/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organization-units/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organization-units/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organization-units/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organization-units/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/organization-units"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/message-queue/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/message-queue/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/message-queue/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/message-queue/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/message-queue/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/message-queue/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/message-queue/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/message-queue"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task-share/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task-share/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task-share/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task-share/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task-share/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/task-share"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/telemetry-contract/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/telemetry-contract/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/telemetry-contract/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/telemetry-contract/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/telemetry-contract/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/telemetry-contract"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/delivery/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/delivery/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/delivery/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/delivery/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/delivery/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/delivery/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/delivery"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/storage/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/storage/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/storage/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/storage/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/storage/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/storage/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/storage"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instances/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instances/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instances/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instances/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instances/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instances/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instances"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-marketplace/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-marketplace/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-marketplace/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-marketplace/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-marketplace/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-marketplace/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-marketplace"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-settings/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-settings/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-settings/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-settings/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-settings/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-settings/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-settings"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-state/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-state/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-state/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-state/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-state/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-state/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-state"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instance-state/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instance-state/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instance-state/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instance-state/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instance-state/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instance-state/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-instance-state"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-command-receipts/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-command-receipts/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-command-receipts/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-command-receipts"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-user-state/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-user-state/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-user-state/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-user-state/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-user-state/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-user-state/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/plugin-user-state"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/canvas/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/canvas/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/canvas/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/canvas/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/canvas/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/canvas/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/canvas/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/canvas"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/github/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/github/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/github/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/github/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/github/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/github/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/github"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/gitlab/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/gitlab/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/gitlab/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/gitlab/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/gitlab/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/gitlab/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/gitlab"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/jira/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/jira/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/jira/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/jira/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/jira/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/jira/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/jira"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/linear/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/linear/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/linear/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/linear/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/linear/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/linear/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/linear"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/sentry/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/sentry/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/sentry/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/sentry/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/sentry/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/sentry/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/sentry"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow-sync/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow-sync/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow-sync/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow-sync/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow-sync/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow-sync/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/workflow-sync"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompt-sync/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompt-sync/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompt-sync/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompt-sync/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompt-sync/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompt-sync/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/prompt-sync"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office-config-sync/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office-config-sync/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office-config-sync/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office-config-sync/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office-config-sync/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office-config-sync/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/office-config-sync"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/automation/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/automation/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/automation/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/automation/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/automation/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/automation/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/automation/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/automation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/coordinator/fresh"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/coordinator/replay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/coordinator/crud"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/coordinator/boolean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/coordinator/timestamp"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/coordinator/conflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/coordinator/transaction"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance/sqlite3/coordinator"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestStoreConformance"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestUpgradeFixtureManifest"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestPreviousStableUpgrade/sqlite3/v0.93.0"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestPreviousStableUpgrade"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestPreviousStableUpgrade_BackfillsLegacyActiveDynamicRoutes/sqlite3/v0.93.0"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/persistence/storeconformance",
+          "test": "TestPreviousStableUpgrade_BackfillsLegacyActiveDynamicRoutes"
+        }
+      ],
+      "named_pass": 314,
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass2/conformance-final.txt",
+      "seconds": 94.723,
+      "skipped": [
+        "TestExecutorOwnershipStoreConformance/pgx",
+        "TestStoreConformance/harness/pgx",
+        "TestStoreConformance/pgx/schema-meta",
+        "TestStoreConformance/pgx/task",
+        "TestStoreConformance/pgx/workflow",
+        "TestStoreConformance/pgx/analytics",
+        "TestStoreConformance/pgx/agent-settings",
+        "TestStoreConformance/pgx/user",
+        "TestStoreConformance/pgx/notification",
+        "TestStoreConformance/pgx/editor",
+        "TestStoreConformance/pgx/prompts",
+        "TestStoreConformance/pgx/utility",
+        "TestStoreConformance/pgx/office",
+        "TestStoreConformance/pgx/terminal",
+        "TestStoreConformance/pgx/quick-terminal",
+        "TestStoreConformance/pgx/runtime-flags",
+        "TestStoreConformance/pgx/auth",
+        "TestStoreConformance/pgx/secrets",
+        "TestStoreConformance/pgx/system-settings",
+        "TestStoreConformance/pgx/auth-hostnames",
+        "TestStoreConformance/pgx/organizations",
+        "TestStoreConformance/pgx/organization-units",
+        "TestStoreConformance/pgx/message-queue",
+        "TestStoreConformance/pgx/task-share",
+        "TestStoreConformance/pgx/telemetry-contract",
+        "TestStoreConformance/pgx/delivery",
+        "TestStoreConformance/pgx/storage",
+        "TestStoreConformance/pgx/plugin-instances",
+        "TestStoreConformance/pgx/plugin-marketplace",
+        "TestStoreConformance/pgx/plugin-settings",
+        "TestStoreConformance/pgx/plugin-state",
+        "TestStoreConformance/pgx/plugin-instance-state",
+        "TestStoreConformance/pgx/plugin-command-receipts",
+        "TestStoreConformance/pgx/plugin-user-state",
+        "TestStoreConformance/pgx/canvas",
+        "TestStoreConformance/pgx/github",
+        "TestStoreConformance/pgx/gitlab",
+        "TestStoreConformance/pgx/jira",
+        "TestStoreConformance/pgx/linear",
+        "TestStoreConformance/pgx/sentry",
+        "TestStoreConformance/pgx/workflow-sync",
+        "TestStoreConformance/pgx/prompt-sync",
+        "TestStoreConformance/pgx/office-config-sync",
+        "TestStoreConformance/pgx/automation",
+        "TestStoreConformance/pgx/coordinator",
+        "TestPreviousStableUpgrade/pgx/v0.93.0",
+        "TestPreviousStableUpgrade_BackfillsLegacyActiveDynamicRoutes/pgx/v0.93.0"
+      ],
+      "top_level_pass": 12
+    },
+    "core-final": {
+      "argv": [
+        "/usr/local/go/bin/go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-json",
+        "./internal/orchestrator/terminalmaintenance"
+      ],
+      "exit": 0,
+      "failed": [],
+      "log_bytes": 94409,
+      "log_sha256": "951a4afd1b67237a03d23a1ef8c8a0f05a689b278b1e0fca970616d4228514da",
+      "name": "core-final",
+      "named_observations": [
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackCannotBeReplacedByReceiptBooleans/false"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackCannotBeReplacedByReceiptBooleans/error"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackCannotBeReplacedByReceiptBooleans/before-delivery"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackCannotBeReplacedByReceiptBooleans"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestMissingCanonicalReaderNeverCommits"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims/complete"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims/block-resolved"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims/missing-workflow"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims/wakeup-after-claim"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInPlaceCustodyChangesCannotRewriteExpectedProof/after-commit"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInPlaceCustodyChangesCannotRewriteExpectedProof/before-delivery"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInPlaceCustodyChangesCannotRewriteExpectedProof/before-commit"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInPlaceCustodyChangesCannotRewriteExpectedProof"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestStoreEvidenceCopyCannotRewriteCustodyBaseline"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestPartialCustodyAcquireFailureReleasesReturnedLease"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestMissingAdaptersNeverCreateAuthority"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestExactOperationAcceptsOneOriginalEntry"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestAuthenticatedRoleAndCallerAreRequired"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestStrictSchemaRejectsAuthorityAndDuplicateKeys"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/CallerTaskID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/CallerSessionID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/WorkspaceID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/TaskID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/SessionID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/ProfileID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/ExecutionID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/IncarnationID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/HarnessGeneration"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/PromptGeneration"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/StreamID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/SubmissionID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/TerminalTurnID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/TerminalSequence"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/WakeupTurnID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/QueueEntryID"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/QueuePosition"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/QueuePayloadSHA256"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/RootIdentitySHA256"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/ControllerBirthSHA256"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/AgentBirthSHA256"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced/PolicyRevisionSHA256"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryBindingFieldIsFenced"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/NativeCompleted"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/NativeAcknowledged"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/ForegroundIdle"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/NoAcceptedSuccessor"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/OrphanWakeupProven"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/NoCancelResetRoute"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/OriginalBirthVerified"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/BackgroundCoverageComplete"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired/UnregisteredWorkAbsent"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestEveryRuntimeProofIsRequired"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestTerminalAckAndProjectionMustBeExact"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestQueuePresenceWithoutAdmissionNeverCommits"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestStaleOrUnknownSnapshotNeverCommits"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestUnknownBackgroundCoverageNeverMeansEmpty"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestVerifiedLiveDetachedRegistrationsAreRetained"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestUnqualifiedCanonicalOrReservationReceiptNeverDispatches"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCommitCrashBeforePublicationLeavesNoReceipt"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCommitCrashAfterPublicationDoesNotReplay"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestChangedLeaseAfterCommitNeverDispatches"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestExpiredLeaseDuringDispatchClaimNeverDispatches"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestDispatchClaimCrashOrMismatchNeverDispatches"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestDeliveryUnknownNeverRetries"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestDeliveryIdentityMustMatchOriginalClaim"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestAcceptanceWriteCrashDoesNotResend"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestRepeatedOperationIsLookupOnly"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestOperationIDCannotChangeBinding"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestDependencyExceptionsNeverLeak"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCancelledOperationDoesNotBegin"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCommitCASRecognizesReplayDespiteStaleLookup"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestUnverifiedRegistrationNeverBecomesSettled"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestRuntimeRevisionAndRegistryCannotChangeDuringLease"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestConcurrentSameOperationHasOneDelivery"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/required"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/#00"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/unknown"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/arbitrary"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/completed_linked"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletedInstructionDoesNotReserveOrRedeliver/completed_unlinked"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletedInstructionDoesNotReserveOrRedeliver"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/commit/"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/commit/completed_linked"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/commit/completed_unlinked"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/claim/"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/claim/completed_linked"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches/claim/completed_unlinked"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestCompletionObservedAfterCommitOrClaimNeverDispatches"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInstructionDispositionCannotComeFromRequest"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal/commit/read-error"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal/commit/wrong-binding"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal/claim/read-error"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal/claim/wrong-binding"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/terminalmaintenance",
+          "test": "TestInstructionReinspectionFailureRetainsNoReplayJournal"
+        }
+      ],
+      "named_pass": 95,
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass2/core-final.txt",
+      "seconds": 13.332,
+      "skipped": [],
+      "top_level_pass": 38
+    },
+    "probe-final": {
+      "argv": [
+        "/usr/local/go/bin/go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-json",
+        "-run",
+        "^(TestOrphanScan_EnvironmentReadError_NeverUnknown|TestOrphanScan_NoEnvironmentCapability_DescendantOnlyResult|TestProbeWithReader_AllDescendantsPreTurn_Settled|TestProbeWithReader_RootAbsentYieldsUnknown)$",
+        "./internal/agentctl/server/process/probe"
+      ],
+      "exit": 0,
+      "failed": [],
+      "log_bytes": 4544,
+      "log_sha256": "bee15e416aaab371b4aa555eef2d79875c2aabc1bf543be5f1758bb397a849d5",
+      "name": "probe-final",
+      "named_observations": [
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/process/probe",
+          "test": "TestOrphanScan_EnvironmentReadError_NeverUnknown"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/process/probe",
+          "test": "TestOrphanScan_NoEnvironmentCapability_DescendantOnlyResult"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/process/probe",
+          "test": "TestProbeWithReader_AllDescendantsPreTurn_Settled"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/agentctl/server/process/probe",
+          "test": "TestProbeWithReader_RootAbsentYieldsUnknown"
+        }
+      ],
+      "named_pass": 4,
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass2/probe-final.txt",
+      "seconds": 1.545,
+      "skipped": [],
+      "top_level_pass": 4
+    },
+    "queue-final": {
+      "argv": [
+        "/usr/local/go/bin/go",
+        "test",
+        "-trimpath",
+        "-race",
+        "-count=1",
+        "-json",
+        "-run",
+        "^(TestQueueMaintenance|TestExactHeadTransaction|TestManagedInput|TestSQLiteQueueDispatchClaimMigratesLegacyAttemptID|TestSQLiteTransferSessionMovesOrdinaryDispatchClaim)",
+        "./internal/orchestrator/messagequeue"
+      ],
+      "exit": 0,
+      "failed": [],
+      "log_bytes": 101648,
+      "log_sha256": "7b3c0d275298474de517ecfe084af222d0727dda1ca1499da810a7ab1de087db",
+      "name": "queue-final",
+      "named_observations": [
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionCommitsOriginalClaimAndDomainTogether"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionRollsBackDomainAndReservation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionCommitFailureRollsBackEverything"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/tail"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/claim"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/policy"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/position"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload-drift"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/task"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/incarnation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/session"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean/entry"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionWrongSelectionCannotReserveOrClean"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionDoesNotSkipHeadOrConsumeTwice"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionRequiresSameWriterAndCallback"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionMissingSchemaNeverInstallsIt"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/auto-run-off"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/archived"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/reserved"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/attempted"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionHonorsAutoRunArchiveAndReservation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionPanicAbortsAndReleasesAdmission"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionRejectsUnqualifiedDriver"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases/local"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases/durable"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionHonorsLocalAndDurableEditLeases"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionLeaseTimestampQualification/expired-offset"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionLeaseTimestampQualification/unreadable"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestExactHeadTransactionLeaseTimestampQualification"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceManagedReceiptMutationRollsBack"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceCancelledOrPanickedCallbackPreservesOriginal/cancelled"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceCancelledOrPanickedCallbackPreservesOriginal/panic"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceCancelledOrPanickedCallbackPreservesOriginal"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceDeferredCommitFailureIsAtomic"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceLegacyStaticAdmissionBeforeSchema"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceRestartPreservesFenceAndLookupOnly"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceStartupPreservesFencedClaimsIncludingLegacy"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionNoReservationAndRepeat"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/owner_task"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/journal_update"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/owner_incarnation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/replace_fence"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/replace_operation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/original"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/policy"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/claim"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/journal_delete"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials/domain_error"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceTransactionRollbackAndMutationDenials"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceFenceOrdinaryAndBypassAdmissions"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/task"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/session"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/incarnation"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/uuid"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied/hash"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceWrongIdentityAndPartialWriterDenied"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestQueueMaintenanceConcurrentOperationsOneFence"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputFIFOBoundary/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputFIFOBoundary/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputFIFOBoundary"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputOccurrenceRetryReturnsReceipt/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputOccurrenceRetryReturnsReceipt/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputOccurrenceRetryReturnsReceipt"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputOccurrencePayloadConflict/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputOccurrencePayloadConflict/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputOccurrencePayloadConflict"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputListAndGetAreIdentityScoped/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputListAndGetAreIdentityScoped/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputListAndGetAreIdentityScoped"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCancellationOnlyCancelsAccepted/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCancellationOnlyCancelsAccepted/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCancellationOnlyCancelsAccepted"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputAcceptedUncertainSettlement/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputAcceptedUncertainSettlement/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputAcceptedUncertainSettlement"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputSettlementRejectsPartialExecutionIdentity"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputRecovery/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputRecovery/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputRecovery"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/memory-periodic"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs/sqlite-periodic"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCoalescesOnlyExplicitPendingPeriodicInputs"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputPeriodicCoalescingPreservesFIFOAndCursorOrder"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputDoesNotCoalesceReservedPeriodicInput"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputCannotAutoMergeWithOrdinaryMessages"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge/memory"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge/sqlite"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputReservationRetainsRowUntilStartOrAcknowledge"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestManagedInputAttemptedReservationSurvivesRestartAndReserve"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestSQLiteTransferSessionMovesOrdinaryDispatchClaim"
+        },
+        {
+          "package": "github.com/kandev/kandev/internal/orchestrator/messagequeue",
+          "test": "TestSQLiteQueueDispatchClaimMigratesLegacyAttemptID"
+        }
+      ],
+      "named_pass": 101,
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass2/queue-final.txt",
+      "seconds": 16.641,
+      "skipped": [],
+      "top_level_pass": 40
+    },
+    "sqlguard-final": {
+      "argv": [
+        "/usr/local/go/bin/go",
+        "run",
+        "./cmd/sqlguard",
+        "./internal"
+      ],
+      "exit": 0,
+      "failed": [],
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "sqlguard-final",
+      "named_observations": [],
+      "named_pass": 0,
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass2/sqlguard-final.txt",
+      "seconds": 2.884,
+      "skipped": [],
+      "top_level_pass": 0
+    },
+    "vet-final": {
+      "argv": [
+        "/usr/local/go/bin/go",
+        "vet",
+        "./internal/orchestrator/terminalmaintenance",
+        "./internal/task/repository/sqlite",
+        "./internal/orchestrator/messagequeue",
+        "./internal/agentctl/server/adapter/transport/codexappserver",
+        "./internal/persistence/requiredstores"
+      ],
+      "exit": 0,
+      "failed": [],
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "vet-final",
+      "named_observations": [],
+      "named_pass": 0,
+      "private_raw_log": "/tmp/kandev-8aedd7c7-pass2/vet-final.txt",
+      "seconds": 121.682,
+      "skipped": [],
+      "top_level_pass": 0
+    }
+  },
+  "conformance": "12/314 pass;47 skipped incl PostgreSQL without DSN",
+  "focused": {
+    "additional_normal_admission_and_managed_regressions": "23/49",
+    "named": 268,
+    "new_component": "5 top-level/11 named",
+    "retains_prior_focused": "80/208 including original61/152",
+    "top_level": 108
+  },
+  "known_canonical_base_queue_failure": "TestAutoSortMergeDurableLeaseBlocksChosenTarget/sqlite on f675a554; unchanged historical receipt, not a green full-suite or claim about newly advanced upstream",
+  "scope": "Private synthetic SQLite/source methods only; no live target"
+}

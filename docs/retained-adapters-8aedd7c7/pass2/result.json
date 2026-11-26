@@ -1,0 +1,15 @@
+{
+  "acceptance": "NOT_ADMITTED",
+  "actual_reservation_or_delivery": false,
+  "complete_custody_store_journal_startup_route": "UNQUALIFIED",
+  "completed_compaction": "preserved; unknown linkage never permits replay",
+  "installed": false,
+  "missing_dependency": "genuine original-controller historical execution/background custody and matching build/protocol provenance; completed-result causal Store/full fence still missing",
+  "next_owner": "existing Kandev orchestrator/lifecycle maintainer",
+  "pass": 2,
+  "request_id": "8aedd7c7-539e-43af-ae04-6f34afefd1df",
+  "source_commit": "ab0d1c1c49eeb628813371767d6339df7bac93ba",
+  "source_component": "QUALIFIED_ORDINARY_SQL_ADMISSION",
+  "status": "BLOCKED",
+  "target_access": false
+}

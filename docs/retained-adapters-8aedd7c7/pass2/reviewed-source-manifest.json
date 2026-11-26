@@ -1,0 +1,7 @@
+{
+  "apps/backend/internal/orchestrator/messagequeue/maintenance_schema.go": "9f7e958a1ad6ea8cdf4e0d35521b96ee6f2286f9fe779d6460787f1a75a806d7",
+  "apps/backend/internal/orchestrator/messagequeue/repository_sqlite.go": "6196cd4e3bd5b327dc8c4381640afb35f8ed9b65e28c371a70fb2a305a020398",
+  "apps/backend/internal/task/repository/sqlite/agent_delivery.go": "fef0c03fa9619396a534a3c68c6a3897b71827116c04c0449e2e863f342b8e3a",
+  "apps/backend/internal/task/repository/sqlite/maintenance_admission_test.go": "ce908d4842f9d81c49f3d99358ff0119447bcd45fa7b5327877cc925f217c3bb",
+  "apps/backend/internal/task/repository/sqlite/session.go": "2fd52013ade2a667a07aef7253fb34d0aa8fa10415afe0f32cd0f940e4eef7b8"
+}

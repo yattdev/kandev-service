@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/local/go/bin/go",
+    "test",
+    "-trimpath",
+    "-race",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestMaintenanceFence",
+    "./internal/task/repository/sqlite"
+  ],
+  "exit": 1
+}

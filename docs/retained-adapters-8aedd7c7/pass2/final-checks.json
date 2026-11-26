@@ -1,0 +1,135 @@
+[
+  {
+    "name": "admission-final",
+    "argv": [
+      "/usr/local/go/bin/go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestMaintenanceFence|TestTerminalMaintenance|TestCreateTurn|TestAgentDeliverySubmissionTransitions)",
+      "./internal/task/repository/sqlite"
+    ],
+    "exit": 0,
+    "seconds": 62.351,
+    "log_sha256": "0dce104d007854e2f21d155514bc58a92f4ec72d96afd39ce25e406359863827",
+    "log_bytes": 64967
+  },
+  {
+    "name": "core-final",
+    "argv": [
+      "/usr/local/go/bin/go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "./internal/orchestrator/terminalmaintenance"
+    ],
+    "exit": 0,
+    "seconds": 13.332,
+    "log_sha256": "951a4afd1b67237a03d23a1ef8c8a0f05a689b278b1e0fca970616d4228514da",
+    "log_bytes": 94409
+  },
+  {
+    "name": "queue-final",
+    "argv": [
+      "/usr/local/go/bin/go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestQueueMaintenance|TestExactHeadTransaction|TestManagedInput|TestSQLiteQueueDispatchClaimMigratesLegacyAttemptID|TestSQLiteTransferSessionMovesOrdinaryDispatchClaim)",
+      "./internal/orchestrator/messagequeue"
+    ],
+    "exit": 0,
+    "seconds": 16.641,
+    "log_sha256": "7b3c0d275298474de517ecfe084af222d0727dda1ca1499da810a7ab1de087db",
+    "log_bytes": 101648
+  },
+  {
+    "name": "background-final",
+    "argv": [
+      "/usr/local/go/bin/go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestLegacyBackground|TestCodexBackgroundPaginationAndPartialFailure|TestCodexBackgroundSnapshotGeneration)",
+      "./internal/agentctl/server/adapter/transport/codexappserver"
+    ],
+    "exit": 0,
+    "seconds": 2.894,
+    "log_sha256": "1b7511348fd6a318b6ae105b6b8d92c51b2fd28d90bbd552aea77c5e9470a4e3",
+    "log_bytes": 10257
+  },
+  {
+    "name": "probe-final",
+    "argv": [
+      "/usr/local/go/bin/go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestOrphanScan_EnvironmentReadError_NeverUnknown|TestOrphanScan_NoEnvironmentCapability_DescendantOnlyResult|TestProbeWithReader_AllDescendantsPreTurn_Settled|TestProbeWithReader_RootAbsentYieldsUnknown)$",
+      "./internal/agentctl/server/process/probe"
+    ],
+    "exit": 0,
+    "seconds": 1.545,
+    "log_sha256": "bee15e416aaab371b4aa555eef2d79875c2aabc1bf543be5f1758bb397a849d5",
+    "log_bytes": 4544
+  },
+  {
+    "name": "conformance-final",
+    "argv": [
+      "/usr/local/go/bin/go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "./internal/persistence/storeconformance"
+    ],
+    "exit": 0,
+    "seconds": 94.723,
+    "log_sha256": "1654dbdd2139ea84748c8859cacffb034ea44c74d86341f500c14c05d3f991a1",
+    "log_bytes": 16396445
+  },
+  {
+    "name": "vet-final",
+    "argv": [
+      "/usr/local/go/bin/go",
+      "vet",
+      "./internal/orchestrator/terminalmaintenance",
+      "./internal/task/repository/sqlite",
+      "./internal/orchestrator/messagequeue",
+      "./internal/agentctl/server/adapter/transport/codexappserver",
+      "./internal/persistence/requiredstores"
+    ],
+    "exit": 0,
+    "seconds": 121.682,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log_bytes": 0
+  },
+  {
+    "name": "sqlguard-final",
+    "argv": [
+      "/usr/local/go/bin/go",
+      "run",
+      "./cmd/sqlguard",
+      "./internal"
+    ],
+    "exit": 0,
+    "seconds": 2.884,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log_bytes": 0
+  }
+]
