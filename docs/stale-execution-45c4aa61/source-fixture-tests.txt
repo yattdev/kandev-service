@@ -1,0 +1,14 @@
+=== RUN   TestCapturedPredecessorCannotSettleWakeup
+--- PASS: TestCapturedPredecessorCannotSettleWakeup (0.00s)
+=== RUN   TestCorrectWakeupCaptureSettlesExactTurn
+--- PASS: TestCorrectWakeupCaptureSettlesExactTurn (0.00s)
+=== RUN   TestAcceptedSuccessorRemainsProtected
+--- PASS: TestAcceptedSuccessorRemainsProtected (0.00s)
+=== RUN   TestLookupUncertaintyDoesNotSettle
+--- PASS: TestLookupUncertaintyDoesNotSettle (0.00s)
+=== RUN   TestStaleGenerationWithoutAcceptedSuccessorStillCannotSweep
+--- PASS: TestStaleGenerationWithoutAcceptedSuccessorStillCannotSweep (0.00s)
+=== RUN   TestNoActiveTurnIsHarmless
+--- PASS: TestNoActiveTurnIsHarmless (0.00s)
+PASS
+ok  	support.execution.diagnosis	0.003s

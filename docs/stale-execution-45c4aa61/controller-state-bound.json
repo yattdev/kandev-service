@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-11-26T03:25:07.174107+00:00",
+  "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+  "controller_local_pid": 359,
+  "status_error_class": "HTTPError",
+  "http_status": 401,
+  "kernel_processes": [
+    {
+      "pid": 359,
+      "comm": "agentctl",
+      "state": "S",
+      "ppid": 162,
+      "start_ticks": 175394246
+    }
+  ],
+  "descendant_bound_reached": false,
+  "exact_controller_listener_owned": false,
+  "instance_identity_header_used": true
+}

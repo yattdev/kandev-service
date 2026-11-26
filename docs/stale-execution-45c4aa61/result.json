@@ -1,0 +1,17 @@
+{
+  "request_id": "45c4aa61-ca64-4469-be35-2f081b54918e",
+  "status": "BLOCKED",
+  "diagnosis": "confirmed captured-predecessor/native-wakeup completion mismatch strands RUNNING session and exact queued message",
+  "native_runtime": "original birth-verified controller/provider tree retained and alive; current prompt/work quiescence unproven",
+  "missing_dependency": "existing lifecycle/runtime-owner authenticated exact-execution prompt/activity observation; then separately authorized domain-owned settlement",
+  "owner": "Kandev orchestrator/lifecycle maintainer",
+  "source_cases": 6,
+  "source_test_scope": "selected actual methods with dependency fakes, not full backend or installed acceptance",
+  "live_mutations": 0,
+  "launches": 0,
+  "restarts": 0,
+  "target_messages": 0,
+  "queue_drains": 0,
+  "credentials_read_or_changed": false,
+  "actual_owner_acceptance": false
+}

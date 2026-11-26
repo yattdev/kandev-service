@@ -1,0 +1,14 @@
+{
+  "reference": "f4484e17d99b805cd980ade543dbd4e2c5d6c4f8",
+  "peeled_commit": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+  "files": {
+    "event_handlers_streaming.go": "c6cf2f81f986cd5ff536270cf66b5a47dea0bb57b76aae346ddc0567bd27faab",
+    "service.go": "13bcd09dae08bd8794313c0a20b964fcd6a18e4b46ddc2d44a9b8af3169b50ad"
+  },
+  "selected_functions": [
+    "streamEventIsStalePrompt",
+    "completeTurnForStreamEvent",
+    "verifyExpectedTurnOwnership"
+  ],
+  "adaptation": "Only package import/type qualification and dependency fakes; function bodies retained"
+}

@@ -1,0 +1,9 @@
+{
+  "session": true,
+  "execution": true,
+  "queue": true,
+  "queue_state": true,
+  "turns": true,
+  "latest_message_metadata": true,
+  "pending_moves": true
+}

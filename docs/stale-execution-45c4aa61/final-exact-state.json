@@ -1,0 +1,132 @@
+{
+  "observed_at": "2026-11-26T03:33:45.762988+00:00",
+  "session": {
+    "id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+    "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+    "agent_profile_id": "c06ad00e-0da1-429a-8174-54f97164a289",
+    "state": "RUNNING",
+    "is_primary": 1,
+    "started_at": "2026-11-18 14:34:52.225791353+00:00",
+    "completed_at": null,
+    "updated_at": "2026-11-25 23:35:44.146110173+00:00",
+    "route_generation": 0,
+    "route_state": "",
+    "route_reason": "",
+    "downstream_acp_session_id": "",
+    "queue_incarnation_id": "c7e81a06-157e-4ec6-a169-11e92c223eb1"
+  },
+  "execution": [
+    {
+      "id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+      "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+      "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+      "executor_id": "exec-worktree",
+      "runtime": "standalone",
+      "status": "ready",
+      "resumable": 1,
+      "agent_execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+      "container_id": "",
+      "agentctl_url": "http://127.0.0.1:41021",
+      "agentctl_port": 41021,
+      "pid": 0,
+      "local_pid": 359,
+      "last_seen_at": "2026-11-25 23:35:51.125750661+00:00",
+      "created_at": "2026-11-18 16:40:43.600392843+00:00",
+      "updated_at": "2026-11-25 23:35:51.133912743+00:00",
+      "idle_suspension_state": ""
+    }
+  ],
+  "turns": [
+    {
+      "id": "1ec7817c-eba7-49db-b92e-bbe9d151f718",
+      "started_at": "2026-11-25 23:35:19.830038402+00:00",
+      "completed_at": null,
+      "created_at": "2026-11-25 23:35:19.830038482+00:00",
+      "updated_at": "2026-11-25 23:35:19.830040092+00:00",
+      "route_generation": 0
+    },
+    {
+      "id": "5a756223-8a6a-420e-8791-3729af42e90e",
+      "started_at": "2026-11-25 23:35:00.362308736+00:00",
+      "completed_at": "2026-11-25 23:35:00.362308736+00:00",
+      "created_at": "2026-11-25 23:35:00.362308736+00:00",
+      "updated_at": "2026-11-25 23:35:00.362466724+00:00",
+      "route_generation": 0
+    },
+    {
+      "id": "dc06a11e-7895-42c2-8ff1-dcce491b1324",
+      "started_at": "2026-11-25 23:34:54.331305338+00:00",
+      "completed_at": "2026-11-25 23:35:14.790109506+00:00",
+      "created_at": "2026-11-25 23:34:54.331305388+00:00",
+      "updated_at": "2026-11-25 23:35:51.135229332+00:00",
+      "route_generation": 0
+    }
+  ],
+  "latest_message_metadata": [
+    {
+      "id": "agent-delivery-f0f2553759a24eef7855b9f1e7d0be8d",
+      "turn_id": "dc06a11e-7895-42c2-8ff1-dcce491b1324",
+      "author_type": "agent",
+      "type": "message",
+      "created_at": "2026-11-25 23:35:39.680235356+00:00",
+      "updated_at": "2026-11-25 23:35:44.030030565+00:00",
+      "prompt_seq": 0,
+      "payload_size": 0
+    },
+    {
+      "id": "abddbc11-28f3-4f6e-842d-124a6572407b",
+      "turn_id": "1ec7817c-eba7-49db-b92e-bbe9d151f718",
+      "author_type": "agent",
+      "type": "tool_call",
+      "created_at": "2026-11-25 23:35:33.30376095+00:00",
+      "updated_at": "2026-11-25 23:35:33.337513748+00:00",
+      "prompt_seq": 0,
+      "payload_size": 0
+    },
+    {
+      "id": "agent-delivery-d78543086145b5d028d7a49de73d45eb",
+      "turn_id": "dc06a11e-7895-42c2-8ff1-dcce491b1324",
+      "author_type": "agent",
+      "type": "thinking",
+      "created_at": "2026-11-25 23:35:28.220469911+00:00",
+      "updated_at": "2026-11-25 23:35:28.220469911+00:00",
+      "prompt_seq": 0,
+      "payload_size": 0
+    }
+  ],
+  "queue": [
+    {
+      "id": "bf551a7f-1ff0-4729-a334-10f4a0af3b07",
+      "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+      "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+      "position": 121,
+      "queued_at": "2026-11-26 02:15:39.692377416+00:00",
+      "queued_by": "agent",
+      "content_characters": 3338,
+      "metadata_keys": [
+        "sender_session_id",
+        "sender_session_name",
+        "sender_task_id",
+        "sender_task_title"
+      ],
+      "safe_metadata": {
+        "sender_session_id": "0dfcb29c-813e-4751-a6b2-6e3e8071e352",
+        "sender_task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db"
+      }
+    }
+  ],
+  "queue_state": [
+    {
+      "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+      "auto_run": 1,
+      "session_incarnation_id": "c7e81a06-157e-4ec6-a169-11e92c223eb1",
+      "auto_merge_override": null,
+      "auto_merge_revision": 0,
+      "send_now_generation": 7,
+      "status_generation": 590,
+      "next_position": 121
+    }
+  ],
+  "queue_lock_row_exists": true,
+  "pending_moves": []
+}

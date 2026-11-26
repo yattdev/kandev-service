@@ -1,0 +1,435 @@
+[
+  {
+    "window": [
+      "2026-11-25T23:34:45Z",
+      "2026-11-25T23:36:10Z"
+    ],
+    "matched_records": 44,
+    "records": [
+      {
+        "component": "agentctl-client",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:34:54.265Z",
+        "public_source_event": "received MCP request from agent stream",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "state": "IN_PROGRESS",
+        "timestamp": "2026-11-25T23:34:54.277Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "new_state": "IN_PROGRESS",
+        "timestamp": "2026-11-25T23:34:54.290Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "mcp-handlers",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-25T23:34:54.290Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "message_id": "48139015-9340-4f23-9ebd-63006d7fa4e7",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:34:54.353Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "executor",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:34:57.042Z",
+        "public_source_event": "found resume token for session resumption",
+        "error_present": false
+      },
+      {
+        "timestamp": "2026-11-25T23:34:57.209Z",
+        "public_source_event": "CreateInstance: sending request to agentctl",
+        "error_present": false
+      },
+      {
+        "component": "agentctl-control",
+        "timestamp": "2026-11-25T23:34:59.774Z",
+        "public_source_event": "created agent instance",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:34:59.784Z",
+        "public_source_event": "environment preparation completed",
+        "error_present": false
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-25T23:35:00.356Z",
+        "public_source_event": "StartAgentProcess: starting subprocess",
+        "error_present": false
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-25T23:35:00.360Z",
+        "public_source_event": "agent process started",
+        "error_present": false
+      },
+      {
+        "message_id": "7cb6869f-305b-42d7-b11f-85898f6024e4",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:00.402Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "timestamp": "2026-11-25T23:35:00.908Z",
+        "public_source_event": "initializing ACP session",
+        "error_present": false
+      },
+      {
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "session_id": "01a1ef15-27a7-7422-b1e4-77cbd52fcc77",
+        "timestamp": "2026-11-25T23:35:02.634Z",
+        "public_source_event": "ACP session initialized",
+        "error_present": false
+      },
+      {
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "timestamp": "2026-11-25T23:35:02.646Z",
+        "public_source_event": "profile model applied by start-model policy",
+        "error_present": false
+      },
+      {
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "timestamp": "2026-11-25T23:35:02.649Z",
+        "public_source_event": "set profile config option on ACP session",
+        "error_present": false
+      },
+      {
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "session_id": "01a1ef15-27a7-7422-b1e4-77cbd52fcc77",
+        "timestamp": "2026-11-25T23:35:02.671Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "message_id": "0fe90c87-8717-47ea-8329-b2908f38f184",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:02.735Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:02.849Z",
+        "public_source_event": "publishing session_models event to WS",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-25T23:35:03.625Z",
+        "public_source_event": "git push detected, starting PR association",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:03.675Z",
+        "public_source_event": "gitlab auto-link attempt failed (will retry)",
+        "error_present": true
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "timestamp": "2026-11-25T23:35:09.820Z",
+        "public_source_event": "execution ready",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "state": "REVIEW",
+        "timestamp": "2026-11-25T23:35:09.857Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "new_state": "REVIEW",
+        "timestamp": "2026-11-25T23:35:09.875Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-25T23:35:09.875Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "state": "IN_PROGRESS",
+        "timestamp": "2026-11-25T23:35:09.901Z",
+        "public_source_event": "task state reconciled from active runtime",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:09.919Z",
+        "public_source_event": "rejected prompt while agent is already running",
+        "error_present": false
+      },
+      {
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "timestamp": "2026-11-25T23:35:09.927Z",
+        "public_source_event": "sending prompt to agent",
+        "error_present": false
+      },
+      {
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "prompt_generation": 1,
+        "timestamp": "2026-11-25T23:35:10.704Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": true
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "session_id": "01a1ef15-27a7-7422-b1e4-77cbd52fcc77",
+        "timestamp": "2026-11-25T23:35:14.780Z",
+        "public_source_event": "agent turn complete",
+        "error_present": false
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "timestamp": "2026-11-25T23:35:14.780Z",
+        "public_source_event": "complete event processed",
+        "error_present": false
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "timestamp": "2026-11-25T23:35:14.783Z",
+        "public_source_event": "execution ready",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "state": "REVIEW",
+        "timestamp": "2026-11-25T23:35:15.346Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "new_state": "REVIEW",
+        "timestamp": "2026-11-25T23:35:15.364Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-25T23:35:15.364Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:19.295Z",
+        "public_source_event": "wakeup-driven turn detected; flipping execution back to Running",
+        "error_present": false
+      },
+      {
+        "message_id": "d154e68e-b398-43c3-9a5d-e60637ba59cc",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:19.854Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "state": "IN_PROGRESS",
+        "timestamp": "2026-11-25T23:35:19.874Z",
+        "public_source_event": "task state reconciled from active runtime",
+        "error_present": false
+      },
+      {
+        "message_id": "8094a8b2-01b8-46de-9d89-51f38fb80041",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:19.911Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "message_id": "abddbc11-28f3-4f6e-842d-124a6572407b",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:33.323Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-25T23:35:33.719Z",
+        "public_source_event": "gitlab auto-link attempt failed (will retry)",
+        "error_present": true
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "session_id": "01a1ef15-27a7-7422-b1e4-77cbd52fcc77",
+        "timestamp": "2026-11-25T23:35:51.125Z",
+        "public_source_event": "agent turn complete",
+        "error_present": false
+      },
+      {
+        "component": "lifecycle-manager",
+        "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+        "timestamp": "2026-11-25T23:35:51.125Z",
+        "public_source_event": "complete event processed",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "turn_id": "dc06a11e-7895-42c2-8ff1-dcce491b1324",
+        "timestamp": "2026-11-25T23:35:51.138Z",
+        "public_source_event": "failed to complete stream event's captured turn",
+        "error_present": true
+      }
+    ]
+  },
+  {
+    "window": [
+      "2026-11-26T02:15:20Z",
+      "2026-11-26T02:16:10Z"
+    ],
+    "matched_records": 16,
+    "records": [
+      {
+        "component": "agentctl-client",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-26T02:15:39.682Z",
+        "public_source_event": "received MCP request from agent stream",
+        "error_present": false
+      },
+      {
+        "component": "message-queue",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:15:39.692Z",
+        "public_source_event": "message queued",
+        "error_present": false
+      },
+      {
+        "component": "orchestrator",
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "session_id": "713ffaf0-0a21-41bc-a3f6-6bfd023b102c",
+        "timestamp": "2026-11-26T02:15:39.696Z",
+        "public_source_event": "rejected prompt while agent is already running",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:15:55.666Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:15:56.660Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:15:57.679Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:15:58.637Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:15:59.646Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:16:00.657Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:16:01.738Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:16:03.172Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:16:04.328Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:16:05.267Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:16:06.380Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:16:07.420Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      },
+      {
+        "task_id": "8096dddf-62d8-4418-b0e2-6be6229942d9",
+        "timestamp": "2026-11-26T02:16:09.644Z",
+        "unprojected_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error_present": false
+      }
+    ]
+  }
+]
