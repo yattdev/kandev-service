@@ -1,0 +1,37 @@
+{
+  "request_id": "87746b5f-99cc-495e-848d-88c6369b5c79",
+  "escalation_pass": 2,
+  "status": "BLOCKED",
+  "existing_supported_complete_operation": false,
+  "core_source_sha256": "8d14166adbf5a4d511b47c094a7537cce3f6759d7965f0b797c5ea4fedc5ce64",
+  "core_unchanged": true,
+  "core_tests": {
+    "top_level": 15,
+    "named": 74
+  },
+  "new_native_resolver_control_flow_tests": {
+    "top_level": 5,
+    "named": 25,
+    "dependency_doubles": true,
+    "actual_SDK_keyring_OAuth_qualification": false
+  },
+  "race_and_vet_passed": true,
+  "startup_source_audit": "normal resolveRepos factory precedes API command budget",
+  "full_native_build": false,
+  "SDK_preflight": "pinned module requires1.27; available1.26; no downloads attempted",
+  "native_binding": "NOT_EXPOSED_NOT_IMPLEMENTED",
+  "installed_state": "UNCHANGED",
+  "acceptance": "NOT_EXECUTABLE_NOT_ADMITTED",
+  "maintainer_actions": [
+    "GitLab CLI native API/client/command: original resolver split, exclusive entry before ordinary startup, same-transport fixed bounded response and supported complete native build",
+    "Kandev launch/guard: existing authenticated unchanged ordinary-Review recipient producer; independent full-stack review before separate installation"
+  ],
+  "no_renewed_objective_approval_requested": true,
+  "no_operational_proxy": true,
+  "owner_operations": 0,
+  "credential_lookups": 0,
+  "provider_requests": 0,
+  "installations": 0,
+  "restarts": 0,
+  "external_publication": false
+}

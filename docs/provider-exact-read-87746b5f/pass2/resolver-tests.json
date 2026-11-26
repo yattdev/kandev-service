@@ -1,0 +1,836 @@
+{
+  "returncode": 0,
+  "race": true,
+  "vet_returncode": 0,
+  "top_level_tests": 5,
+  "named_observations": 25,
+  "passed": [
+    "TestPinnedResolverSelection/envPATOverridesStoredOAuth",
+    "TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth",
+    "TestPinnedResolverSelection/explicitEnvOAuthPreserved",
+    "TestPinnedResolverSelection/storedPATPreferredToCIJob",
+    "TestPinnedResolverSelection/keyringPAT",
+    "TestPinnedResolverSelection/storedOAuthAccessOnly",
+    "TestPinnedResolverSelection/CIJobOnly",
+    "TestPinnedResolverSelection/missingSourcePublicFallback",
+    "TestPinnedResolverSelection",
+    "TestPinnedResolverErrorsAndOAuthFallback/token",
+    "TestPinnedResolverErrorsAndOAuthFallback/job_token",
+    "TestPinnedResolverErrorsAndOAuthFallback/proxy",
+    "TestPinnedResolverErrorsAndOAuthFallback/headers",
+    "TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback",
+    "TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback",
+    "TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError",
+    "TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader",
+    "TestPinnedResolverErrorsAndOAuthFallback",
+    "TestPinnedResolverIsNotAPresenceOperation",
+    "TestPinnedPublicFallbackBuildsRequestWithoutAuth",
+    "TestPinnedStoredExpiryAndOriginalOption/config-file",
+    "TestPinnedStoredExpiryAndOriginalOption/keyring",
+    "TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN",
+    "TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround",
+    "TestPinnedStoredExpiryAndOriginalOption"
+  ],
+  "stdout_sha256": "efdfb95766360223bc6474bd11a93847373cfb3c5a8511a3c39a4bf3b375f1d9",
+  "stderr": "",
+  "provenance": [
+    {
+      "source_sha256": "f26aa1eb8acb99c39c2edb4f1315b9423e80d3f91aaf09e003f327e6691d5d82",
+      "function_sha256": {
+        "NewClientFromConfig": "ec5c5bc238d966f5100833da930c640dcfc26c0cb1e0a4fa9d1b75b4a7ae673e",
+        "NewHTTPRequest": "be99df3a0831fa8bd8a6145c48027082a6c213524bef1a88a7e54a8884da40ab",
+        "storedOAuth2Expiry": "6d4f7781275a6bd5cb79ed8255b094304d8a34253dd32424b2d2e7e52a05f4aa"
+      },
+      "mode": "EXACT_NATIVE_FUNCTIONS_WITH_DEPENDENCY_DOUBLES",
+      "real_auth_resolver_dependencies_qualified": false,
+      "real_owner_or_provider_operations": 0
+    }
+  ],
+  "log": [
+    {
+      "Time": "2026-11-26T07:52:43.977069536Z",
+      "Action": "start",
+      "Package": "fixture/api"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977215635Z",
+      "Action": "start",
+      "Package": "fixture/config"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977255124Z",
+      "Action": "output",
+      "Package": "fixture/config",
+      "Output": "?   \tfixture/config\t[no test files]\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977273844Z",
+      "Action": "skip",
+      "Package": "fixture/config",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977282714Z",
+      "Action": "start",
+      "Package": "fixture/dbg"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977292724Z",
+      "Action": "output",
+      "Package": "fixture/dbg",
+      "Output": "?   \tfixture/dbg\t[no test files]\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977296454Z",
+      "Action": "skip",
+      "Package": "fixture/dbg",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977303424Z",
+      "Action": "start",
+      "Package": "fixture/gitlab"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977311194Z",
+      "Action": "output",
+      "Package": "fixture/gitlab",
+      "Output": "?   \tfixture/gitlab\t[no test files]\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977314704Z",
+      "Action": "skip",
+      "Package": "fixture/gitlab",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977322874Z",
+      "Action": "start",
+      "Package": "fixture/glinstance"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977333034Z",
+      "Action": "output",
+      "Package": "fixture/glinstance",
+      "Output": "?   \tfixture/glinstance\t[no test files]\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977337274Z",
+      "Action": "skip",
+      "Package": "fixture/glinstance",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977342223Z",
+      "Action": "start",
+      "Package": "fixture/oauth2"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977348723Z",
+      "Action": "output",
+      "Package": "fixture/oauth2",
+      "Output": "?   \tfixture/oauth2\t[no test files]\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.977351903Z",
+      "Action": "skip",
+      "Package": "fixture/oauth2",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988218708Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988233148Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection",
+      "Output": "=== RUN   TestPinnedResolverSelection\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988277338Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/envPATOverridesStoredOAuth"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988284417Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/envPATOverridesStoredOAuth",
+      "Output": "=== RUN   TestPinnedResolverSelection/envPATOverridesStoredOAuth\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988396357Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/envPATOverridesStoredOAuth",
+      "Output": "--- PASS: TestPinnedResolverSelection/envPATOverridesStoredOAuth (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988414046Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/envPATOverridesStoredOAuth",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988447626Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988452856Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth",
+      "Output": "=== RUN   TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988519725Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth",
+      "Output": "--- PASS: TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988528815Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988559165Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/explicitEnvOAuthPreserved"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988564735Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/explicitEnvOAuthPreserved",
+      "Output": "=== RUN   TestPinnedResolverSelection/explicitEnvOAuthPreserved\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988620515Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/explicitEnvOAuthPreserved",
+      "Output": "--- PASS: TestPinnedResolverSelection/explicitEnvOAuthPreserved (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988629464Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/explicitEnvOAuthPreserved",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988657694Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/storedPATPreferredToCIJob"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988662904Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/storedPATPreferredToCIJob",
+      "Output": "=== RUN   TestPinnedResolverSelection/storedPATPreferredToCIJob\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988718814Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/storedPATPreferredToCIJob",
+      "Output": "--- PASS: TestPinnedResolverSelection/storedPATPreferredToCIJob (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988727114Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/storedPATPreferredToCIJob",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988750733Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/keyringPAT"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988755663Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/keyringPAT",
+      "Output": "=== RUN   TestPinnedResolverSelection/keyringPAT\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988808943Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/keyringPAT",
+      "Output": "--- PASS: TestPinnedResolverSelection/keyringPAT (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988817083Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/keyringPAT",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988849573Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/storedOAuthAccessOnly"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988854152Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/storedOAuthAccessOnly",
+      "Output": "=== RUN   TestPinnedResolverSelection/storedOAuthAccessOnly\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988916422Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/storedOAuthAccessOnly",
+      "Output": "--- PASS: TestPinnedResolverSelection/storedOAuthAccessOnly (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988928842Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/storedOAuthAccessOnly",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988953522Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/CIJobOnly"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.988958952Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/CIJobOnly",
+      "Output": "=== RUN   TestPinnedResolverSelection/CIJobOnly\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989016491Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/CIJobOnly",
+      "Output": "--- PASS: TestPinnedResolverSelection/CIJobOnly (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989040521Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/CIJobOnly",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989064101Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/missingSourcePublicFallback"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989069061Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/missingSourcePublicFallback",
+      "Output": "=== RUN   TestPinnedResolverSelection/missingSourcePublicFallback\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.98912136Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/missingSourcePublicFallback",
+      "Output": "--- PASS: TestPinnedResolverSelection/missingSourcePublicFallback (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.98914305Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection/missingSourcePublicFallback",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.98917075Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection",
+      "Output": "--- PASS: TestPinnedResolverSelection (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.98918477Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverSelection",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989212129Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989216839Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989247949Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/token"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989252819Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/token",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback/token\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989330108Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/token",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback/token (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989339048Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/token",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989352338Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/job_token"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989356698Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/job_token",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback/job_token\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989411568Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/job_token",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback/job_token (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989426307Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/job_token",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989448467Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/proxy"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989453097Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/proxy",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback/proxy\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989507967Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/proxy",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback/proxy (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989522597Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/proxy",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989554846Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/headers"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989559946Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/headers",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback/headers\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989624086Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/headers",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback/headers (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989634426Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/headers",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989686295Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989693945Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989765214Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989773954Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989798554Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989804074Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989872484Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989888073Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989923383Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.989928643Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990007932Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990016322Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990043422Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990048632Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader",
+      "Output": "=== RUN   TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990116801Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990139701Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990169901Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback",
+      "Output": "--- PASS: TestPinnedResolverErrorsAndOAuthFallback (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990177541Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverErrorsAndOAuthFallback",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990214201Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverIsNotAPresenceOperation"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990219111Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverIsNotAPresenceOperation",
+      "Output": "=== RUN   TestPinnedResolverIsNotAPresenceOperation\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.99032874Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverIsNotAPresenceOperation",
+      "Output": "--- PASS: TestPinnedResolverIsNotAPresenceOperation (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990344239Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedResolverIsNotAPresenceOperation",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990365359Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedPublicFallbackBuildsRequestWithoutAuth"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990369899Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedPublicFallbackBuildsRequestWithoutAuth",
+      "Output": "=== RUN   TestPinnedPublicFallbackBuildsRequestWithoutAuth\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990447719Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedPublicFallbackBuildsRequestWithoutAuth",
+      "Output": "--- PASS: TestPinnedPublicFallbackBuildsRequestWithoutAuth (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990463168Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedPublicFallbackBuildsRequestWithoutAuth",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990484808Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990489498Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption",
+      "Output": "=== RUN   TestPinnedStoredExpiryAndOriginalOption\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990524268Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/config-file"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990529568Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/config-file",
+      "Output": "=== RUN   TestPinnedStoredExpiryAndOriginalOption/config-file\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990602827Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/config-file",
+      "Output": "--- PASS: TestPinnedStoredExpiryAndOriginalOption/config-file (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990614167Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/config-file",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990635377Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/keyring"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990639297Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/keyring",
+      "Output": "=== RUN   TestPinnedStoredExpiryAndOriginalOption/keyring\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990683046Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/keyring",
+      "Output": "--- PASS: TestPinnedStoredExpiryAndOriginalOption/keyring (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990692206Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/keyring",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990708676Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990712156Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN",
+      "Output": "=== RUN   TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990761746Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN",
+      "Output": "--- PASS: TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990767116Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990780896Z",
+      "Action": "run",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990784546Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround",
+      "Output": "=== RUN   TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990840155Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround",
+      "Output": "--- PASS: TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990845885Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990887595Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption",
+      "Output": "--- PASS: TestPinnedStoredExpiryAndOriginalOption (0.00s)\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990893265Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Test": "TestPinnedStoredExpiryAndOriginalOption",
+      "Elapsed": 0
+    },
+    {
+      "Time": "2026-11-26T07:52:43.990911424Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Output": "PASS\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:44.993108581Z",
+      "Action": "output",
+      "Package": "fixture/api",
+      "Output": "ok  \tfixture/api\t1.016s\n"
+    },
+    {
+      "Time": "2026-11-26T07:52:44.993133021Z",
+      "Action": "pass",
+      "Package": "fixture/api",
+      "Elapsed": 1.016
+    }
+  ],
+  "owner_operations": 0,
+  "real_provider_requests": 0
+}

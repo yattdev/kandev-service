@@ -1,0 +1,90 @@
+{
+  "revision": "9b430a11f95ec78d87f19be071d1c381d8803630",
+  "method": "PINNED_SOURCE_CALL_ORDER_AUDIT_NOT_EXECUTION",
+  "sources": {
+    "cmd/glab/main.go": {
+      "sha256": "e51f7d55bb9343021c2d4f6d0e8fb8aa1f4d6ce0c1ddee8d5cbf2aad6ae28d0a",
+      "bytes": 11263,
+      "ordered_markers": [
+        {
+          "marker": "func main() {",
+          "line": 55
+        },
+        {
+          "marker": "cfg, err := config.Init()",
+          "line": 56
+        },
+        {
+          "marker": "cmdutils.NewFactory(",
+          "line": 70
+        },
+        {
+          "marker": "true,",
+          "line": 110
+        },
+        {
+          "marker": "rootCmd := commands.NewCmdRoot",
+          "line": 121
+        },
+        {
+          "marker": "expand.ExpandAlias",
+          "line": 127
+        },
+        {
+          "marker": "setupTelemetryHook(",
+          "line": 167
+        },
+        {
+          "marker": "fang.Execute(",
+          "line": 179
+        },
+        {
+          "marker": "checkForUpdate(cmdFactory",
+          "line": 204
+        }
+      ]
+    },
+    "internal/cmdutils/factory.go": {
+      "sha256": "e9d29093fdd2049846d9d4c5634fdf14b5e655bc0fcdb7a383edb0d2f20cd23d",
+      "bytes": 8035,
+      "ordered_markers": [
+        {
+          "marker": "func NewFactory(",
+          "line": 61
+        },
+        {
+          "marker": "baseRepo, err := f.BaseRepo()",
+          "line": 86
+        },
+        {
+          "marker": "func (f *DefaultFactory) BaseRepo()",
+          "line": 183
+        },
+        {
+          "marker": "f.resolveBaseRepoFromRemotes(context.Background())",
+          "line": 192
+        },
+        {
+          "marker": "func (f *DefaultFactory) resolveBaseRepoFromRemotes(",
+          "line": 201
+        },
+        {
+          "marker": "api.NewClientFromConfig(remotes[0].RepoHost()",
+          "line": 211
+        },
+        {
+          "marker": "glrepo.ResolveRemotesToRepos(",
+          "line": 216
+        },
+        {
+          "marker": "repoContext.BaseRepo(ctx, f.io)",
+          "line": 221
+        }
+      ]
+    }
+  },
+  "finding": "Normal main initializes config and a resolveRepos=true factory before command handling. Factory can enter original resolver and repository SDK paths before the command transport budget. Their side effects require native integration qualification; no actual owner setting/request is inferred.",
+  "native_init_write_claim": "NOT_ESTABLISHED_NOT_ASSERTED",
+  "no_owner_reads": true,
+  "no_actual_provider_requests": true
+}

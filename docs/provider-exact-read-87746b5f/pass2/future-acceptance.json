@@ -1,0 +1,72 @@
+{
+  "status": "NOT_EXECUTABLE_NOT_ADMITTED_SOURCE_INTEGRATION_REQUIRED",
+  "provenance": "User-supplied expected recipient only, not a live observation or authenticated grant",
+  "original": {
+    "task": "28453320-ac27-430c-baa0-86cb6a5cb6e4",
+    "session": "461bfacc-13f2-44d8-a888-baf392c4d66e",
+    "workspace": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+    "effective_profile": "2653283e-3df4-48d6-8242-774b24b54f38"
+  },
+  "coordinator": {
+    "task": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+    "session": "0dfcb29c-813e-4751-a6b2-6e3e8071e352"
+  },
+  "phase_1": {
+    "name": "LOCAL_NATIVE_AUTH_SOURCE_PRESENCE",
+    "max_operations": 1,
+    "max_http_requests": 0,
+    "current_command": null,
+    "required_before_call": [
+      "complete native source integration and supported build",
+      "independently qualified existing trusted ordinary-owner launch producer",
+      "separately admitted preserving installation",
+      "Root binds this original owner only"
+    ],
+    "curated_report_contract": {
+      "host_matches": "boolean",
+      "account_presence": "PRESENT|MISSING|UNKNOWN",
+      "source_presence": "PRESENT|MISSING|UNKNOWN",
+      "source_category": "CONFIG|ENV|KEYRING|CI_JOB|OAUTH|UNKNOWN",
+      "category": "constant allowlisted status"
+    },
+    "unknown_is_stop": true,
+    "forbidden": [
+      "raw config/credential/header/source path/username output",
+      "provider lookup",
+      "AuthSource.Header or refresh construction",
+      "source/account substitution",
+      "public fallback"
+    ]
+  },
+  "phase_2": {
+    "name": "FIXED_NATIVE_EXACT_GET",
+    "current_command": null,
+    "separately_bound_after_phase_1": true,
+    "max_operations": 1,
+    "max_total_http_requests": 1,
+    "method": "GET",
+    "url": "https://gitlab.savoirfairelinux.com/api/v4/projects/1635/repository/branches/dev",
+    "redirects": 0,
+    "retries": 0,
+    "pagination": false,
+    "deadline_seconds": 10,
+    "max_response_header_bytes": 16384,
+    "max_response_body_bytes": 65536,
+    "closed_success_schema": {
+      "status": "integer exactly 200",
+      "branch": "string exactly dev",
+      "commit_id": "40 or 64 lowercase hex"
+    },
+    "stop_on_any_uncertainty_without_second_request": true
+  },
+  "scope_preserved": [
+    "original native configured account/source and TLS/proxy/operator policy",
+    "caller/session/workspace/effective profile",
+    "review role and original product restrictions",
+    "no token transfer to another transport"
+  ],
+  "installation_or_execution_authorized_now": false,
+  "native_binding_adapter_implemented": false,
+  "native_original_resolver_dependencies_integrated": false,
+  "account_and_source_state_now": "UNKNOWN_NOT_QUERIED"
+}

@@ -1,0 +1,28 @@
+{
+  "deployment_parent": "3feef31ed52fc24c0ab98ce615db1ab3124b1f7e",
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "native_revision": "9b430a11f95ec78d87f19be071d1c381d8803630",
+  "source_files": {
+    "internal/api/client.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/internal/api/client.go",
+      "bytes": 20360,
+      "sha256": "f26aa1eb8acb99c39c2edb4f1315b9423e80d3f91aaf09e003f327e6691d5d82"
+    },
+    "internal/cmdutils/factory.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/internal/cmdutils/factory.go",
+      "bytes": 8035,
+      "sha256": "e9d29093fdd2049846d9d4c5634fdf14b5e655bc0fcdb7a383edb0d2f20cd23d"
+    },
+    "cmd/glab/main.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/cmd/glab/main.go",
+      "bytes": 11263,
+      "sha256": "e51f7d55bb9343021c2d4f6d0e8fb8aa1f4d6ce0c1ddee8d5cbf2aad6ae28d0a"
+    },
+    "go.mod": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/go.mod",
+      "bytes": 7537,
+      "sha256": "3322cf283cea7d5b4966e00385eeac29b57ab7749444bda77166eccb88c18584"
+    }
+  },
+  "Kandev_PAT_transfer_route_sha256": "2973a17a892c50f9dfdcf1632ec63eea305c984cacab2eb992dba899171f1008"
+}

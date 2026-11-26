@@ -1,0 +1,74 @@
+{
+  "README.md": {
+    "bytes": 11901,
+    "sha256": "be6c88de9a3136772b195e1ca2e9595babb81b58d59b7eb75ca4228b52e25c8f"
+  },
+  "core-tests.json": {
+    "bytes": 85043,
+    "sha256": "3be73c1a45ad741a2e576b1299bacdef93b29c02a4382aad3f2555ed96120d62"
+  },
+  "future-acceptance.json": {
+    "bytes": 2704,
+    "sha256": "3764a84cdaca6641f790ccf3f5e181141b44deccb5934b0af50f1110ad45f0f9"
+  },
+  "installed-public-hashes.json": {
+    "bytes": 732,
+    "sha256": "d536071c3a8b3bea8486699b4c0007b56b65587a3a5c7b4c52ff4a9d72392c8c"
+  },
+  "native-startup-audit.json": {
+    "bytes": 2520,
+    "sha256": "cecd24a52ac13110dada726a3c074da666d6c24d9db162060d44f9488fd27f1a"
+  },
+  "pinned-sdk-preflight.json": {
+    "bytes": 354,
+    "sha256": "34657b3e854d781925326d9ad7bd52fee090b8afd2d1fd6459bcfc7f3a59ab81"
+  },
+  "resolver-fixture/api/resolver_test.go": {
+    "bytes": 7594,
+    "sha256": "ed6aa154af349a3b2d883ce2bf0b2218822a882253ded847ccdd617fd62bd5b0"
+  },
+  "resolver-fixture/api/stubs.go": {
+    "bytes": 2245,
+    "sha256": "2dd31d616527077b9f7ade33734c72967a0ef7bda0ff1aabf174703ebca376dd"
+  },
+  "resolver-fixture/config/config.go": {
+    "bytes": 779,
+    "sha256": "91564a7688e8c8258ef175708ad6394b71cb0ce69aeb6182bff629ca7eb1caf7"
+  },
+  "resolver-fixture/dbg/log.go": {
+    "bytes": 206,
+    "sha256": "b47afa0cb05fb1855a87d48d854332a56c2614180e77c079f5b8d3bde75550c5"
+  },
+  "resolver-fixture/gitlab/auth.go": {
+    "bytes": 1049,
+    "sha256": "e6ca018406f25e94f7700e07f629005f425c49a4f4431bed75023cb6bbe92169"
+  },
+  "resolver-fixture/glinstance/url.go": {
+    "bytes": 345,
+    "sha256": "54819c2c2a70f91bf47a2f74198cf21d7f283b1f9252aeea91b64d45584d15d5"
+  },
+  "resolver-fixture/go.mod": {
+    "bytes": 26,
+    "sha256": "aa283096301f11c0df47f03a635c2e77c26735a1c44cddfee5af1c24eb173a04"
+  },
+  "resolver-fixture/oauth2/source.go": {
+    "bytes": 579,
+    "sha256": "fcffede8e0865e90908990bf66683c928670f8c2f4e1c740e680037b1f2ba902"
+  },
+  "resolver-tests.json": {
+    "bytes": 28920,
+    "sha256": "4cda2ff119b68245693ed641b8c0e2bbceda85110afb4899c62c7ef18146ec11"
+  },
+  "result.json": {
+    "bytes": 1476,
+    "sha256": "7ea554efb1a173b1fab61a77cbf148cc5b1e41bea0179bdad4a073a8a54e3f3d"
+  },
+  "run-native-resolver-fixture.py": {
+    "bytes": 2554,
+    "sha256": "d8fce37134e50041f1737108e7b7d0de461b9bbf0d155b7e7d07965c5d2fb11f"
+  },
+  "source-provenance.json": {
+    "bytes": 1384,
+    "sha256": "dd21e5e03ae1ac0f7b5eae6139f275d4575f049ab6c8d36b77a9481807a5cab7"
+  }
+}
