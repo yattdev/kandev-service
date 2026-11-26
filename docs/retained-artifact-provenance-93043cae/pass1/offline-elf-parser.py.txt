@@ -1,0 +1,64 @@
+# Static public ELF data parser; never imports, invokes or loads a target artifact.
+import hashlib, json, re, struct
+from pathlib import Path
+base = Path('/tmp/kandev-93043cae')
+pins = {
+ 'backend-current': '6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b',
+ 'agentctl-current': '933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917',
+ 'agentctl-amd64-current': '98d7dba49bbbc0ef6571fa201915c052940ff79f4959903b508445a124d15675',
+}
+rows = {}
+for name, expected in pins.items():
+ p = base / name
+ assert p.stat().st_mode & 0o111 == 0
+ b = p.read_bytes()
+ assert hashlib.sha256(b).hexdigest() == expected
+ assert b[:6] == b'\x7fELF\x02\x01'
+ e = struct.unpack_from('<16sHHIQQQIHHHHHH', b)
+ assert e[11] == 64 and 0 < e[12] < 1024 and e[13] < e[12]
+ assert e[6] + e[11] * e[12] <= len(b)
+ raw = [struct.unpack_from('<IIQQQQIIQQ', b, e[6]+i*e[11]) for i in range(e[12])]
+ ns = raw[e[13]]
+ names = b[ns[4]:ns[4]+ns[5]]
+ sections = {}
+ for x in raw:
+  assert x[0] < len(names)
+  n = names[x[0]:].split(b'\0',1)[0].decode()
+  if x[1] != 8: assert x[4]+x[5] <= len(b)
+  sections[n] = {'type':x[1], 'addr':x[3], 'off':x[4], 'size':x[5]}
+ note = sections['.note.go.buildid']
+ data = b[note['off']:note['off']+note['size']]
+ sz, dsz, typ = struct.unpack_from('<III',data)
+ assert data[12:12+sz].rstrip(b'\0') == b'Go'
+ start = 12 + (sz+3)//4*4
+ assert start+dsz <= len(data)
+ build_id = data[start:start+dsz].decode('ascii')
+ assert re.fullmatch(r'[A-Za-z0-9_/-]+',build_id)
+ row = {'sha256':expected, 'go_build_id':build_id,
+        'static_symbol_table':'.symtab' in sections, 'debug_info':'.debug_info' in sections,
+        'artifact_invoked':False}
+ if name == 'backend-current':
+  # A known cached candidate string is an observation, not an attested source identity.
+  commit = b'3c2f7e98689aab4e7bc97ece277c4f5abe04e951'
+  assert b.count(commit) == 1
+  pos = b.index(commit)
+  src = next(s for s in sections.values() if s['type']!=8 and s['off']<=pos<s['off']+s['size'])
+  addr = src['addr']+pos-src['off']
+  d = sections['.data']; payload = b[d['off']:d['off']+d['size']]
+  header = struct.pack('<QQ',addr,len(commit))
+  assert payload.count(header) == 1
+  k = payload.index(header)
+  assert k >= 16 and k+32 <= len(payload)
+  values = []
+  for offset in (-16,0,16):
+   ptr, n = struct.unpack_from('<QQ',payload,k+offset)
+   assert 1 <= n <= 64
+   t = next(s for s in sections.values() if s['type']!=8 and s['addr']<=ptr and ptr+n<=s['addr']+s['size'])
+   at = t['off']+ptr-t['addr']
+   values.append(b[at:at+n].decode('ascii'))
+  assert values[:2] == ['v0.101.0',commit.decode()]
+  assert re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z',values[2])
+  row['contiguous_Go_string_headers'] = {'section':'.data','file_offset':d['off']+k-16,
+     'values':values,'interpretation':'Consistent with cached backend Version/Commit/BuildTime injection; stripped symbols do not independently name these variables. Not build attestation.'}
+ rows[name] = row
+print(json.dumps(rows,indent=2))

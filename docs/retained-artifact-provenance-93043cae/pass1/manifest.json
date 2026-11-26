@@ -1,0 +1,42 @@
+{
+  "README.md": {
+    "bytes": 9535,
+    "sha256": "0dc8fa4bee4369f344ea2fc54d8569ada73b0e3b6714ef8253e16b6f799a4231"
+  },
+  "bounded-string-observations.json": {
+    "bytes": 1741,
+    "sha256": "ad71b699059b1b4c3130d26fcb0dfae1379a3ad522075433e31ebefe01585f23"
+  },
+  "build-id-record-search.json": {
+    "bytes": 1182,
+    "sha256": "bc85a0a25bb0259f102713409c1fb68627937f34d5300fd34e4cce4623adc819"
+  },
+  "elf-metadata.json": {
+    "bytes": 1335,
+    "sha256": "3ccffd9c8587c9ff0cc4fdc96bf53c74daca5fea951c8ba8a91dbe7bb12bcf30"
+  },
+  "future-qualification.json": {
+    "bytes": 1529,
+    "sha256": "f69bcb943cb6b47d4c9755882f65206b3351e0018a24af19ba9243511e60f05c"
+  },
+  "independent-review.json": {
+    "bytes": 1006,
+    "sha256": "3a9a476ee55dc5827ee059ad2af09af7c7d97378f4f962054774d3d0e4c5fa21"
+  },
+  "offline-elf-parser.py.txt": {
+    "bytes": 3009,
+    "sha256": "529ab636f3ff3cdacfc5ee76d4a842cc5495469ba22be5caca0162b6f104dbd0"
+  },
+  "preservation.json": {
+    "bytes": 1066,
+    "sha256": "648d4b680bd9c1b3771f3eb3c348ce45c16f39caafd07ea5472b96b1c4209a20"
+  },
+  "record-recheck.json": {
+    "bytes": 1246,
+    "sha256": "948e74aa1e6d7fe91673f396766cf801f1bc74096dbe44141ab0bdd93798963a"
+  },
+  "validation.json": {
+    "bytes": 652,
+    "sha256": "00fd21020adeb2b7876615d155f8e37d161f72bb1a0b2d3097985983b3aa0f53"
+  }
+}

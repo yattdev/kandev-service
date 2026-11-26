@@ -1,0 +1,33 @@
+{
+  "backend-current": {
+    "sha256": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+    "go_build_id": "s7rKjEnr5NFuAfRhGmbd/_h9mqGt1G_LauCzt51X_/mrZiPsBBP6YoCDvGvGsw/uChyvzkGPWryw6RmyusZ",
+    "static_symbol_table": false,
+    "debug_info": false,
+    "artifact_invoked": false,
+    "contiguous_Go_string_headers": {
+      "section": ".data",
+      "file_offset": 214183552,
+      "values": [
+        "v0.101.0",
+        "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+        "2026-11-11T22:01:37Z"
+      ],
+      "interpretation": "Consistent with cached backend Version/Commit/BuildTime injection; stripped symbols do not independently name these variables. Not build attestation."
+    }
+  },
+  "agentctl-current": {
+    "sha256": "933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917",
+    "go_build_id": "K1cDHr3xHOOmGqZTPlTS/g0nFYguTriL7X-lwCfz5/egVwBVdhztECQgaf4qlc/0cbHtJ8lIn4B_S6PmDuE",
+    "static_symbol_table": false,
+    "debug_info": false,
+    "artifact_invoked": false
+  },
+  "agentctl-amd64-current": {
+    "sha256": "98d7dba49bbbc0ef6571fa201915c052940ff79f4959903b508445a124d15675",
+    "go_build_id": "KfQZoi8zHbHLWeEWSj0e/pWA1FAD9Tbb9qqrNy1yJ/Qyi3JmYxrKLO2hjX8soW/MqAcBkRj0ZkLZ4gC_Ycg",
+    "static_symbol_table": false,
+    "debug_info": false,
+    "artifact_invoked": false
+  }
+}

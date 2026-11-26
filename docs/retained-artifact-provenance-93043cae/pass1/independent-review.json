@@ -1,0 +1,15 @@
+{
+  "reviewer": "/root/binding_producer_70dc",
+  "scope": "Independent read-only static source/record/ELF review; no artifact invocation/build/fetch/target operation",
+  "parser_sha256": "529ab636f3ff3cdacfc5ee76d4a842cc5495469ba22be5caca0162b6f104dbd0",
+  "independent_decoding": "Own ELF section address mapping confirmed three adjacent backend headers at214183552/568/584, exact version/commit/time and artifact hash.",
+  "verdict": "PASS_STATIC_EVIDENCE_OUTCOME_C",
+  "findings": [
+    "No overlooked immutable pair to full source/build receipt in named histories.",
+    "Version/commit/time are artifact assertions; symbol identity remains unproved on stripped binary.",
+    "Clean full source, patches, local pluginsdk, assets, trusted build run, loaded incarnation and original-admission coverage are not established.",
+    "Controller exact candidate-string absence is not capability absence."
+  ],
+  "general_reconciliation_qualified": false,
+  "installation_or_live_acceptance_approved": false
+}

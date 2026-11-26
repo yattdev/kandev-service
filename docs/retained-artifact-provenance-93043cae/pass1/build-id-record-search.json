@@ -1,0 +1,31 @@
+{
+  "paths": [
+    "docs/retained-artifact-provenance-93043cae",
+    "docs/profile-resume-4a895296",
+    "docs/stale-execution-45c4aa61",
+    "docs/terminal-maintenance-c120266e",
+    "docs/retained-adapters-8aedd7c7",
+    "docs/installation-claim-ea8931e5",
+    "docs/combined-budget-activation-1cd67088",
+    "docs/test-worker-combined-evidence",
+    ".local-hotfix/README.md",
+    "scripts/kandev-build-release",
+    "tests/test-release-binaries.sh",
+    "Dockerfile.local"
+  ],
+  "results": {
+    "backend-current": {
+      "known_build_id_occurrences_in_named_records": [],
+      "meaning": "No link outside this finite named public record set asserted."
+    },
+    "agentctl-current": {
+      "known_build_id_occurrences_in_named_records": [],
+      "meaning": "No link outside this finite named public record set asserted."
+    },
+    "agentctl-amd64-current": {
+      "known_build_id_occurrences_in_named_records": [],
+      "meaning": "No link outside this finite named public record set asserted."
+    }
+  },
+  "stage": "Search ran before these new pass1 identifier artifacts were written; later pass1 matches are self-generated evidence, not an earlier build receipt."
+}

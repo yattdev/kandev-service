@@ -1,0 +1,72 @@
+{
+  "scope": "Offline exact known public identifiers only; no arbitrary binary strings exported",
+  "observations": {
+    "backend-current": {
+      "3c2f7e98689aab4e7bc97ece277c4f5abe04e951": {
+        "occurrences": 1,
+        "first_offset": 156009664
+      },
+      "v0.101.0": {
+        "occurrences": 1,
+        "first_offset": 155774944
+      },
+      "go1.26.0": {
+        "occurrences": 2,
+        "first_offset": 155774928
+      },
+      "RuntimeLease": {
+        "occurrences": 29,
+        "first_offset": 71140238
+      },
+      "CloseAdmission": {
+        "occurrences": 0,
+        "first_offset": -1
+      }
+    },
+    "agentctl-current": {
+      "3c2f7e98689aab4e7bc97ece277c4f5abe04e951": {
+        "occurrences": 0,
+        "first_offset": -1
+      },
+      "v0.101.0": {
+        "occurrences": 0,
+        "first_offset": -1
+      },
+      "go1.26.0": {
+        "occurrences": 2,
+        "first_offset": 26010192
+      },
+      "RuntimeLease": {
+        "occurrences": 0,
+        "first_offset": -1
+      },
+      "CloseAdmission": {
+        "occurrences": 2,
+        "first_offset": 19384050
+      }
+    },
+    "agentctl-amd64-current": {
+      "3c2f7e98689aab4e7bc97ece277c4f5abe04e951": {
+        "occurrences": 0,
+        "first_offset": -1
+      },
+      "v0.101.0": {
+        "occurrences": 0,
+        "first_offset": -1
+      },
+      "go1.26.0": {
+        "occurrences": 2,
+        "first_offset": 24832392
+      },
+      "RuntimeLease": {
+        "occurrences": 0,
+        "first_offset": -1
+      },
+      "CloseAdmission": {
+        "occurrences": 2,
+        "first_offset": 18244386
+      }
+    }
+  },
+  "semantics": "String presence/absence is not function availability, source provenance or coverage proof."
+}

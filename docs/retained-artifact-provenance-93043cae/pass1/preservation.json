@@ -1,0 +1,14 @@
+{
+  "ab0_five_file_manifest": "5dd7d11cbe80a675e8026a60dba5507615508af90fc2ee8237815a2a3a8057fa",
+  "five_source_files_unchanged": true,
+  "other_current_source_hashes": {
+    "scripts/kandev-agent-docker-operations.py": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+    "scripts/kandev-agent-docker-broker": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+    "tests/test-container-provenance.py": "22b71e0597123dfa45e5aea29e7f2c362a0678d74e57b692456a805bf8234e91",
+    "tests/test-native-issuer-startup.py": "05b08ea754b6da4c308329870aa81b6dd4691ef22f0986146ad6975e258c217e"
+  },
+  "N387_test_current_difference": "22b71e05 from separately committed N387 b0ba2bef; this static audit does not modify it. Parent N389 recorded7101a613 remains historical.",
+  "platform_primary_HEAD": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "source_implementation_test_build_install_or_DB_work_this_phase": false,
+  "prior_tests": "108focused/268observations and persistence12/314 with47skips remain prior qualifications; not rerun."
+}

@@ -1,0 +1,30 @@
+{
+  ".local-hotfix/README.md": {
+    "sha256": "35491c912be18a81be54c63fd04bf1c6fe0877a78a120e6a99eb5df4fba7b849",
+    "read_only": true
+  },
+  "Dockerfile.local": {
+    "sha256": "43ad541922b841f322cb886a398a226962ce92a6a5d388c1e72b2514ee85fda4",
+    "read_only": true
+  },
+  "scripts/kandev-build-release": {
+    "sha256": "02345e3d45afe32120d3816eed4cb85fb7a8e52ce72cade7aa3ee7872fd522e8",
+    "read_only": true
+  },
+  "tests/test-release-binaries.sh": {
+    "sha256": "82587a615556c601e6a0a6aa8bfbabc4fda042a1deb4711c0f708e6c053c7d2e",
+    "read_only": true
+  },
+  "3c2f7e98689aab4e7bc97ece277c4f5abe04e951:apps/backend/cmd/kandev/main.go": {
+    "sha256": "a64ce7503bf3c51308a509380f22b27b83f7fa09885cb185afa733a7dd2996ab",
+    "source": "Existing local git object; no remote fetch"
+  },
+  "3c2f7e98689aab4e7bc97ece277c4f5abe04e951:apps/backend/cmd/agentctl/main.go": {
+    "sha256": "ccf96b23519d99653adba882bd1a1ea84e339f292245323d559237544f674fb2",
+    "source": "Existing local git object; no remote fetch"
+  },
+  "3c2f7e98689aab4e7bc97ece277c4f5abe04e951:.github/workflows/release.yml": {
+    "sha256": "f72cd0e375693f12574b06be957584541cae1659fa42045bbbe16fb1e62f8399",
+    "source": "Existing local git object; no remote fetch"
+  }
+}
