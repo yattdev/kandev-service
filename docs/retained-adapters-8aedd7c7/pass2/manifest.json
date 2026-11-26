@@ -1,19 +1,19 @@
 {
   "README.md": {
-    "bytes": 12629,
-    "sha256": "d86e9af08669c44645989cb1477cb592a9600f70837199a6a3b58856837e48c0"
+    "bytes": 12735,
+    "sha256": "a529442f27ac540fa6b1056fef32a1dd7d45421351a326fe96de30de8f56e2b3"
   },
-  "admission-initial-fixture-failure.txt": {
-    "bytes": 3877,
-    "sha256": "6828cf7223b07e5194c334a015b59f92b6872e96af7445659817a1708bd76d11"
+  "admission-initial-fixture-failure.log.json": {
+    "bytes": 4244,
+    "sha256": "49d88439995558f27ef063aa81802c58e016708e1fd28ac349aedef89a423551"
   },
   "admission-red.json": {
     "bytes": 210,
     "sha256": "9c2f8e00b7a2050c6d2c816591c018906270ded7743b48ef3ca7ebf7224c6116"
   },
-  "admission-red.txt": {
-    "bytes": 2890,
-    "sha256": "e935fad514d4bc1bce94118eaff31d2a5823b11e757865cee5d6a1ea1127947b"
+  "admission-red.log.json": {
+    "bytes": 3206,
+    "sha256": "cfe23b95e595f879b71ce0d269eefed6d0ee1406ee480081055da5650acc9a8d"
   },
   "canonical-fetch.txt": {
     "bytes": 89,
@@ -91,8 +91,8 @@
     "bytes": 113778,
     "sha256": "81f1cf3f8e9ab556be01bd1a7f9a6164a8930805a9262477d1a6635f60b8ed36"
   },
-  "transition-red.txt": {
-    "bytes": 1470,
-    "sha256": "c82e56c5631cdd2fd99db69383fea5e991c4de6ae886ff7c7305ef299cee2f19"
+  "transition-red.log.json": {
+    "bytes": 1735,
+    "sha256": "7c46fdaf712c36d245912cd705fb31508ce87d6aeaeba011b985c9a094b01f12"
   }
 }
