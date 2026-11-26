@@ -1,0 +1,42 @@
+{
+  "README.md": {
+    "bytes": 8470,
+    "sha256": "0c368d27905970744d1a47616d2e0927b4f86257d194c83575ae8e2db4a00fb8"
+  },
+  "argv-template.json": {
+    "bytes": 1573,
+    "sha256": "eab9b5342fa33fdf4276371a4b4bbbd55674404ff1aa2c0aa70a49705a50d3e2"
+  },
+  "characterization-result.json": {
+    "bytes": 3235,
+    "sha256": "c58ce1dfb08527f4fe196243eab3c901d8eaf2540bec909bb7b7a802f468145e"
+  },
+  "fixture.py": {
+    "bytes": 19421,
+    "sha256": "24e80f334ed1905a131b0734468b19a6a260bce414d7a438bff82ed99e4f450d"
+  },
+  "format.txt": {
+    "bytes": 1048,
+    "sha256": "5bb3226e318118fd863cd00e599453a08de427ef997aa79ec9b9c69f7e8e93b2"
+  },
+  "future-acceptance.json": {
+    "bytes": 1985,
+    "sha256": "dec75bf506220a4671a0865ab3c9523cf4d8cc054153c755ae75a6bf28914ec4"
+  },
+  "literal-command.txt": {
+    "bytes": 1157,
+    "sha256": "faaac0acb5604e6b4cd7487846310b835a09bdb0de60c78c5bec68165e199c04"
+  },
+  "result.json": {
+    "bytes": 893,
+    "sha256": "6df9916426404a102fe1f76cb756010d49eade8915d1c35046587d6a1fab9f9a"
+  },
+  "run-fixture.py": {
+    "bytes": 1864,
+    "sha256": "869046c8f233858ca98931212f9a3e70ed8c04eb00e662bb04c8caa76204507a"
+  },
+  "source-boundary.json": {
+    "bytes": 1613,
+    "sha256": "f54a7f567532c7b896f4db018fbc9a5ef257a29ea15a3553ddc5c092ab880cbd"
+  }
+}

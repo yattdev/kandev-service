@@ -1,0 +1,24 @@
+{
+  "deployment_branch": "main",
+  "deployment_parent_head": "d2ee29c784f9f02c5c5a92a1c04cfed7eeaf40f8",
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "inspected_file_sha256": {
+    "scripts/kandev-agent-docker-operations.py": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+    "scripts/kandev-agent-docker-broker": "b449451499e7ee92163dc30719e94c533459ae28480a7de6c1cd6033729e5c15",
+    "scripts/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "docker-host-path-wrapper.sh": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "/home/ayattara/Code/kandev-source/apps/backend/internal/agent/runtime/lifecycle/env_preparer_docker.go": "65317624c47c96ff91225095c8af82ddaed1e5ef8581023c24e0c97ba85b7bbe",
+    "/home/ayattara/Code/kandev-source/apps/backend/internal/agent/runtime/lifecycle/executor_docker.go": "442c32b8a714a64e7e857bbe6ffe199020f523ee6581c5db19747a927bca7cb9"
+  },
+  "installed_scripts": {
+    "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "kandev-agent-docker-operations.py": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af"
+  },
+  "strict_denial_receipt": {
+    "path": "../pass1/strict-result.json",
+    "sha256": "4011644b1790c909ff5ca81f662097111d6cd91a6149df7723e2982d0aeea9e3"
+  },
+  "production_changes": false
+}

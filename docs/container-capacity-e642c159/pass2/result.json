@@ -1,0 +1,21 @@
+{
+  "request_id": "e642c159-a4c1-4bd4-96d9-0ea1bef6b91c",
+  "escalation_pass": 2,
+  "status": "BLOCKED",
+  "projection": "QUALIFIED_OFFLINE",
+  "tests_passed": 15,
+  "strict_clone_denial": "FAILED_ON_UNCHANGED_SELECTOR_PRIOR_RECEIPT_RETAINED",
+  "alternative_typed_spelling": "SAME_SELECTOR",
+  "alternative_oneoff": "CLONE_SCOPED_BUT_NO_FULL_ID_OR_CAPACITY_FORMAT",
+  "missing_capability": "Inspect-only exact registered clone admission",
+  "maintainer": "deployment Docker-broker policy maintainer",
+  "finite_next_action": "Separately disposition and independently qualify the exact-clone inspect selector; production implementation and installation are outside this request",
+  "owner_operations": 0,
+  "real_engine_queries": 0,
+  "production_changes": 0,
+  "allocations": 0,
+  "installations": 0,
+  "restarts": 0,
+  "publication": false,
+  "future_acceptance": "future-acceptance.json"
+}

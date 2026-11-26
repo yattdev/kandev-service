@@ -1,0 +1,60 @@
+{
+  "request_id": "e642c159-a4c1-4bd4-96d9-0ea1bef6b91c",
+  "state": "NOT_ADMITTED_EXACT_CLONE_SCOPE_UNQUALIFIED",
+  "task_id": "d21b9ef3-e215-4853-b314-9a5276fcd432",
+  "session_id": "ac5636a2-2352-44fe-b66f-e3ddbb867740",
+  "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+  "registered_root": "/data/tasks/8354-adapt-co-up-dat_driff94t",
+  "caller_task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+  "caller_session_id": "0dfcb29c-813e-4751-a6b2-6e3e8071e352",
+  "format_sha256": "ad55e4849f9d06a819a1d7267055f6832e94da41f1f9ec75f5f22bc6c365b320",
+  "maximum_calls": 4,
+  "maximum_calls_per_exact_id": 1,
+  "retry": false,
+  "fallback": false,
+  "allocation_authorized": false,
+  "target_inputs_are_user_supplied_not_live_observations": true,
+  "targets": [
+    {
+      "id": "42d8cfef85b31bf59fe09dc3460cebfaf7d1e7c5bc6954235655579835559987",
+      "expected_project": "kd_t2qa_full367",
+      "expected_service": null
+    },
+    {
+      "id": "872839ed40529ee2dd6ad428d492d64836d1bf09b167cc22831f3d205b1de5c1",
+      "expected_project": "kd_t2qa_full366",
+      "expected_service": null
+    },
+    {
+      "id": "d521d998c2d851ddb71faba1f9f74bfc4c4e958999e956ce241fbf8447ca8591",
+      "expected_project": "kd_t2qa_ac5636a2_20261125",
+      "expected_service": null
+    },
+    {
+      "id": "c206f76035fed572ae330a1450307d419e5e0289600cfea1137f4782847295e5",
+      "expected_project": "kd_t2qa_full367",
+      "expected_service": null
+    }
+  ],
+  "root_must_pin_before_any_acceptance": [
+    "scope_disposition_and_qualified_selector",
+    "unchanged_original_owner_context",
+    "expected_service_from_existing_owner_contract"
+  ],
+  "stop_on": [
+    "denial",
+    "nonzero_exit",
+    "stderr",
+    "partial_or_non_json",
+    "unexpected_id_project_service",
+    "forbidden_fields",
+    "type_mismatch"
+  ],
+  "limits_are_not": [
+    "host_capacity",
+    "current_utilization",
+    "consumer_custody",
+    "volume_exclusivity",
+    "database_allocation_permission"
+  ]
+}
