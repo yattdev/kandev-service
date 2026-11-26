@@ -1,0 +1,1 @@
+{"fixture_kind": "source-contract reconstruction from proven native index, not retained C375 metadata bytes", "baseline": "required-config-digest-rejected-source-index-shape", "candidate_accepts_exact_output": true, "config_digest": null, "engine_calls": 0, "owner_operations": 0}

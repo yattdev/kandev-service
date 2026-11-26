@@ -898,14 +898,20 @@ class ComposeBuildCapture:
         return config
 
     def native_proof(self, path, service, image):
+        self.stage = 'metadata-read'
+        self.predicate = 'metadata.file-custody'
         payload = capture_read(self.b, path)
+        self.stage = 'metadata-schema'
+        self.predicate = 'metadata.service-binding'
         metadata = json.loads(payload)
         if not isinstance(metadata, dict) or set(metadata) - {'buildx.build.warnings'} != {service} or not isinstance(metadata[service], dict):
             self.error('native completion metadata does not match the selected service')
         result = metadata[service]
+        self.predicate = 'metadata.allowed-fields'
         if set(result) - {'buildx.build.ref', 'buildx.build.provenance', 'buildx.build.warnings',
                           'containerimage.digest', 'containerimage.config.digest', 'containerimage.descriptor', 'image.name'}:
             self.error('unsupported native completion metadata fields')
+        self.predicate = 'metadata.output-name'
         if 'image.name' in result and result['image.name'] not in (image, 'docker.io/library/' + image):
             self.error('native completion metadata names another output tag')
         ref = result.get('buildx.build.ref')
@@ -915,12 +921,19 @@ class ComposeBuildCapture:
         digest = lambda value: isinstance(value, str) and re.fullmatch(r'sha256:[0-9a-f]{64}', value)
         media = {'application/vnd.oci.image.index.v1+json', 'application/vnd.oci.image.manifest.v1+json',
                  'application/vnd.docker.distribution.manifest.list.v2+json', 'application/vnd.docker.distribution.manifest.v2+json'}
+        self.predicate = 'metadata.output-descriptor'
         if (not isinstance(ref, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[a-z0-9]{8,128}', ref)
-                or not digest(output) or not digest(config) or not isinstance(descriptor, dict)
+                or not digest(output) or not isinstance(descriptor, dict)
                 or descriptor.get('digest') != output or descriptor.get('mediaType') not in media
                 or type(descriptor.get('size')) is not int or descriptor['size'] <= 0):
             self.error('native completion metadata lacks exact typed output descriptors')
         index = descriptor['mediaType'] in {'application/vnd.oci.image.index.v1+json', 'application/vnd.docker.distribution.manifest.list.v2+json'}
+        # BuildKit's attested index exporter has no single config.digest
+        # annotation, so Buildx legitimately omits this response field. Never
+        # invent a config identity from the index or a model image reference.
+        self.predicate = 'metadata.config-digest'
+        if ('containerimage.config.digest' in result and not digest(config)) or (not index and not digest(config)):
+            self.error('native completion metadata lacks a valid config descriptor')
         return {'native_ref': ref, 'output_digest': output, 'output_media_type': descriptor['mediaType'],
                 'config_digest': config, 'platform_manifest_digest': None if index else output,
                 'output_index_digest': output if index else None,
@@ -928,12 +941,16 @@ class ComposeBuildCapture:
                 'native_metadata_sha256': hashlib.sha256(payload).hexdigest()}
 
     def image_id(self, image, cwd, proof):
+        self.predicate = 'image.literal-id'
         code, output, _ = self.b.run_command([self.b.DOCKER_BIN, 'image', 'inspect', '--format', '{{json .Id}}', image], cwd, timeout=30)
         identity = json.loads(output) if code == 0 else None
+        if not isinstance(identity, str) or not re.fullmatch(r'sha256:[0-9a-f]{64}', identity):
+            self.error('local engine did not return an exact image ID')
         if identity == proof['output_digest']:
             return identity, 'output-descriptor'
-        if identity == proof['config_digest']:
+        if proof['config_digest'] is not None and identity == proof['config_digest']:
             return identity, 'config-descriptor'
+        self.predicate = 'image.native-output-binding'
         self.error('local engine ID does not match the native completed output')
 
     def handle(self, args):
@@ -1012,6 +1029,7 @@ class ComposeBuildCapture:
             capture_write(self.b, ledger, state, None)
             state_bytes = capture_json_bytes(state)
             native_succeeded = False
+            self.stage = 'compile'
             try:
                 with tempfile.TemporaryDirectory(prefix='compose-capture-', dir='/run/kandev-agent-docker') as temporary:
                     work = Path(temporary); normalized = work / 'compose.json'; bake = work / 'bake.json'; metadata = work / 'metadata.json'
@@ -1024,6 +1042,7 @@ class ComposeBuildCapture:
                     bake.write_bytes(capture_json_bytes(config)); bake.chmod(0o600)
                     metadata.touch(mode=0o600)
                     self.b.save_scoped_model(root, directory, project, model)
+                    self.stage = 'native-build'
                     code, output, error = self.b.run_command(['/usr/libexec/docker/cli-plugins/docker-buildx', 'bake', '--file', str(bake),
                         '--metadata-file', str(metadata), '--load', service], host_directory, timeout=self.b.COMMAND_TIMEOUT,
                         environment_overrides=environment)
@@ -1034,8 +1053,11 @@ class ComposeBuildCapture:
                         return {'returncode': code, 'stdout': output, 'stderr': error + '\nBUILD_CAPTURE_NOT_RECORDED: no automatic replay\n', 'project': project}
                     native_succeeded = True
                     proof = self.native_proof(metadata, service, image)
+                    self.stage = 'identity'
                     identity, role = self.image_id(image, cwd, proof)
+                    self.stage = 'scope-recheck'
                     self.b.load_scoped_model(root, directory, project)
+                    self.stage = 'identity-recheck'
                     again, _ = self.image_id(image, cwd, proof)
                     if again != identity:
                         self.error('local output changed before receipt commit')
@@ -1048,18 +1070,29 @@ class ComposeBuildCapture:
                     if before is None and len(list(history.glob('*.json'))) >= 64:
                         self.error('successful output history exceeds limit')
                     digest = hashlib.sha256(capture_json_bytes(record)).hexdigest()
+                    self.stage = 'receipt-audit'
                     self.b.audit_compose(root, directory, project, project, 'compose-build capture', 'allow', 'receipt-ready:' + digest,
                                          audit_id=operation_id, command_class='task-operation')
+                    self.stage = 'receipt-commit'
                     capture_write(self.b, receipt, record, before)
+                    self.stage = 'completion-audit'
                     self.b.audit_compose(root, directory, project, project, 'compose-build capture', 'allow', 'ok:' + digest,
                                          audit_id=operation_id, command_class='task-operation')
                     state.update(state='succeeded', receipt_sha256=digest)
+                    self.stage = 'ledger-commit'
                     capture_write(self.b, ledger, state, state_bytes)
                     return {'returncode': 0, 'stdout': output + '\n' + json.dumps({'operation_id': operation_id,
                             'existing': False, 'image': image, 'image_id': identity, 'receipt_sha256': digest}) + '\n',
                             'stderr': error, 'project': project}
             except (self.b.BrokerError, OSError, ValueError, KeyError, TypeError):
-                state.update(state='completed-unqualified' if native_succeeded else 'unsettled')
+                # Closed stage codes retain the failing phase without persisting
+                # native stdout/provenance, private exception text or payloads.
+                state.update(state='completed-unqualified' if native_succeeded else 'unsettled',
+                             failure_stage=self.stage)
+                if native_succeeded:
+                    state['native_returncode'] = 0
+                if self.stage in {'metadata-read', 'metadata-schema', 'identity', 'identity-recheck'}:
+                    state['failure_predicate'] = self.predicate
                 # Preserve an already written ledger on an audit/commit failure.
                 current = capture_read(self.b, ledger, absent=True)
                 if current == state_bytes:

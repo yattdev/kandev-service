@@ -194,6 +194,54 @@ class CaptureTests(fixture.FreshBuildTests):
         self.assertEqual(record['engine_id_role'],'config-descriptor')
         self.assertEqual(record['output_index_digest'],NEW_ID)
 
+    def test_native_attested_index_without_config_digest_is_admitted_by_output_only(self):
+        def native_index(value):
+            value['app'].pop('containerimage.config.digest')
+            return value
+        self.metadata_mutation=native_index
+        self.check_bake_parser=True
+        result=self.execute_capture();self.assertEqual(result['returncode'],0,result)
+        record=self.record();self.assertIsNone(record['config_digest'])
+        self.assertEqual(record['image_id'],NEW_ID)
+        self.assertEqual(record['engine_id_role'],'output-descriptor')
+
+    def test_missing_config_never_admits_config_foreign_null_or_failed_identity(self):
+        def native_index(value):
+            value['app'].pop('containerimage.config.digest')
+            return value
+        self.metadata_mutation=native_index
+        for identity in (CONFIG_ID,OLD_ID,None,'not-an-id'):
+            self.tag_id=identity
+            result=self.execute_capture(self.args(str(uuid.uuid4())))
+            self.assertEqual(result['returncode'],78,result)
+            self.assertEqual(self.receipts(),[])
+
+    def test_config_digest_optional_only_when_absent_on_an_index(self):
+        for value in (None,'','wrong','sha256:'+'g'*64):
+            self.metadata_mutation=lambda m,v=value:{'app':{**m['app'],'containerimage.config.digest':v}}
+            self.assertEqual(self.execute_capture(self.args(str(uuid.uuid4())))['returncode'],78)
+            self.assertEqual(self.receipts(),[])
+        def manifest_without_config(value):
+            value['app'].pop('containerimage.config.digest')
+            value['app']['containerimage.descriptor']['mediaType']='application/vnd.oci.image.manifest.v1+json'
+            return value
+        self.metadata_mutation=manifest_without_config
+        self.assertEqual(self.execute_capture(self.args(str(uuid.uuid4())))['returncode'],78)
+        self.assertEqual(self.receipts(),[])
+
+    def test_metadata_rejection_retains_phase_without_private_payload(self):
+        self.metadata_mutation=lambda m:{'app':{**m['app'],'private-payload':'synthetic-private-marker'}}
+        self.assertEqual(self.execute_capture()['returncode'],78)
+        ledger=next(broker.MODEL_DIR.glob('*/successful-builds/*/attempts/*.json'))
+        value=json.loads(ledger.read_bytes())
+        self.assertEqual(value['state'],'completed-unqualified')
+        self.assertEqual(value['failure_stage'],'metadata-schema')
+        self.assertEqual(value['failure_predicate'],'metadata.allowed-fields')
+        self.assertEqual(value['native_returncode'],0)
+        self.assertNotIn('synthetic-private-marker',ledger.read_text())
+        with self.assertRaisesRegex(broker.BrokerError,'no build replay'):self.execute_capture()
+        self.assertEqual(len(self.native_builds),1)
+
     def test_manifest_and_config_roles_are_not_collapsed(self):
         def manifest(value):
             value['app']['containerimage.descriptor']['mediaType']='application/vnd.oci.image.manifest.v1+json'

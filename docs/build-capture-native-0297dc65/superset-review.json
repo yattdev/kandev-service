@@ -1,0 +1,13 @@
+{
+  "prior_sha256": "1f075423e4c89e32caa359e2b27e12086aad4d0adc1f5e4eafe54052a1e7608a",
+  "candidate_sha256": "64ec96fa6dc312dd3c4b41b2d3902303c75da7fa70fe2e5a572f451a534e594a",
+  "changed_top_level_nodes": [
+    "ComposeBuildCapture"
+  ],
+  "changed_methods": [
+    "native_proof",
+    "image_id",
+    "capture"
+  ],
+  "all_other_top_level_functions_classes_bindings_unchanged": true
+}

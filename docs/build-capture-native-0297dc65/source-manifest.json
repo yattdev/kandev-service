@@ -1,0 +1,7 @@
+{
+  "scripts/kandev-agent-docker-operations.py": "64ec96fa6dc312dd3c4b41b2d3902303c75da7fa70fe2e5a572f451a534e594a",
+  "tests/test-compose-build-capture.py": "5082a728bdd37bd1fdfa963cf0d9578d3a6ff7e4ea740037511b61e6416c2532",
+  "docs/build-capture-native-0297dc65/restore-known-output.py": "7b2a445c83d3cf243ef8c68c7b3529343c7eb349e474e6db51b7ed515ed244fe",
+  "docs/build-capture-native-0297dc65/apply-restoration.py": "c0565865d4cf9e72d3149096d1c91e74366e8afa4a4adddc22feb7ab0e7e085c",
+  "docs/build-capture-native-0297dc65/reviewed.json": "d7df4460b148de0ef6ef5bbef0da7c2dc106b1d8071dd85b0f7c28ef3fdbf967"
+}
