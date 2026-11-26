@@ -1,0 +1,15 @@
+{
+  "source_revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+  "source_sha256": {
+    "apps/backend/internal/task/repository/sqlite/agent_delivery_settlement.go": "8ed4017671d27d26fc085e2f3f3b4f6027dccd73930144d2f54b079ff3be8909",
+    "apps/backend/internal/task/repository/sqlite/agent_delivery_workflow_outcome.go": "deda688f95c3e0feb0db1ab7f7cb466d8ab404a22e933847a29e2a712e7781ef",
+    "apps/backend/internal/orchestrator/session_delivery_recovery.go": "9b72ac2a82c63b87cc8965bf2aae126e50265a10ad2560ac7e7ba3cb4c0e415c"
+  },
+  "selected_functions": [
+    "hasExactAgentDeliveryWorkflowOutcomeTx",
+    "agentDeliveryWorkflowIdentityMatchesTerminal",
+    "hasExactAgentDeliveryTerminalIdentity",
+    "retryTerminalSessionDelivery"
+  ],
+  "adaptation": "Only package/type qualification and dependency fakes. Real predicate and recovery response control flow; no full backend integration, target call or installed repair."
+}

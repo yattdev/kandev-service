@@ -1,0 +1,50 @@
+=== RUN   TestExactCompletedWorkflowOutcomes
+--- PASS: TestExactCompletedWorkflowOutcomes (0.00s)
+=== RUN   TestMissingWorkflowProofIsNotNativeCompletion
+--- PASS: TestMissingWorkflowProofIsNotNativeCompletion (0.00s)
+=== RUN   TestEveryTerminalIdentityFieldIsRequired
+=== RUN   TestEveryTerminalIdentityFieldIsRequired/StreamID
+=== RUN   TestEveryTerminalIdentityFieldIsRequired/Sequence
+=== RUN   TestEveryTerminalIdentityFieldIsRequired/SessionID
+=== RUN   TestEveryTerminalIdentityFieldIsRequired/IncarnationID
+=== RUN   TestEveryTerminalIdentityFieldIsRequired/HarnessGeneration
+=== RUN   TestEveryTerminalIdentityFieldIsRequired/SubmissionID
+=== RUN   TestEveryTerminalIdentityFieldIsRequired/TurnID
+--- PASS: TestEveryTerminalIdentityFieldIsRequired (0.00s)
+    --- PASS: TestEveryTerminalIdentityFieldIsRequired/StreamID (0.00s)
+    --- PASS: TestEveryTerminalIdentityFieldIsRequired/Sequence (0.00s)
+    --- PASS: TestEveryTerminalIdentityFieldIsRequired/SessionID (0.00s)
+    --- PASS: TestEveryTerminalIdentityFieldIsRequired/IncarnationID (0.00s)
+    --- PASS: TestEveryTerminalIdentityFieldIsRequired/HarnessGeneration (0.00s)
+    --- PASS: TestEveryTerminalIdentityFieldIsRequired/SubmissionID (0.00s)
+    --- PASS: TestEveryTerminalIdentityFieldIsRequired/TurnID (0.00s)
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch/StreamID
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch/Sequence
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch/SessionID
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch/IncarnationID
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch/HarnessGeneration
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch/SubmissionID
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch/TurnID
+=== RUN   TestEveryWorkflowOwnerFieldMustMatch/EffectType
+--- PASS: TestEveryWorkflowOwnerFieldMustMatch (0.00s)
+    --- PASS: TestEveryWorkflowOwnerFieldMustMatch/StreamID (0.00s)
+    --- PASS: TestEveryWorkflowOwnerFieldMustMatch/Sequence (0.00s)
+    --- PASS: TestEveryWorkflowOwnerFieldMustMatch/SessionID (0.00s)
+    --- PASS: TestEveryWorkflowOwnerFieldMustMatch/IncarnationID (0.00s)
+    --- PASS: TestEveryWorkflowOwnerFieldMustMatch/HarnessGeneration (0.00s)
+    --- PASS: TestEveryWorkflowOwnerFieldMustMatch/SubmissionID (0.00s)
+    --- PASS: TestEveryWorkflowOwnerFieldMustMatch/TurnID (0.00s)
+    --- PASS: TestEveryWorkflowOwnerFieldMustMatch/EffectType (0.00s)
+=== RUN   TestUnfinishedUnknownOrUnreadableProofFailsClosed
+--- PASS: TestUnfinishedUnknownOrUnreadableProofFailsClosed (0.00s)
+=== RUN   TestRetrySettledResponseAloneDoesNotCertifyCanonicalSettlement
+--- PASS: TestRetrySettledResponseAloneDoesNotCertifyCanonicalSettlement (0.00s)
+=== RUN   TestRetryReconcileFailureStaysBlocked
+--- PASS: TestRetryReconcileFailureStaysBlocked (0.00s)
+=== RUN   TestRetryExactOpenRecoveryBlockStaysBlocked
+--- PASS: TestRetryExactOpenRecoveryBlockStaysBlocked (0.00s)
+=== RUN   TestRetryBlockReadFaultDoesNotClaimSuccess
+--- PASS: TestRetryBlockReadFaultDoesNotClaimSuccess (0.00s)
+PASS
+ok  	support.exactterminalproof	0.003s

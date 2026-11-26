@@ -1,0 +1,30 @@
+{
+  "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+  "routes": [
+    {
+      "path": "apps/backend/internal/orchestrator/session_delivery_recovery.go",
+      "sha256": "9b72ac2a82c63b87cc8965bf2aae126e50265a10ad2560ac7e7ba3cb4c0e415c",
+      "symbol": "func (s *Service) retryTerminalSessionDelivery",
+      "line": 459
+    },
+    {
+      "path": "apps/backend/internal/orchestrator/agent_delivery_settlement.go",
+      "sha256": "2346d29e3572e8afaa651147039bc53cd96c15b6cc070992cc48d233af4e2f9b",
+      "symbol": "func (s *Service) settleQueuedDeliveryPredecessor",
+      "line": 58
+    },
+    {
+      "path": "apps/backend/internal/orchestrator/event_handlers_workflow.go",
+      "sha256": "b9abfd30decd6d4ee6780dde26e5e39878bac866f55a0a76dec0278ccb4796cc",
+      "symbol": "func (s *Service) drainQueuedMessageForPromptableSessionLockedWithTaskAdmissionAndIdentity",
+      "line": 5846
+    },
+    {
+      "path": "apps/backend/internal/task/repository/sqlite/agent_delivery_settlement.go",
+      "sha256": "8ed4017671d27d26fc085e2f3f3b4f6027dccd73930144d2f54b079ff3be8909",
+      "symbol": "func (r *Repository) hasExactAgentDeliveryWorkflowOutcomeTx",
+      "line": 493
+    }
+  ],
+  "installed_build_attestation_claimed": false
+}

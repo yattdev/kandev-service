@@ -1,0 +1,29 @@
+{
+  "request_id": "45c4aa61-ca64-4469-be35-2f081b54918e",
+  "escalation_pass": 2,
+  "terminal_disposition": "BLOCKED",
+  "diagnosis_complete": true,
+  "recovery_performed": false,
+  "fresh_native_completed_and_acknowledged_sequence": 23619,
+  "fresh_native_unresolved_submissions": 0,
+  "canonical_terminal_effect_state": "block_resolved",
+  "canonical_fully_settled_at": null,
+  "matching_workflow_outcome_proof_present": false,
+  "open_wakeup_turn": "1ec7817c-eba7-49db-b92e-bbe9d151f718",
+  "preserved_original_queue_entry": "bf551a7f-1ff0-4729-a334-10f4a0af3b07",
+  "new_source_findings": [
+    "retryTerminalSessionDelivery settled response does not by itself verify canonical fully-settled binding or clear an open successor turn",
+    "settleQueuedDeliveryPredecessor is reached only after actual guarded successor reservation; queue presence alone cannot supply workflow outcome proof"
+  ],
+  "new_focused_source_tests": 9,
+  "prior_focused_source_private_tests": 24,
+  "full_backend_or_owner_acceptance_claimed": false,
+  "existing_owner": "Kandev orchestrator/lifecycle maintainer",
+  "precise_missing_scope": "Separately authorized, qualified exact-terminal/orphan-wakeup reconciliation with retained runtime and queue; supported operator exposure is not qualified. No restart-free activation promise.",
+  "live_target_mutations": 0,
+  "target_messages_or_replays": 0,
+  "runtime_or_queue_changes": 0,
+  "source_platform_or_installed_changes": 0,
+  "deployment_documentation_only": true,
+  "external_publication_attempts": 0
+}
