@@ -1,0 +1,40 @@
+{
+  "source_fixture_scope_only": true,
+  "metadata_demonstrator": {
+    "max_exact_filtered_list_GETs_per_attempt": 1,
+    "max_typed_inspect_GETs_per_attempt": 1,
+    "unmatched_typed_inspect_GETs": 0,
+    "invalid_auth_or_syntax_GETs": 0,
+    "additional_native_HEAD_ping_handshake_per_command": true,
+    "list_response_wire_is_not_ID_only": true
+  },
+  "separate_primitive_cases": {
+    "native_Docker_create_run_help": {
+      "HEAD_ping_total": 2,
+      "resource_requests": 0
+    },
+    "native_Compose_help_and_cidfile_rejections": {
+      "additional_Engine_calls": 0,
+      "written_files": 0
+    },
+    "native_create_cidfile": {
+      "native_create_response_ID_captured": true,
+      "caller_file_rewritable": true
+    },
+    "native_create_then_start_failure": {
+      "POST_create": 1,
+      "POST_wait_next_exit": 1,
+      "POST_start_500": 1,
+      "unknown_calls": 0,
+      "native_creation_success_does_not_imply_start_or_workload_success": true
+    },
+    "two_cwd_equivalence": {
+      "separate_fake_create_requests": 2,
+      "parsed_native_request_bodies_identical": true,
+      "fixture_process_cwds_different": true
+    }
+  },
+  "live_Engine_resource_calls": 0,
+  "fixed_Kandev_public_code_archive_GETs": 4,
+  "container_exec_or_daemon_inventory": 0
+}

@@ -1,0 +1,1 @@
+{"kind": "UNSAFE_LABEL_ONLY_COUNTEREXAMPLE_NOT_ROUTE", "cases": 14, "required_origin_oracle_RED": 1, "native_lookup_budget": 1, "native_typed_inspect_budget": 1, "real_engine_or_owner_calls": 0, "installation": false}

@@ -1,0 +1,27 @@
+{
+  "reviewers": [
+    {
+      "agent": "/root/binding_producer_70dc",
+      "scope": "Second audit of current protected records and source creation/assignment writers",
+      "finding": "Future dedicated native creation-response producer is source-feasible; current writer/model/audit cannot retrospectively bind ordinary Compose containers. No safe existing all-four historical route found.",
+      "tests_executed_by_reviewer": false
+    },
+    {
+      "agent": "/root/review_e880",
+      "scope": "Restricted and standard write enforcement, native producer alternatives, authorized assignment versus measured cwd, complete final primitive fixture",
+      "reviewed_test_sha256": "7101a613ac768ac4a99ff841fde361afe8c97b9c94d002e4e5fdf88acbc093a2",
+      "runner_sha256": "cd7ce4f9a2036809ff7d36e6bfd3f14e660f4d53ae6e5bfb23c3ea2096cd1d35",
+      "finding": "No blocking source-artifact findings. Actual native body equivalence and parser/cidfile/wait distinctions are source/synthetic evidence only. General route and protected producer remain unqualified.",
+      "tests_executed_by_reviewer": false
+    }
+  ],
+  "whole_route_approval": false,
+  "installation_approval": false,
+  "owner_acceptance": false,
+  "documentation_review": {
+    "reviewer": "/root/review_e880",
+    "README_sha256": "e145bf6043f0eca1062987a237f883968d7502f0378c064bce079467bab9eff7",
+    "source_contract_correction_applied": "Immutable claim binds task_root/cwd/project; service belongs to revision-pinned model, not an existing immutable service claim.",
+    "verdict": "Scope and prospective-only/historical-UNKNOWN/NOT_INSTALLED distinctions correct; no complete route or owner approval."
+  }
+}

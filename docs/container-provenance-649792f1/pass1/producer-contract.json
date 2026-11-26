@@ -1,0 +1,34 @@
+{
+  "state": "PROSPECTIVE_CONTRACT_ONLY_NOT_IMPLEMENTED_OR_QUALIFIED",
+  "authority": "Existing admitted authenticated task-root and exact canonical clone/project/service assignment; no new permission/grant",
+  "recorded_fact": "Actual native create-response full64hex ID, mapped to trusted sanitized selected service/model revision and immutable claim/operation",
+  "cwd_semantics": "Canonical authorized request/assignment cwd is not a measured original caller kernel cwd. Preserve the maintained current-clone selection contract; do not claim stronger evidence from request fields.",
+  "source_patterns": {
+    "worker_create": "Genuine native returned ID in protected worker job, separate resource class",
+    "native_cidfile": "Actual private test captures native create response, but caller-writable path remains untrusted",
+    "Operations_run": "Could force a fresh private native response file for future generated run aliases; current caller flag is rejected",
+    "Compose": "Needs new multi-service/recreate/adoption native completion instrumentation; no existing cidfile parser hook qualified"
+  },
+  "requirements": [
+    "Authenticate unchanged task/root/current registered clone and immutable task-root/cwd/project claim plus revision-pinned admitted service/model before creation admission",
+    "Pin raw saved model, sanitized render, selected service/command and namespace through native completion and audit",
+    "Use genuine returned native create IDs, never post-hoc ps/name/labels/adoption/model references as creation evidence",
+    "Fresh broker-private response storage; no arbitrary caller proof path or task-editable cidfile",
+    "Immutable operation journal and atomic create-if-absent/CAS receipt storage with durable audit; record native facts separately from later CLI/start/workload outcome",
+    "Handle multiple/parallel creates, dependency creation, recreate, no-create adoption, --rm, nonzero terminal operations and cancellations explicitly",
+    "Do not replay creates after unknown/crashed persistence or repeat UUID; unrecorded create success remains unknown",
+    "Reader requires independent protected provenance plus current authority pins before at-most-one exact filtered ID query and at-most-one bounded typed projection",
+    "Do not add preview lifetime/running/ports requirements for ordinary DB/terminal resources; no grant transfer",
+    "Recheck model/claim/scope/audit pins before exposing output; preserve curated fixed schema and non-oracular post-auth denials"
+  ],
+  "negative_oracles_NOT_implemented_producer_tests": [
+    "adopted existing object cannot acquire a creation receipt",
+    "label spoof cannot create authority/provenance",
+    "crash between native create and durable fact does not cause backfill or replay",
+    "wrong root/clone/model/service/revoked authority cannot use receipt",
+    "native create success is not start/workload success",
+    "caller-edited response file cannot bootstrap a receipt",
+    "existing unrelated successful image/worker/preview records cannot authorize ordinary containers"
+  ],
+  "historical_four_IDs": "No new producer can retroactively bind them. Authoritative protected contemporaneous evidence availability UNKNOWN; no backfill/assignment/read performed."
+}

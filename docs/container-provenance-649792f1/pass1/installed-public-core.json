@@ -1,0 +1,26 @@
+{
+  "scope": "exact public code archive reads only; no exec, Engine inventory, owner/resource query or credential access",
+  "archive_reads": 4,
+  "files": {
+    "docker": {
+      "path": "/usr/local/bin/docker",
+      "bytes": 13670,
+      "sha256": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41"
+    },
+    "kandev-agent-docker-client": {
+      "path": "/usr/local/bin/kandev-agent-docker-client",
+      "bytes": 10272,
+      "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+    },
+    "kandev-agent-docker-broker": {
+      "path": "/usr/local/bin/kandev-agent-docker-broker",
+      "bytes": 141219,
+      "sha256": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91"
+    },
+    "kandev-agent-docker-operations.py": {
+      "path": "/usr/local/bin/kandev-agent-docker-operations.py",
+      "bytes": 100999,
+      "sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf"
+    }
+  }
+}

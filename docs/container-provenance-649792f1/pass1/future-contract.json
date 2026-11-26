@@ -1,0 +1,29 @@
+{
+  "request": "649792f1-24f9-44f7-abaf-0106d9da6f3a",
+  "state": "BLOCKED_HISTORICAL_PROVENANCE_AND_PRODUCER_INTEGRATION",
+  "general_route_SOURCE_QUALIFIED": false,
+  "installed": false,
+  "owner_acceptance": "NOT_ADMITTED",
+  "owner_argv": null,
+  "installation_candidate": null,
+  "qualified_rollback_recipe": null,
+  "rollback": "No installed candidate; none needed. Existing module remains25fdd24 and sourceFBE remainsuninstalled.",
+  "four_historical_native_bindings_proved": 0,
+  "four_resource_observations": 0,
+  "live_current_existence_service_custody_limits": "UNKNOWN",
+  "required_next_input": "Independently authoritative protected contemporaneous native creation/assignment lineage for each existing exact ID, if present. No lookup/model/labels/supplied-ID/caller-cidfile backfill.",
+  "conditional_continuation": [
+    "Qualify genuine historical record bindings without changing original resource/model/claim bytes",
+    "Qualify complete general reader/current-clone contract and producer integration where needed; synthetic positives are not owner coverage",
+    "Independently review exact fresh source/installed base, dependency pins, complete tests and reversible supported loader candidate",
+    "Root separately binds installation only after complete qualification",
+    "Root separately binds original-owner metadata observation; no allocation/DB/workload action inferred"
+  ],
+  "projection_reference": {
+    "format": "../format.txt",
+    "bytes_excluding_LF": 1047,
+    "sha256_excluding_LF": "ad55e4849f9d06a819a1d7267055f6832e94da41f1f9ec75f5f22bc6c365b320",
+    "schema": "../projection-schema.json",
+    "not_authority_or_admitted_argv": true
+  }
+}

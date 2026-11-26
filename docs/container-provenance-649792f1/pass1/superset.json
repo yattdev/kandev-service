@@ -1,0 +1,33 @@
+{
+  "source_operations_sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+  "fresh_installed_operations_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "nonadded_source_bytes_equal_fresh_installed_base": true,
+  "production_module_delta": false,
+  "runner_sha256": "cd7ce4f9a2036809ff7d36e6bfd3f14e660f4d53ae6e5bfb23c3ea2096cd1d35",
+  "test_sha256": "7101a613ac768ac4a99ff841fde361afe8c97b9c94d002e4e5fdf88acbc093a2",
+  "source_broker_sha256": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+  "source_broker_is_not_installed_broker": true,
+  "separate_uninstalled_N385_bridge_not_installed_or_changed": true,
+  "source_platform_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "deployment_base": "178302ab5650471adbb3f04917964139d3d6e11b",
+  "native_tool_files": "retained exact public code archive pins; no fresh installed native binary claim this pass",
+  "native_pins": {
+    "native-docker": "4b3afc083d4b1424fa12af5220d14dde7ae3690f3f0080c45301b3f4481ce003",
+    "native-compose": "af426722a8af5de812fcee30cc1c39f0639f5f723cbadefb25e5d4db054064cf",
+    "native-buildx": "c928ca76b5f4417029086635d8aa34145e6df2c4ab4b2727c6564c51bca47bd0"
+  },
+  "preserved": [
+    "1daf optionalWorkingDir",
+    "0297/806 capture",
+    "dc838 tag curation",
+    "history",
+    "lifecycle",
+    "volume",
+    "selected-worker",
+    "legacy task-root selector"
+  ],
+  "historical_archive_NOT_reclassified": {
+    "bounded_cases": 32,
+    "strict_preEngine_RED": 3
+  }
+}
