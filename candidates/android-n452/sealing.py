@@ -12,7 +12,7 @@ import subprocess
 import time
 
 WORKER = "/usr/local/bin/kandev-test-worker.py"
-HELPER_SHA256 = "fb3284769653e19345758c5f6848dc0ae6fe3db884823846c0a6f4d69b8d9770"
+HELPER_SHA256 = "89252d5fba038341242c4fdfee425f70043db346559dc076b96daadf00c6ba99"
 
 
 class Unsettled(RuntimeError):

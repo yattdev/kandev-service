@@ -44,6 +44,61 @@ def watchdog(lifetime_fd, deadline, now=time.monotonic_ns, terminate=os._exit):
             return
 
 
+def decoded_selection(worker, adapter, root, selection):
+    """Re-admit the complete v2 selection after its JSON/exec boundary.
+
+    JSON has no tuples. Compare the complete wire record to a fresh admission,
+    then use the loader's canonical identity instead of the decoded list. The
+    parent still owns original-peer/authority verification; no binding is
+    inferred from the helper's environment or from a replacement control.
+    """
+    require(type(selection) is dict and set(selection) == {
+        "document", "path", "identity", "sha256", "control_ancestors"}, "copy_selection_schema")
+    require(type(selection["identity"]) is list and len(selection["identity"]) == 9
+            and all(type(value) is int for value in selection["identity"]), "copy_selection_identity")
+    require(type(selection["sha256"]) is str
+            and re.fullmatch(r"[0-9a-f]{64}", selection["sha256"]), "copy_selection_sha256")
+    worker["selected_path"](selection["path"], control=True)
+    require(type(selection["control_ancestors"]) is dict, "copy_control_ancestors")
+    for path, identity in selection["control_ancestors"].items():
+        worker["selected_path"](path, transit=True)
+        require(type(identity) is list and len(identity) == 5
+                and all(type(value) is int for value in identity), "copy_control_ancestors")
+    document = selection["document"]
+    provenance_keys = {"control_sha256", "policy_sha256", "selected_policy_sha256"}
+    require(type(document) is dict and set(document) == {
+        "version", "metadata_scope", "owner", "root", "cwd", "argv_sha256",
+        "files", "directories", "ancestors", *provenance_keys}, "copy_document_schema")
+    require(type(document["owner"]) is dict and all(document["owner"].get(key) == adapter["INPUT"][key]
+            for key in ("task_id", "session_id")) and document["root"] == str(root), "copy_selection_binding")
+    require(type(document["cwd"]) is str, "copy_selection_cwd")
+    if document["cwd"]:
+        worker["selected_path"](document["cwd"], transit=True)
+    provenance = {key: document[key] for key in provenance_keys}
+    require(all(type(value) is str and re.fullmatch(r"[0-9a-f]{64}", value)
+                for value in provenance.values()), "copy_selection_provenance")
+    admitted = worker["load_source_manifest"](root, selection["path"], root / document["cwd"],
+        document["owner"], list(adapter["ACTION"]), provenance)
+    # The loader validates the entire document, file/directory/ancestor schemas,
+    # paths, accounting, ownership and current identities. Comparing every wire
+    # field also rejects a changed control with otherwise identical contents.
+    canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"))
+    require(canonical(admitted) == canonical(selection), "copy_selection_changed")
+    return admitted
+
+
+def selected_copy(worker, adapter, root, archive, selection, apk_member):
+    """The exec helper's admitted copy step; no process or runtime operations."""
+    selection = decoded_selection(worker, adapter, root, selection)
+    require(selection["document"]["version"] == 2 and selection["document"]["root"] == str(root)
+            and len(selection["document"]["files"]) == 1
+            and selection["document"]["files"][0]["path"] == apk_member
+            and selection["document"]["files"][0]["sha256"] == adapter["INPUT"]["apk_sha256"], "copy_selection")
+    custody = worker["seal_selected_source"](root, archive, selection)
+    apk = adapter["read_apk"](archive, apk_member)
+    return custody, apk
+
+
 def copy(config, write_fd):
     require(type(config) is dict and set(config) == {"worker", "worker_sha256", "adapter_sha256", "root", "archive",
             "selection", "apk_member", "deadline_ns"}, "copy_schema")
@@ -63,13 +118,7 @@ def copy(config, write_fd):
             and not archive.parent.is_symlink() and archive.parent.resolve() == archive.parent, "copy_archive")
     info = archive.parent.stat()
     require(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700, "copy_directory")
-    selection = config["selection"]
-    require(selection["document"]["version"] == 2 and selection["document"]["root"] == str(root)
-            and len(selection["document"]["files"]) == 1
-            and selection["document"]["files"][0]["path"] == config["apk_member"]
-            and selection["document"]["files"][0]["sha256"] == adapter["INPUT"]["apk_sha256"], "copy_selection")
-    custody = worker["seal_selected_source"](root, archive, selection)
-    apk = adapter["read_apk"](archive, config["apk_member"])
+    custody, apk = selected_copy(worker, adapter, root, archive, config["selection"], config["apk_member"])
     header = json.dumps({"custody": custody, "apk_bytes": len(apk)}, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     require(len(header) <= 65536, "copy_header")
     for data in (header, apk):

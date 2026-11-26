@@ -35,6 +35,8 @@ def collect(policy, text, info, writable, capacity, limits):
             require("ro" in options, "writable_root")
         elif point in ("/scratch", "/dev/shm", "/dev"):
             require(kind == "tmpfs" and fields[3] == "/" and {"rw", "nosuid"} <= options, "data_mount_type")
+            if point != "/dev":
+                require({"nodev", "noexec"} <= options, "data_mount_flags")
             value = info(point)
             require(stat.S_ISDIR(value.st_mode), "data_mount_directory")
             if point == "/dev":

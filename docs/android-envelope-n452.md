@@ -213,3 +213,16 @@ the real APK is admitted. It must first use the reviewed synthetic acceptance
 payload inside a fresh job, with no public-network probe or borrowed runtime.
 No replay of N450, connected fallback, sync-fixture admission, task relay or
 one-off Android operation through Support is authorized by this source result.
+
+
+## N462 successor source correction (8d5088ad)
+
+The independent review of `050d13b` confirmed a JSON identity representation
+failure in Android source sealing and missing `nodev`/`noexec` checks on its two
+data tmpfs mounts. Both are corrected in this successor; see
+[the findings, exact synthetic results and complete recipient closure instructions](android-envelope-source-repair-8d5088ad/README.md).
+The worker/VM implementation remains byte-identical. Exactly one changed suite
+passed 53 tests; Root must independently review/replay this revised head again.
+Six material pins remain null and separate intake drafts require reconciliation
+to the refreshed source pins. Native execution remains UNADMITTED; no installed
+or runtime operation was supplied.

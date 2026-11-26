@@ -1,94 +1,94 @@
 {
-  "base_commit": "1a2acc27c9d98b3580334e751eed11a57c01d396",
+  "base_commit": "050d13bff80b1d32ade9f769684cbedfee8d17fc",
   "files": [
     {
       "bytes": 736,
       "path": "candidates/android-n452/Dockerfile",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "a0fa684b42e4975f0ab55b47c547fa35ac0590e75268e0d650a620998f634f6a"
     },
     {
       "bytes": 21768,
       "path": "candidates/android-n452/adapter.py",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "639595e2276717940ef71abd9afb68d5f7338c5e1ca92356880d46744a867858"
     },
     {
       "bytes": 17103,
       "path": "candidates/android-n452/entrypoint.py",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "971d5b5b6588830cc62ec892e45bbd208ed99bd3689bc811506a6e14b8a1775f"
     },
     {
       "bytes": 2299,
       "path": "candidates/android-n452/inputs.lock.json",
       "role": "changed",
-      "sha256": "fb55b44896243dcd2fb1fdaefa50a76b80b375bfc82496e8ffa16f20f5bb2134"
+      "sha256": "b5f221bcb53145a6b44d85e7f0a3bed7fa7e41effdddbebf20cdc6a316787b94"
     },
     {
       "bytes": 11567,
       "path": "candidates/android-n452/provision.py",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "ae950b857992528d200bbaa035eda6a01ca53ac1174fd40ff958bf01ea7113d6"
     },
     {
       "bytes": 6545,
       "path": "candidates/android-n452/sealing.py",
       "role": "changed",
-      "sha256": "426937a83ad2fccd9bbbdb64e0917fb069c2168b7852cddf099769c889b6cd4a"
+      "sha256": "f4727045d53b6cb7816359392f04553d149e40d528923c85fa9578393c90c566"
     },
     {
-      "bytes": 4276,
+      "bytes": 4384,
       "path": "candidates/android-n452/mount_contract.py",
       "role": "changed",
-      "sha256": "8d3c44179eae362bc0302df6bf733b8c4462ce9ab539f65dec786948b2b4ef13"
+      "sha256": "1fd0e65618f572916ea774f819657fd0c6940cc96bae50a4f1af6cc433e1053b"
     },
     {
       "bytes": 6227,
       "path": "candidates/android-n452/semantics.py",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "15964facdbc4e665414819c1e55b05940ff36a116e40aa96657e227eca1de940"
     },
     {
-      "bytes": 5111,
+      "bytes": 8276,
       "path": "candidates/android-n452/seal_exec.py",
       "role": "changed",
-      "sha256": "fb3284769653e19345758c5f6848dc0ae6fe3db884823846c0a6f4d69b8d9770"
+      "sha256": "89252d5fba038341242c4fdfee425f70043db346559dc076b96daadf00c6ba99"
     },
     {
-      "bytes": 46908,
+      "bytes": 53542,
       "path": "tests/test-android-envelope-n452.py",
       "role": "changed",
-      "sha256": "805a93f42727ba87ddebc813e4faca2e620d97c834c1ab22b6a48c67be6070dc"
+      "sha256": "b69f8b8aa49e472bccdd87e841a2a6ea8b7f5656ec7c52361648527f4666d2e4"
     },
     {
-      "bytes": 14205,
+      "bytes": 14964,
       "path": "docs/android-envelope-n452.md",
       "role": "changed",
-      "sha256": "0e8e6ac18ea203a1ec554b9c0949857768f7b456d95caf7b393b7210d75100d7"
+      "sha256": "e756414131f328e1e1b185f0f4f6e5ccac5ccdabed54177c8d9983dbe7103ce7"
     },
     {
       "bytes": 5000,
       "path": "docs/android-envelope-source-repair-5fd898e5/README.md",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "bf009bd34223ebe792b41843ae23317bc8a76ec2a9fdcf07b4707d499447e27a"
     },
     {
       "bytes": 584,
       "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.json",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "52418fcc3cb52b968a18fb37ab4a673f7f1d0e31a1a887902f64bc01e983b297"
     },
     {
       "bytes": 0,
       "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.stdout.txt",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 142,
       "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.stderr.txt",
-      "role": "changed",
+      "role": "unchanged replay dependency",
       "sha256": "8b6cf5f75af450b0824a40a454b96031c986a0c232b83a0ea40d88d33264610b"
     },
     {
@@ -108,6 +108,30 @@
       "path": "scripts/kandev-android-envelope-policy.py",
       "role": "unchanged replay dependency",
       "sha256": "d8e3f127d543ed396ff01063e4b675fb6f67019e3c253a485eb6ea7123c2968c"
+    },
+    {
+      "bytes": 4945,
+      "path": "docs/android-envelope-source-repair-8d5088ad/README.md",
+      "role": "changed",
+      "sha256": "cbcb146624d16ae34bcfe477ebda226508a4635f090a6fa426cbf4b5860eae8a"
+    },
+    {
+      "bytes": 502,
+      "path": "docs/android-envelope-source-repair-8d5088ad/attempt-01.json",
+      "role": "changed",
+      "sha256": "617f589843c22f6bd4fb37c1a211980b095c587a157d64bef2dc4f04e214bc39"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/android-envelope-source-repair-8d5088ad/attempt-01.stdout.txt",
+      "role": "changed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 152,
+      "path": "docs/android-envelope-source-repair-8d5088ad/attempt-01.stderr.txt",
+      "role": "changed",
+      "sha256": "e731b38222776bf466822ccd8b2d51b908a6a7750e90c8d9d401182ad03fed71"
     }
   ],
   "intake_draft_reconciliation_required": true,
@@ -119,9 +143,9 @@
   ],
   "launch_authorized": false,
   "native_execution": "UNADMITTED",
-  "request_id": "5fd898e5-5c85-4884-bdaa-cbe4f69c0d79",
+  "request_id": "8d5088ad-3bbc-44af-b949-240299287255",
   "runtime_attested": false,
-  "supersedes_replay_sha256": "2f2733289197502a41aabf8b94c85f42dc89551352518f0128bacfc3be3be6db",
+  "supersedes_replay_sha256": "cc15cc4ea8173ed19874654a38fb7112074cc3ad9116db71d6f8967e4dd5e3d0",
   "test_attempts": 1,
   "test_command": [
     "timeout",
@@ -131,7 +155,8 @@
     "-B",
     "tests/test-android-envelope-n452.py"
   ],
-  "tests_passed": 43,
+  "test_receipt": "docs/android-envelope-source-repair-8d5088ad/attempt-01.json",
+  "tests_passed": 53,
   "unprovisioned_input_pins": [
     "artifacts.rootfs.tar",
     "artifacts.emulator.tar",
@@ -140,5 +165,5 @@
     "binaries.opt/android/system-image/userdata.img",
     "builder_sha256"
   ],
-  "version": 2
+  "version": 3
 }

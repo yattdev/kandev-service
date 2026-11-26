@@ -1,0 +1,20 @@
+{
+  "attempt": 1,
+  "command": [
+    "timeout",
+    "30s",
+    "python3",
+    "-I",
+    "-B",
+    "tests/test-android-envelope-n452.py"
+  ],
+  "elapsed_ns": 489545689,
+  "exit_code": 0,
+  "helper_process_spawned": false,
+  "native_execution": "UNADMITTED",
+  "stderr_bytes": 152,
+  "stderr_sha256": "e731b38222776bf466822ccd8b2d51b908a6a7750e90c8d9d401182ad03fed71",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "synthetic_only": true
+}

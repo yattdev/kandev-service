@@ -8,6 +8,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 import struct
 from pathlib import Path
 import runpy
@@ -487,6 +488,7 @@ class KernelCollectorTests(unittest.TestCase):
         self.bad_file = None
         self.writable_file = None
         self.dev_size = MC["DEV_BYTES"]
+        self.missing_data_flag = None
         case = self
         class MemoryPath:
             def __init__(self, *parts):
@@ -517,6 +519,9 @@ class KernelCollectorTests(unittest.TestCase):
                             "11 1 8:1 /synthetic/resolv.conf /etc/resolv.conf rw - ext4 disk rw"]
                     if case.extra_mount:
                         rows.append("12 1 0:8 / /unexpected rw - ext4 disk rw")
+                    if case.missing_data_flag:
+                        point, flag = case.missing_data_flag
+                        rows = [row.replace("," + flag, "") if row.split()[4] == point else row for row in rows]
                     return "\n".join(rows)
                 raise AssertionError("unreviewed synthetic read " + self.path)
             def iterdir(self):
@@ -566,6 +571,22 @@ class KernelCollectorTests(unittest.TestCase):
             if variant == "dev_size": self.dev_size += 1
             with self.subTest(variant=variant), self.assertRaises(ValueError):
                 self.gate()
+
+    def test_n462_scratch_missing_nodev_rejects(self):
+        self.missing_data_flag = ("/scratch", "nodev")
+        with self.assertRaisesRegex(ValueError, "data_mount_flags"): self.gate()
+
+    def test_n462_scratch_missing_noexec_rejects(self):
+        self.missing_data_flag = ("/scratch", "noexec")
+        with self.assertRaisesRegex(ValueError, "data_mount_flags"): self.gate()
+
+    def test_n462_shm_missing_nodev_rejects(self):
+        self.missing_data_flag = ("/dev/shm", "nodev")
+        with self.assertRaisesRegex(ValueError, "data_mount_flags"): self.gate()
+
+    def test_n462_shm_missing_noexec_rejects(self):
+        self.missing_data_flag = ("/dev/shm", "noexec")
+        with self.assertRaisesRegex(ValueError, "data_mount_flags"): self.gate()
 
 
 class ForcedChildCleanupTests(unittest.TestCase):
@@ -684,6 +705,105 @@ class SourceCopyTests(unittest.TestCase):
             self.assertTrue(child.abort())
         self.assertEqual(closed, [25])
         self.assertEqual(signals, [(26, 9)])
+
+
+class SelectionWireTests(unittest.TestCase):
+    """Actual supported v2 admission/copy on own temp files; no helper spawn."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="n462-source-")
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.root = base / "task"
+        self.root.mkdir(mode=0o700)
+        (self.root / ".kandev-test-worker").mkdir(mode=0o700)
+        (self.root / "apk").mkdir(mode=0o700)
+        (self.root / "apk/candidate.apk").write_bytes(APK)
+        self.control = self.root / ".kandev-test-worker/selection.json"
+        self.archive = base / "source.tar"
+        self.a = runpy.run_path(str(CANDIDATE / "adapter.py"))
+        self.a["INPUT"]["apk_sha256"] = SHA
+        self.provenance = {key: value * 64 for key, value in (
+            ("control_sha256", "a"), ("policy_sha256", "b"), ("selected_policy_sha256", "c"))}
+        document = W["build_source_manifest"](self.root, self.root, owner(), list(self.a["ACTION"]),
+            ["apk/candidate.apk"], self.provenance)
+        self.control.write_text(json.dumps(document))
+        self.selection = W["load_source_manifest"](self.root, ".kandev-test-worker/selection.json",
+            self.root, owner(), list(self.a["ACTION"]), self.provenance)
+        # Same JSON encoding as SourceCopy.start and duplicate-rejecting decode
+        # as the helper. A tuple->list roundtrip is the actual regression trigger.
+        self.wire = W["decode"](json.dumps(self.selection, sort_keys=True, separators=(",", ":")).encode())
+        self.assertIs(type(self.selection["identity"]), tuple)
+        self.assertIs(type(self.wire["identity"]), list)
+
+    def selected_copy(self, wire=None):
+        return X["selected_copy"](W, self.a, self.root, self.archive,
+            self.wire if wire is None else wire, "apk/candidate.apk")
+
+    def test_n462_real_v2_json_helper_copy_succeeds(self):
+        custody, apk = self.selected_copy()
+        self.assertEqual(apk, APK)
+        self.assertEqual(custody["source_scope"], W["SELECTED_SCOPE"])
+        self.assertEqual(custody["selection_manifest_sha256"], self.selection["sha256"])
+        with tarfile.open(self.archive) as archive:
+            self.assertEqual(archive.getnames(), ["apk", "apk/candidate.apk"])
+            self.assertEqual(archive.extractfile("apk/candidate.apk").read(), APK)
+        self.assertEqual(hashlib.sha256(self.archive.read_bytes()).hexdigest(), custody["sha256"])
+
+    def test_n462_control_identity_drift_rejects_even_when_bytes_identical(self):
+        info = self.control.stat()
+        os.utime(self.control, ns=(info.st_atime_ns, info.st_mtime_ns + 1_000_000))
+        with self.assertRaisesRegex(ValueError, "copy_selection_changed"):
+            self.selected_copy()
+        self.assertFalse(self.archive.exists())
+
+    def test_n462_control_drift_between_readmission_and_actual_copy_rejects(self):
+        def drift_then_copy(root, destination, selection):
+            info = self.control.stat()
+            os.utime(self.control, ns=(info.st_atime_ns, info.st_mtime_ns + 1_000_000))
+            return W["seal_selected_source"](root, destination, selection)
+        worker = dict(W, seal_selected_source=drift_then_copy)
+        with self.assertRaises(W["WorkerError"]):
+            X["selected_copy"](worker, self.a, self.root, self.archive, self.wire, "apk/candidate.apk")
+        self.assertFalse(self.archive.exists())
+
+    def test_n462_control_content_drift_rejects(self):
+        self.control.write_text(self.control.read_text() + " ")
+        with self.assertRaisesRegex(ValueError, "copy_selection_changed"):
+            self.selected_copy()
+        self.assertFalse(self.archive.exists())
+
+    def test_n462_selected_file_and_ancestor_drift_reject(self):
+        for variant in ("file", "ancestor"):
+            with self.subTest(variant=variant):
+                if variant == "file":
+                    (self.root / "apk/candidate.apk").write_bytes(b"changed")
+                else:
+                    # Restore bytes; identity still differs and must also reject.
+                    (self.root / "apk").rename(self.root / "old-apk")
+                    (self.root / "apk").mkdir()
+                    (self.root / "apk/candidate.apk").write_bytes(APK)
+                with self.assertRaises(W["WorkerError"]): self.selected_copy()
+                self.assertFalse(self.archive.exists())
+
+    def test_n462_complete_decoded_schema_rejects_malformed_fields(self):
+        mutations = [lambda s: s.update(extra=True),
+            lambda s: s.update(identity=[True] + s["identity"][1:]),
+            lambda s: s["document"].update(extra=True),
+            lambda s: s["document"]["files"][0].update(extra=True),
+            lambda s: s["document"]["files"][0].update(identity=[True] * 9),
+            lambda s: s["document"]["ancestors"][0].update(identity=[1] * 4),
+            lambda s: s["control_ancestors"].update({".kandev-test-worker": [True] * 5}),
+            lambda s: s["document"].update(cwd="../escape"),
+            lambda s: s["document"]["owner"].update(session_id="other"),
+            lambda s: s["document"].update(argv_sha256="0" * 64),
+            lambda s: s["document"].update(policy_sha256="0" * 64),
+            lambda s: s.update(path="../control")]
+        for mutate in mutations:
+            wire = copy.deepcopy(self.wire)
+            mutate(wire)
+            with self.subTest(mutate=mutate), self.assertRaises((ValueError, W["WorkerError"])):
+                self.selected_copy(wire)
+            self.assertFalse(self.archive.exists())
 
 
 def fake_poll_module():
