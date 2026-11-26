@@ -1,0 +1,95 @@
+{
+  "observed_at": "2026-11-26T04:10:43.286621+00:00",
+  "execution_id": "cd570b33-e004-42cd-b42a-b6d2ea126f78",
+  "processes": [
+    {
+      "pid": 545749,
+      "comm": "bwrap",
+      "state": "S",
+      "ppid": 359,
+      "pgrp": 545749,
+      "sid": 359,
+      "utime_ticks": 0,
+      "stime_ticks": 2,
+      "start_ticks": 176496444
+    },
+    {
+      "pid": 547022,
+      "comm": "npm exec @agent",
+      "state": "S",
+      "ppid": 545749,
+      "pgrp": 547022,
+      "sid": 547022,
+      "utime_ticks": 46,
+      "stime_ticks": 15,
+      "start_ticks": 176496490
+    },
+    {
+      "pid": 548243,
+      "comm": "sh",
+      "state": "S",
+      "ppid": 547022,
+      "pgrp": 547022,
+      "sid": 547022,
+      "utime_ticks": 0,
+      "stime_ticks": 0,
+      "start_ticks": 176496538
+    },
+    {
+      "pid": 548249,
+      "comm": "node",
+      "state": "S",
+      "ppid": 548243,
+      "pgrp": 547022,
+      "sid": 547022,
+      "utime_ticks": 39,
+      "stime_ticks": 5,
+      "start_ticks": 176496538
+    },
+    {
+      "pid": 548729,
+      "comm": "node",
+      "state": "S",
+      "ppid": 548249,
+      "pgrp": 547022,
+      "sid": 547022,
+      "utime_ticks": 2,
+      "stime_ticks": 1,
+      "start_ticks": 176496556
+    },
+    {
+      "pid": 548829,
+      "comm": "codex",
+      "state": "S",
+      "ppid": 548729,
+      "pgrp": 547022,
+      "sid": 547022,
+      "utime_ticks": 6772,
+      "stime_ticks": 9206,
+      "start_ticks": 176496559
+    },
+    {
+      "pid": 559434,
+      "comm": "codex-code-mode",
+      "state": "S",
+      "ppid": 548829,
+      "pgrp": 559434,
+      "sid": 547022,
+      "utime_ticks": 7,
+      "stime_ticks": 10,
+      "start_ticks": 176498385
+    }
+  ],
+  "current_boot_matches": true,
+  "controller_birth_matches": true,
+  "agent_group_birth_matches": true,
+  "bound_reached": false,
+  "original_runtime": {
+    "pid": 359,
+    "group_id": 359,
+    "session_id": 359,
+    "agent_group_id": 545749,
+    "controller_birth_token_sha256": "22f7b63837f123ce7aae0656452d24bbb66b904c0f1a227b7be6e1e504dada98",
+    "agent_birth_token_sha256": "c2e8874cfe370a13ae96807e494f166dbf1191a9362a4b99228a901ebf66426c"
+  }
+}

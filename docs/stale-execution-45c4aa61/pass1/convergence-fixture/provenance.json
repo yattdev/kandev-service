@@ -1,0 +1,10 @@
+{
+  "source_revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+  "source_path": "apps/backend/internal/orchestrator/agent_delivery_session_state.go",
+  "source_sha256": "23d2ab7027c7824302fa25e5692136a976d3d529641abfbd4062e19f8ed3b95f",
+  "methods": [
+    "deliverySessionStateCandidate",
+    "deliverySessionStateRuntimeIdle"
+  ],
+  "adaptation": "only package/type qualification; dependency fakes; no installed or live repair"
+}

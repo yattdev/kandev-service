@@ -1,0 +1,8 @@
+{
+  "private_ephemeral_diagnostic_sha256": "6714142c19d8748357b928386183a9b58ffda722821eeef558dbc296b1f6d355",
+  "diagnostic_main_source_sha256": "b2e251a5abefba64a6a2ba2cbc383a1044372488c460db5a94f671064d39c4df",
+  "production_installation": false,
+  "production_binary_or_module_changes": false,
+  "build": "CGO_ENABLED=0; GOTOOLCHAIN=local; GOPROXY=off; GOSUMDB=off; go build -buildvcs=false -mod=readonly; existing cached modules only",
+  "observed_scope": "one exact owner journal through birth-verified original controller fd296; sealed anonymous-memory snapshot; fixed metadata projection; zero credential reads or payload fields exported"
+}

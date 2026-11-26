@@ -1,0 +1,32 @@
+=== RUN   TestCompletedProjectionDoesNotExportPayload
+--- PASS: TestCompletedProjectionDoesNotExportPayload (0.00s)
+=== RUN   TestForeignSubmissionRefused
+--- PASS: TestForeignSubmissionRefused (0.00s)
+=== RUN   TestForeignStreamRefused
+--- PASS: TestForeignStreamRefused (0.00s)
+=== RUN   TestForeignEventRefused
+--- PASS: TestForeignEventRefused (0.00s)
+=== RUN   TestAcceptedAndUnknownRemainUnresolved
+=== RUN   TestAcceptedAndUnknownRemainUnresolved/prepared
+=== RUN   TestAcceptedAndUnknownRemainUnresolved/accepted
+=== RUN   TestAcceptedAndUnknownRemainUnresolved/dispatching
+=== RUN   TestAcceptedAndUnknownRemainUnresolved/interrupted_unknown
+--- PASS: TestAcceptedAndUnknownRemainUnresolved (0.01s)
+    --- PASS: TestAcceptedAndUnknownRemainUnresolved/prepared (0.00s)
+    --- PASS: TestAcceptedAndUnknownRemainUnresolved/accepted (0.00s)
+    --- PASS: TestAcceptedAndUnknownRemainUnresolved/dispatching (0.00s)
+    --- PASS: TestAcceptedAndUnknownRemainUnresolved/interrupted_unknown (0.00s)
+=== RUN   TestCompletedWithoutTerminalUnresolved
+--- PASS: TestCompletedWithoutTerminalUnresolved (0.00s)
+=== RUN   TestUnknownStateRefused
+--- PASS: TestUnknownStateRefused (0.00s)
+=== RUN   TestSnapshotSealedAndOriginalUnchanged
+--- PASS: TestSnapshotSealedAndOriginalUnchanged (0.00s)
+=== RUN   TestConcurrentChangeRefused
+--- PASS: TestConcurrentChangeRefused (0.00s)
+=== RUN   TestNoFollowRefusesSymlink
+--- PASS: TestNoFollowRefusesSymlink (0.00s)
+=== RUN   TestOrdinaryReadonlyOpenDoesNotOverrideWriterLock
+--- PASS: TestOrdinaryReadonlyOpenDoesNotOverrideWriterLock (0.00s)
+PASS
+ok  	support.exactjournal	0.043s

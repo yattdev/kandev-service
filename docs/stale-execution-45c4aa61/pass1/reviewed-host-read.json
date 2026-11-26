@@ -1,0 +1,5 @@
+{
+  "host_read_succeeded": false,
+  "returncode": 1,
+  "stderr_category": "sudo-or-host-read-denied"
+}

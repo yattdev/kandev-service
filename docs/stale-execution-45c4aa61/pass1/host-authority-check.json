@@ -1,0 +1,7 @@
+{
+  "exact_read_interpreter_authorized": false,
+  "returncode": 1,
+  "error_categories": [
+    "password-required"
+  ]
+}

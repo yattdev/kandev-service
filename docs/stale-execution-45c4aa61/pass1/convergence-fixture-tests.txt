@@ -1,0 +1,16 @@
+=== RUN   TestOpenWakeupTurnPreventsExistingConvergence
+--- PASS: TestOpenWakeupTurnPreventsExistingConvergence (0.00s)
+=== RUN   TestNoOpenTurnAndExactReadyOwnerEligible
+--- PASS: TestNoOpenTurnAndExactReadyOwnerEligible (0.00s)
+=== RUN   TestForeignOrMissingExecutionRefused
+--- PASS: TestForeignOrMissingExecutionRefused (0.00s)
+=== RUN   TestPendingInitialDispatchRefused
+--- PASS: TestPendingInitialDispatchRefused (0.00s)
+=== RUN   TestUnavailableNativeOrTurnStateRefused
+--- PASS: TestUnavailableNativeOrTurnStateRefused (0.00s)
+=== RUN   TestNotReadyRefused
+--- PASS: TestNotReadyRefused (0.00s)
+=== RUN   TestCandidateStateAndExecutionRemainBound
+--- PASS: TestCandidateStateAndExecutionRemainBound (0.00s)
+PASS
+ok  	support.convergence.characterization	0.002s

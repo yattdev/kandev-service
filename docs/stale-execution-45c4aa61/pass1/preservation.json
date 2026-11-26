@@ -1,0 +1,8 @@
+{
+  "session": true,
+  "execution": true,
+  "queue": true,
+  "queue_state": true,
+  "turns": true,
+  "pending_moves": true
+}
