@@ -1,0 +1,43 @@
+{
+  "status": "SOURCE_CONTRACT_UNREGISTERED",
+  "existing_operation_available": false,
+  "native_owner": "GitLab CLI native API/client/command maintainer",
+  "native_components": [
+    "internal/api/client.go original resolver and HTTP builder",
+    "internal/commands/api/api.go and http.go fixed exclusive operation",
+    "cmd/glab/main.go and telemetry.go whole-invocation auxiliary closure"
+  ],
+  "identity_owner": "Kandev launch/guard maintainer",
+  "identity_requirement": "Reuse verified original launch/kernel-peer context for the exact original Review recipient. No task-default profile, caller-provided ID/PID, Coordinator impersonation or arbitrary signed grant. Public lifecycle route is Coordinator-gated, not an ordinary glab adapter.",
+  "must_preserve": [
+    "original native glab AuthSource and account/source precedence",
+    "operator configuration and default behavior of ordinary commands",
+    "actual original Review profile/tool scopes",
+    "no provider credential movement to another transport",
+    "all current Kandev installed supersets"
+  ],
+  "must_add_without_activation": [
+    "native LOCAL selection-presence result without constructing/refreshing an auth source or making HTTP calls",
+    "exclusive fixed-target GET through original native AuthSource and one-attempt response gate",
+    "native code-level update/telemetry/pager/alias/debug exclusions for only that operation",
+    "authenticated recipient context integration and independent full-stack review"
+  ],
+  "prohibited_shortcuts": [
+    "environment-variable owner workaround",
+    "token export to curl/backend PAT client",
+    "existing glab api invocation as if no-follow were supported",
+    "extra provider probe to discover identity",
+    "new fake User attribution or privilege grant"
+  ],
+  "review_acceptance": [
+    "real native resolver env/config/keyring/CI/OAuth/error fixtures preserve original selection",
+    "wrong task/session/workspace/effective-profile denied before config/credential access and before wire",
+    "LOCAL phase zero whole-process HTTP including refresh/finalizers",
+    "read phase one exact HTTPS GET total including all startup/finalization clients",
+    "same/cross-origin redirects and hidden retry/refresh denied without extra HTTP",
+    "bounded deadline/header/body/cancellation and secret-free output across original startup/errors",
+    "complete supported Go1.27 native source/build/provenance test receipts"
+  ],
+  "installation": "not authorized by this request; separately reviewed Root binding required",
+  "metadata_objective_new_human_approval_required": false
+}

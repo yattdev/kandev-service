@@ -1,0 +1,42 @@
+{
+  "deployment_parent_head": "5e06b6660488af80f09d101ec0bae23490915cf0",
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "glab_revision": "9b430a11f95ec78d87f19be071d1c381d8803630",
+  "public_native_sources": {
+    "cmd/glab/main.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/cmd/glab/main.go",
+      "bytes": 11263,
+      "sha256": "e51f7d55bb9343021c2d4f6d0e8fb8aa1f4d6ce0c1ddee8d5cbf2aad6ae28d0a"
+    },
+    "cmd/glab/telemetry.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/cmd/glab/telemetry.go",
+      "bytes": 7202,
+      "sha256": "08d1c4c0c77fa05929317bdba68d17cb5b6fe6ed6f331f28948147fba0eb09db"
+    },
+    "internal/cmdutils/factory.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/internal/cmdutils/factory.go",
+      "bytes": 8035,
+      "sha256": "e9d29093fdd2049846d9d4c5634fdf14b5e655bc0fcdb7a383edb0d2f20cd23d"
+    },
+    "internal/config/config.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/internal/config/config.go",
+      "bytes": 30882,
+      "sha256": "5578a4796b2ac4a391db93a5e3814bf182f76a7b96e1c9d525ea6cf3d952a763"
+    }
+  },
+  "inspected_checkout_sha256": {
+    "scripts/kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+    "scripts/kandev-agent-docker-operations.py": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+    "scripts/kandev-agent-docker-broker": "b449451499e7ee92163dc30719e94c533459ae28480a7de6c1cd6033729e5c15",
+    "Dockerfile.local": "43ad541922b841f322cb886a398a226962ce92a6a5d388c1e72b2514ee85fda4",
+    "/home/ayattara/Code/kandev-source/apps/backend/internal/gitlab/glab_client.go": "2973a17a892c50f9dfdcf1632ec63eea305c984cacab2eb992dba899171f1008"
+  },
+  "kernel_peer_primitives_exist": true,
+  "ordinary_review_native_glab_binding_exposed": false,
+  "candidate_core_sha256": "8d14166adbf5a4d511b47c094a7537cce3f6759d7965f0b797c5ea4fedc5ce64",
+  "core_changed_in_escalation": false,
+  "full_native_glab_build_qualified": false,
+  "new_worktree": false,
+  "actual_owner_account_source": "UNKNOWN_NOT_QUERIED",
+  "new_production_implementation_or_installation": false
+}

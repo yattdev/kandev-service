@@ -1,0 +1,46 @@
+{
+  "README.md": {
+    "bytes": 9526,
+    "sha256": "56281d48e98f95510d43a08d6219d9010326408f75aa209faf6ac607e938258b"
+  },
+  "edge_cases_test.go": {
+    "bytes": 2754,
+    "sha256": "0104651083bd8db256a2e96d44894e711c4f52a29c88fedc3d5960579d924ba6"
+  },
+  "future-acceptance.json": {
+    "bytes": 2761,
+    "sha256": "cf17cf1f9a7c69ee6ad3afc2dd07dce0218eb006ee63de3a9cfa9a0f2c417dda"
+  },
+  "installed-parser-fixture.py": {
+    "bytes": 2415,
+    "sha256": "a97581e07b31898b043e83d343579074931304bf1f9015229e2c6dfbb21498cd"
+  },
+  "installed-parser-qualified.json": {
+    "bytes": 26245,
+    "sha256": "54277f5a1fd9e2b4946aad09ad400ad328a0d0e998a9bfb32ce90d91b41f7801"
+  },
+  "installed-public-hashes.json": {
+    "bytes": 761,
+    "sha256": "093dd7389f1149293d8a9386c820f24bfe181c464edafb688a0ef89a0309b856"
+  },
+  "native-integration-contract.json": {
+    "bytes": 2616,
+    "sha256": "b4d89bfe1e2dfa23eaa9a0aefc32b6f12a81aa7318911fdb76cc5c3ea541826c"
+  },
+  "result.json": {
+    "bytes": 1261,
+    "sha256": "023b30cb88860c58d45902d610ea5fa4b7b0d9ced5f4e2eb7da3fa9489e491bf"
+  },
+  "run-candidate-edge-tests.py": {
+    "bytes": 1368,
+    "sha256": "53e55aa8a9a302147d3ac5e95b5fa267b8e3872bcd9f866a2bb9efbbea15a318"
+  },
+  "source-audit.json": {
+    "bytes": 2351,
+    "sha256": "9f9774b9d64dfef64d5919d2b70d2278ecec67fed5ab2f6ed0415a82d4b631d2"
+  },
+  "source-tests.json": {
+    "bytes": 72384,
+    "sha256": "71e8dfd53db9e9fdfefbb1f3b4a8961c38ee383578350168f9fe16954e6ba73f"
+  }
+}
