@@ -1,0 +1,20 @@
+{
+  "state": "UNQUALIFIED_TIMEOUT",
+  "outer_fixture_returncode": 1,
+  "first_assigned_parser_operation": [
+    "glab",
+    "api",
+    "--help"
+  ],
+  "timeout_seconds": 10,
+  "unknown_flag_checks_reached": false,
+  "real_owner_context": false,
+  "real_provider_requests": 0,
+  "provider_endpoint_assigned": false,
+  "auth_resolution_proven": false,
+  "guard_denial_proven": false,
+  "attempts": "first private fixture failed generically; one bounded diagnostic rerun preserved timeout",
+  "raw_stderr_bytes": 1391,
+  "raw_stderr_sha256": "7e2969994ca6d2495e96179239e43b39d859e08af98bd4f5e8b1f2c74dcb7b8d",
+  "raw_stderr_utf8": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"/usr/lib/python3.11/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/subprocess.py\", line 1207, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/subprocess.py\", line 2060, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.11/subprocess.py\", line 1251, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['bwrap', '--unshare-user', '--uid', '0', '--gid', '0', '--unshare-net', '--tmpfs', '/', '--ro-bind', '/usr', '/usr', '--ro-bind', '/lib', '/lib', '--ro-bind', '/lib64', '/lib64', '--ro-bind', '/bin', '/bin', '--ro-bind', '/proc', '/proc', '--dev', '/dev', '--dir', '/etc', '--ro-bind', '/etc/ld.so.cache', '/etc/ld.so.cache', '--dir', '/tmp', '--dir', '/run', '--clearenv', '--setenv', 'PATH', '/usr/bin:/bin', '--setenv', 'HOME', '/tmp', '--setenv', 'GLAB_CONFIG_DIR', '/tmp/config', '--chdir', '/tmp', '--die-with-parent', '/usr/bin/glab', 'api', '--help']' timed out after 10 seconds\nPrivate installed-parser fixture failed; preserve captured diagnosis.\n"
+}

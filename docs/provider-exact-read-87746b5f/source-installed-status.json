@@ -1,0 +1,25 @@
+{
+  "deployment_branch": "main",
+  "deployment_parent_head": "6a08d65bdc37e07b61de869480432c52a1cd284d",
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "installed_read_only_hashes": {
+    "/usr/bin/glab": "70dd1dd931a8de955098c9e27cc26d346275e8b04f8ae314b746f234409becca",
+    "/usr/local/bin/kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+    "/usr/local/bin/docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "/usr/local/bin/kandev-agent-docker-operations.py": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af"
+  },
+  "inspected_checkout_file_sha256": {
+    "scripts/kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+    "scripts/kandev-agent-docker-broker": "b449451499e7ee92163dc30719e94c533459ae28480a7de6c1cd6033729e5c15",
+    "Dockerfile.local": "43ad541922b841f322cb886a398a226962ce92a6a5d388c1e72b2514ee85fda4",
+    "/home/ayattara/Code/kandev-source/apps/backend/internal/gitlab/glab_client.go": "2973a17a892c50f9dfdcf1632ec63eea305c984cacab2eb992dba899171f1008"
+  },
+  "new_worktree": false,
+  "production_changes": false,
+  "installed_candidate": false,
+  "full_glab_build": false,
+  "native_account_source_state": "UNKNOWN_NOT_QUERIED",
+  "target_owner_observation": false,
+  "rollback": "not needed; no installed change",
+  "installed_parser_qualification": "UNQUALIFIED_PRIVATE_HELP_TIMEOUT"
+}

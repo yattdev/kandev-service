@@ -1,0 +1,58 @@
+{
+  "README.md": {
+    "bytes": 14327,
+    "sha256": "3d4fd7aed0a29f4d59767e4337420c0724dd01a8379428867ad45dcde52d474b"
+  },
+  "UPSTREAM-LICENSE.txt": {
+    "bytes": 1107,
+    "sha256": "98654bbe32fd0b66042368a5fad4a796696a785ad67386fe9b23c1c7c2d6b12e"
+  },
+  "candidate/exact_read.go": {
+    "bytes": 7498,
+    "sha256": "8d14166adbf5a4d511b47c094a7537cce3f6759d7965f0b797c5ea4fedc5ce64"
+  },
+  "candidate/exact_read_test.go": {
+    "bytes": 12297,
+    "sha256": "227a8e29e054f155c348185c8aa72279d27d7bb37ca796f6174b77b810f0f3a5"
+  },
+  "candidate/go.mod": {
+    "bytes": 66,
+    "sha256": "7de5b2684aed94c8c227f4f953549af756ef45cf6d6d48f9c074cc33463d5b12"
+  },
+  "candidate/upstream_redirect_test.go": {
+    "bytes": 2246,
+    "sha256": "40bd13695021588b32723b5fc27f9af2c93d9b9e8073a8effd92ef5d54606133"
+  },
+  "future-acceptance.json": {
+    "bytes": 2353,
+    "sha256": "96a3b5389d677c83da7ae89eaad872b5c84866782ff7884bc088d798216db38d"
+  },
+  "installed-parser-failure.json": {
+    "bytes": 2048,
+    "sha256": "deafb6787f5e90f10318940491efe2ae559e051a814a4ff254b9a801da826aec"
+  },
+  "installed-parser-fixture.py": {
+    "bytes": 2191,
+    "sha256": "da71b82ef72cab8533d3bd4ee44a7fe78eb6725081f453f4b0591f664f7c2871"
+  },
+  "result.json": {
+    "bytes": 1194,
+    "sha256": "18cbde03d87670274897e4636061f64338f7777af39f8a03ff7f1904e5b46999"
+  },
+  "source-installed-status.json": {
+    "bytes": 1461,
+    "sha256": "fb7ef9c3c2a5035fbd7148e0042615f841292b2a92e144637a68a6f143af6ffb"
+  },
+  "tests.json": {
+    "bytes": 67021,
+    "sha256": "ed6f90ccaca7fd250e491fd422401b2307f4452d9824a688425da76427c9a5cc"
+  },
+  "upstream-provenance.json": {
+    "bytes": 2119,
+    "sha256": "2f9b1400d1d6e63f3f4e6e7425afe113626b7cdb85f46e792058bc03d7af2682"
+  },
+  "vet.json": {
+    "bytes": 345,
+    "sha256": "1a6f83424c528abd2f575178961bb2b4299f442544999e50f99cf28f1727e385"
+  }
+}

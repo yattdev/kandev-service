@@ -1,0 +1,22 @@
+{
+  "request_id": "87746b5f-99cc-495e-848d-88c6369b5c79",
+  "status": "BLOCKED",
+  "existing_eligible_route_found": false,
+  "source_candidate": "candidate/exact_read.go",
+  "source_candidate_scope": "unregistered native transport/curated-response core; no auth resolver or authority producer",
+  "tests": "11 top-level / 67 named cases; race and vet passed",
+  "full_native_cli_auth_guard_integration": "NOT_IMPLEMENTED_OR_QUALIFIED",
+  "missing_capability": "Native glab exact-response operation with preserved original AuthSource and authenticated unchanged-recipient binding",
+  "owners": [
+    "GitLab CLI native API/client maintainer",
+    "Kandev launch/guard maintainer for caller-context integration"
+  ],
+  "smallest_next_action": "Review and wire this native component into original client/auth construction and fixed operation entry, qualify original caller producer and full native tests before separately binding installation",
+  "real_provider_calls": 0,
+  "owner_operations": 0,
+  "credential_lookups": 0,
+  "installations": 0,
+  "restarts": 0,
+  "publication": false,
+  "additional_installed_parser_fixture": "UNQUALIFIED_HELP_TIMEOUT; separate from 67 passing source cases"
+}

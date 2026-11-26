@@ -1,0 +1,72 @@
+{
+  "request_id": "87746b5f-99cc-495e-848d-88c6369b5c79",
+  "state": "NOT_INSTALLED_NO_EXECUTABLE_ACCEPTANCE",
+  "declared_original_owner": {
+    "task_id": "28453320-ac27-430c-baa0-86cb6a5cb6e4",
+    "session_id": "461bfacc-13f2-44d8-a888-baf392c4d66e",
+    "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+    "profile_id": "2653283e-3df4-48d6-8242-774b24b54f38",
+    "provenance": "user-supplied original binding, not a live lookup"
+  },
+  "issuer": {
+    "task_id": "8ace1738-e080-47a8-85f4-f4d2e0f133db",
+    "session_id": "0dfcb29c-813e-4751-a6b2-6e3e8071e352"
+  },
+  "requires": [
+    "native glab auth/command integration",
+    "authenticated unchanged-recipient producer",
+    "independent full-stack review",
+    "supported complete native build with Go1.27/dependencies",
+    "separately bound preserving installation; no activation authorized here"
+  ],
+  "phase1": {
+    "kind": "future_native_local_presence",
+    "maximum_invocations": 1,
+    "provider_requests": 0,
+    "original_environment_host_auth_precedence_unchanged": true,
+    "report_fields": [
+      "host_match",
+      "account_presence",
+      "auth_source_presence",
+      "auth_source_category",
+      "binary_identity",
+      "policy_identity",
+      "category"
+    ],
+    "no_credentials_account_names_source_paths_or_headers": true,
+    "stop_on_unknown": true,
+    "current_cli_command": null
+  },
+  "phase2": {
+    "kind": "future_native_exact_read",
+    "requires": "phase1 qualified plus separate Root binding",
+    "maximum_invocations": 1,
+    "maximum_http_requests": 1,
+    "method": "GET",
+    "url": "https://gitlab.savoirfairelinux.com/api/v4/projects/1635/repository/branches/dev",
+    "redirects": 0,
+    "retries": 0,
+    "auth_refresh_requests": 0,
+    "pagination": false,
+    "deadline_seconds": 10,
+    "response_header_limit_bytes": 16384,
+    "response_body_limit_bytes": 65536,
+    "report_fields": [
+      "status",
+      "branch",
+      "commit_id"
+    ],
+    "original_account_and_source_unchanged": true,
+    "stop_on_any_non200_or_unqualified": true,
+    "current_cli_command": null
+  },
+  "not_authorized": [
+    "Support owner operation",
+    "owner contact",
+    "auth status or whoami",
+    "token extraction or transport transfer",
+    "unauthenticated fallback",
+    "installation or activation",
+    "source product action"
+  ]
+}

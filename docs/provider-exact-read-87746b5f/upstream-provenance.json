@@ -1,0 +1,45 @@
+{
+  "revision": "9b430a11f95ec78d87f19be071d1c381d8803630",
+  "revision_resolved_from": "https://api.github.com/repos/gitlabhq/cli/commits/9b430a11f",
+  "public_sources": {
+    "revision": {
+      "url": "https://api.github.com/repos/gitlabhq/cli/commits/9b430a11f",
+      "bytes": 5406,
+      "sha256": "45adae92b27bf1c7acb70c9d7a8e495ed917a545b7306b7153b5b6b9ebead633"
+    },
+    "go.mod": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f/go.mod",
+      "bytes": 7537,
+      "sha256": "3322cf283cea7d5b4966e00385eeac29b57ab7749444bda77166eccb88c18584"
+    },
+    "internal/api/redirect.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f/internal/api/redirect.go",
+      "bytes": 2412,
+      "sha256": "46ccc489428af275f272ef0352e08277ee904cb544035c4b437574dcd39e4783"
+    },
+    "internal/api/client.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f/internal/api/client.go",
+      "bytes": 20360,
+      "sha256": "f26aa1eb8acb99c39c2edb4f1315b9423e80d3f91aaf09e003f327e6691d5d82"
+    },
+    "internal/commands/api/api.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f/internal/commands/api/api.go",
+      "bytes": 42483,
+      "sha256": "c578ed93f16c3cf2cec7b63d8ce3dba810d0cf3be52caede1ff6f225d7da34d8"
+    }
+  },
+  "additional_public_sources": {
+    "internal/commands/api/http.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/internal/commands/api/http.go",
+      "sha256": "ad90da68830b2663d1352f79a5eef3ad3d65f2e09239068826790a29c68f67d8"
+    },
+    "internal/commands/api/http_test.go": {
+      "url": "https://raw.githubusercontent.com/gitlabhq/cli/9b430a11f95ec78d87f19be071d1c381d8803630/internal/commands/api/http_test.go",
+      "sha256": "d78547b85dcf6432dc23d86167e8644c64a1df91c98f8f12b99e908f6b2a59ab"
+    }
+  },
+  "extracted_redirect_function_sha256": "69f002334c3b9033f530b11093b07cc0c8b5ab440dd5e6ba317954e93076d097",
+  "full_glab_build_tested": false,
+  "upstream_requires_go": "1.27.0",
+  "isolated_candidate_uses_go": "1.26.0"
+}

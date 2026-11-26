@@ -1,0 +1,12 @@
+{
+  "returncode": 0,
+  "stdout_stderr_bytes": 0,
+  "scope": "isolated candidate",
+  "GOTOOLCHAIN": "local",
+  "GOWORK": "off",
+  "GOPROXY": "off",
+  "GOSUMDB": "off",
+  "go_version": "go1.26.0 linux/amd64",
+  "full_glab_build": false,
+  "first_test_shell_attempt": "go not found in subdirectory PATH; rerun with existing /usr/local/go/bin/go"
+}
