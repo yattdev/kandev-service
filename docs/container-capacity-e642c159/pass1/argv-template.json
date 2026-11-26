@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "docker",
+    "inspect",
+    "--type",
+    "container",
+    "--format",
+    "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"ComposeProject\":{{json (index .Config.Labels \"com.docker.compose.project\")}},\"ComposeService\":{{json (index .Config.Labels \"com.docker.compose.service\")}},\"State\":{\"Status\":{{json .State.Status}},\"Running\":{{json .State.Running}},\"ExitCode\":{{json .State.ExitCode}},\"OOMKilled\":{{json .State.OOMKilled}}},\"HostConfig\":{\"NanoCpus\":{{json .HostConfig.NanoCpus}},\"Memory\":{{json .HostConfig.Memory}},\"PidsLimit\":{{json (index .HostConfig \"PidsLimit\")}},\"ReadonlyRootfs\":{{json .HostConfig.ReadonlyRootfs}},\"NetworkMode\":{{json .HostConfig.NetworkMode}}},\"Config\":{\"User\":{{json .Config.User}}},\"Networks\":[{{$sep := \"\"}}{{range $name,$network := .NetworkSettings.Networks}}{{$sep}}{{$sep = \",\"}}{\"Name\":{{json $name}},\"NetworkID\":{{json $network.NetworkID}}}{{end}}],\"Mounts\":[{{range $i,$mount := .Mounts}}{{if $i}},{{end}}{\"Type\":{{json $mount.Type}},\"Name\":{{json (index $mount \"Name\")}},\"Destination\":{{json $mount.Destination}},\"RW\":{{json $mount.RW}}}{{end}}],\"Ports\":{{json .NetworkSettings.Ports}}}",
+    "<ROOT_BOUND_EXACT_FULL_ID>"
+  ],
+  "environment": {
+    "KANDEV_TASK_DOCKER_ACCESS": "restricted"
+  },
+  "template_sha256_no_lf": "ad55e4849f9d06a819a1d7267055f6832e94da41f1f9ec75f5f22bc6c365b320",
+  "template_qualification": "PASS_INSTALLED_OFFLINE",
+  "exact_clone_admission_qualification": "FAIL_INSTALLED_OFFLINE",
+  "live_acceptance_authorized": false
+}

@@ -1,0 +1,18 @@
+{
+  "deployment_branch": "main",
+  "deployment_parent_head": "1277e8200b79da5381ed15ee774005332bcb80f3",
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "checked_out_file_hashes": {
+    "scripts/kandev-agent-docker-broker": "b449451499e7ee92163dc30719e94c533459ae28480a7de6c1cd6033729e5c15",
+    "scripts/kandev-agent-docker-operations.py": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+    "scripts/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "docker-host-path-wrapper.sh": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41"
+  },
+  "backend_preparer": {
+    "path": "/home/ayattara/Code/kandev-source/apps/backend/internal/agent/runtime/lifecycle/env_preparer_docker.go",
+    "sha256": "65317624c47c96ff91225095c8af82ddaed1e5ef8581023c24e0c97ba85b7bbe"
+  },
+  "new_worktree": false,
+  "production_changes": false,
+  "installed_hashes_from": "characterization-result.json"
+}
