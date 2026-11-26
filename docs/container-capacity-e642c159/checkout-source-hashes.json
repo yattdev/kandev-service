@@ -1,0 +1,6 @@
+{
+  "scripts/kandev-agent-docker-broker": "b449451499e7ee92163dc30719e94c533459ae28480a7de6c1cd6033729e5c15",
+  "scripts/kandev-agent-docker-operations.py": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+  "scripts/kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+  "docker-host-path-wrapper.sh": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41"
+}

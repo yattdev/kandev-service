@@ -1,0 +1,54 @@
+{
+  "README.md": {
+    "sha256": "7d6f6df73affa1d284d17e4d8b825fb75ccb3ee0686f96f10ac1b36f7f23ccfb",
+    "bytes": 9297
+  },
+  "argv-template.json": {
+    "sha256": "eab9b5342fa33fdf4276371a4b4bbbd55674404ff1aa2c0aa70a49705a50d3e2",
+    "bytes": 1573
+  },
+  "checkout-source-hashes.json": {
+    "sha256": "087b4255a40531df22f43b3c6cad07f530b2ed96503699bd07e5c6345dd5315a",
+    "bytes": 435
+  },
+  "fixture.py": {
+    "sha256": "cb7386cf0d2c97f87e855dfff7de3f01023d05c7108d28ba28c9e64c8ec5084b",
+    "bytes": 15069
+  },
+  "format.txt": {
+    "sha256": "5bb3226e318118fd863cd00e599453a08de427ef997aa79ec9b9c69f7e8e93b2",
+    "bytes": 1048
+  },
+  "future-acceptance.json": {
+    "sha256": "dec75bf506220a4671a0865ab3c9523cf4d8cc054153c755ae75a6bf28914ec4",
+    "bytes": 1985
+  },
+  "initial-formatter-red.json": {
+    "sha256": "ac0a0fe746ef890044d4cfccf6d90338efc626147b453de614920546e75654a9",
+    "bytes": 3675
+  },
+  "installed-format-tests.json": {
+    "sha256": "b999e888ded2a650e167ffe548281d692398a27eec2b4c0faaaa42178cf75e8b",
+    "bytes": 2230
+  },
+  "installed-readback.json": {
+    "sha256": "728983d4fbf038421102cefa8f4d546aa4623c002a24cdd3539e2cdbd518ca4c",
+    "bytes": 593
+  },
+  "literal-command.txt": {
+    "sha256": "faaac0acb5604e6b4cd7487846310b835a09bdb0de60c78c5bec68165e199c04",
+    "bytes": 1157
+  },
+  "requested-clone-contract-red.json": {
+    "sha256": "c2e2f151d48f4f8283267bb5911a035ce5b8305b06ea2511ec8f18522a428855",
+    "bytes": 1733
+  },
+  "result.json": {
+    "sha256": "eda8270154e8e59739d239a2391a30d1ca2c636b1de938998e024a0e2f8a21e2",
+    "bytes": 1323
+  },
+  "run-fixture.py": {
+    "sha256": "869046c8f233858ca98931212f9a3e70ed8c04eb00e662bb04c8caa76204507a",
+    "bytes": 1864
+  }
+}

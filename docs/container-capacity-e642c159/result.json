@@ -1,0 +1,26 @@
+{
+  "request_id": "e642c159-a4c1-4bd4-96d9-0ea1bef6b91c",
+  "status": "BLOCKED",
+  "format_qualification": "PASS_INSTALLED_OFFLINE",
+  "format_sha256": "ad55e4849f9d06a819a1d7267055f6832e94da41f1f9ec75f5f22bc6c365b320",
+  "characterization_tests": 9,
+  "characterization_result": "PASS",
+  "required_same_task_registered_sibling_clone_denial": "FAIL_INSTALLED_OFFLINE",
+  "cross_task_unregistered_unknown_denial": "PASS_IDENTICAL_EXIT78_EMPTY_STDOUT",
+  "policy_semantics": "task-root-wide registered models, no exact cwd filter",
+  "missing_capability": "read-only typed container inspect selector restricted to exact registered clone",
+  "owner": "deployment Docker-broker policy maintainer",
+  "source_proposal_only": true,
+  "independent_semantic_review": false,
+  "production_source_changed": false,
+  "installed": false,
+  "owner_operations": 0,
+  "live_engine_calls": 0,
+  "published": false,
+  "deployed_hashes": {
+    "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "kandev-agent-docker-operations.py": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af"
+  }
+}
