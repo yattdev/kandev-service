@@ -1,0 +1,29 @@
+{
+  "request_id": "e880c0c8-676e-443b-95e7-4c8e30d501ed",
+  "escalation_pass": 1,
+  "status": "BLOCKED_FULL_LITERAL_PRE_ENGINE_REQUIREMENT",
+  "source_state": "QUALIFIED_BOUNDED_EXACT_REGISTERED_CLONE_MEMBERSHIP",
+  "installed_state": "NOT_INSTALLED",
+  "acceptance_state": "NOT_ADMITTED",
+  "candidate_source_commit": "3feef31ed52fc24c0ab98ce615db1ab3124b1f7e",
+  "candidate_sha256": "a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887",
+  "installed_base_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "new_private_cases": 32,
+  "prior_108_regressions": "retained identical-candidate/base evidence; not rerun",
+  "independent_exact_review": "completed source and latest test; no overlooked compatible general provenance source",
+  "additional_ID_provenance_found": "isolated worker genuine creation records; limited to outer helper/worker, not ordinary Compose mapping",
+  "new_counterexample": "same model/claim/cwd/request; fake Engine existence changes; current candidate needs listing to distinguish",
+  "missing_capability": "protected ordinary Compose full-ID root/cwd/project/service mapping before Engine metadata",
+  "smallest_dispositions": [
+    "Root accepts bounded exact-ID membership preflight as a changed boundary",
+    "separate maintainer scope for genuine native creation-completion ID provenance; no inspect/model/label backfill"
+  ],
+  "no_fabricated_backfill": true,
+  "no_renewed_metadata_approval_requested": true,
+  "owner_or_actual_resource_queries": 0,
+  "installed_replacements": 0,
+  "model_claim_receipt_changes": 0,
+  "task_messages_or_census": 0,
+  "restarts": 0,
+  "external_publication": false
+}

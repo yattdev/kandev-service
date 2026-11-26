@@ -108,6 +108,32 @@ class CloneTests(legacy.CapacityTests):
         self.assertTrue(all(a[1] == 'ps' and 'id=' in ' '.join(a) for a in self.commands))
         self.assertEqual(self.protected_bytes(), self.before)
 
+    def test_clone_same_protected_inputs_two_engine_worlds_need_membership_observation(self):
+        # Counterexample for the FULL literal contract, not a zero-Engine pass:
+        # models/claims/cwd/request are identical; only private Engine existence
+        # changes. A genuine positive cannot be distinguished offline from the
+        # now-unknown full ID using those protected records alone.
+        before = self.protected_bytes()
+        self.assert_projection(self.strict())
+        self.assertEqual(self.protected_bytes(), before)
+        self.engine.records.pop(legacy.OWN)
+        self.commands.clear(); self.engine.calls.clear()
+        self.denied(self.strict())
+        self.assertEqual(self.protected_bytes(), before)
+        self.assertTrue(self.commands)
+        self.assertTrue(all(args[1] == 'ps' for args in self.commands))
+        self.assertTrue(self.engine.calls)
+        self.assertTrue(any(method == 'GET' and urlsplit(path).path == '/v1.45/containers/json'
+                            for method, path in self.engine.calls))
+        self.assertTrue(all((method == 'GET' and urlsplit(path).path == '/v1.45/containers/json')
+                            or (method == 'HEAD' and path == '/_ping')
+                            for method, path in self.engine.calls))
+        self.assertEqual(self.inspect_calls(), [])
+        # The existing audit is an operation decision, not a container-ID map.
+        audit = [json.loads(line) for line in (self.base / 'audit.jsonl').read_text().splitlines()]
+        self.assertTrue(audit)
+        self.assertTrue(all('container_id' not in row and 'service' not in row for row in audit))
+
     def test_clone_unregistered_and_ambiguous_nested_cwd_denied_before_engine(self):
         nested = self.root / 'nested'; nested.mkdir()
         self.denied(self.strict(cwd=nested))

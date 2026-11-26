@@ -1,0 +1,63 @@
+{
+  "deployment_parent": "4c23949075b09cecc11733eac6041af450e4b414",
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "new_worktree": false,
+  "source_only": true,
+  "functions": [
+    {
+      "file": "scripts/kandev-agent-docker-broker",
+      "class": null,
+      "function": "save_scoped_model",
+      "line": 304,
+      "function_sha256": "153b96acc9af716e16d4c7503d4fec33c70aa68ca11431232f41b377bfbb5f34",
+      "file_sha256": "b449451499e7ee92163dc30719e94c533459ae28480a7de6c1cd6033729e5c15",
+      "finding": "root/cwd/project/model only; no container IDs"
+    },
+    {
+      "file": "scripts/kandev-agent-docker-broker",
+      "class": null,
+      "function": "audit_compose",
+      "line": 462,
+      "function_sha256": "a5802409c5c3e519761d9c44de188070f10657731b9dd916f448e68e47c9c203",
+      "file_sha256": "b449451499e7ee92163dc30719e94c533459ae28480a7de6c1cd6033729e5c15",
+      "finding": "decisions only; no container-ID/service tuple"
+    },
+    {
+      "file": "scripts/kandev-agent-docker-broker",
+      "class": null,
+      "function": "handle_oneoff",
+      "line": 1115,
+      "function_sha256": "4b105a72d2b556fddf68ceae59ecf7098046dd5a9cff190ca967dd308c5c059a",
+      "file_sha256": "b449451499e7ee92163dc30719e94c533459ae28480a7de6c1cd6033729e5c15",
+      "finding": "ID acquired through Engine inspect and returned, not a protected creation proof"
+    },
+    {
+      "file": "scripts/kandev-agent-docker-operations.py",
+      "class": "Operations",
+      "function": "run",
+      "line": 1529,
+      "function_sha256": "b62a0bd2428a6b6f130cd9798e955262eb43e53befd55303ef7f3b6895ea414c",
+      "file_sha256": "a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887",
+      "finding": "configuration saved before execution; opaque native result returned, no successful-container-ID registration"
+    },
+    {
+      "file": "scripts/kandev-agent-docker-operations.py",
+      "class": "CloneContainerMetadata",
+      "function": "member",
+      "line": 1214,
+      "function_sha256": "ee9009cbcc17025f3c30c7656e98fcfd1004de54207cc7108d6fe4391f985bc5",
+      "file_sha256": "a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887",
+      "finding": "filtered Engine listing required by current source candidate"
+    },
+    {
+      "file": "scripts/kandev-test-worker.py",
+      "class": "Runner",
+      "function": "create",
+      "line": 1694,
+      "function_sha256": "15340b9f95be262cdf5b0f15f3677a4c1ab911f2c25b1b7c68c4992d7f0b23e8",
+      "file_sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+      "finding": "genuine creation IDs for outer worker/helper only; not generic Compose mapping"
+    }
+  ],
+  "no_actual_target_evidence_queried": true
+}
