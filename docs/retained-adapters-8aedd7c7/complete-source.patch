@@ -1,0 +1,2997 @@
+diff --git a/apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_custody_limit_test.go b/apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_custody_limit_test.go
+new file mode 100644
+index 0000000000..618ea4a9db
+--- /dev/null
++++ b/apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_custody_limit_test.go
+@@ -0,0 +1,61 @@
++package codexappserver
++
++import (
++	"testing"
++
++	"github.com/kandev/kandev/internal/common/logger"
++	protocol "github.com/kandev/kandev/pkg/codexappserver"
++	"github.com/stretchr/testify/require"
++)
++
++// This characterizes the actual legacy reader, without connecting a provider.
++// An empty response cannot be promoted into verified-empty custody evidence.
++func TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations(t *testing.T) {
++	for _, mode := range []string{"missing-client", "closed", "wrong-session", "healthy-empty"} {
++		t.Run(mode, func(t *testing.T) {
++			a := NewAdapter(nil, logger.Default())
++			a.threadID = "synthetic-thread"
++			a.client = &protocol.Client{}
++			session := a.threadID
++			if mode != "healthy-empty" {
++				a.backgrounds["synthetic-work"] = protocol.BackgroundTerminal{ItemID: "synthetic-work", ProcessID: "synthetic-process"}
++			}
++			switch mode {
++			case "missing-client":
++				a.client = nil
++			case "closed":
++				a.closed = true
++			case "wrong-session":
++				session = "different-thread"
++			}
++			rows, err := a.ListBackgroundWorkloads(t.Context(), session)
++			require.NoError(t, err)
++			require.Empty(t, rows)
++			if mode != "healthy-empty" {
++				require.Len(t, a.backgrounds, 1, "reading must preserve existing registrations")
++			}
++		})
++	}
++}
++
++func TestLegacyBackgroundSnapshotDoesNotHoldRegistrationAdmission(t *testing.T) {
++	a := NewAdapter(nil, logger.Default())
++	a.threadID = "synthetic-thread"
++	a.client = &protocol.Client{}
++	before, err := a.BackgroundWorkSnapshot(t.Context())
++	require.NoError(t, err)
++	require.Empty(t, before.Workloads)
++	registered := make(chan struct{})
++	go func() {
++		a.mu.Lock()
++		a.backgrounds["synthetic-work"] = protocol.BackgroundTerminal{ItemID: "synthetic-work", ProcessID: "synthetic-process"}
++		a.mu.Unlock()
++		close(registered)
++	}()
++	<-registered
++	after, err := a.BackgroundWorkSnapshot(t.Context())
++	require.NoError(t, err)
++	require.Len(t, after.Workloads, 1)
++	require.Empty(t, before.Workloads)
++	require.Equal(t, "synthetic-work", after.Workloads[0].WorkID)
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go b/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go
+new file mode 100644
+index 0000000000..9792a7018b
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go
+@@ -0,0 +1,84 @@
++package messagequeue
++
++import (
++	"context"
++	"crypto/sha256"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++
++	"github.com/jmoiron/sqlx"
++)
++
++var ErrExactHeadTransactionUnavailable = errors.New("exact queue transaction unavailable")
++var ErrExactHeadMismatch = errors.New("exact ordinary queue head changed or is not admissible")
++
++type ExactHeadSelection struct {
++	Identity      QueueSessionIdentity
++	EntryID       string
++	Position      int64
++	PayloadSHA256 string
++}
++
++// ExactHeadReservation contains only metadata. Prompt/model/attachment contents
++// stay in the original durable claim and are not exposed to the domain callback.
++type ExactHeadReservation struct {
++	EntryID, SessionID, TaskID, ClaimID, SubmissionID, PayloadSHA256 string
++	Position                                                         int64
++}
++
++// ExactHeadPayloadSHA256 binds all original dispatch inputs, including peer
++// provenance metadata. Identity and FIFO position are separately bound.
++func ExactHeadPayloadSHA256(msg *QueuedMessage) string {
++	if msg == nil {
++		return ""
++	}
++	metadata := msg.Metadata
++	if metadata == nil {
++		metadata = map[string]interface{}{}
++	}
++	attachments := msg.Attachments
++	if attachments == nil {
++		attachments = []MessageAttachment{}
++	}
++	body, err := json.Marshal(struct {
++		Content, Model, QueuedBy string
++		PlanMode                 bool
++		Attachments              []MessageAttachment
++		Metadata                 map[string]interface{}
++	}{msg.Content, msg.Model, msg.QueuedBy, msg.PlanMode, attachments, metadata})
++	if err != nil {
++		return ""
++	}
++	sum := sha256.Sum256(body)
++	return hex.EncodeToString(sum[:])
++}
++
++// WithExactOrdinaryHeadTransaction is a backend-only shared-writer seam, NOT a
++// prompt or repair API. The caller must already hold the orchestrator's exact
++// authenticated custody/cancel/reset/route admission guards. It enforces the
++// existing queue-side guards; it does not replace the caller's task admission.
++// apply must perform only bounded domain SQL on tx, never external I/O or a
++// second transaction. Pre-commit failures roll back reservation and domain
++// changes. An ambiguous commit error must be resolved through the caller's
++// immutable operation journal; it never authorizes reservation or delivery
++// retry. No work is dispatched, acknowledged, replayed or automatically retried.
++func (s *Service) WithExactOrdinaryHeadTransaction(ctx context.Context, writer *sqlx.DB, selection ExactHeadSelection, apply func(context.Context, *sqlx.Tx, ExactHeadReservation) error) (ExactHeadReservation, error) {
++	var result ExactHeadReservation
++	repository, ok := s.repo.(*sqliteRepository)
++	if !ok || writer == nil || writer != repository.db || writer.DriverName() != "sqlite3" || apply == nil {
++		return result, ErrExactHeadTransactionUnavailable
++	}
++	err := s.WithSessionAdmission(ctx, selection.Identity.SessionID, func(admitted context.Context) error {
++		blocked, err := s.editLeaseBlocksHead(admitted, selection.Identity.SessionID)
++		if err != nil {
++			return err
++		}
++		if blocked {
++			return ErrExactHeadMismatch
++		}
++		result, err = repository.withExactOrdinaryHeadTx(admitted, selection, apply)
++		return err
++	})
++	return result, err
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction_test.go b/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction_test.go
+new file mode 100644
+index 0000000000..84f68a6b82
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction_test.go
+@@ -0,0 +1,351 @@
++package messagequeue
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/jmoiron/sqlx"
++)
++
++var errSyntheticExactRollback = errors.New("synthetic domain rollback")
++
++type exactHeadFixture struct {
++	repo       *sqliteRepository
++	queue      *Service
++	selection  ExactHeadSelection
++	head, tail *QueuedMessage
++}
++
++func newExactHeadFixture(t *testing.T) *exactHeadFixture {
++	t.Helper()
++	repo := newTestSQLiteRepo(t).(*sqliteRepository)
++	queue := setupService(t)
++	queue.repo = repo
++	identity := QueueSessionIdentity{TaskID: "task-exact", SessionID: "session-exact", SessionIncarnationID: "incarnation-exact"}
++	seedQueueSessionIdentity(t, repo, identity)
++	if err := repo.ensureQueueDispatchRecoverySchema(context.Background()); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := repo.db.Exec(`CREATE TABLE maintenance_domain_fixture(id TEXT PRIMARY KEY,state TEXT);INSERT INTO maintenance_domain_fixture VALUES('original','block_resolved');CREATE TABLE maintenance_audit_fixture(id TEXT PRIMARY KEY,state TEXT)`); err != nil {
++		t.Fatal(err)
++	}
++	head := insertTestEntry(t, repo, identity.SessionID, identity.TaskID, "original synthetic instruction", QueuedByAgent, nil, map[string]interface{}{MetadataSenderTaskID: "original-coordinator"})
++	tail := insertTestEntry(t, repo, identity.SessionID, identity.TaskID, "preserved synthetic tail", QueuedByUser, nil, nil)
++	selection := ExactHeadSelection{Identity: identity, EntryID: head.ID, Position: head.Position, PayloadSHA256: ExactHeadPayloadSHA256(head)}
++	return &exactHeadFixture{repo, queue, selection, head, tail}
++}
++func (f *exactHeadFixture) run(apply func(context.Context, *sqlx.Tx, ExactHeadReservation) error) (ExactHeadReservation, error) {
++	return f.queue.WithExactOrdinaryHeadTransaction(context.Background(), f.repo.db, f.selection, apply)
++}
++func (f *exactHeadFixture) domainApply(ctx context.Context, tx *sqlx.Tx, reservation ExactHeadReservation) error {
++	var count int
++	if err := tx.GetContext(ctx, &count, `SELECT COUNT(*) FROM queue_dispatch_claims WHERE entry_id=? AND attempt_id=? AND submission_id=?`, reservation.EntryID, reservation.ClaimID, reservation.SubmissionID); err != nil {
++		return err
++	}
++	if count != 1 {
++		return errors.New("callback ran without actual durable reservation")
++	}
++	_, err := tx.ExecContext(ctx, `UPDATE maintenance_domain_fixture SET state='completed' WHERE id='original';INSERT INTO maintenance_audit_fixture VALUES('operation','committed')`)
++	return err
++}
++func (f *exactHeadFixture) assertUnchanged(t *testing.T) {
++	t.Helper()
++	rows, err := f.repo.ListBySession(context.Background(), f.head.SessionID)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(rows) != 2 || rows[0].ID != f.head.ID || rows[0].Position != f.head.Position || ExactHeadPayloadSHA256(&rows[0]) != f.selection.PayloadSHA256 || rows[1].ID != f.tail.ID || rows[1].Position != f.tail.Position || ExactHeadPayloadSHA256(&rows[1]) != ExactHeadPayloadSHA256(f.tail) {
++		t.Fatal("original FIFO changed")
++	}
++	var claims, audit int
++	var state string
++	if err = f.repo.db.Get(&claims, `SELECT COUNT(*) FROM queue_dispatch_claims`); err != nil {
++		t.Fatal(err)
++	}
++	if err = f.repo.db.Get(&audit, `SELECT COUNT(*) FROM maintenance_audit_fixture`); err != nil {
++		t.Fatal(err)
++	}
++	if err = f.repo.db.Get(&state, `SELECT state FROM maintenance_domain_fixture WHERE id='original'`); err != nil {
++		t.Fatal(err)
++	}
++	if claims != 0 || audit != 0 || state != "block_resolved" {
++		t.Fatal("partial transaction survived")
++	}
++}
++func TestExactHeadTransactionCommitsOriginalClaimAndDomainTogether(t *testing.T) {
++	f := newExactHeadFixture(t)
++	reservation, err := f.run(f.domainApply)
++	if err != nil {
++		t.Fatal(err)
++	}
++	rows, err := f.repo.ListBySession(context.Background(), f.head.SessionID)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(rows) != 1 || rows[0].ID != f.tail.ID || rows[0].Position != f.tail.Position || ExactHeadPayloadSHA256(&rows[0]) != ExactHeadPayloadSHA256(f.tail) {
++		t.Fatal("tail reordered or mutated")
++	}
++	pending, err := f.repo.ListPendingQueueDispatches(context.Background())
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(pending) != 1 || pending[0].Message.ID != f.head.ID || ExactHeadPayloadSHA256(&pending[0].Message) != f.selection.PayloadSHA256 || reservation.SubmissionID != pending[0].SubmissionID {
++		t.Fatal("claim is not original entry")
++	}
++	var state string
++	if err = f.repo.db.Get(&state, `SELECT state FROM maintenance_domain_fixture WHERE id='original'`); err != nil || state != "completed" {
++		t.Fatal("domain did not commit", err)
++	}
++}
++func TestExactHeadTransactionRollsBackDomainAndReservation(t *testing.T) {
++	f := newExactHeadFixture(t)
++	called := false
++	_, err := f.run(func(ctx context.Context, tx *sqlx.Tx, r ExactHeadReservation) error {
++		called = true
++		if err := f.domainApply(ctx, tx, r); err != nil {
++			return err
++		}
++		return errSyntheticExactRollback
++	})
++	if !errors.Is(err, errSyntheticExactRollback) || !called {
++		t.Fatal("domain callback not reached", err)
++	}
++	f.assertUnchanged(t)
++}
++func TestExactHeadTransactionCommitFailureRollsBackEverything(t *testing.T) {
++	f := newExactHeadFixture(t)
++	if _, err := f.repo.db.Exec(`CREATE TABLE parent_exact_fixture(id TEXT PRIMARY KEY);CREATE TABLE deferred_exact_fixture(id TEXT REFERENCES parent_exact_fixture(id) DEFERRABLE INITIALLY DEFERRED)`); err != nil {
++		t.Fatal(err)
++	}
++	callbackSucceeded := false
++	_, err := f.run(func(ctx context.Context, tx *sqlx.Tx, r ExactHeadReservation) error {
++		if err := f.domainApply(ctx, tx, r); err != nil {
++			return err
++		}
++		_, err := tx.ExecContext(ctx, `INSERT INTO deferred_exact_fixture VALUES('absent')`)
++		callbackSucceeded = err == nil
++		return err
++	})
++	if err == nil || !callbackSucceeded {
++		t.Fatal("deferred commit failure not exercised", err)
++	}
++	f.assertUnchanged(t)
++}
++func TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy(t *testing.T) {
++	for name, query := range map[string]string{"tail": `UPDATE queued_messages SET content='changed'`, "claim": `UPDATE queue_dispatch_claims SET accepted=1`, "policy": `UPDATE queue_session_state SET auto_run=0`} {
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			if err := f.repo.SetAutoRun(context.Background(), f.head.SessionID, true); err != nil {
++				t.Fatal(err)
++			}
++			_, err := f.run(func(ctx context.Context, tx *sqlx.Tx, r ExactHeadReservation) error {
++				if err := f.domainApply(ctx, tx, r); err != nil {
++					return err
++				}
++				_, err := tx.ExecContext(ctx, query)
++				return err
++			})
++			if !errors.Is(err, ErrExactHeadMismatch) {
++				t.Fatal("callback queue mutation not rejected", err)
++			}
++			f.assertUnchanged(t)
++		})
++	}
++}
++func TestExactHeadTransactionWrongSelectionCannotReserveOrClean(t *testing.T) {
++	mutations := map[string]func(*ExactHeadSelection){"entry": func(s *ExactHeadSelection) { s.EntryID = "foreign" }, "position": func(s *ExactHeadSelection) { s.Position++ }, "payload": func(s *ExactHeadSelection) { s.PayloadSHA256 = "bad" },
++		"payload-drift": func(s *ExactHeadSelection) { s.PayloadSHA256 = strings.Repeat("0", 64) }, "task": func(s *ExactHeadSelection) { s.Identity.TaskID = "foreign" }, "incarnation": func(s *ExactHeadSelection) { s.Identity.SessionIncarnationID = "foreign" }, "session": func(s *ExactHeadSelection) { s.Identity.SessionID = "foreign" }}
++	for name, mutate := range mutations {
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			original := f.selection
++			mutate(&f.selection)
++			called := false
++			_, err := f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++			if err == nil || called {
++				t.Fatal("wrong selection accepted")
++			}
++			f.selection = original
++			f.assertUnchanged(t)
++		})
++	}
++}
++func TestExactHeadTransactionDoesNotSkipHeadOrConsumeTwice(t *testing.T) {
++	f := newExactHeadFixture(t)
++	original := f.selection
++	f.selection.EntryID = f.tail.ID
++	f.selection.Position = f.tail.Position
++	f.selection.PayloadSHA256 = ExactHeadPayloadSHA256(f.tail)
++	_, err := f.run(f.domainApply)
++	if !errors.Is(err, ErrExactHeadMismatch) {
++		t.Fatal("tail bypassed head", err)
++	}
++	f.selection = original
++	if _, err = f.run(f.domainApply); err != nil {
++		t.Fatal(err)
++	}
++	called := false
++	_, err = f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++	if err == nil || called {
++		t.Fatal("entry consumed twice")
++	}
++}
++func TestExactHeadTransactionRequiresSameWriterAndCallback(t *testing.T) {
++	f := newExactHeadFixture(t)
++	foreign, err := sqlx.Open("sqlite3", filepath.Join(t.TempDir(), "foreign.db"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer func() { _ = foreign.Close() }()
++	called := false
++	_, err = f.queue.WithExactOrdinaryHeadTransaction(context.Background(), foreign, f.selection, func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++	if !errors.Is(err, ErrExactHeadTransactionUnavailable) || called {
++		t.Fatal("foreign writer accepted", err)
++	}
++	_, err = f.run(nil)
++	if !errors.Is(err, ErrExactHeadTransactionUnavailable) {
++		t.Fatal("nil callback accepted")
++	}
++	f.assertUnchanged(t)
++}
++func TestExactHeadTransactionMissingSchemaNeverInstallsIt(t *testing.T) {
++	f := newExactHeadFixture(t)
++	if _, err := f.repo.db.Exec(`DROP TABLE queue_dispatch_claims`); err != nil {
++		t.Fatal(err)
++	}
++	called := false
++	_, err := f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++	if err == nil || called {
++		t.Fatal("missing schema accepted")
++	}
++	var count int
++	if err = f.repo.db.Get(&count, `SELECT COUNT(*) FROM sqlite_master WHERE name='queue_dispatch_claims'`); err != nil || count != 0 {
++		t.Fatal("schema created during operation", err)
++	}
++	rows, err := f.repo.ListBySession(context.Background(), f.head.SessionID)
++	if err != nil || len(rows) != 2 || rows[0].ID != f.head.ID {
++		t.Fatal("queue changed", err)
++	}
++}
++func TestExactHeadTransactionHonorsAutoRunArchiveAndReservation(t *testing.T) {
++	for _, mode := range []string{"auto-run-off", "archived", "reserved", "attempted"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			switch mode {
++			case "auto-run-off":
++				if err := f.repo.SetAutoRun(context.Background(), f.head.SessionID, false); err != nil {
++					t.Fatal(err)
++				}
++			case "archived":
++				if _, err := f.repo.db.Exec(`UPDATE tasks SET archived_at=CURRENT_TIMESTAMP WHERE id=?`, f.head.TaskID); err != nil {
++					t.Fatal(err)
++				}
++			default:
++				key := MetadataLifecycleReserved
++				if mode == "attempted" {
++					key = MetadataDeliveryAttempted
++				}
++				f.head.Metadata[key] = true
++				raw, _ := json.Marshal(f.head.Metadata)
++				if _, err := f.repo.db.Exec(`UPDATE queued_messages SET metadata_json=? WHERE id=?`, string(raw), f.head.ID); err != nil {
++					t.Fatal(err)
++				}
++				f.selection.PayloadSHA256 = ExactHeadPayloadSHA256(f.head)
++			}
++			called := false
++			_, err := f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++			if err == nil || called {
++				t.Fatal("blocked head admitted", mode)
++			}
++			f.assertUnchanged(t)
++		})
++	}
++}
++
++func TestExactHeadTransactionPanicAbortsAndReleasesAdmission(t *testing.T) {
++	f := newExactHeadFixture(t)
++	recovered := false
++	func() {
++		defer func() { recovered = recover() != nil }()
++		_, _ = f.run(func(ctx context.Context, tx *sqlx.Tx, r ExactHeadReservation) error {
++			if err := f.domainApply(ctx, tx, r); err != nil {
++				t.Fatal(err)
++			}
++			panic("synthetic callback crash")
++		})
++	}()
++	if !recovered {
++		t.Fatal("callback crash not exercised")
++	}
++	f.assertUnchanged(t)
++	if _, err := f.run(f.domainApply); err != nil {
++		t.Fatal("transaction/admission remained held", err)
++	}
++}
++
++func TestExactHeadTransactionRejectsUnqualifiedDriver(t *testing.T) {
++	f := newExactHeadFixture(t)
++	original := f.repo.db
++	f.repo.db = sqlx.NewDb(original.DB, "pgx")
++	_, err := f.run(f.domainApply)
++	f.repo.db = original
++	if !errors.Is(err, ErrExactHeadTransactionUnavailable) {
++		t.Fatal("unqualified driver admitted", err)
++	}
++	f.assertUnchanged(t)
++}
++
++func TestExactHeadTransactionHonorsLocalAndDurableEditLeases(t *testing.T) {
++	for _, durable := range []bool{false, true} {
++		name := "local"
++		if durable {
++			name = "durable"
++		}
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			lease := &QueueEditLease{SessionID: f.head.SessionID, EntryID: f.head.ID, LeaseID: "existing-editor", ExpiresAt: time.Now().In(time.FixedZone("offset", -7*60*60)).Add(time.Hour)}
++			if durable {
++				if err := f.repo.acquireEditLease(context.Background(), lease); err != nil {
++					t.Fatal(err)
++				}
++			} else {
++				f.queue.editLeases[f.queue.editLeaseKey(lease.SessionID, lease.EntryID)] = lease
++			}
++			called := false
++			_, err := f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++			if err == nil || called {
++				t.Fatal("active editor bypassed", name)
++			}
++			f.assertUnchanged(t)
++		})
++	}
++}
++
++func TestExactHeadTransactionLeaseTimestampQualification(t *testing.T) {
++	for name, expiry := range map[string]interface{}{"expired-offset": time.Now().In(time.FixedZone("offset", 7*60*60)).Add(-time.Hour), "unreadable": "invalid-time"} {
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			if _, err := f.repo.db.Exec(`INSERT INTO queue_edit_leases(session_id,entry_id,lease_id,expires_at) VALUES(?,?,?,?)`, f.head.SessionID, f.head.ID, "retained-editor", expiry); err != nil {
++				t.Fatal(err)
++			}
++			_, err := f.run(f.domainApply)
++			if name == "unreadable" {
++				if err == nil {
++					t.Fatal("unreadable timestamp treated as an expired lease")
++				}
++				f.assertUnchanged(t)
++			} else if err != nil {
++				t.Fatal("truly expired lease blocks admission", err)
++			}
++			var remaining int
++			if err := f.repo.db.Get(&remaining, `SELECT COUNT(*) FROM queue_edit_leases WHERE lease_id='retained-editor'`); err != nil || remaining != 1 {
++				t.Fatal("lease registration was cleaned up", err)
++			}
++		})
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go b/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go
+new file mode 100644
+index 0000000000..9e3849e79f
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go
+@@ -0,0 +1,197 @@
++package messagequeue
++
++import (
++	"context"
++	"crypto/sha256"
++	"database/sql"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"time"
++
++	"github.com/jmoiron/sqlx"
++)
++
++func (r *sqliteRepository) withExactOrdinaryHeadTx(ctx context.Context, selection ExactHeadSelection, apply func(context.Context, *sqlx.Tx, ExactHeadReservation) error) (ExactHeadReservation, error) {
++	var result ExactHeadReservation
++	if !validExactHeadSelection(selection) || !r.tasksTablePresent || !r.taskSessionsTaskIDPresent {
++		return result, ErrExactHeadMismatch
++	}
++	unlock := r.withSessionLock(selection.Identity.SessionID)
++	defer unlock()
++	tx, err := r.db.BeginTxx(ctx, nil)
++	if err != nil {
++		return result, err
++	}
++	defer func() { _ = tx.Rollback() }()
++	if err = r.guardExactHeadIdentityTx(ctx, tx, selection.Identity); err != nil {
++		return result, err
++	}
++	msg, err := r.loadExactOrdinaryHeadTx(ctx, tx, selection)
++	if err != nil {
++		return result, err
++	}
++	result, err = r.reserveExactOrdinaryClaimTx(ctx, tx, msg, selection.PayloadSHA256)
++	if err != nil {
++		return ExactHeadReservation{}, err
++	}
++	before, err := r.exactQueueStateHashTx(ctx, tx, msg.SessionID)
++	if err != nil {
++		return ExactHeadReservation{}, err
++	}
++	if err = apply(ctx, tx, result); err != nil {
++		return ExactHeadReservation{}, err
++	}
++	after, err := r.exactQueueStateHashTx(ctx, tx, msg.SessionID)
++	if err != nil {
++		return ExactHeadReservation{}, err
++	}
++	if before != after {
++		return ExactHeadReservation{}, ErrExactHeadMismatch
++	}
++	if err = tx.Commit(); err != nil {
++		return ExactHeadReservation{}, err
++	}
++	return result, nil
++}
++func (r *sqliteRepository) reserveExactOrdinaryClaimTx(ctx context.Context, tx *sqlx.Tx, msg *QueuedMessage, payloadSHA string) (ExactHeadReservation, error) {
++	var result ExactHeadReservation
++	if err := r.captureReservationGenerationsTx(ctx, tx, msg); err != nil {
++		return result, err
++	}
++	if err := r.persistQueueDispatchClaimTx(ctx, tx, msg); err != nil {
++		return result, err
++	}
++	changed, err := tx.ExecContext(ctx, r.db.Rebind(`DELETE FROM queued_messages WHERE id=? AND session_id=? AND position=?`), msg.ID, msg.SessionID, msg.Position)
++	if err != nil {
++		return result, err
++	}
++	count, err := changed.RowsAffected()
++	if err != nil {
++		return result, err
++	}
++	if count != 1 {
++		return result, ErrExactHeadMismatch
++	}
++	return ExactHeadReservation{EntryID: msg.ID, SessionID: msg.SessionID, TaskID: msg.TaskID, ClaimID: msg.dispatchAttemptID, SubmissionID: msg.deliverySubmissionID, PayloadSHA256: payloadSHA, Position: msg.Position}, nil
++}
++func validExactHeadSelection(s ExactHeadSelection) bool {
++	identity := s.Identity
++	decoded, err := hex.DecodeString(s.PayloadSHA256)
++	return identity.TaskID != "" && identity.SessionID != "" && identity.SessionIncarnationID != "" && s.EntryID != "" && s.Position > 0 && err == nil && len(decoded) == sha256.Size
++}
++func (r *sqliteRepository) guardExactHeadIdentityTx(ctx context.Context, tx *sqlx.Tx, identity QueueSessionIdentity) error {
++	if err := r.guardOptionalActiveTaskTx(ctx, tx, &identity); err != nil {
++		return err
++	}
++	if err := r.lockSessionTx(ctx, tx, identity.SessionID); err != nil {
++		return err
++	}
++	if err := r.validateSessionIdentityTx(ctx, tx, identity); err != nil {
++		return err
++	}
++	enabled, err := r.getAutoRunTx(ctx, tx, &identity, identity.SessionID)
++	if err != nil {
++		return err
++	}
++	if !enabled {
++		return ErrExactHeadMismatch
++	}
++	return nil
++}
++func (r *sqliteRepository) loadExactOrdinaryHeadTx(ctx context.Context, tx *sqlx.Tx, s ExactHeadSelection) (*QueuedMessage, error) {
++	row := tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT id,session_id,task_id,position,content,model,plan_mode,attachments_json,metadata_json,queued_at,queued_by FROM queued_messages WHERE session_id=? ORDER BY position ASC,id ASC LIMIT 1`), s.Identity.SessionID)
++	msg, _, err := scanQueuedRowWithMetadataJSON(row)
++	if errors.Is(err, sql.ErrNoRows) {
++		return nil, ErrExactHeadMismatch
++	}
++	if err != nil {
++		return nil, err
++	}
++	if !matchesExactOrdinaryHead(msg, s) {
++		return nil, ErrExactHeadMismatch
++	}
++	stale, err := r.taskManagementFenceIsStaleTx(ctx, tx, msg.ID, msg.TaskID)
++	if err != nil {
++		return nil, err
++	}
++	if stale {
++		return nil, ErrExactHeadMismatch
++	}
++	claimed, err := r.sendNowClaimOwnsEntryTx(ctx, tx, msg.SessionID, msg.ID)
++	if err != nil {
++		return nil, err
++	}
++	if claimed {
++		return nil, ErrExactHeadMismatch
++	}
++	blocked, err := r.exactHeadEditLeaseBlocksTx(ctx, tx, msg.SessionID, msg.ID)
++	if err != nil {
++		return nil, err
++	}
++	if blocked {
++		return nil, ErrExactHeadMismatch
++	}
++	return msg, nil
++}
++
++func matchesExactOrdinaryHead(msg *QueuedMessage, s ExactHeadSelection) bool {
++	return msg.ID == s.EntryID && msg.TaskID == s.Identity.TaskID && msg.Position == s.Position && ExactHeadPayloadSHA256(msg) == s.PayloadSHA256 && !msg.IsDurableDelivery() && !msg.IsReservedInFlight() && !msg.IsDeliveryAttempted()
++}
++
++// Hash only the exact session's remaining queue, all claims and policy. A
++// domain callback cannot silently edit another entry or alter the claim it
++// just received. Values never leave the writer; only the digest is compared.
++func (r *sqliteRepository) exactQueueStateHashTx(ctx context.Context, tx *sqlx.Tx, session string) (string, error) {
++	queries := []string{
++		`SELECT id,task_id,position,content,model,plan_mode,attachments_json,metadata_json,queued_at,queued_by FROM queued_messages WHERE session_id=? ORDER BY position,id`,
++		`SELECT entry_id,attempt_id,message_json,accepted,protocol_mode,submission_id,payload_hash,created_at FROM queue_dispatch_claims WHERE session_id=? ORDER BY entry_id`,
++		`SELECT * FROM queue_session_state WHERE session_id=?`,
++	}
++	digest := sha256.New()
++	for _, query := range queries {
++		rows, err := tx.QueryxContext(ctx, r.db.Rebind(query), session)
++		if err != nil {
++			return "", err
++		}
++		for rows.Next() {
++			values, scanErr := rows.SliceScan()
++			if scanErr != nil {
++				_ = rows.Close()
++				return "", scanErr
++			}
++			body, encodeErr := json.Marshal(values)
++			if encodeErr != nil {
++				_ = rows.Close()
++				return "", encodeErr
++			}
++			_, _ = digest.Write(body)
++			_, _ = digest.Write([]byte("\n"))
++		}
++		err = rows.Err()
++		_ = rows.Close()
++		if err != nil {
++			return "", err
++		}
++		_, _ = digest.Write([]byte{0})
++	}
++	return hex.EncodeToString(digest.Sum(nil)), nil
++}
++
++// Read the timestamp as an instant. SQLite text comparisons can misorder
++// future expiries stored with a different timezone offset. A malformed row
++// fails closed; absence is the only no-lease fallback.
++func (r *sqliteRepository) exactHeadEditLeaseBlocksTx(ctx context.Context, tx *sqlx.Tx, sessionID, entryID string) (bool, error) {
++	var expires time.Time
++	err := tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT expires_at FROM queue_edit_leases WHERE session_id=? AND entry_id=?`), sessionID, entryID).Scan(&expires)
++	if errors.Is(err, sql.ErrNoRows) {
++		return false, nil
++	}
++	if err != nil {
++		return false, err
++	}
++	if expires.IsZero() {
++		return false, ErrExactHeadMismatch
++	}
++	return expires.After(time.Now().UTC()), nil
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/canonical.go b/apps/backend/internal/orchestrator/terminalmaintenance/canonical.go
+new file mode 100644
+index 0000000000..da2ba1768f
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/canonical.go
+@@ -0,0 +1,19 @@
++package terminalmaintenance
++
++import (
++	"context"
++
++	"github.com/kandev/kandev/internal/task/models"
++)
++
++const canonicalReadbackUnqualified = "CANONICAL_READBACK_UNQUALIFIED"
++
++func (e *Engine) canonicalReadback(ctx context.Context, b Binding) bool {
++	qualified, err := e.Canonical.HasExactTerminalMaintenanceSettlement(ctx, models.AgentDeliverySessionStateRequest{
++		TaskID: b.TaskID, SessionID: b.SessionID, ExecutionID: b.ExecutionID,
++		IncarnationID: b.IncarnationID, HarnessGeneration: b.HarnessGeneration,
++		StreamID: b.StreamID, Sequence: b.TerminalSequence, SubmissionID: b.SubmissionID,
++		TurnID: b.TerminalTurnID, Outcome: string(models.DeliverySubmissionCompleted),
++	}, b.WakeupTurnID)
++	return err == nil && qualified
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/canonical_readback_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/canonical_readback_test.go
+new file mode 100644
+index 0000000000..d90c1f38bb
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/canonical_readback_test.go
+@@ -0,0 +1,44 @@
++package terminalmaintenance
++
++import (
++	"encoding/json"
++	"errors"
++	"strings"
++	"testing"
++)
++
++func TestCanonicalReadbackCannotBeReplacedByReceiptBooleans(t *testing.T) {
++	for _, mode := range []string{"false", "error", "before-delivery"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newFixture()
++			switch mode {
++			case "false":
++				f.canonical.qualified = false
++			case "error":
++				f.canonical.err = errors.New("private-canonical-reader-detail")
++			case "before-delivery":
++				f.canonical.failAt = 2
++			}
++			outcome := f.run()
++			if outcome.Code != "CANONICAL_READBACK_UNQUALIFIED" || f.dispatcher.calls != 0 || f.store.commitCalls != 1 || f.store.uncertainCalls != 1 {
++				t.Fatalf("unproven canonical state authorized dispatch: %s", outcome.Code)
++			}
++			body, _ := json.Marshal(outcome)
++			if strings.Contains(string(body), "private-canonical") {
++				t.Fatal("private readback error escaped")
++			}
++			calls := f.canonical.calls
++			if f.run().Code != "RECORDED_NO_REPLAY" || f.dispatcher.calls != 0 || f.canonical.calls != calls {
++				t.Fatal("uncertain canonical result was retried")
++			}
++		})
++	}
++}
++
++func TestMissingCanonicalReaderNeverCommits(t *testing.T) {
++	f := newFixture()
++	f.engine.Canonical = nil
++	if f.run().Code != "ADAPTERS_UNAVAILABLE" || f.store.commitCalls != 0 {
++		t.Fatal("missing canonical reader created authority")
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/canonical_sqlite_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/canonical_sqlite_test.go
+new file mode 100644
+index 0000000000..da0451a5c3
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/canonical_sqlite_test.go
+@@ -0,0 +1,115 @@
++package terminalmaintenance
++
++import (
++	"encoding/json"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/kandev/kandev/internal/db"
++	"github.com/kandev/kandev/internal/task/models"
++	tasksqlite "github.com/kandev/kandev/internal/task/repository/sqlite"
++	"github.com/stretchr/testify/require"
++)
++
++// This tests actual SQL readback and engine wiring. Authentication, custody,
++// domain/queue Commit and native delivery are still the explicit unit fakes;
++// it is not a qualified production Store or an original-owner acceptance.
++func TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims(t *testing.T) {
++	for _, mode := range []string{"complete", "block-resolved", "missing-workflow", "wakeup-after-claim"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newFixture()
++			rebindCanonicalSQLFixture(f)
++			repo := canonicalSQLTestRepo(t)
++			seedCanonicalSQLScope(t, repo, f.request.Binding)
++			seedCanonicalSQLTerminal(t, repo, f.request.Binding, mode != "block-resolved")
++			f.engine.Canonical = repo
++			if mode == "missing-workflow" {
++				_, err := repo.DB().Exec(`DELETE FROM agent_delivery_effects WHERE effect_type='workflow.on_turn_complete'`)
++				require.NoError(t, err)
++			}
++			if mode == "wakeup-after-claim" {
++				f.store.claimHook = func() {
++					require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: uid(90), TaskID: f.request.Binding.TaskID, TaskSessionID: f.request.Binding.SessionID, StartedAt: time.Now().UTC()}))
++				}
++			}
++			result := f.run()
++			if mode == "complete" {
++				require.Equal(t, "DELIVERY_ACCEPTED", result.Code)
++				require.Equal(t, 1, f.dispatcher.calls)
++			} else {
++				require.Equal(t, canonicalReadbackUnqualified, result.Code)
++				require.Zero(t, f.dispatcher.calls)
++				require.Equal(t, "RECORDED_NO_REPLAY", f.run().Code)
++				require.Zero(t, f.dispatcher.calls)
++			}
++			if mode == "wakeup-after-claim" {
++				var open int
++				require.NoError(t, repo.DB().QueryRowContext(t.Context(), `SELECT COUNT(*) FROM task_session_turns WHERE completed_at IS NULL`).Scan(&open))
++				require.Equal(t, 1, open, "readback swept a new wakeup")
++			}
++		})
++	}
++}
++
++func rebindCanonicalSQLFixture(f *fixture) {
++	b := f.request.Binding
++	b.HarnessGeneration, b.TerminalSequence = 1, 1
++	b.StreamID = b.IncarnationID + ":g1"
++	f.request.Binding = b
++	f.store.snapshot.Binding, f.store.snapshot.ProjectedSequence = b, 1
++	f.lease.proof.Binding = b
++	f.lease.proof.NativeHighWater, f.lease.proof.NativeAcknowledgedSequence = 1, 1
++}
++
++func canonicalSQLTestRepo(t *testing.T) *tasksqlite.Repository {
++	t.Helper()
++	path := filepath.Join(t.TempDir(), "canonical-proof.db")
++	w, err := db.OpenSQLite(path)
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = w.Close() })
++	r, err := db.OpenSQLiteReader(path)
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = r.Close() })
++	repo, err := tasksqlite.NewWithDB(sqlx.NewDb(w, "sqlite3"), sqlx.NewDb(r, "sqlite3"), nil)
++	require.NoError(t, err)
++	return repo
++}
++
++func seedCanonicalSQLScope(t *testing.T, repo *tasksqlite.Repository, b Binding) {
++	t.Helper()
++	now := time.Now().UTC()
++	require.NoError(t, repo.CreateTask(t.Context(), &models.Task{ID: b.TaskID, Title: "Synthetic canonical proof"}))
++	require.NoError(t, repo.CreateTaskSession(t.Context(), &models.TaskSession{ID: b.SessionID, TaskID: b.TaskID, State: models.TaskSessionStateRunning, QueueIncarnationID: b.IncarnationID, AgentExecutionID: b.ExecutionID, StartedAt: now}))
++	require.NoError(t, repo.UpsertExecutorRunning(t.Context(), &models.ExecutorRunning{ID: uid(80), TaskID: b.TaskID, SessionID: b.SessionID, ExecutorID: uid(81), AgentExecutionID: b.ExecutionID, Status: "ready"}))
++	require.NoError(t, repo.CreateHarnessSessionGeneration(t.Context(), &models.HarnessSessionGeneration{SessionID: b.SessionID, IncarnationID: b.IncarnationID, Generation: 1, NativeSessionID: "synthetic-native", CreationReason: "test"}))
++	require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: b.TerminalTurnID, TaskID: b.TaskID, TaskSessionID: b.SessionID, StartedAt: now, CompletedAt: &now}))
++	require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: b.WakeupTurnID, TaskID: b.TaskID, TaskSessionID: b.SessionID, StartedAt: now, CompletedAt: &now}))
++}
++
++func seedCanonicalSQLTerminal(t *testing.T, repo *tasksqlite.Repository, b Binding, full bool) {
++	t.Helper()
++	now := time.Now().UTC()
++	_, err := repo.PrepareAgentDeliverySubmission(t.Context(), &models.AgentDeliverySubmission{ID: b.SubmissionID, SessionID: b.SessionID, IncarnationID: b.IncarnationID, HarnessGeneration: 1, OwnerGeneration: 1, PayloadHash: hash(9), Payload: []byte("synthetic instruction"), State: models.DeliverySubmissionDispatching})
++	require.NoError(t, err)
++	payload, err := json.Marshal(map[string]string{"type": "complete", "turn_id": b.TerminalTurnID})
++	require.NoError(t, err)
++	event := &models.AgentDeliveryEvent{SessionID: b.SessionID, IncarnationID: b.IncarnationID, HarnessGeneration: 1, StreamID: b.StreamID, Sequence: 1, SubmissionID: b.SubmissionID, EventType: "complete", Terminal: true, Payload: payload, ReceivedAt: now}
++	_, err = repo.ReceiveAgentDeliveryEvent(t.Context(), event, 1)
++	require.NoError(t, err)
++	_, err = repo.ProjectAgentDeliveryEvent(t.Context(), event, nil)
++	require.NoError(t, err)
++	changed, err := repo.SettleAgentDeliveryTerminal(t.Context(), b.StreamID, 1, models.DeliverySubmissionCompleted, now)
++	require.NoError(t, err)
++	require.True(t, changed)
++	if full {
++		workflow := &models.AgentDeliveryEffect{EffectKey: "workflow.on_turn_complete:" + b.TerminalTurnID, EffectType: "workflow.on_turn_complete", State: models.DeliveryEffectCompleted, TaskID: b.TaskID, SessionID: b.SessionID, IncarnationID: b.IncarnationID, HarnessGeneration: 1, SubmissionID: b.SubmissionID, StreamID: b.StreamID, Sequence: 1, TurnID: b.TerminalTurnID, Outcome: "not_required", CompletedAt: &now}
++		changed, err = repo.RecordAgentDeliveryWorkflowOutcome(t.Context(), b.TaskID, workflow)
++		require.NoError(t, err)
++		require.True(t, changed)
++		changed, err = repo.CompleteAgentDeliveryTerminalSettlement(t.Context(), "agent_delivery.terminal:"+b.StreamID+":1", now)
++		require.NoError(t, err)
++		require.True(t, changed)
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/contract.go b/apps/backend/internal/orchestrator/terminalmaintenance/contract.go
+new file mode 100644
+index 0000000000..c868f8f70f
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/contract.go
+@@ -0,0 +1,187 @@
++// Package terminalmaintenance contains the fail-closed core for exact terminal/
++// wakeup maintenance. No API/tool registers it. Production use requires the
++// authenticated custody and atomic domain adapters documented below.
++package terminalmaintenance
++
++import (
++	"context"
++	"time"
++
++	"github.com/kandev/kandev/internal/task/models"
++)
++
++type Binding struct {
++	CallerTaskID          string `json:"caller_task_id"`
++	CallerSessionID       string `json:"caller_session_id"`
++	WorkspaceID           string `json:"workspace_id"`
++	TaskID                string `json:"task_id"`
++	SessionID             string `json:"session_id"`
++	ProfileID             string `json:"profile_id"`
++	ExecutionID           string `json:"execution_id"`
++	IncarnationID         string `json:"incarnation_id"`
++	HarnessGeneration     int64  `json:"harness_generation"`
++	PromptGeneration      int64  `json:"prompt_generation"`
++	StreamID              string `json:"stream_id"`
++	SubmissionID          string `json:"submission_id"`
++	TerminalTurnID        string `json:"terminal_turn_id"`
++	TerminalSequence      int64  `json:"terminal_sequence"`
++	WakeupTurnID          string `json:"wakeup_turn_id"`
++	QueueEntryID          string `json:"queue_entry_id"`
++	QueuePosition         int64  `json:"queue_position"`
++	QueuePayloadSHA256    string `json:"queue_payload_sha256"`
++	RootIdentitySHA256    string `json:"root_identity_sha256"`
++	ControllerBirthSHA256 string `json:"controller_birth_sha256"`
++	AgentBirthSHA256      string `json:"agent_birth_sha256"`
++	PolicyRevisionSHA256  string `json:"policy_revision_sha256"`
++}
++type Request struct {
++	Version                int     `json:"version"`
++	OperationID            string  `json:"operation_id"`
++	Binding                Binding `json:"binding"`
++	ExpectedSnapshotSHA256 string  `json:"expected_snapshot_sha256"`
++}
++
++// Principal comes only from the existing authenticated server context.
++// Request has no role/permission flags, evidence or credential fields.
++type Principal struct {
++	TaskID, SessionID, WorkspaceID string
++	MaintenanceAllowed             bool
++}
++type Authenticator interface {
++	Authorize(context.Context, Binding) (Principal, error)
++}
++type Registration struct {
++	ID, BirthSHA256            string
++	Active, Detached, Verified bool
++}
++
++// Evidence is produced by the original controller under an admission/custody
++// lease. Legacy snapshots without coverage, revision and lease are rejected.
++type Evidence struct {
++	Binding                                                 Binding
++	RevisionSHA256                                          string
++	ValidUntil                                              time.Time
++	NativeCompleted, NativeAcknowledged                     bool
++	NativeHighWater, NativeAcknowledgedSequence             int64
++	ForegroundIdle, NoAcceptedSuccessor, OrphanWakeupProven bool
++	NoCancelResetRoute, OriginalBirthVerified               bool
++	BackgroundCoverageComplete, UnregisteredWorkAbsent      bool
++	Registrations                                           []Registration
++}
++type Lease interface {
++	Evidence() Evidence
++	Check(context.Context) error
++	Release()
++}
++type Observer interface {
++	Acquire(context.Context, Binding) (Lease, error)
++}
++type Snapshot struct {
++	Binding                                         Binding
++	RevisionSHA256                                  string
++	CanonicalTerminalState, EffectState             string
++	ProjectedSequence                               int64
++	WakeupOpen, OriginalQueueHead, AdmissionAllowed bool
++	InstructionDisposition                          InstructionDisposition
++}
++
++// InstructionDisposition is derived by Store from authoritative causal history,
++// never from the request, plan size or an asserted completion flag. Unknown
++// history cannot authorize reservation or delivery of the instruction again.
++type InstructionDisposition string
++
++const (
++	InstructionRequired          InstructionDisposition = "required"
++	InstructionCompletedLinked   InstructionDisposition = "completed_linked"
++	InstructionCompletedUnlinked InstructionDisposition = "completed_unlinked"
++)
++
++type Reservation struct {
++	EntryID, PayloadSHA256, ClaimID, SubmissionID string
++	Position                                      int64
++	Durable, AdmissionReserved                    bool
++}
++type Settlement struct {
++	FullySettled                                                                  bool
++	EffectState, WorkflowKey, WorkflowOutcome, TerminalTurnID, ClosedWakeupTurnID string
++	TerminalStreamID                                                              string
++	TerminalSequence                                                              int64
++}
++type Receipt struct {
++	OperationID, RequestSHA256 string
++	Binding                    Binding
++	Phase                      string
++	Reservation                Reservation
++	Settlement                 Settlement
++	CompactionTurnID           string
++	AuditSHA256                string
++}
++
++const (
++	phaseCommitted         = "committed"
++	phaseDispatchAttempted = "dispatch_attempted"
++	phaseAccepted          = "accepted"
++	phaseUncertain         = "uncertain"
++)
++
++type Commit struct {
++	Request       Request
++	RequestSHA256 string
++	Principal     Principal
++	Evidence      Evidence
++	Snapshot      Snapshot
++}
++
++// Store is a trusted domain adapter, not a caller-provided record importer.
++// Commit must CAS the snapshot under existing turn/delivery/queue guards. ONE
++// transaction reserves the exact FIFO head through normal admission, derives
++// not_required from that actual reservation, closes only the proven wakeup,
++// completes the exact canonical terminal and journals/audits every change.
++// The returned bool means this call created the operation; false returns the
++// existing receipt without authority to dispatch. Its durable session admission
++// fence survives crashes until disposition.
++// A partial store or external SQL rewrite is not an acceptable implementation.
++// Its revision and transaction CAS must cover InstructionDisposition, deriving
++// and revalidating required from causal history under the same admission fence.
++// Queue presence, plan size and a caller's completion assertion are insufficient.
++type Store interface {
++	Lookup(context.Context, string) (Receipt, bool, error)
++	Inspect(context.Context, Binding) (Snapshot, error)
++	Commit(context.Context, Commit) (Receipt, bool, error)
++	// ClaimDispatch CASes committed -> dispatch_attempted durably. False never
++	// authorizes delivery. Repeated operation IDs are lookup-only in Engine.
++	ClaimDispatch(context.Context, Receipt) (Receipt, bool, error)
++	Accepted(context.Context, Receipt, Delivery) (Receipt, error)
++	// Uncertain retains journal/fence; it never requeues, acknowledges, retries
++	// delivery or reverses already-committed terminal/workflow history.
++	Uncertain(context.Context, Receipt, string) error
++}
++type Delivery struct {
++	Accepted                      bool
++	SubmissionID, EntryID, TurnID string
++}
++
++// Dispatcher uses the original-runtime durable submission protocol, keeping
++// the reservation identity and exact payload; never a launch or forced drain.
++type Dispatcher interface {
++	Deliver(context.Context, Binding, Reservation) (Delivery, error)
++}
++
++// CanonicalReader independently reads actual persisted canonical evidence after
++// commit and before delivery. Store receipt booleans alone are insufficient.
++// A snapshot is not a replacement for Store's atomic CAS/admission fence.
++type CanonicalReader interface {
++	HasExactTerminalMaintenanceSettlement(context.Context, models.AgentDeliverySessionStateRequest, string) (bool, error)
++}
++type Outcome struct {
++	Code    string
++	Receipt *Receipt
++}
++type Engine struct {
++	Auth       Authenticator
++	Observer   Observer
++	Store      Store
++	Dispatcher Dispatcher
++	Canonical  CanonicalReader
++	Now        func() time.Time
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/custody_alias_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/custody_alias_test.go
+new file mode 100644
+index 0000000000..d9a9d9b70d
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/custody_alias_test.go
+@@ -0,0 +1,49 @@
++package terminalmaintenance
++
++import (
++	"errors"
++	"testing"
++)
++
++func TestInPlaceCustodyChangesCannotRewriteExpectedProof(t *testing.T) {
++	for phase, name := range map[int]string{1: "before-commit", 2: "after-commit", 3: "before-delivery"} {
++		t.Run(name, func(t *testing.T) {
++			f := newFixture()
++			f.lease.proof.Registrations = []Registration{{ID: "original:shell", BirthSHA256: hash(1), Active: true, Detached: true, Verified: true}}
++			f.lease.checkHook = func(n int) {
++				if n == phase {
++					f.lease.proof.Registrations[0].Active = false
++				}
++			}
++			result := f.run()
++			if result.Code == "DELIVERY_ACCEPTED" || f.dispatcher.calls != 0 {
++				t.Fatal("in-place registry change rewrote the expected proof")
++			}
++			if len(f.lease.proof.Registrations) != 1 || f.lease.proof.Registrations[0].Active {
++				t.Fatal("engine rewrote or deleted the observed registration")
++			}
++		})
++	}
++}
++
++func TestStoreEvidenceCopyCannotRewriteCustodyBaseline(t *testing.T) {
++	f := newFixture()
++	f.lease.proof.Registrations = []Registration{{ID: "original:shell", BirthSHA256: hash(1), Active: true, Detached: true, Verified: true}}
++	f.store.commitEvidenceHook = func(e *Evidence) {
++		e.Registrations[0].Active = false
++		f.lease.proof.Registrations[0].Active = false
++	}
++	result := f.run()
++	if result.Code == "DELIVERY_ACCEPTED" || f.store.commitCalls != 1 || f.dispatcher.calls != 0 {
++		t.Fatal("Store mutated the custody comparison baseline")
++	}
++}
++
++func TestPartialCustodyAcquireFailureReleasesReturnedLease(t *testing.T) {
++	f := newFixture()
++	f.observer.err = errors.New("private-acquire-detail")
++	result := f.run()
++	if result.Code != "CUSTODY_UNAVAILABLE" || f.lease.released != 1 || f.store.commitCalls != 0 || f.dispatcher.calls != 0 {
++		t.Fatal("failed custody acquisition retained a lease or caused an effect")
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/engine.go b/apps/backend/internal/orchestrator/terminalmaintenance/engine.go
+new file mode 100644
+index 0000000000..82b0f2685c
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/engine.go
+@@ -0,0 +1,196 @@
++package terminalmaintenance
++
++import (
++	"context"
++	"crypto/sha256"
++	"encoding/hex"
++	"encoding/json"
++	"time"
++)
++
++// Run performs at most one exact operation. There is no retry loop, recovery
++// side door, implicit queue drain or fallback to legacy runtime observations.
++func (e *Engine) Run(ctx context.Context, body []byte) Outcome {
++	if e.Auth == nil || e.Observer == nil || e.Store == nil || e.Dispatcher == nil || e.Canonical == nil {
++		return Outcome{Code: "ADAPTERS_UNAVAILABLE"}
++	}
++	if ctx.Err() != nil {
++		return Outcome{Code: "CANCELLED"}
++	}
++	request, principal, code := e.authorizeRequest(ctx, body)
++	if code != "" {
++		return Outcome{Code: code}
++	}
++	fingerprint := requestDigest(request)
++	prior, found, err := e.Store.Lookup(ctx, request.OperationID)
++	if err != nil {
++		return Outcome{Code: "JOURNAL_UNAVAILABLE"}
++	}
++	if found {
++		return recorded(request, fingerprint, prior)
++	}
++	return e.observeAndCommit(ctx, request, principal, fingerprint)
++}
++func (e *Engine) authorizeRequest(ctx context.Context, body []byte) (Request, Principal, string) {
++	request, err := decodeRequest(body)
++	if err != nil {
++		return Request{}, Principal{}, "INVALID_REQUEST"
++	}
++	principal, err := e.Auth.Authorize(ctx, request.Binding)
++	if err != nil || !authorized(principal, request.Binding) {
++		return Request{}, Principal{}, "ACCESS_DENIED"
++	}
++	return request, principal, ""
++}
++func (e *Engine) observeAndCommit(ctx context.Context, request Request, principal Principal, fingerprint string) Outcome {
++	lease, err := e.Observer.Acquire(ctx, request.Binding)
++	if lease != nil {
++		defer lease.Release()
++	}
++	if err != nil || lease == nil {
++		return Outcome{Code: "CUSTODY_UNAVAILABLE"}
++	}
++	evidence := cloneEvidence(lease.Evidence())
++	snapshot, err := e.Store.Inspect(ctx, request.Binding)
++	if err != nil {
++		return Outcome{Code: "SNAPSHOT_UNAVAILABLE"}
++	}
++	if code := qualify(request, evidence, snapshot, e.now()); code != "" {
++		return Outcome{Code: code}
++	}
++	if !stableLease(ctx, lease, evidence) {
++		return Outcome{Code: "CUSTODY_CHANGED"}
++	}
++	if ctx.Err() != nil || !e.now().Before(evidence.ValidUntil) {
++		return Outcome{Code: "CUSTODY_EXPIRED"}
++	}
++	commit := Commit{request, fingerprint, principal, evidence, snapshot}
++	return e.commitAndDeliver(ctx, commit, lease)
++}
++func (e *Engine) commitAndDeliver(ctx context.Context, commit Commit, lease Lease) Outcome {
++	request, fingerprint, evidence := commit.Request, commit.RequestSHA256, commit.Evidence
++	commit.Evidence = cloneEvidence(evidence)
++	receipt, created, err := e.Store.Commit(ctx, commit)
++	if err != nil {
++		return Outcome{Code: "COMMIT_UNCERTAIN"}
++	}
++	if !created {
++		return recorded(request, fingerprint, receipt)
++	}
++	if !qualifiedReceipt(request, fingerprint, receipt) || receipt.Phase != phaseCommitted {
++		return e.uncertain(ctx, request, fingerprint, "CANONICAL_COMMIT_UNQUALIFIED")
++	}
++	if !e.canonicalReadback(ctx, request.Binding) {
++		return e.uncertain(ctx, request, fingerprint, canonicalReadbackUnqualified)
++	}
++	if code := e.instructionStillRequired(ctx, request.Binding); code != "" {
++		return e.uncertain(ctx, request, fingerprint, code)
++	}
++	if !e.now().Before(evidence.ValidUntil) {
++		return e.uncertain(ctx, request, fingerprint, "CUSTODY_EXPIRED")
++	}
++	if !stableLease(ctx, lease, evidence) {
++		return e.uncertain(ctx, request, fingerprint, "CUSTODY_CHANGED_AFTER_COMMIT")
++	}
++	return e.deliver(ctx, request, fingerprint, receipt, lease, evidence)
++}
++func (e *Engine) deliver(ctx context.Context, request Request, fingerprint string, receipt Receipt, lease Lease, evidence Evidence) Outcome {
++	claimed, owned, err := e.Store.ClaimDispatch(ctx, receipt)
++	if err != nil {
++		return e.uncertain(ctx, request, fingerprint, "DISPATCH_CLAIM_UNCERTAIN")
++	}
++	if !owned {
++		return recorded(request, fingerprint, claimed)
++	}
++	if !qualifiedReceipt(request, fingerprint, claimed) || claimed.Phase != phaseDispatchAttempted || claimed.Reservation != receipt.Reservation || claimed.Settlement != receipt.Settlement {
++		return e.uncertain(ctx, request, fingerprint, "DISPATCH_CLAIM_UNQUALIFIED")
++	}
++	if !e.canonicalReadback(ctx, request.Binding) {
++		return e.uncertain(ctx, request, fingerprint, canonicalReadbackUnqualified)
++	}
++	if code := e.instructionStillRequired(ctx, request.Binding); code != "" {
++		return e.uncertain(ctx, request, fingerprint, code)
++	}
++	if ctx.Err() != nil || !e.now().Before(evidence.ValidUntil) {
++		return e.uncertain(ctx, request, fingerprint, "CUSTODY_EXPIRED_BEFORE_DELIVERY")
++	}
++	if !stableLease(ctx, lease, evidence) {
++		return e.uncertain(ctx, request, fingerprint, "CUSTODY_CHANGED_BEFORE_DELIVERY")
++	}
++	delivery, err := e.Dispatcher.Deliver(ctx, request.Binding, claimed.Reservation)
++	if err != nil || !qualifiedDelivery(claimed, delivery) {
++		return e.uncertain(ctx, request, fingerprint, "DELIVERY_UNCERTAIN")
++	}
++	return e.recordAcceptance(ctx, request, fingerprint, claimed, delivery)
++}
++func (e *Engine) recordAcceptance(ctx context.Context, request Request, fingerprint string, claimed Receipt, delivery Delivery) Outcome {
++	accepted, err := e.Store.Accepted(ctx, claimed, delivery)
++	if err != nil || !qualifiedReceipt(request, fingerprint, accepted) || accepted.Phase != phaseAccepted || accepted.CompactionTurnID != delivery.TurnID || accepted.Reservation != claimed.Reservation || accepted.Settlement != claimed.Settlement {
++		return e.uncertain(ctx, request, fingerprint, "ACCEPTANCE_RECORD_UNCERTAIN")
++	}
++	return Outcome{Code: "DELIVERY_ACCEPTED", Receipt: &accepted}
++}
++
++func (e *Engine) uncertain(ctx context.Context, request Request, fingerprint, code string) Outcome {
++	// The durable operation/fence belongs to Store; a failed audit never licenses
++	// retry or requeue. Do not reflect any dependency exception or unsafe receipt.
++	_ = e.Store.Uncertain(ctx, Receipt{OperationID: request.OperationID, RequestSHA256: fingerprint, Binding: request.Binding}, code)
++	return Outcome{Code: code}
++}
++func (e *Engine) now() time.Time {
++	if e.Now != nil {
++		return e.Now()
++	}
++	return time.Now().UTC()
++}
++func authorized(p Principal, b Binding) bool {
++	return p.MaintenanceAllowed && p.TaskID == b.CallerTaskID && p.SessionID == b.CallerSessionID && p.WorkspaceID == b.WorkspaceID
++}
++func requestDigest(r Request) string { body, _ := json.Marshal(r); return digest(body) }
++func digest(body []byte) string      { s := sha256.Sum256(body); return hex.EncodeToString(s[:]) }
++
++func recorded(request Request, fingerprint string, receipt Receipt) Outcome {
++	if !qualifiedReceipt(request, fingerprint, receipt) {
++		return Outcome{Code: "OPERATION_CONFLICT"}
++	}
++	if receipt.Phase != phaseCommitted && receipt.Phase != phaseDispatchAttempted && receipt.Phase != phaseAccepted && receipt.Phase != phaseUncertain {
++		return Outcome{Code: "OPERATION_CONFLICT"}
++	}
++	return Outcome{Code: "RECORDED_NO_REPLAY", Receipt: &receipt}
++}
++
++func qualifiedReceipt(r Request, fingerprint string, got Receipt) bool {
++	return got.OperationID == r.OperationID && got.RequestSHA256 == fingerprint && got.Binding == r.Binding && validHash(got.AuditSHA256) &&
++		qualifiedReservation(r.Binding, got.Reservation) && qualifiedSettlement(r.Binding, got.Settlement) && (got.CompactionTurnID == "" || validUUID(got.CompactionTurnID))
++}
++func qualifiedReservation(b Binding, q Reservation) bool {
++	return q.Durable && q.AdmissionReserved && q.EntryID == b.QueueEntryID && q.Position == b.QueuePosition && q.PayloadSHA256 == b.QueuePayloadSHA256 && validUUID(q.ClaimID) && q.SubmissionID == "queue:"+q.ClaimID
++}
++func qualifiedSettlement(b Binding, s Settlement) bool {
++	return s.FullySettled && s.EffectState == "completed" && s.WorkflowKey == "workflow.on_turn_complete:"+b.TerminalTurnID && s.WorkflowOutcome == "not_required" && s.TerminalStreamID == b.StreamID && s.TerminalSequence == b.TerminalSequence && s.TerminalTurnID == b.TerminalTurnID && s.ClosedWakeupTurnID == b.WakeupTurnID
++}
++func qualifiedDelivery(r Receipt, d Delivery) bool {
++	return d.Accepted && d.SubmissionID == r.Reservation.SubmissionID && d.EntryID == r.Reservation.EntryID &&
++		validUUID(d.TurnID) && d.TurnID != r.Binding.TerminalTurnID && d.TurnID != r.Binding.WakeupTurnID
++}
++
++// A lease check cannot silently revise the proof or registry supplied to the
++// commit. Adapters must hold the original custody vector through this window.
++func stableLease(ctx context.Context, lease Lease, expected Evidence) bool {
++	if ctx.Err() != nil || lease.Check(ctx) != nil {
++		return false
++	}
++	before, _ := json.Marshal(expected)
++	after, _ := json.Marshal(lease.Evidence())
++	return digest(before) == digest(after)
++}
++
++// Pin independent registry storage while preserving unknown nil versus a
++// verified empty collection. Adapters must still synchronize Evidence itself.
++// Store receives a separate copy so it cannot rewrite the comparison baseline.
++func cloneEvidence(e Evidence) Evidence {
++	if e.Registrations != nil {
++		e.Registrations = append([]Registration{}, e.Registrations...)
++	}
++	return e
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go
+new file mode 100644
+index 0000000000..af06e339cb
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go
+@@ -0,0 +1,322 @@
++package terminalmaintenance
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"errors"
++	"reflect"
++	"sync"
++	"testing"
++	"time"
++)
++
++func TestMissingAdaptersNeverCreateAuthority(t *testing.T) {
++	result := (&Engine{}).Run(context.Background(), []byte(`{"version":1}`))
++	if result.Code != "ADAPTERS_UNAVAILABLE" {
++		t.Fatalf("got %s", result.Code)
++	}
++}
++
++func TestExactOperationAcceptsOneOriginalEntry(t *testing.T) {
++	f := newFixture()
++	got := f.run()
++	if got.Code != "DELIVERY_ACCEPTED" || got.Receipt == nil || got.Receipt.Phase != phaseAccepted {
++		t.Fatalf("%+v", got)
++	}
++	if f.dispatcher.calls != 1 || f.store.commitCalls != 1 || f.lease.released != 1 {
++		t.Fatal("unexpected effects")
++	}
++	if f.store.reservedEntry.EntryID != f.request.Binding.QueueEntryID || f.store.reservedEntry.PayloadSHA256 != f.request.Binding.QueuePayloadSHA256 {
++		t.Fatal("entry changed")
++	}
++}
++func TestAuthenticatedRoleAndCallerAreRequired(t *testing.T) {
++	for _, mutate := range []func(*fixture){func(f *fixture) { f.auth.err = errors.New("private-secret") }, func(f *fixture) { f.auth.principal.MaintenanceAllowed = false }, func(f *fixture) { f.auth.principal.TaskID = uid(99) }, func(f *fixture) { f.auth.principal.SessionID = uid(99) }, func(f *fixture) { f.auth.principal.WorkspaceID = uid(99) }} {
++		f := newFixture()
++		mutate(f)
++		if f.run().Code != "ACCESS_DENIED" || f.observer.acquires != 0 || f.store.commitCalls != 0 {
++			t.Fatal("authority widened")
++		}
++	}
++}
++func TestStrictSchemaRejectsAuthorityAndDuplicateKeys(t *testing.T) {
++	f := newFixture()
++	body, _ := json.Marshal(f.request)
++	for _, bad := range [][]byte{[]byte(`null`), []byte(`{"version":1}`), append(body, []byte(` {}`)...), bytes.Replace(body, []byte(`"version":1`), []byte(`"version":1,"version":1`), 1), bytes.Replace(body, []byte(`"version":1`), []byte(`"Version":1`), 1), bytes.Replace(body, []byte(`"version":1`), []byte(`"version":1,"permission":true`), 1), bytes.Replace(body, []byte(`"task_id":`), []byte(`"task_id":"`+uid(88)+`","task_id":`), 1), bytes.Repeat([]byte(" "), 8193)} {
++		if f.engine.Run(context.Background(), bad).Code != "INVALID_REQUEST" {
++			t.Fatalf("accepted invalid schema")
++		}
++	}
++	if f.store.commitCalls != 0 {
++		t.Fatal("invalid request mutated")
++	}
++}
++func TestEveryBindingFieldIsFenced(t *testing.T) {
++	original := newFixture()
++	v := reflect.TypeOf(original.request.Binding)
++	for i := 0; i < v.NumField(); i++ {
++		name := v.Field(i).Name
++		t.Run(name, func(t *testing.T) {
++			f := newFixture()
++			field := reflect.ValueOf(&f.request.Binding).Elem().FieldByName(name)
++			if field.Kind() == reflect.String {
++				field.SetString(field.String() + "0")
++			} else {
++				field.SetInt(field.Int() + 1)
++			}
++			got := f.run()
++			if got.Code == "DELIVERY_ACCEPTED" || f.store.commitCalls != 0 || f.dispatcher.calls != 0 {
++				t.Fatalf("unfenced %s", name)
++			}
++		})
++	}
++}
++func TestEveryRuntimeProofIsRequired(t *testing.T) {
++	for _, name := range []string{"NativeCompleted", "NativeAcknowledged", "ForegroundIdle", "NoAcceptedSuccessor", "OrphanWakeupProven", "NoCancelResetRoute", "OriginalBirthVerified", "BackgroundCoverageComplete", "UnregisteredWorkAbsent"} {
++		t.Run(name, func(t *testing.T) {
++			f := newFixture()
++			reflect.ValueOf(&f.lease.proof).Elem().FieldByName(name).SetBool(false)
++			got := f.run()
++			if got.Code == "DELIVERY_ACCEPTED" || f.store.commitCalls != 0 {
++				t.Fatalf("missing %s accepted", name)
++			}
++		})
++	}
++}
++func TestTerminalAckAndProjectionMustBeExact(t *testing.T) {
++	for _, mutate := range []func(*fixture){func(f *fixture) { f.lease.proof.NativeHighWater++ }, func(f *fixture) { f.lease.proof.NativeAcknowledgedSequence-- }, func(f *fixture) { f.store.snapshot.ProjectedSequence-- }, func(f *fixture) { f.store.snapshot.EffectState = "pending" }, func(f *fixture) { f.store.snapshot.CanonicalTerminalState = "dispatching" }, func(f *fixture) { f.store.snapshot.WakeupOpen = false }} {
++		f := newFixture()
++		mutate(f)
++		if f.run().Code == "DELIVERY_ACCEPTED" || f.store.commitCalls != 0 {
++			t.Fatal("incomplete terminal accepted")
++		}
++	}
++}
++func TestQueuePresenceWithoutAdmissionNeverCommits(t *testing.T) {
++	for _, mutate := range []func(*fixture){func(f *fixture) { f.store.snapshot.OriginalQueueHead = false }, func(f *fixture) { f.store.snapshot.AdmissionAllowed = false }} {
++		f := newFixture()
++		mutate(f)
++		if f.run().Code != "QUEUE_ADMISSION_UNPROVEN" || f.store.commitCalls != 0 {
++			t.Fatal("queue presence manufactured ownership")
++		}
++	}
++}
++func TestStaleOrUnknownSnapshotNeverCommits(t *testing.T) {
++	for _, mutate := range []func(*fixture){func(f *fixture) { f.lease.proof.RevisionSHA256 = hash(22) }, func(f *fixture) { f.store.snapshot.RevisionSHA256 = hash(22) }, func(f *fixture) { f.lease.proof.ValidUntil = f.now }, func(f *fixture) { f.lease.proof.ValidUntil = f.now.Add(time.Hour) }, func(f *fixture) { f.lease.failCheck = 1 }} {
++		f := newFixture()
++		mutate(f)
++		if f.run().Code == "DELIVERY_ACCEPTED" || f.store.commitCalls != 0 {
++			t.Fatal("stale proof accepted")
++		}
++	}
++}
++func TestUnknownBackgroundCoverageNeverMeansEmpty(t *testing.T) {
++	for _, rows := range [][]Registration{nil, {{ID: "unverified", BirthSHA256: ""}}, {{ID: "duplicate", BirthSHA256: hash(1)}, {ID: "duplicate", BirthSHA256: hash(2)}}} {
++		f := newFixture()
++		f.lease.proof.Registrations = rows
++		if f.run().Code != backgroundCustodyUnproven {
++			t.Fatal("unknown background accepted")
++		}
++	}
++}
++func TestVerifiedLiveDetachedRegistrationsAreRetained(t *testing.T) {
++	f := newFixture()
++	rows := []Registration{{ID: "shell:original", BirthSHA256: hash(1), Active: true, Detached: true, Verified: true}}
++	f.lease.proof.Registrations = rows
++	if f.run().Code != "DELIVERY_ACCEPTED" || !reflect.DeepEqual(rows, f.lease.proof.Registrations) {
++		t.Fatal("registered live work changed")
++	}
++}
++func TestUnqualifiedCanonicalOrReservationReceiptNeverDispatches(t *testing.T) {
++	for _, mutate := range []func(*Receipt){func(r *Receipt) { r.Settlement.FullySettled = false }, func(r *Receipt) { r.Settlement.EffectState = "block_resolved" }, func(r *Receipt) { r.Settlement.WorkflowOutcome = "applied" }, func(r *Receipt) { r.Settlement.WorkflowKey = "wrong" }, func(r *Receipt) { r.Reservation.AdmissionReserved = false }, func(r *Receipt) { r.Reservation.Durable = false }, func(r *Receipt) { r.Reservation.EntryID = uid(99) }, func(r *Receipt) { r.Reservation.PayloadSHA256 = hash(99) }, func(r *Receipt) { r.Reservation.SubmissionID = "new-actor" }, func(r *Receipt) { r.Settlement.ClosedWakeupTurnID = uid(99) }, func(r *Receipt) { r.OperationID = uid(99) }} {
++		f := newFixture()
++		f.store.alterCommit = mutate
++		got := f.run()
++		if got.Code != "CANONICAL_COMMIT_UNQUALIFIED" || f.dispatcher.calls != 0 || f.store.lastUncertain.OperationID != f.request.OperationID {
++			t.Fatal("invalid receipt caused delivery or foreign mutation")
++		}
++	}
++}
++func TestCommitCrashBeforePublicationLeavesNoReceipt(t *testing.T) {
++	for _, fault := range []string{"commit-before", "transaction-rollback"} {
++		f := newFixture()
++		f.store.fault = fault
++		if f.run().Code != "COMMIT_UNCERTAIN" || len(f.store.rows) != 0 || f.dispatcher.calls != 0 {
++			t.Fatal("rollback was not atomic")
++		}
++	}
++}
++func TestCommitCrashAfterPublicationDoesNotReplay(t *testing.T) {
++	f := newFixture()
++	f.store.fault = "commit-after"
++	if f.run().Code != "COMMIT_UNCERTAIN" {
++		t.Fatal("unknown commit claimed success")
++	}
++	f.store.fault = ""
++	if f.run().Code != "RECORDED_NO_REPLAY" || f.dispatcher.calls != 0 || f.store.commitCalls != 1 {
++		t.Fatal("commit replay")
++	}
++}
++func TestChangedLeaseAfterCommitNeverDispatches(t *testing.T) {
++	f := newFixture()
++	f.lease.failCheck = 2
++	if f.run().Code != "CUSTODY_CHANGED_AFTER_COMMIT" || f.dispatcher.calls != 0 || f.store.rows[f.request.OperationID].Phase != phaseUncertain {
++		t.Fatal("changed custody dispatched")
++	}
++}
++func TestExpiredLeaseDuringDispatchClaimNeverDispatches(t *testing.T) {
++	f := newFixture()
++	f.store.claimHook = func() { f.now = f.now.Add(time.Minute) }
++	if f.run().Code != "CUSTODY_EXPIRED_BEFORE_DELIVERY" || f.dispatcher.calls != 0 {
++		t.Fatal("expired custody dispatched")
++	}
++}
++func TestDispatchClaimCrashOrMismatchNeverDispatches(t *testing.T) {
++	f := newFixture()
++	f.store.fault = "claim"
++	if f.run().Code != "DISPATCH_CLAIM_UNCERTAIN" || f.dispatcher.calls != 0 {
++		t.Fatal("unknown claim dispatched")
++	}
++	f = newFixture()
++	f.store.alterClaim = func(r *Receipt) { r.Reservation.ClaimID = uid(99) }
++	if f.run().Code != "DISPATCH_CLAIM_UNQUALIFIED" || f.dispatcher.calls != 0 {
++		t.Fatal("wrong reservation dispatched")
++	}
++}
++func TestDeliveryUnknownNeverRetries(t *testing.T) {
++	f := newFixture()
++	f.dispatcher.err = errors.New("synthetic-private")
++	if f.run().Code != "DELIVERY_UNCERTAIN" {
++		t.Fatal("unknown delivery accepted")
++	}
++	if f.run().Code != "RECORDED_NO_REPLAY" || f.dispatcher.calls != 1 {
++		t.Fatal("delivery replay")
++	}
++}
++func TestDeliveryIdentityMustMatchOriginalClaim(t *testing.T) {
++	for _, mutate := range []func(*Delivery){func(d *Delivery) { d.Accepted = false }, func(d *Delivery) { d.EntryID = uid(99) }, func(d *Delivery) { d.SubmissionID = "foreign" }, func(d *Delivery) { d.TurnID = uid(10) }, func(d *Delivery) { d.TurnID = uid(11) }} {
++		f := newFixture()
++		f.dispatcher.modify = mutate
++		if f.run().Code != "DELIVERY_UNCERTAIN" || f.store.acceptedCalls != 0 {
++			t.Fatal("foreign delivery accepted")
++		}
++	}
++}
++func TestAcceptanceWriteCrashDoesNotResend(t *testing.T) {
++	f := newFixture()
++	f.store.fault = phaseAccepted
++	if f.run().Code != "ACCEPTANCE_RECORD_UNCERTAIN" {
++		t.Fatal("write crash ignored")
++	}
++	if f.run().Code != "RECORDED_NO_REPLAY" || f.dispatcher.calls != 1 {
++		t.Fatal("accepted prompt replayed")
++	}
++}
++func TestRepeatedOperationIsLookupOnly(t *testing.T) {
++	f := newFixture()
++	if f.run().Code != "DELIVERY_ACCEPTED" {
++		t.Fatal("first failed")
++	}
++	for i := 0; i < 3; i++ {
++		if f.run().Code != "RECORDED_NO_REPLAY" {
++			t.Fatal("replay not held")
++		}
++	}
++	if f.observer.acquires != 1 || f.store.commitCalls != 1 || f.dispatcher.calls != 1 {
++		t.Fatal("repeat created effects")
++	}
++}
++func TestOperationIDCannotChangeBinding(t *testing.T) {
++	f := newFixture()
++	f.run()
++	f.request.Binding.QueuePayloadSHA256 = hash(99)
++	if f.run().Code != "OPERATION_CONFLICT" || f.dispatcher.calls != 1 {
++		t.Fatal("operation rebinding")
++	}
++}
++func TestDependencyExceptionsNeverLeak(t *testing.T) {
++	for _, fault := range []string{"lookup", "inspect", "commit-before", "claim", phaseAccepted} {
++		f := newFixture()
++		f.store.fault = fault
++		data, _ := json.Marshal(f.run())
++		if bytes.Contains(data, []byte("private")) || bytes.Contains(data, []byte("secret")) {
++			t.Fatal("private exception exported")
++		}
++	}
++}
++func TestCancelledOperationDoesNotBegin(t *testing.T) {
++	f := newFixture()
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	body, _ := json.Marshal(f.request)
++	if f.engine.Run(ctx, body).Code != "CANCELLED" || f.observer.acquires != 0 || f.store.commitCalls != 0 {
++		t.Fatal("cancelled operation began")
++	}
++}
++
++func TestCommitCASRecognizesReplayDespiteStaleLookup(t *testing.T) {
++	f := newFixture()
++	if f.run().Code != "DELIVERY_ACCEPTED" {
++		t.Fatal("initial failed")
++	}
++	f.store.lookupMiss = true
++	got := f.run()
++	if got.Code != "RECORDED_NO_REPLAY" || f.store.rows[f.request.OperationID].Phase != phaseAccepted || f.dispatcher.calls != 1 {
++		t.Fatalf("replay corrupted acceptance: %+v", got)
++	}
++}
++
++func TestUnverifiedRegistrationNeverBecomesSettled(t *testing.T) {
++	f := newFixture()
++	f.lease.proof.Registrations = []Registration{{ID: "shell:unknown", BirthSHA256: hash(1)}}
++	if f.run().Code != backgroundCustodyUnproven || f.store.commitCalls != 0 {
++		t.Fatal("unverified work accepted")
++	}
++}
++func TestRuntimeRevisionAndRegistryCannotChangeDuringLease(t *testing.T) {
++	for _, change := range []func(*fakeLease){func(l *fakeLease) { l.proof.RevisionSHA256 = hash(99) }, func(l *fakeLease) {
++		l.proof.Registrations = append(l.proof.Registrations, Registration{ID: "new:shell", BirthSHA256: hash(1), Verified: true})
++	}} {
++		for _, phase := range []int{1, 2, 3} {
++			f := newFixture()
++			f.lease.checkHook = func(n int) {
++				if n == phase {
++					change(f.lease)
++				}
++			}
++			got := f.run()
++			if got.Code == "DELIVERY_ACCEPTED" || f.dispatcher.calls != 0 {
++				t.Fatalf("registry/revision changed at %d", phase)
++			}
++		}
++	}
++}
++
++func TestConcurrentSameOperationHasOneDelivery(t *testing.T) {
++	first := newFixture()
++	second := newFixture()
++	second.store = first.store
++	second.dispatcher = first.dispatcher
++	second.engine.Store = first.store
++	second.engine.Dispatcher = first.dispatcher
++	var wait sync.WaitGroup
++	results := make(chan Outcome, 2)
++	for _, f := range []*fixture{first, second} {
++		wait.Add(1)
++		go func(f *fixture) { defer wait.Done(); results <- f.run() }(f)
++	}
++	wait.Wait()
++	close(results)
++	accepted := 0
++	for r := range results {
++		if r.Code == "DELIVERY_ACCEPTED" {
++			accepted++
++		} else if r.Code != "RECORDED_NO_REPLAY" {
++			t.Fatalf("unexpected concurrent outcome %s", r.Code)
++		}
++	}
++	if accepted != 1 || first.dispatcher.calls != 1 {
++		t.Fatal("duplicate delivery")
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
+new file mode 100644
+index 0000000000..4579c68402
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
+@@ -0,0 +1,239 @@
++package terminalmaintenance
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"sync"
++	"time"
++
++	"github.com/kandev/kandev/internal/task/models"
++)
++
++type fakeCanonicalProof struct {
++	mu        sync.Mutex
++	qualified bool
++	err       error
++	calls     int
++	failAt    int
++}
++
++func (r *fakeCanonicalProof) HasExactTerminalMaintenanceSettlement(context.Context, models.AgentDeliverySessionStateRequest, string) (bool, error) {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.calls++
++	return r.qualified && r.calls != r.failAt, r.err
++}
++
++func uid(n int) string   { return fmt.Sprintf("00000000-0000-0000-0000-%012d", n) }
++func hash(n byte) string { return fmt.Sprintf("%064x", n) }
++
++var fixtureNow = time.Unix(1800000000, 0)
++
++func fixtureRequest() Request {
++	b := Binding{CallerTaskID: uid(1), CallerSessionID: uid(2), WorkspaceID: uid(3), TaskID: uid(4), SessionID: uid(5), ProfileID: uid(6), ExecutionID: uid(7), IncarnationID: uid(8), HarnessGeneration: 2, PromptGeneration: 1, SubmissionID: "prompt:internal:" + uid(9), TerminalTurnID: uid(10), TerminalSequence: 23619, WakeupTurnID: uid(11), QueueEntryID: uid(12), QueuePosition: 121, QueuePayloadSHA256: hash(1), RootIdentitySHA256: hash(2), ControllerBirthSHA256: hash(3), AgentBirthSHA256: hash(4), PolicyRevisionSHA256: hash(5)}
++	b.StreamID = b.IncarnationID + ":g2"
++	return Request{Version: 1, OperationID: uid(13), Binding: b}
++}
++
++type fakeAuth struct {
++	principal Principal
++	err       error
++}
++
++func (a *fakeAuth) Authorize(context.Context, Binding) (Principal, error) { return a.principal, a.err }
++
++type fakeLease struct {
++	proof            Evidence
++	failCheck        int
++	checks, released int
++	checkHook        func(int)
++}
++
++func (l *fakeLease) Evidence() Evidence { return l.proof }
++func (l *fakeLease) Check(context.Context) error {
++	l.checks++
++	if l.checkHook != nil {
++		l.checkHook(l.checks)
++	}
++	if l.checks == l.failCheck {
++		return errors.New("synthetic-private-detail")
++	}
++	return nil
++}
++func (l *fakeLease) Release() { l.released++ }
++
++type fakeObserver struct {
++	lease    *fakeLease
++	err      error
++	acquires int
++}
++
++func (o *fakeObserver) Acquire(context.Context, Binding) (Lease, error) {
++	o.acquires++
++	return o.lease, o.err
++}
++
++type fakeStore struct {
++	lookupMiss                                             bool
++	mu                                                     sync.Mutex
++	snapshot                                               Snapshot
++	rows                                                   map[string]Receipt
++	commitCalls, claimCalls, acceptedCalls, uncertainCalls int
++	fault                                                  string
++	alterCommit, alterClaim, alterAccepted                 func(*Receipt)
++	commitHook, claimHook                                  func()
++	commitEvidenceHook                                     func(*Evidence)
++	lastUncertain                                          Receipt
++	reservedEntry                                          Reservation
++}
++
++func (s *fakeStore) Lookup(_ context.Context, id string) (Receipt, bool, error) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if s.fault == "lookup" {
++		return Receipt{}, false, errors.New("synthetic-secret")
++	}
++	r, ok := s.rows[id]
++	if s.lookupMiss {
++		return Receipt{}, false, nil
++	}
++	return r, ok, nil
++}
++func (s *fakeStore) Inspect(context.Context, Binding) (Snapshot, error) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if s.fault == "inspect" {
++		return Snapshot{}, errors.New("private")
++	}
++	return s.snapshot, nil
++}
++func (s *fakeStore) Commit(_ context.Context, c Commit) (Receipt, bool, error) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.commitCalls++
++	if s.commitEvidenceHook != nil {
++		s.commitEvidenceHook(&c.Evidence)
++	}
++	if s.commitHook != nil {
++		s.commitHook()
++	}
++	if s.fault == "commit-before" || s.snapshot != c.Snapshot {
++		return Receipt{}, false, errors.New("conflict")
++	}
++	if prior, ok := s.rows[c.Request.OperationID]; ok {
++		return prior, false, nil
++	}
++	b := c.Request.Binding
++	r := Receipt{OperationID: c.Request.OperationID, RequestSHA256: c.RequestSHA256, Binding: b, Phase: phaseCommitted, AuditSHA256: hash(8), Reservation: Reservation{EntryID: b.QueueEntryID, PayloadSHA256: b.QueuePayloadSHA256, Position: b.QueuePosition, ClaimID: uid(14), SubmissionID: "queue:" + uid(14), Durable: true, AdmissionReserved: true}, Settlement: Settlement{FullySettled: true, EffectState: "completed", WorkflowKey: "workflow.on_turn_complete:" + b.TerminalTurnID, WorkflowOutcome: "not_required", TerminalStreamID: b.StreamID, TerminalSequence: b.TerminalSequence, TerminalTurnID: b.TerminalTurnID, ClosedWakeupTurnID: b.WakeupTurnID}}
++	// This is a synthetic atomic-domain adapter, not a production SQL adapter.
++	// No state is published for the simulated pre-commit rollback fault.
++	if s.fault == "transaction-rollback" {
++		return Receipt{}, false, errors.New("rollback")
++	}
++	s.reservedEntry = r.Reservation
++	s.rows[r.OperationID] = r
++	if s.fault == "commit-after" {
++		return Receipt{}, false, errors.New("unknown result")
++	}
++	if s.alterCommit != nil {
++		s.alterCommit(&r)
++	}
++	return r, true, nil
++}
++func (s *fakeStore) ClaimDispatch(_ context.Context, r Receipt) (Receipt, bool, error) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.claimCalls++
++	if s.claimHook != nil {
++		s.claimHook()
++	}
++	if s.fault == "claim" {
++		return Receipt{}, false, errors.New("unknown")
++	}
++	old := s.rows[r.OperationID]
++	if old.Phase != phaseCommitted {
++		return old, false, nil
++	}
++	old.Phase = phaseDispatchAttempted
++	s.rows[r.OperationID] = old
++	if s.alterClaim != nil {
++		s.alterClaim(&old)
++	}
++	return old, true, nil
++}
++func (s *fakeStore) Accepted(_ context.Context, r Receipt, d Delivery) (Receipt, error) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.acceptedCalls++
++	if s.fault == phaseAccepted {
++		return Receipt{}, errors.New("unknown")
++	}
++	r.Phase = phaseAccepted
++	r.CompactionTurnID = d.TurnID
++	s.rows[r.OperationID] = r
++	if s.alterAccepted != nil {
++		s.alterAccepted(&r)
++	}
++	return r, nil
++}
++func (s *fakeStore) Uncertain(_ context.Context, r Receipt, _ string) error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.uncertainCalls++
++	s.lastUncertain = r
++	old, ok := s.rows[r.OperationID]
++	if ok && old.RequestSHA256 == r.RequestSHA256 && old.Binding == r.Binding && old.Phase != phaseAccepted {
++		old.Phase = phaseUncertain
++		s.rows[r.OperationID] = old
++	}
++	return nil
++}
++
++type fakeDispatcher struct {
++	mu     sync.Mutex
++	calls  int
++	err    error
++	modify func(*Delivery)
++}
++
++func (d *fakeDispatcher) Deliver(_ context.Context, b Binding, q Reservation) (Delivery, error) {
++	d.mu.Lock()
++	defer d.mu.Unlock()
++	d.calls++
++	v := Delivery{Accepted: true, SubmissionID: q.SubmissionID, EntryID: q.EntryID, TurnID: uid(15)}
++	if d.modify != nil {
++		d.modify(&v)
++	}
++	return v, d.err
++}
++
++type fixture struct {
++	request    Request
++	engine     *Engine
++	auth       *fakeAuth
++	observer   *fakeObserver
++	lease      *fakeLease
++	store      *fakeStore
++	dispatcher *fakeDispatcher
++	canonical  *fakeCanonicalProof
++	now        time.Time
++}
++
++func newFixture() *fixture {
++	r := fixtureRequest()
++	b := r.Binding
++	evidence := Evidence{Binding: b, RevisionSHA256: hash(6), ValidUntil: fixtureNow.Add(10 * time.Second), NativeCompleted: true, NativeAcknowledged: true, NativeHighWater: b.TerminalSequence, NativeAcknowledgedSequence: b.TerminalSequence, ForegroundIdle: true, NoAcceptedSuccessor: true, OrphanWakeupProven: true, NoCancelResetRoute: true, OriginalBirthVerified: true, BackgroundCoverageComplete: true, UnregisteredWorkAbsent: true, Registrations: []Registration{}}
++	snapshot := Snapshot{Binding: b, RevisionSHA256: hash(7), CanonicalTerminalState: "completed", EffectState: "block_resolved", ProjectedSequence: b.TerminalSequence, WakeupOpen: true, OriginalQueueHead: true, AdmissionAllowed: true, InstructionDisposition: InstructionRequired}
++	f := &fixture{request: r, auth: &fakeAuth{principal: Principal{b.CallerTaskID, b.CallerSessionID, b.WorkspaceID, true}}, lease: &fakeLease{proof: evidence}, store: &fakeStore{snapshot: snapshot, rows: map[string]Receipt{}}, dispatcher: &fakeDispatcher{}, now: fixtureNow}
++	f.observer = &fakeObserver{lease: f.lease}
++	f.canonical = &fakeCanonicalProof{qualified: true}
++	f.request.ExpectedSnapshotSHA256 = SnapshotDigest(evidence, snapshot)
++	f.engine = &Engine{Auth: f.auth, Observer: f.observer, Store: f.store, Dispatcher: f.dispatcher, Canonical: f.canonical, Now: func() time.Time { return f.now }}
++	return f
++}
++func (f *fixture) run() Outcome {
++	b, _ := json.Marshal(f.request)
++	return f.engine.Run(context.Background(), b)
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition.go b/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition.go
+new file mode 100644
+index 0000000000..aceeca19e4
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition.go
+@@ -0,0 +1,27 @@
++package terminalmaintenance
++
++import "context"
++
++const (
++	instructionCompletedNoReplay = "INSTRUCTION_COMPLETED_NO_REPLAY"
++	instructionHistoryUnproven   = "INSTRUCTION_HISTORY_UNPROVEN"
++)
++
++func instructionDispositionCode(disposition InstructionDisposition) string {
++	switch disposition {
++	case InstructionRequired:
++		return ""
++	case InstructionCompletedLinked, InstructionCompletedUnlinked:
++		return instructionCompletedNoReplay
++	default:
++		return instructionHistoryUnproven
++	}
++}
++
++func (e *Engine) instructionStillRequired(ctx context.Context, b Binding) string {
++	snapshot, err := e.Store.Inspect(ctx, b)
++	if err != nil || snapshot.Binding != b {
++		return instructionHistoryUnproven
++	}
++	return instructionDispositionCode(snapshot.InstructionDisposition)
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition_test.go
+new file mode 100644
+index 0000000000..49845fea74
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition_test.go
+@@ -0,0 +1,106 @@
++package terminalmaintenance
++
++import (
++	"encoding/json"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++// Store, custody and admission remain explicit fakes. These regressions guard
++// the core's no-replay decision; they do not qualify production adapters.
++func TestCompletedInstructionDoesNotReserveOrRedeliver(t *testing.T) {
++	for _, disposition := range []InstructionDisposition{
++		InstructionRequired, "", "unknown", "arbitrary", InstructionCompletedLinked, InstructionCompletedUnlinked,
++	} {
++		t.Run(string(disposition), func(t *testing.T) {
++			f := newFixture()
++			f.store.snapshot.InstructionDisposition = disposition
++			result := f.run()
++			if disposition == InstructionRequired {
++				require.Equal(t, "DELIVERY_ACCEPTED", result.Code)
++				require.Equal(t, 1, f.store.commitCalls)
++				require.Equal(t, 1, f.dispatcher.calls)
++				return
++			}
++			expected := instructionHistoryUnproven
++			if disposition == InstructionCompletedLinked || disposition == InstructionCompletedUnlinked {
++				expected = instructionCompletedNoReplay
++			}
++			require.Equal(t, expected, result.Code)
++			require.Equal(t, expected, f.run().Code)
++			require.Zero(t, f.store.commitCalls)
++			require.Zero(t, f.store.claimCalls)
++			require.Zero(t, f.dispatcher.calls)
++			require.Empty(t, f.store.rows)
++		})
++	}
++}
++
++func TestCompletionObservedAfterCommitOrClaimNeverDispatches(t *testing.T) {
++	for _, stage := range []string{"commit", "claim"} {
++		for _, disposition := range []InstructionDisposition{"", InstructionCompletedLinked, InstructionCompletedUnlinked} {
++			t.Run(stage+"/"+string(disposition), func(t *testing.T) {
++				f := newFixture()
++				change := func() { f.store.snapshot.InstructionDisposition = disposition }
++				if stage == "commit" {
++					f.store.alterCommit = func(*Receipt) { change() }
++				} else {
++					f.store.claimHook = change
++				}
++				expected := instructionCompletedNoReplay
++				if disposition == "" {
++					expected = instructionHistoryUnproven
++				}
++				require.Equal(t, expected, f.run().Code)
++				require.Zero(t, f.dispatcher.calls)
++				require.Equal(t, 1, f.store.commitCalls)
++				require.Equal(t, "RECORDED_NO_REPLAY", f.run().Code)
++				require.Zero(t, f.dispatcher.calls)
++			})
++		}
++	}
++}
++
++func TestInstructionDispositionCannotComeFromRequest(t *testing.T) {
++	f := newFixture()
++	body, err := json.Marshal(f.request)
++	require.NoError(t, err)
++	var fields map[string]any
++	require.NoError(t, json.Unmarshal(body, &fields))
++	fields["instruction_disposition"] = "required"
++	body, err = json.Marshal(fields)
++	require.NoError(t, err)
++	result := f.engine.Run(t.Context(), body)
++	require.Equal(t, "INVALID_REQUEST", result.Code)
++	require.Zero(t, f.observer.acquires)
++	require.Zero(t, f.store.commitCalls)
++	require.Zero(t, f.dispatcher.calls)
++}
++
++func TestInstructionReinspectionFailureRetainsNoReplayJournal(t *testing.T) {
++	for _, stage := range []string{"commit", "claim"} {
++		for _, failure := range []string{"read-error", "wrong-binding"} {
++			t.Run(stage+"/"+failure, func(t *testing.T) {
++				f := newFixture()
++				change := func() {
++					if failure == "read-error" {
++						f.store.fault = "inspect"
++					} else {
++						f.store.snapshot.Binding.ExecutionID = uid(90)
++					}
++				}
++				if stage == "commit" {
++					f.store.alterCommit = func(*Receipt) { change() }
++				} else {
++					f.store.claimHook = change
++				}
++				require.Equal(t, instructionHistoryUnproven, f.run().Code)
++				require.Equal(t, phaseUncertain, f.store.rows[f.request.OperationID].Phase)
++				require.Equal(t, "RECORDED_NO_REPLAY", f.run().Code)
++				require.Zero(t, f.dispatcher.calls)
++				require.Equal(t, 1, f.store.commitCalls)
++			})
++		}
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/qualification.go b/apps/backend/internal/orchestrator/terminalmaintenance/qualification.go
+new file mode 100644
+index 0000000000..0da2cb984a
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/qualification.go
+@@ -0,0 +1,144 @@
++package terminalmaintenance
++
++import (
++	"bytes"
++	"encoding/json"
++	"errors"
++	"io"
++	"regexp"
++	"strconv"
++	"time"
++)
++
++const backgroundCustodyUnproven = "BACKGROUND_CUSTODY_UNPROVEN"
++
++var uuidPattern = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
++var hashPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
++var submissionPattern = regexp.MustCompile(`^[a-z0-9:_-]{1,256}$`)
++
++func validUUID(v string) bool { return uuidPattern.MatchString(v) }
++func validHash(v string) bool { return hashPattern.MatchString(v) }
++func decodeRequest(body []byte) (Request, error) {
++	var r Request
++	if len(body) == 0 || len(body) > 8192 || !strictKeys(body, Request{}) {
++		return r, errors.New("invalid schema")
++	}
++	decoder := json.NewDecoder(bytes.NewReader(body))
++	decoder.DisallowUnknownFields()
++	if decoder.Decode(&r) != nil {
++		return r, errors.New("invalid request")
++	}
++	if decoder.Decode(new(any)) != io.EOF {
++		return r, errors.New("trailing data")
++	}
++	var fields map[string]json.RawMessage
++	if json.Unmarshal(body, &fields) != nil || !strictKeys(fields["binding"], Binding{}) || !validRequest(r) {
++		return r, errors.New("invalid binding")
++	}
++	return r, nil
++}
++
++// Token walking rejects duplicate keys rather than allowing last-value-wins.
++// Request and Binding are objects of scalars, with just one nested object.
++func strictKeys(body []byte, shape any) bool {
++	expectedBytes, _ := json.Marshal(shape)
++	var expected map[string]json.RawMessage
++	_ = json.Unmarshal(expectedBytes, &expected)
++	d := json.NewDecoder(bytes.NewReader(body))
++	token, err := d.Token()
++	if err != nil || token != json.Delim('{') {
++		return false
++	}
++	seen := map[string]bool{}
++	for d.More() {
++		key, err := d.Token()
++		if err != nil {
++			return false
++		}
++		name, ok := key.(string)
++		if !ok || seen[name] || expected[name] == nil {
++			return false
++		}
++		seen[name] = true
++		var value json.RawMessage
++		if d.Decode(&value) != nil {
++			return false
++		}
++	}
++	end, err := d.Token()
++	return err == nil && end == json.Delim('}') && len(seen) == len(expected) && d.Decode(new(any)) == io.EOF
++}
++func validRequest(r Request) bool {
++	b := r.Binding
++	for _, v := range []string{r.OperationID, b.CallerTaskID, b.CallerSessionID, b.WorkspaceID, b.TaskID, b.SessionID, b.ProfileID, b.ExecutionID, b.IncarnationID, b.TerminalTurnID, b.WakeupTurnID, b.QueueEntryID} {
++		if !validUUID(v) {
++			return false
++		}
++	}
++	for _, v := range []string{r.ExpectedSnapshotSHA256, b.QueuePayloadSHA256, b.RootIdentitySHA256, b.ControllerBirthSHA256, b.AgentBirthSHA256, b.PolicyRevisionSHA256} {
++		if !validHash(v) {
++			return false
++		}
++	}
++	return r.Version == 1 && b.HarnessGeneration > 0 && b.PromptGeneration > 0 && b.TerminalSequence > 0 && b.QueuePosition > 0 &&
++		b.StreamID == b.IncarnationID+":g"+strconv.FormatInt(b.HarnessGeneration, 10) && submissionPattern.MatchString(b.SubmissionID) && b.WakeupTurnID != b.TerminalTurnID
++}
++
++// SnapshotDigest is computed in a future authenticated prepare operation, not
++// from caller-supplied proof flags. Both server-owned revisions are required.
++func SnapshotDigest(e Evidence, s Snapshot) string {
++	return digest([]byte(e.RevisionSHA256 + ":" + s.RevisionSHA256))
++}
++func qualifiedSnapshotRevision(r Request, e Evidence, s Snapshot) bool {
++	return validHash(e.RevisionSHA256) && validHash(s.RevisionSHA256) && r.ExpectedSnapshotSHA256 == SnapshotDigest(e, s)
++}
++func qualify(r Request, e Evidence, s Snapshot, now time.Time) string {
++	b := r.Binding
++	if e.Binding != b || s.Binding != b {
++		return "OWNER_CHANGED"
++	}
++	if !qualifiedSnapshotRevision(r, e, s) {
++		return "SNAPSHOT_CHANGED"
++	}
++	if !now.Before(e.ValidUntil) || e.ValidUntil.After(now.Add(30*time.Second)) {
++		return "CUSTODY_EXPIRED"
++	}
++	if code := instructionDispositionCode(s.InstructionDisposition); code != "" {
++		return code
++	}
++	if code := qualifyNative(r.Binding, e); code != "" {
++		return code
++	}
++	if s.CanonicalTerminalState != "completed" || s.EffectState != "block_resolved" || s.ProjectedSequence != b.TerminalSequence || !s.WakeupOpen {
++		return "CANONICAL_TERMINAL_UNPROVEN"
++	}
++	if !s.OriginalQueueHead || !s.AdmissionAllowed {
++		return "QUEUE_ADMISSION_UNPROVEN"
++	}
++	return ""
++}
++func qualifyNative(b Binding, e Evidence) string {
++	if !e.NativeCompleted || !e.NativeAcknowledged || e.NativeHighWater != b.TerminalSequence || e.NativeAcknowledgedSequence != b.TerminalSequence {
++		return "NATIVE_TERMINAL_UNPROVEN"
++	}
++	if !e.ForegroundIdle || !e.NoAcceptedSuccessor || !e.OrphanWakeupProven || !e.NoCancelResetRoute || !e.OriginalBirthVerified {
++		return "ACTIVITY_OWNER_UNPROVEN"
++	}
++	if !e.BackgroundCoverageComplete || !e.UnregisteredWorkAbsent || !validRegistrations(e.Registrations) {
++		return backgroundCustodyUnproven
++	}
++	return ""
++}
++func validRegistrations(rows []Registration) bool {
++	if rows == nil || len(rows) > 256 {
++		return false
++	}
++	seen := map[string]bool{}
++	for _, row := range rows {
++		if !row.Verified || !submissionPattern.MatchString(row.ID) || !validHash(row.BirthSHA256) || seen[row.ID] {
++			return false
++		}
++		seen[row.ID] = true
++	}
++	return true
++}
+diff --git a/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go b/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go
+new file mode 100644
+index 0000000000..35d49499c5
+--- /dev/null
++++ b/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go
+@@ -0,0 +1,144 @@
++package sqlite
++
++import (
++	"context"
++	"database/sql"
++	"errors"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/kandev/kandev/internal/task/models"
++)
++
++var errMaintenanceProofReaderUnavailable = errors.New("canonical maintenance proof reader unavailable")
++
++// HasExactTerminalMaintenanceSettlement reads a single committed SQL snapshot.
++// It is not an API, authorization grant, custody lease or dispatch admission.
++// A maintenance writer must revalidate inside its guarded transaction, including
++// caller/profile/workspace/root, native custody and original queue reservation.
++// This method never settles a block/turn, writes a workflow receipt or repairs
++// missing schema. The existing Retry connection result contract is unchanged.
++func (r *Repository) HasExactTerminalMaintenanceSettlement(ctx context.Context, request models.AgentDeliverySessionStateRequest, wakeupTurnID string) (bool, error) {
++	if !validMaintenanceProofRequest(request, wakeupTurnID) {
++		return false, nil
++	}
++	if r == nil || r.ro == nil || r.db == nil || r.ro == r.db || r.ro.DriverName() != "sqlite3" {
++		return false, errMaintenanceProofReaderUnavailable
++	}
++	tx, err := r.ro.BeginTxx(ctx, &sql.TxOptions{ReadOnly: true})
++	if err != nil {
++		return false, err
++	}
++	defer func() { _ = tx.Rollback() }()
++	return r.hasExactTerminalMaintenanceSettlementTx(ctx, tx, request, wakeupTurnID)
++}
++
++func validMaintenanceProofRequest(request models.AgentDeliverySessionStateRequest, wakeupTurnID string) bool {
++	return validDeliverySessionStateRequest(request) && request.TaskID != "" && request.ExecutionID != "" && wakeupTurnID != "" && wakeupTurnID != request.TurnID
++}
++
++func (r *Repository) hasExactTerminalMaintenanceSettlementTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest, wakeupTurnID string) (bool, error) {
++	if !validMaintenanceProofRequest(request, wakeupTurnID) {
++		return false, nil
++	}
++	owned, err := r.hasExactMaintenanceOwnerTx(ctx, tx, request)
++	if err != nil || !owned {
++		return false, err
++	}
++	effect, err := r.loadTerminalDeliveryEffectTx(ctx, tx, request.StreamID, request.Sequence)
++	if err != nil || !exactMaintenanceTerminalMatches(request, effect) {
++		return false, err
++	}
++	settled, err := r.exactMaintenanceCanonicalStateTx(ctx, tx, request, effect)
++	if err != nil || !settled {
++		return false, err
++	}
++	valid, err := r.maintenanceTerminalDependenciesMatchTx(ctx, tx, request)
++	if err != nil || !valid {
++		return false, err
++	}
++	var closed int
++	err = tx.QueryRowxContext(ctx, r.db.Rebind(`
++		SELECT COUNT(*) FROM task_session_turns
++		WHERE id=? AND task_id=? AND task_session_id=? AND completed_at IS NOT NULL`),
++		wakeupTurnID, request.TaskID, request.SessionID).Scan(&closed)
++	return err == nil && closed == 1, err
++}
++
++func (r *Repository) exactMaintenanceCanonicalStateTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest, effect *models.AgentDeliveryEffect) (bool, error) {
++	settled, err := r.agentDeliveryTerminalFullySettledTx(ctx, tx, effect)
++	if err != nil || !settled {
++		return false, err
++	}
++	var disposition string
++	err = tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT outcome FROM agent_delivery_effects WHERE effect_key=?`),
++		"workflow.on_turn_complete:"+request.TurnID).Scan(&disposition)
++	if err != nil || disposition != models.DeliveryWorkflowOutcomeNotRequired {
++		return false, err
++	}
++	state, matches, err := loadDeliverySubmissionStateTx(ctx, tx, r.db, effect)
++	if err != nil || !matches || state != models.DeliverySubmissionState(request.Outcome) {
++		return false, err
++	}
++	latest, err := latestDeliveryTerminalSequenceTx(ctx, tx, r.db, effect)
++	return err == nil && latest == request.Sequence, err
++}
++
++func (r *Repository) hasExactMaintenanceOwnerTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest) (bool, error) {
++	var owners int
++	err := tx.QueryRowxContext(ctx, r.db.Rebind(`
++		SELECT COUNT(*) FROM task_sessions s
++		JOIN tasks t ON t.id=s.task_id
++		JOIN executors_running e ON e.session_id=s.id AND e.task_id=t.id
++		WHERE t.id=? AND t.archived_at IS NULL AND s.id=?
++		  AND s.queue_incarnation_id=? AND e.agent_execution_id=?
++		  AND s.state IN (?,?,?)`), request.TaskID, request.SessionID,
++		request.IncarnationID, request.ExecutionID, models.TaskSessionStateStarting,
++		models.TaskSessionStateRunning, models.TaskSessionStateWaitingForInput).Scan(&owners)
++	if err != nil || owners != 1 {
++		return false, err
++	}
++	generation, err := currentHarnessGenerationTx(ctx, tx, r.db, request)
++	return err == nil && generation == request.HarnessGeneration, err
++}
++
++func exactMaintenanceTerminalMatches(request models.AgentDeliverySessionStateRequest, effect *models.AgentDeliveryEffect) bool {
++	return effect != nil && effect.State == models.DeliveryEffectCompleted && effect.CompletedAt != nil &&
++		effect.SessionID == request.SessionID && effect.IncarnationID == request.IncarnationID &&
++		effect.HarnessGeneration == request.HarnessGeneration && effect.SubmissionID == request.SubmissionID &&
++		effect.TurnID == request.TurnID && effect.Outcome == request.Outcome
++}
++
++func (r *Repository) maintenanceTerminalDependenciesMatchTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest) (bool, error) {
++	for _, verify := range []func(context.Context, *sqlx.Tx, *sqlx.DB, models.AgentDeliverySessionStateRequest) (models.AgentDeliverySessionStateOutcome, error){
++		verifyTerminalProjectionTx, verifyTerminalSubmissionTx, verifySettledTurnTx, verifyNoOpenSessionTurnsTx,
++	} {
++		outcome, err := verify(ctx, tx, r.db, request)
++		if err != nil || outcome != "" {
++			return false, err
++		}
++	}
++	successors, err := countCurrentOwnerSuccessorsTx(ctx, tx, r.db, request)
++	if err != nil || successors != 0 {
++		return false, err
++	}
++	var openBlocks int
++	err = tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT COUNT(*) FROM session_recovery_blocks WHERE session_id=? AND state=?`),
++		request.SessionID, models.RecoveryBlockOpen).Scan(&openBlocks)
++	if err != nil || openBlocks != 0 {
++		return false, err
++	}
++	return r.maintenanceTerminalEnvelopeMatchesTx(ctx, tx, request)
++}
++
++func (r *Repository) maintenanceTerminalEnvelopeMatchesTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest) (bool, error) {
++	var retired int64
++	err := tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT retired_sequence FROM agent_delivery_cursors WHERE stream_id=?`), request.StreamID).Scan(&retired)
++	if err != nil {
++		return false, err
++	}
++	if retired >= request.Sequence {
++		return true, nil
++	}
++	outcome, err := verifyTerminalInboxTx(ctx, tx, r.db, request)
++	return err == nil && outcome == "", err
++}
+diff --git a/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go b/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go
+new file mode 100644
+index 0000000000..eee4abb573
+--- /dev/null
++++ b/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go
+@@ -0,0 +1,263 @@
++package sqlite
++
++import (
++	"context"
++	"encoding/json"
++	"testing"
++	"time"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/kandev/kandev/internal/task/models"
++	"github.com/stretchr/testify/require"
++)
++
++const maintenanceWakeupID = "closed-maintenance-wakeup"
++
++type maintenanceCanonicalProofReader interface {
++	HasExactTerminalMaintenanceSettlement(context.Context, models.AgentDeliverySessionStateRequest, string) (bool, error)
++}
++
++func newMaintenanceCanonicalFixture(t *testing.T, full bool) (*Repository, settledSessionStateFixture, maintenanceCanonicalProofReader) {
++	t.Helper()
++	repo, _, _, _ := newCompletionGateReadTestRepo(t)
++	reader, ok := any(repo).(maintenanceCanonicalProofReader)
++	require.True(t, ok, "canonical maintenance proof reader is not implemented")
++	f := seedSettledSessionStateFixture(t, repo, "maintenance-proof")
++	closedAt := time.Now().UTC()
++	require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: maintenanceWakeupID, TaskID: f.taskID, TaskSessionID: f.sessionID, StartedAt: closedAt, CompletedAt: &closedAt}))
++	event := terminalDeliveryEvent("maintenance-proof", f.submission, f.streamID, 2, "complete")
++	event.SessionID, event.IncarnationID = f.sessionID, f.incarnation
++	event.Payload, _ = json.Marshal(map[string]string{"type": "complete", "turn_id": f.turnID})
++	projectDeliveryEvent(t, repo, t.Context(), event)
++	changed, err := repo.SettleAgentDeliveryTerminal(t.Context(), f.streamID, 2, models.DeliverySubmissionCompleted, time.Time{})
++	require.NoError(t, err)
++	require.True(t, changed)
++	f.request.Sequence, f.request.Outcome = 2, string(models.DeliverySubmissionCompleted)
++	if full {
++		now := time.Now().UTC()
++		workflow := &models.AgentDeliveryEffect{EffectKey: "workflow.on_turn_complete:" + f.turnID,
++			EffectType: "workflow.on_turn_complete", State: models.DeliveryEffectCompleted,
++			TaskID: f.taskID, SessionID: f.sessionID, IncarnationID: f.incarnation,
++			HarnessGeneration: 1, SubmissionID: f.submission, StreamID: f.streamID,
++			Sequence: 2, TurnID: f.turnID, Outcome: "not_required", CompletedAt: &now}
++		changed, err = repo.RecordAgentDeliveryWorkflowOutcome(t.Context(), f.taskID, workflow)
++		require.NoError(t, err)
++		require.True(t, changed)
++		changed, err = repo.CompleteAgentDeliveryTerminalSettlement(t.Context(), "agent_delivery.terminal:"+f.streamID+":2", now)
++		require.NoError(t, err)
++		require.True(t, changed)
++	}
++	return repo, f, reader
++}
++
++func maintenanceProofRows(t *testing.T, db *sqlx.DB) string {
++	t.Helper()
++	var snapshot []any
++	for _, table := range []string{"tasks", "task_sessions", "executors_running", "harness_session_generations", "task_session_turns", "agent_delivery_submissions", "agent_delivery_effects", "agent_delivery_cursors", "session_recovery_blocks"} {
++		rows, err := db.Queryx("SELECT * FROM " + table + " ORDER BY rowid")
++		require.NoError(t, err)
++		var values []any
++		for rows.Next() {
++			row, err := rows.SliceScan()
++			require.NoError(t, err)
++			values = append(values, row)
++		}
++		require.NoError(t, rows.Err())
++		require.NoError(t, rows.Close())
++		snapshot = append(snapshot, values)
++	}
++	body, err := json.Marshal(snapshot)
++	require.NoError(t, err)
++	return string(body)
++}
++
++// @covers AC-PLATFORM-DELIVERY-RETENTION-003.2
++// @covers AC-PLATFORM-DELIVERY-RETENTION-003.3
++func TestTerminalMaintenanceCanonicalProofReadsFullSettlementWithoutWrites(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	before := maintenanceProofRows(t, repo.db)
++	for range 2 {
++		qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++		require.NoError(t, err)
++		require.True(t, qualified)
++	}
++	require.Equal(t, before, maintenanceProofRows(t, repo.db), "proof read mutated canonical state")
++}
++
++func TestTerminalMaintenanceCanonicalProofRejectsBlockResolvedOnly(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, false)
++	before := maintenanceProofRows(t, repo.db)
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.False(t, qualified, "block resolution was treated as full settlement")
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
++
++func TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence(t *testing.T) {
++	for name, query := range map[string]string{
++		"block-resolved":         `UPDATE agent_delivery_effects SET state='block_resolved' WHERE effect_type='agent_delivery.terminal_settlement'`,
++		"missing-full":           `UPDATE agent_delivery_submissions SET fully_settled_at=NULL`,
++		"wrong-terminal":         `UPDATE agent_delivery_submissions SET terminal_sequence=777`,
++		"missing-wakeup":         `DELETE FROM task_session_turns WHERE id='closed-maintenance-wakeup'`,
++		"wrong-disposition":      `UPDATE agent_delivery_effects SET outcome='no_automatic_transition' WHERE effect_type='workflow.on_turn_complete'`,
++		"missing-completed-time": `UPDATE agent_delivery_effects SET completed_at=NULL WHERE effect_type='agent_delivery.terminal_settlement'`,
++		"state-mismatch":         `UPDATE agent_delivery_submissions SET state='cancelled'`,
++		"missing-workflow":       `DELETE FROM agent_delivery_effects WHERE effect_type='workflow.on_turn_complete'`,
++		"unfinished-workflow":    `UPDATE agent_delivery_effects SET completed_at=NULL WHERE effect_type='workflow.on_turn_complete'`,
++		"foreign-workflow":       `UPDATE agent_delivery_effects SET session_id='foreign' WHERE effect_type='workflow.on_turn_complete'`,
++		"unfinished-turn":        `UPDATE task_session_turns SET completed_at=NULL`,
++		"projection":             `UPDATE agent_delivery_cursors SET projected_sequence=0`,
++		"execution":              `UPDATE executors_running SET agent_execution_id='replacement'`,
++		"archived":               `UPDATE tasks SET archived_at=CURRENT_TIMESTAMP`,
++		"outcome":                `UPDATE agent_delivery_submissions SET outcome='failed'`,
++	} {
++		t.Run(name, func(t *testing.T) {
++			repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++			qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.True(t, qualified, "negative case lacked a positive control")
++			_, err = repo.db.Exec(query)
++			require.NoError(t, err)
++			before := maintenanceProofRows(t, repo.db)
++			qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.False(t, qualified)
++			require.Equal(t, before, maintenanceProofRows(t, repo.db))
++		})
++	}
++}
++
++func TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.True(t, qualified)
++	before := maintenanceProofRows(t, repo.db)
++	for name, mutate := range map[string]func(*models.AgentDeliverySessionStateRequest){
++		"task":              func(r *models.AgentDeliverySessionStateRequest) { r.TaskID = "foreign" },
++		"session":           func(r *models.AgentDeliverySessionStateRequest) { r.SessionID = "foreign" },
++		"execution":         func(r *models.AgentDeliverySessionStateRequest) { r.ExecutionID = "foreign" },
++		"incarnation":       func(r *models.AgentDeliverySessionStateRequest) { r.IncarnationID = "foreign" },
++		"stream":            func(r *models.AgentDeliverySessionStateRequest) { r.StreamID = "foreign" },
++		"submission":        func(r *models.AgentDeliverySessionStateRequest) { r.SubmissionID = "foreign" },
++		"turn":              func(r *models.AgentDeliverySessionStateRequest) { r.TurnID = "foreign" },
++		"generation":        func(r *models.AgentDeliverySessionStateRequest) { r.HarnessGeneration++ },
++		"sequence":          func(r *models.AgentDeliverySessionStateRequest) { r.Sequence++ },
++		"missing-task":      func(r *models.AgentDeliverySessionStateRequest) { r.TaskID = "" },
++		"missing-execution": func(r *models.AgentDeliverySessionStateRequest) { r.ExecutionID = "" },
++	} {
++		t.Run(name, func(t *testing.T) {
++			request := f.request
++			mutate(&request)
++			qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.False(t, qualified)
++		})
++	}
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
++
++func TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors(t *testing.T) {
++	for _, mode := range []string{"wakeup", "generation", "submission", "independent-block"} {
++		t.Run(mode, func(t *testing.T) {
++			repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++			qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.True(t, qualified)
++			seedMaintenanceProofSuccessor(t, repo, f, mode)
++			before := maintenanceProofRows(t, repo.db)
++			qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.False(t, qualified)
++			require.Equal(t, before, maintenanceProofRows(t, repo.db))
++		})
++	}
++}
++
++func seedMaintenanceProofSuccessor(t *testing.T, repo *Repository, f settledSessionStateFixture, mode string) {
++	t.Helper()
++	switch mode {
++	case "wakeup":
++		require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: "unowned-wakeup", TaskID: f.taskID, TaskSessionID: f.sessionID, StartedAt: time.Now().UTC()}))
++	case "generation":
++		require.NoError(t, repo.CreateHarnessSessionGeneration(t.Context(), &models.HarnessSessionGeneration{SessionID: f.sessionID, IncarnationID: f.incarnation, Generation: 2, NativeSessionID: "successor", CreationReason: "test"}))
++	case "submission":
++		_, err := repo.PrepareAgentDeliverySubmission(t.Context(), &models.AgentDeliverySubmission{ID: "in-flight-successor", SessionID: f.sessionID, IncarnationID: f.incarnation, HarnessGeneration: 1, OwnerGeneration: 2, PayloadHash: "successor-hash", Payload: []byte("synthetic successor"), State: models.DeliverySubmissionDispatching})
++		require.NoError(t, err)
++	case "independent-block":
++		require.NoError(t, repo.UpsertSessionRecoveryBlock(t.Context(), &models.SessionRecoveryBlock{ID: "independent-proof-block", SessionID: f.sessionID, IncarnationID: f.incarnation, ExpectedGeneration: 1, Reason: "mcp_auth_required", ConsumerReference: "mcp", State: models.RecoveryBlockOpen}))
++	}
++}
++
++func TestTerminalMaintenanceCanonicalProofSupportsRetiredEnvelopeOnlyWithCheckpoint(t *testing.T) {
++	for _, retired := range []bool{false, true} {
++		t.Run(map[bool]string{false: "unretired", true: "retired"}[retired], func(t *testing.T) {
++			repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++			qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.True(t, qualified)
++			_, err = repo.db.Exec(`DELETE FROM agent_delivery_inbox`)
++			require.NoError(t, err)
++			if retired {
++				_, err = repo.db.Exec(`UPDATE agent_delivery_cursors SET retired_sequence=2`)
++				require.NoError(t, err)
++			}
++			before := maintenanceProofRows(t, repo.db)
++			qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.Equal(t, retired, qualified)
++			require.Equal(t, before, maintenanceProofRows(t, repo.db))
++		})
++	}
++}
++
++func TestTerminalMaintenanceCanonicalProofUsesReaderSnapshotDuringWriter(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	before := maintenanceProofRows(t, repo.db)
++	tx, err := repo.db.BeginTxx(t.Context(), nil)
++	require.NoError(t, err)
++	defer func() { _ = tx.Rollback() }()
++	_, err = tx.Exec(`UPDATE agent_delivery_effects SET completed_at=NULL`)
++	require.NoError(t, err)
++	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
++	defer cancel()
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(ctx, f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.True(t, qualified, "reader did not preserve the last committed snapshot")
++	require.NoError(t, tx.Rollback())
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
++
++func TestTerminalMaintenanceCanonicalProofReaderFailureIsNotProof(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.True(t, qualified)
++	before := maintenanceProofRows(t, repo.db)
++	require.NoError(t, repo.ro.Close())
++	qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.Error(t, err)
++	require.False(t, qualified)
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
++
++func TestTerminalMaintenanceCanonicalProofRefusesWriterAsReader(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.True(t, qualified)
++	original := repo.ro
++	repo.ro = repo.db
++	qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	repo.ro = original
++	require.ErrorIs(t, err, errMaintenanceProofReaderUnavailable)
++	require.False(t, qualified)
++}
++
++func TestTerminalMaintenanceCanonicalProofNilRepositoryIsUnavailable(t *testing.T) {
++	_, f, _ := newMaintenanceCanonicalFixture(t, true)
++	var missing *Repository
++	qualified, err := missing.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.ErrorIs(t, err, errMaintenanceProofReaderUnavailable)
++	require.False(t, qualified)
++}
+diff --git a/docs/plans/terminal-wakeup-maintenance/activation-contract.md b/docs/plans/terminal-wakeup-maintenance/activation-contract.md
+new file mode 100644
+index 0000000000..f0daf3f907
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/activation-contract.md
+@@ -0,0 +1,61 @@
++# Maintainer integration and activation contract
++
++This is a source candidate, not a supported installed command. Engine.Run is unregistered. No new MCP tool, HTTP route, permission grant or operator identity is supplied by this patch. Default construction returns ADAPTERS_UNAVAILABLE. The engine's authority, custody and transactional mutation adapters remain synthetic in tests. Pass2 adds a real SQLite canonical proof reader and engine-to-reader integration; it does not qualify the real controller or production mutation Store.
++
++## Exact reserved integration work
++
++1. **Existing authenticated entrypoint.** Obtain the caller from trusted Kandev provenance, validate the exact current primary Coordinator task/session/backlink and same workspace, then the bound original target/profile/execution/incarnation/generations. Authenticator must derive MaintenanceAllowed from the existing separately bound maintenance disposition. A request body, saved prompt, peer message, possession of an operation UUID or role boolean is not a grant. Repeat authorization inside the domain CAS, including revocation/session changes during preflight. No alternate caller or new credential is permitted.
++2. **Original-runtime custody adapter.** Through its retained authenticated controller client, acquire a short exact-execution admission/custody lease, binding kernel birth tokens, foreground/accepted/cancel/reset/route ownership and the orphan wakeup. Supply completed/acknowledged exact native terminal proof and an independently complete, versioned background registration collection, including live/detached items and unregistered-work coverage. Preserve every registration and running workload. Check and compare the same proof before commit, after commit and immediately before native delivery. Legacy BackgroundWorkSnapshot has only workloads/captured_at, without revision/completeness/freeze. The process probe does not establish this lease. Neither list emptiness nor sleeping processes qualify. Missing/unsupported evidence must remain BACKGROUND_CUSTODY_UNPROVEN or CUSTODY_UNAVAILABLE.
++3. **Atomic domain adapter.** Implement Store using the existing lifecycle/turn/delivery/reset/cancel/queue guards and same authoritative writer transaction. CAS the complete observed vector; reserve only the exact original FIFO head with its unchanged payload and normal admission; record a legitimate not_required outcome from that *actual reservation*, never queue presence; close only the proved orphan; fully settle the exact terminal through existing domain predicates. Commit a versioned journal/audit, original entry claim and durable per-session admission fence in the same transaction. Normal admissions must honor that fence. No external SQL repair or partially transactional adapter is acceptable. Commit returns created=false for an already-journaled operation, including a stale preflight lookup. Only created=true may proceed.
++4. **Existing native delivery adapter.** Deliver only the durable reserved submission ID and unchanged original payload to the retained original runtime. No provider launch/resume, fallback, global FIFO drain, replacement actor or copied prompt is allowed. ClaimDispatch must persist dispatch_attempted first; exactly one claimant proceeds. Crash/unknown outcomes retain the journal and fence. Repeated requests are lookup-only, even if a commit or delivery outcome is uncertain. A separately bound disposition is needed to recover an uncertain operation.
++5. **Independent semantic/integration review.** The current work contains local tests and normal commit hooks, not an independent reviewer approval. The runtime lease, atomic adapter, normal-admission fence and existing native exactly-once submission semantics must be reviewed together before exposure. No publication is attempted because earlier external publication was rejected. Route this local source package to the existing orchestrator/lifecycle maintainer; do not ask the Human to approve plan compaction again.
++
++The first two missing native/store capabilities are substantive integration dependencies, not optional wiring that can be replaced by returning true, empty lists, mocked adapters, a captured turn event or an unverified ledger. This candidate deliberately does not register or fabricate their implementations. It does not claim to have independently established current live background absence.
++
++## Operation and evidence schema
++
++The wire request is exactly terminalmaintenance.Request: version1, fresh operation_id UUID, binding, expected_snapshot_sha256. Strict parsing rejects unknown, duplicate, case-alias and missing keys and payloads over8192 bytes. Binding includes the authenticated caller task/session/workspace; original target task/session/profile/execution/incarnation/harness+prompt generation; exact stream/submission/terminal sequence/captured turn/wakeup; original FIFO entry/position/payload hash; and registered physical-root, original controller/agent birth and workflow-policy hashes. ExpectedSnapshotSHA256 is derived from *both server-owned revisions* by a future authenticated preparation operation. No proof flags, authority, command, plan or credential is accepted in JSON.
++
++Use the full wakeup and original entry from retained 45c4 pass2 evidence. Do not complete missing queue/root/policy fingerprints from task names or prefix guesses. The incident-bound template in deployment evidence is intentionally invalid until a future authenticated prepare operation supplies these pins and Root binds a fresh operation ID. A changed principal, target, epoch, root, queue, policy or proof is a denial, never a fallback.
++
++DELIVERY_ACCEPTED means only durable admission of the one reserved instruction. RECORDED_NO_REPLAY is not authorization to send it again. Neither means compaction completed or canonical settlement may be skipped. Receipt validation requires canonical fully_settled, completed effect, exact terminal identity, exact no-transition workflow key, proved wakeup closure and durable normal reservation.
++
++## Atomic audit and rollback
++
++Audit/journal must retain operation ID/request digest, authoritative actor revision, original scope, proof revisions/coverage and background digest/counts, before/after state hashes, original entry/claim/submission identity, exact workflow/terminal bindings and phase. Never include prompt, plan, environment, provider command or credential content. Interface failure codes are closed literals; dependency exception text is not reflected.
++
++Before commit: any failed predicate aborts the whole writer transaction, including reservation and audit. After commit: there is no blind inverse of terminal/workflow history and no requeue of a possibly accepted message. Preserve journal/fence and unknown status. A later explicit disposition must re-observe exact custody and native submission acceptance before any continuation. Accepted proof cannot be downgraded into permission to resend. Installation rollback must preserve this journal schema and refuse to restore an incompatible writer after any committed operation.
++
++## Installation prerequisites
++
++No live install, restart, binary/module replacement or target operation is authorized here. This code is compiled Go, not a per-request Python module. Current core hashes alone do not attest an exact reproducible source/hotfix superset. Preserve all existing core fixes, UI/native pair and deployed broker controls. In particular d6e9 curation includes the 0297 capture fixes; retain the exact current module and unchanged broker/wrapper/client/guard. Their source is outside this candidate.
++
++A normal container recreate changes original process identities and cannot meet the current retained-runtime contract. No preserving core/controller handover is established by this patch. Before any activation, the lifecycle maintainer must qualify such a preserving operation with exact source/build provenance and all affected custody/fence/rollback obligations, or explicitly disposition the identity conflict under separately reserved authority. A conventional deployment, if separately authorized later, must use kandev-safe-deploy; this document does not authorize one. Do not assume a hot-module swap can activate compiled Go or install a new observer into the retained controller.
++
++## One finite future Root acceptance
++
++Only after those reviewed prerequisites and a separately bound activation/reconciliation operation, Root admits one exact operation for the unchanged owner and *original* queued entry. No additional message or reconnect is sent. Require the canonical submission's fully_settled_at and exact terminal binding, completed terminal effect and matching legitimate workflow proof; original wakeup closed with no successor swept; original entry consumed once through its durable claim/submission; one original-session compaction receipt linked to that entry/new turn; one supported current plan read of the complete body strictly below200000 bytes; original owner/profile/cwd/source/runtime/queue and background custody preserved. Any uncertainty stops, with no automatic retry or workload replay.
++
++No currently runnable acceptance or activation command is supplied: the actual adapters, semantic review and preserving exposure above are not qualified. This is the precise remaining maintainer dependency, not a renewal of metadata-objective approval.
++
++## Escalation pass1: concrete transaction seam
++
++`messagequeue.Service.WithExactOrdinaryHeadTransaction` now provides a source-only, backend-internal shared-writer seam. It rejects a different writer handle and nil callback, holds the existing queue admission and repository/session transaction guards, and reserves only a matching ordinary FIFO head. The payload hash covers content/model/plan mode/attachments/metadata and producer kind. Actual normal dispatch-claim persistence occurs before the callback; queue presence is not a substitute. A callback failure, deferred SQL commit failure, changed remaining FIFO, changed claim or changed queue policy aborts everything. Missing dispatch schema is an error, not permission to install it in the operation. Existing ordinary reserve paths are unchanged.
++
++This removes the need to hand-roll a second independent queue transaction in a future Store adapter. It is NOT that complete adapter: the callback must still implement real canonical turn/terminal/workflow verification, operation journal and the normal-admission fence under authenticated runtime custody. It must not open a second transaction, perform external I/O, run asynchronously, or infer policy from this helper's successful return. No API/tool calls this seam, and it never dispatches. The real SQLite tests use synthetic domain marker/audit SQL and do not attest genuine canonical settlement or native coverage.
++
++The shared-writer seam is qualified only for the exact sqlite3 writer. Its private tests include real callback/deferred-constraint/panic rollback, but do not promise that every possible I/O/commit error proves no commit occurred. A future Store must write the immutable operation journal and fence in that same transaction and treat ambiguous commit results as lookup-only, never automatic reservation or resend. The new seam parses durable editor expiry as an absolute instant, rejects malformed/zero timestamps, and preserves the registration. The broader legacy queue suite has an independently reproduced canonical-base auto-merge lease-test failure; it is not reported as green or skipped.
++
++## Escalation pass2: canonical readback and existing native limits
++
++The source candidate now requires a backend-owned `CanonicalReader`. After a newly created Commit and again after its durable dispatch claim, the engine calls `HasExactTerminalMaintenanceSettlement` before native delivery. It derives exact task/session/execution/incarnation/harness/stream/sequence/submission/captured-turn and closed-wakeup selection from the already-validated Binding, never a second caller claim. A missing reader stops before Commit; false/unavailable readback records uncertainty without dispatch and without reflecting private dependency errors. The same operation remains lookup-only. Existing Retry connection semantics remain unchanged; its delivery-recovery `settled` response is not used by this path.
++
++The concrete repository reader uses a dedicated deferred/read-only SQLite pool. It requires the current nonarchived task/session/execution/incarnation/generation; exact completed terminal effect and full-settlement association; exact matching completed workflow receipt with outcome `not_required`; consistent terminal submission state/outcome and latest terminal; projected cursor and retained envelope or retirement checkpoint; closed captured turn; the exact original wakeup row still present and closed; no open turn, in-flight successor or independent recovery block. It creates no schema and performs no write. A writer-pool alias, nil/unavailable reader and unsupported driver fail closed. Its private transaction predicate can be reused inside a future task-owned guarded writer; an external read snapshot cannot replace the writer CAS/fence.
++
++Actual SQLite/domain fixtures qualify those SQL predicates and their engine wiring. Authentication, original-runtime custody, normal queue reservation, operation Commit/fence and native delivery remain explicit fakes in the combined engine tests. The synthetic workflow receipt is test data supplied through the normal repository method; these tests do not establish a real guarded reservation as its cause. The production Store must still establish that cause from the actual original claim and atomically preserve the queue, proof and audit. No current target receipt or workflow outcome was inserted.
++
++The audit also distinguishes existing capabilities instead of claiming no native evidence route exists. `RuntimeLease` in `agent/runtime/agentctl/availability.go` pins an immutable runtime binding and checks retirement; `InspectDeliveryRecordEvidence` reads authenticated exact descriptors under that binding. Neither freezes per-execution foreground/background registration or proves complete detached/unregistered-work custody. The existing `agent.background.probe` is a point-in-time liveness classifier. Its own contract ignores pre-turn descendants and can return `settled` after an unreadable orphan candidate is skipped. Four existing fake-table tests demonstrate those limits without reading any live process/environment. No probe or authenticated target RPC was called here. These mechanisms cannot be substituted for the frozen custody contract merely because they use the word lease or settled.
++
++Consequently the remaining activation dependency is still substantive: a genuine original-controller execution/background admission lease, production canonical Store/journal/fence integration, independently reviewed existing-auth exposure, and a preserving compiled-core/controller activation. No code or observation in this source-only pass establishes that the retained controller can acquire a new lease without replacement. A normal recreate violates its pinned original birth identity. Do not activate a hot Python module, use reconnect, or fabricate orphan/workflow proof as a substitute. All source-only improvements remain unregistered and uninstalled.
++
++Custody evidence is now copied into engine-owned registration storage before callbacks and copied again for Store, preserving unknown-nil versus verified-empty. In-place updates with an unchanged revision can no longer revise the comparison baseline. This does not cure an unsynchronized or incomplete native producer; Lease.Evidence must still provide a coherent snapshot. A partial Acquire failure releases any returned lease without committing or dispatching. No workload registration is stopped, deleted or rewritten by this handling.
+diff --git a/docs/plans/terminal-wakeup-maintenance/n384-retained-adapters.md b/docs/plans/terminal-wakeup-maintenance/n384-retained-adapters.md
+new file mode 100644
+index 0000000000..6144a8c849
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/n384-retained-adapters.md
+@@ -0,0 +1,92 @@
++# N384 retained-controller compatibility disposition
++
++Request `8aedd7c7-539e-43af-ae04-6f34afefd1df` owns this source-only follow-through.
++Historical c120 and45c4 remain unchanged. No installation, registration or live operation is admitted.
++
++## Completed objective supersedes delivery checklist
++
++The supplied changed evidence says original-owner compaction already executed to168595 bytes,
++version `5ef558ec-fd21-4f8f-9878-a258a7f8bee0`, SHA256
++`19abcfd7f55d6d631ea2beecc2120babd544eb7860abe18d1241c8f6bf5b1b2c`.
++This is supplied incident context, not a fresh observation or a new domain proof produced here.
++Its original-entry causal linkage and canonical full settlement remain unknown. Do not infer
++current queue/wakeup/runtime state from the older45c4 evidence or invent missing UUIDs.
++
++The earlier activation contract's requirement to deliver the original entry and obtain a new
++linked compaction receipt is superseded for this incident. The existing result must be preserved.
++Neither small plan size nor missing linkage licenses another reservation, delivery or compaction.
++Do not fabricate a workflow disposition, original-entry linkage or successful settlement.
++
++## Concrete source correction
++
++The unregistered engine now requires Store's server-owned InstructionDisposition. Only required
++may continue. Missing/invalid/unknown or completed linked/unlinked values stop before Commit;
++changed/failed readback after commit or claim stops dispatch and retains uncertain/no-replay state.
++The request schema is unchanged and rejects a caller-supplied disposition. A required value must
++describe this bound instruction's causal state, not generic terminal state or queue presence.
++
++The future real Store must cover disposition in its authoritative revision/CAS and derive/recheck
++it within the same writer transaction/admission fence. Reinspection is sampled detection only.
++The synthetic positive fixture explicitly supplies required so all other side effects are reachable.
++The producer, mutation Store, fence, authenticator and dispatcher in those fixtures remain fakes.
++No code here constructs a successful real controller lease or workflow proof from test booleans.
++
++## Architectural boundary
++
++The source controller exposes a runtime binding/retirement RuntimeLease, authenticated delivery
++descriptor readers, and background map snapshots. Those do not own all per-execution foreground,
++accepted prompt, route/reset/cancel and background registration admissions coherently. Codex's
++reader releases its map lock before returning, admits registration afterwards, and returns the
++same empty collection for healthy-empty and several unavailable/mismatched states. Per-workload
++Revision and a capture timestamp do not prove collection completeness or unregistered-work absence.
++CloseAdmission begins permanent teardown, cancels lifetime work and invokes BeginStop; it is not
++a reversible preserving lease.
++
++Retained-process adoption reconnects to an existing server, retaining its existing compiled routes
++and in-memory state. It does not install a new producer, reconstruct unobserved registration history,
++or add a dynamic custody protocol. No supported source hot-reload/state handover implementing that
++protocol is present in the inspected controller. Newly compiled Go cannot become that old process's
++code through a per-request Python module. Restart/recreate changes birth identity; injection of a
++new observer is forbidden. These routes cannot activate a newly implemented complete producer for
++the retained actor under the unchanged contract.
++
++Historical backend/agentctl binary hashes are not a complete reproducible source/capability
++attestation. No live descriptor/process/binary query was performed. Consequently this is a proven
++incompatibility of the proposed new-code activation methods, plus absence of a qualified existing
++mechanism in inspected source, not an assertion that an unqueried real server was capability-probed.
++Actual retained support cannot be certified. A producer that reports unsupported is safe; it is not
++the complete versioned custody producer requested.
++
++The production SQLite Store would depend on that genuine lease and a lawful causal outcome for
++the already-completed instruction. The existing same-writer queue seam and independent reader do
++not supply those facts. Adding a journal/fence table alone would not establish them; manufacturing
++not_required from queue presence would violate the frozen contract. No partial Store or fake
++producer is advertised as implemented. No new normal intake/startup behavior is installed or registered.
++
++## Smallest preserving disposition and prerequisites
++
++Keep the old runtime, registrations, completed result and queue untouched. Preserve unknown linkage
++as unknown. The existing orchestrator/lifecycle maintainer must first establish a genuinely existing
++compatible retained-controller capability from authoritative source/build/protocol provenance, or
++separately disposition an alternative that preserves work while changing the incompatible custody/
++birth premise. A prospective custody protocol for newly launched controllers cannot retroactively
++prove full coverage of this old execution. This is an architectural/provenance decision, not renewed
++Human approval of compaction and not a request for a diagnostic replay.
++
++Complete native coverage must precede any real Store writer. Then independently qualify one
++same-writer transaction tying authorized causal history, lawful exact reservation only if still
++required, orphan closure, workflow/full settlement, immutable journal and normal-intake/startup
++fence. For this already-completed incident the writer must reconcile existing evidence without new
++delivery. No acceptance operation is qualified by this package.
++
++A future build proposal requires exact running core/controller source/build provenance and every
++still-required hotfix, including the separate Python operations lineage. The retired .local-hotfix
++history is not the current binary manifest. Historical hashes alone cannot produce a reproducible
++all-hotfix superset. No build/exposure/rollback recipe is falsely certified here; no binary or module
++is replaced. A future installation must retain journal/fence schema compatibility and cannot blindly
++reverse terminal/workflow history or requeue an uncertain submission. Conventional deployment, if
++ever separately admitted, must use kandev-safe-deploy and still resolve the retained-birth conflict.
++
++Only after those conditions and a separately bound operation may Root verify canonical full
++settlement and original-entry linkage of the already-completed result, plus one supported bounded
++current-plan read below200000 bytes. Unknown linkage stops; it never requests another compaction.
+diff --git a/docs/plans/terminal-wakeup-maintenance/plan.md b/docs/plans/terminal-wakeup-maintenance/plan.md
+new file mode 100644
+index 0000000000..5aa308b264
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/plan.md
+@@ -0,0 +1,30 @@
++# Terminal/wakeup maintenance implementation
++
++Spec: ../../specs/terminal-wakeup-maintenance/spec.md
++
++Authorized scope is source implementation and isolated tests only. Deployment and target activation remain held.
++
++N384 changed objective: compaction has already completed. Read `n384-retained-adapters.md`
++before any exposure work. Historical requirements for another queue delivery/new compaction
++receipt do not apply to this incident; missing linkage never authorizes replay.
++
++1. `task-01-engine.md`: strict request/auth/scope validation, trusted proof gate and no-replay journaled engine; private regression tests. Sequential.
++2. `task-02-exposure.md`: review legacy runtime/repository boundaries and record exact adapter/installation prerequisites and future Root contract; source regression for reconnect's false certificate if testable offline. Sequential.
++
++Canonical base: upstream/main f675a554a5b984cdb6d141c6e9f6a91e50d33694, fetched and verified before worktree creation. No product task source or live metadata changes. No semantic PR publication is authorized; previously rejected external publication is not retried. Local commits and broker result carry the candidate.
++
++Checks: `GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go test -race -count=1 ./internal/orchestrator/terminalmaintenance`; `go vet ./internal/orchestrator/terminalmaintenance`; focused orchestrator tests only if pinned offline dependencies are available. Existing 33 source/private cases remain characterized evidence, not candidate integration acceptance.
++
++Current result: task01 complete (28 race-enabled engine tests, 59 including named subcases); task02 integration/exposure BLOCKED as detailed in activation-contract.md. Focused existing orchestrator test passed. No integration or installed-equivalence claim.
++
++Escalation pass1 adds task03, complete: concrete exact-head shared-writer queue/domain transaction with real private SQLite rollback proof. Task02 remains blocked on genuine native custody, full canonical/admission-fence adapter, semantic review and preserving exposure. No target probe or activation occurred.
++
++Escalation pass2 task04 is complete: a genuine read-only canonical settlement proof reader with real SQLite/domain fixtures; preserve the public Retry connection semantics and all live state. This is not the missing canonical mutation adapter or original-runtime custody lease.
++
++Current pass2 verification: real SQLite canonical proof10/42, full engine34/75, unchanged queue seam13/31, and four existing fake-table native-probe characterization tests pass. Vet and SQL guard pass. Mandatory canonical readback and immutable custody evidence are now implemented in source. Task02 remains blocked: genuine original-controller admission/background custody, production mutation Store/journal/fence, independent review and preserving activation are not fabricated or qualified by these tests.
++
++N384 adds a server-owned instruction-disposition guard before reservation and after commit/claim.
++Unknown/completed instruction history cannot lead to new delivery. Source tests characterize actual
++legacy background snapshot limitations. Production custody/Store/fence integration remains blocked
++by the retained-runtime compatibility boundary documented in the N384 supplement, not implemented
++by those tests or replaced by another reader. No route or API is registered.
+diff --git a/docs/plans/terminal-wakeup-maintenance/task-01-engine.md b/docs/plans/terminal-wakeup-maintenance/task-01-engine.md
+new file mode 100644
+index 0000000000..0d824eb3fb
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/task-01-engine.md
+@@ -0,0 +1,17 @@
++---
++id: 01
++title: Guarded terminal maintenance engine
++status: done
++wave: 1
++depends_on: []
++plan: plan.md
++spec: ../../specs/terminal-wakeup-maintenance/spec.md
++parallelism: sequential
++---
++Implement `apps/backend/internal/orchestrator/terminalmaintenance`. Require exact authenticated scope and complete original-runtime evidence; CAS/reserve/settle/audit atomically through the domain adapter; never dispatch without verified canonical full settlement and durable original-entry reservation. Duplicate IDs and uncertain crash phases never reissue delivery. Negative tests cover every identity/proof field, missing adapters/reservations, stale evidence, crash boundaries and private-output rejection.
++
++Check: `GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go test -race -count=1 ./internal/orchestrator/terminalmaintenance` from apps/backend. No registration or installation. New trust or persistence integration remains task02's explicit dependency, not a fake adapter.
++
++Result: guarded engine implemented; race-enabled private adapter tests pass. This does not implement or attest the production adapters in task02.
++
++Pass2 hardening preserves the existing stable-custody contract: Evidence registration storage is copied independently at observation and Store handoff, so in-place mutation cannot rewrite the expected snapshot. A nonnil lease returned with an acquisition error is released. New red/green cases exercise all three lease-check phases, Store aliasing and partial-acquire cleanup. The new mandatory canonical readback is recorded in task04; no production exposure or runtime lease implementation is inferred.
+diff --git a/docs/plans/terminal-wakeup-maintenance/task-02-exposure.md b/docs/plans/terminal-wakeup-maintenance/task-02-exposure.md
+new file mode 100644
+index 0000000000..a64a511d12
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/task-02-exposure.md
+@@ -0,0 +1,15 @@
++---
++id: 02
++title: Exposure and preserving activation qualification
++status: blocked
++wave: 2
++depends_on: [01]
++plan: plan.md
++spec: ../../specs/terminal-wakeup-maintenance/spec.md
++parallelism: sequential
++---
++Record exact native background custody/lease and atomic-domain adapters still needed, installed binary/module provenance, future immutable request schema, audit/rollback phases and separately bound Root acceptance. Do not register a public tool/handler or activate on the retained runtime. Current absence of complete background proof remains explicit. No broader deployment, trust grant or workload replay is authorized.
++
++Check: source-bound contract tests and exact artifact hashes. Semantic integration review is required before exposure; no external publication or unrecorded reviewer approval is claimed.
++
++Result: exact integration/exposure contract documented. Existing native snapshot has no complete custody lease, and no atomic terminal+wakeup+normal FIFO reservation adapter exists. Neither boolean claims nor private SQL are substituted. Source integration and independent semantic review remain prerequisites before a live operation can be qualified.
+diff --git a/docs/plans/terminal-wakeup-maintenance/task-03-shared-writer.md b/docs/plans/terminal-wakeup-maintenance/task-03-shared-writer.md
+new file mode 100644
+index 0000000000..6ac6a24020
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/task-03-shared-writer.md
+@@ -0,0 +1,19 @@
++---
++id: 03
++title: Exact ordinary FIFO reservation and shared-writer domain transaction
++status: done
++wave: 2
++depends_on: [01]
++plan: plan.md
++spec: ../../specs/terminal-wakeup-maintenance/spec.md
++parallelism: sequential
++---
++Escalation c120 pass1 implements a backend-internal transaction seam rather than leaving all reservation guarantees behind a mocked Store. It uses the exact existing queue writer, session admission, immutable incarnation, active-task, transfer, auto-run, edit and send-now guards. It accepts only the exact ordinary head and full dispatch-input hash. It creates the normal durable dispatch claim, deletes just that head and invokes bounded domain SQL in the same transaction. It commits or rolls back together; no stale-row cleanup, dispatch, acknowledgement, forced drain or retry occurs.
++
++The callback receives only reservation metadata and the shared SQL transaction. Fingerprints reject callback changes to the remaining FIFO, claim collection or queue policy. This does not implement native custody, canonical orphan/terminal policy, the durable maintenance-admission fence or a public route. Production use still needs the task02 integration contract.
++
++Verification: 13 real private SQLite tests (31 with named subcases) under `go test -race -run '^TestExactHeadTransaction' ./internal/orchestrator/messagequeue`. Tests prove original-claim/domain commit, domain-error, deferred-commit-error and panic rollback, policy/claim/FIFO preservation, wrong identity/head/hash/position denial, no duplicate consumption, same-writer enforcement, no schema installation, and archive/auto-run/reservation/local-and-durable-editor denial. The domain SQL is a synthetic marker/audit table; this is not actual canonical settlement or owner acceptance.
++
++The seam is intentionally qualified only for the shared sqlite3 writer. Other drivers fail before mutation; PostgreSQL semantics are not claimed.
++
++The added durable-editor case first failed: the legacy SQL text comparison can treat a future non-UTC expiry as expired. The new seam reads that exact lease as a parsed instant and compares absolute times, failing closed on an unreadable or zero parsed row. Explicit-offset future, expired and malformed timestamps are covered without deleting the registration. Only the new seam uses this correction; the existing canonical auto-merge test fails with the same timezone-shaped fixture on the verified upstream base. Its failing full-package result is retained rather than skipped or represented as green.
+diff --git a/docs/plans/terminal-wakeup-maintenance/task-04-canonical-proof.md b/docs/plans/terminal-wakeup-maintenance/task-04-canonical-proof.md
+new file mode 100644
+index 0000000000..53201bfe29
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/task-04-canonical-proof.md
+@@ -0,0 +1,25 @@
++---
++id: 04
++title: Read exact canonical settlement proof without recovery side effects
++status: done
++wave: 3
++depends_on: [01, 03]
++plan: plan.md
++requirements: [REQ-PLATFORM-DELIVERY-RETENTION-003]
++acceptance_criteria: [AC-PLATFORM-DELIVERY-RETENTION-003.2, AC-PLATFORM-DELIVERY-RETENTION-003.3]
++system_design: ../../specs/platform/system-design/backend-agent-delivery-retention.md
++---
++
++Escalation pass2 retains the existing Retry connection result contract. Its `settled` response describes delivery recovery and is not the stronger maintenance certificate. Do not change it or call it on the target.
++
++Implement a backend-internal repository proof reader using the existing canonical effect/submission/workflow predicates in one read-only/deferred snapshot. Require exact task/session/execution/incarnation/current generation, fully-settled terminal association, completed terminal effect and matching completed workflow proof, closed captured turn, no open wakeup/other turn, no in-flight successor or independent recovery block. Accept retained compact terminal evidence only with the matching retirement checkpoint when the inbox envelope has been pruned. No API/tool registers it. Native custody, caller/profile/workspace/physical-root authorization, actual queue reservation and transaction CAS remain independent obligations; a snapshot is not a lease or dispatch grant.
++
++Checks: real private SQLite fixtures through normal domain projection/settlement and workflow methods; a positive control before every mutation; wrong/missing/stale identity, block-resolved-only, missing/incomplete/foreign proof, open wakeup, successor/generation/execution replacement, archived task, read failure, retired/unretired missing envelope; unchanged row snapshots and a nonblocking reader while the writer owns an uncommitted change. No source task state or live database is used. Lifecycle ownership/stale-proof scenarios map to003.2; no writes/replay/recovery operations map to003.3. Pause/resume, installation and native delivery remain excluded because this component is read-only and unregistered.
++
++Exact targeted command: `GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go test -trimpath -race -count=1 -v -run '^TestTerminalMaintenanceCanonicalProof' ./internal/task/repository/sqlite` from apps/backend. Run focused existing terminal state/retention tests and unchanged core/queue contract checks; preserve the known canonical-base auto-merge test failure rather than bypass it. Use normal commit hooks. No live activation is authorized.
++
++The reader is now mandatory in the unregistered engine after Commit and after ClaimDispatch. The SQLite implementation requires the exact `not_required` disposition and original closed-wakeup row. Engine+real-SQL integration keeps authentication/custody/domain reservation/native dispatch mocked and labels that boundary explicitly. No API/tool or caller grant is added. Public Retry connection behavior is preserved.
++
++Result: 10 real SQLite proof tests/42 named cases pass under `-trimpath -race`; the full engine suite passes34 tests/75 named cases, including actual SQLite readback with auth/custody/mutation/delivery fakes. Existing queue transaction13/31 and four selected fake-table probe-limit cases pass. `go vet` for both changed packages and SQL guard pass. The broader queue auto-merge failure remains the independently reproduced canonical-base failure in pass1; no full-suite green or PostgreSQL qualification is claimed. No native/controller/target operation or installation occurred.
++
++Verification also exposed an in-place registry alias in the earlier source candidate: copying Evidence by value retained shared registration backing storage. The engine now pins its own registration snapshot and gives Store a separate copy, preserving nil versus verified-empty. In-place adapter changes at each lease boundary and coordinated Store/raw-lease mutation fail closed; returned partial leases are released on Acquire failure. These correct the existing task01 stable-proof/lease-lifetime contract, without changing the required native coverage or granting a substitute lease.
+diff --git a/docs/specs/terminal-wakeup-maintenance/spec.md b/docs/specs/terminal-wakeup-maintenance/spec.md
+new file mode 100644
+index 0000000000..8b3406841e
+--- /dev/null
++++ b/docs/specs/terminal-wakeup-maintenance/spec.md
+@@ -0,0 +1,40 @@
++---
++status: draft
++created: 2026-11-26
++updated: 2026-11-26
++owner: kandev
++---
++
++# Exact terminal/wakeup maintenance candidate
++
++Status: source candidate, not installed. Request c120266e-5f09-424f-bde0-0257e5c3c672 explicitly authorizes implementation following the retained 45c4 diagnosis. Historical diagnosis remains BLOCKED.
++
++The existing terminal can be completed/acknowledged natively while canonical settlement lacks workflow proof and a different wakeup turn remains open. Generic reconnect success is not a full-settlement certificate. A queued successor justifies `not_required` only after actual guarded reservation, never from presence alone.
++
++Provide a reusable backend-owned maintenance engine. Authentication is injected from the existing authenticated maintainer/Coordinator context, never JSON caller claims. Bind operation, exact caller task/session/workspace, target task/session/profile, execution/incarnation/generation/prompt, original terminal/sequence, wakeup, original FIFO entry/content and physical root identity by opaque hashes. No credential/model/session substitution, launch, cancellation, restart, workflow move or forced drain is permitted.
++
++A trusted original-runtime lease must prove native terminal completion/ack, no accepted successor/foreground/cancel/reset/route work, exact original kernel birth identity and orphan wakeup ownership, complete stable background registration coverage and retained active work. Unknown coverage is a denial. Nonempty live background registrations may remain only under that explicit custody lease; no work is stopped or deleted.
++
++The transactional store must atomically CAS the exact snapshot, reserve the exact original FIFO head through normal admission, establish the legitimate no-transition workflow receipt from that reservation, settle only the proven wakeup/terminal, verify canonical fully_settled binding, journal/audit the operation and original-entry claim. The engine must reject a missing reservation or a `block_resolved`/generic `settled` response. Normal native delivery must consume the durable submission ID once. No automatic retry occurs at any crash boundary; repeat operation IDs return the durable receipt without dispatch.
++
++The implementation remains fail-closed/unregistered until real authenticated lease and atomic-domain adapters are reviewed. Current BackgroundWorkSnapshot lacks a collection revision, completeness attestation and freeze lease; a timed process probe or empty list cannot satisfy this contract. No source candidate may advertise a working live command without those prerequisites.
++
++Rollback before commit is the store transaction's full abort. After durable commit or dispatch attempt, never blindly reverse terminal/workflow history or requeue an accepted message: retain the journal and reconcile exact outcome under a separate bound operation. Audit contains metadata hashes/identities, not prompt, plan, credentials or workload content. Root's later acceptance requires canonical full settlement, one original-entry-linked compaction receipt and a supported bounded current plan read <200000 bytes.
++
++The exact FIFO reservation/domain join must use the same authoritative writer and all normal queue guards. Unknown/stale/reserved/durable heads are refused without cleanup or skipping ahead. A domain callback may not mutate the remaining queue, dispatch claim or auto-run policy. Callback and deferred commit failures must restore the original entry and roll back domain/audit changes. New schema installation is never an operation fallback.
++
++The engine must independently reread actual canonical settlement after the committed operation and immediately before native delivery, using a backend-owned reader. Store receipt booleans cannot substitute for the exact completed SQL terminal/submission/workflow binding and retained closed wakeup row. Missing rows, a different workflow disposition, unresolved wakeups/successors or read failure deny delivery and preserve an uncertain, non-replayable operation. A read snapshot does not authorize mutation or replace original-runtime custody, the actual reservation's domain cause, or the writer transaction/fence.
++
++For an instruction already completed, unknown original-entry linkage is evidence debt, not
++authority to reserve/deliver it again. The trusted Store must derive the bound instruction's
++disposition from authoritative causal history, include it in its revision/CAS and revalidate it
++inside the writer transaction/admission fence. Only explicit required may enter a new-delivery
++path; unknown, unavailable and completed linked/unlinked states stop. Readback after commit and
++after dispatch claim also stops on changed/unknown completion. These reads are sampled detection,
++not a substitute for native custody or normal-admission fencing.
++
++N384 reports compaction already complete. Historical acceptance clauses above describing a new
++entry delivery/new compaction receipt are superseded for that incident by preservation of the
++existing result and independent canonical/linkage proof, without another delivery. The source
++guard is not an already-completed reconciliation writer, a complete custody producer, or a
++production transactional Store. See the N384 activation supplement for the exact boundary.

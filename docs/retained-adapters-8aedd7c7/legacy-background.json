@@ -1,0 +1,9 @@
+{
+  "bytes": 1587,
+  "sha256": "b0232905cb4bf0ba34799c336a2265c4793f8d0089570ef26df0a35e02474581",
+  "raw_utf8": "=== RUN   TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations\n=== RUN   TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/missing-client\n=== RUN   TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/closed\n=== RUN   TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/wrong-session\n=== RUN   TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/healthy-empty\n--- PASS: TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations (0.00s)\n    --- PASS: TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/missing-client (0.00s)\n    --- PASS: TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/closed (0.00s)\n    --- PASS: TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/wrong-session (0.00s)\n    --- PASS: TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations/healthy-empty (0.00s)\n=== RUN   TestLegacyBackgroundSnapshotDoesNotHoldRegistrationAdmission\n--- PASS: TestLegacyBackgroundSnapshotDoesNotHoldRegistrationAdmission (0.00s)\n=== RUN   TestCodexBackgroundPaginationAndPartialFailure\n2026-11-26T03:05:29.768-0500\t\u001b[33mWARN\u001b[0m\tlogger/logger.go:245\tfailed to fetch background terminals\t{\"thread_id\": \"thread-1\", \"error\": \"Codex app-server RPC error -32603: internal error fetching page 2\"}\n--- PASS: TestCodexBackgroundPaginationAndPartialFailure (0.01s)\n=== RUN   TestCodexBackgroundSnapshotGeneration\n--- PASS: TestCodexBackgroundSnapshotGeneration (0.00s)\nPASS\nok  \tgithub.com/kandev/kandev/internal/agentctl/server/adapter/transport/codexappserver\t1.059s\n",
+  "top_level_passes": 4,
+  "named_passes": 8,
+  "race": true,
+  "returncode": 0
+}

@@ -1,0 +1,30 @@
+{
+  "cases": {
+    "core-final": {
+      "top_level_passes": 38,
+      "named_passes": 95
+    },
+    "canonical-sqlite": {
+      "top_level_passes": 10,
+      "named_passes": 42
+    },
+    "exact-queue": {
+      "top_level_passes": 13,
+      "named_passes": 31
+    },
+    "probe-limits": {
+      "top_level_passes": 4,
+      "named_passes": 4
+    },
+    "legacy-background": {
+      "top_level_passes": 4,
+      "named_passes": 8
+    }
+  },
+  "total_top_level": 69,
+  "total_named": 180,
+  "prior_61_152": "retained core/canonical/queue/probe coverage passes; additional no-replay/native characterization cases added",
+  "canonical_base_full_queue_failure": "retained unchanged baseline receipt, not a full queue suite green",
+  "production_adapters_tested": false,
+  "native_examples": "actual Codex source methods with private synthetic data/protocol only, no target provider observation"
+}

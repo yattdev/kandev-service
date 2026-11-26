@@ -1,0 +1,84 @@
+{
+  "kind": "OFFLINE_SOURCE_FIXTURES_ONLY_NOT_TARGET_PREPARATION_OR_ACCEPTANCE",
+  "cwd": "/home/ayattara/Code/kandev-source/.support-worktrees/terminal-reconcile-c120266e/apps/backend",
+  "source_commit": "7f742e03c88a163687123a889bb2a8be8745ac51",
+  "env": {
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOSUMDB": "off"
+  },
+  "tool": "existing Go1.26 SDK",
+  "argv": [
+    [
+      "go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-v",
+      "./internal/orchestrator/terminalmaintenance"
+    ],
+    [
+      "go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-v",
+      "./internal/task/repository/sqlite",
+      "-run",
+      "^TestTerminalMaintenance"
+    ],
+    [
+      "go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-v",
+      "./internal/orchestrator/messagequeue",
+      "-run",
+      "^TestExactHeadTransaction"
+    ],
+    [
+      "go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-v",
+      "./internal/agentctl/server/adapter/transport/codexappserver",
+      "-run",
+      "^(TestLegacyBackground|TestCodexBackgroundPaginationAndPartialFailure|TestCodexBackgroundSnapshotGeneration)"
+    ],
+    [
+      "go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-v",
+      "./internal/agentctl/server/process/probe",
+      "-run",
+      "^(TestOrphanScan_EnvironmentReadError_NeverUnknown|TestOrphanScan_NoEnvironmentCapability_DescendantOnlyResult|TestProbeWithReader_AllDescendantsPreTurn_Settled|TestProbeWithReader_RootAbsentYieldsUnknown)$"
+    ],
+    [
+      "go",
+      "vet",
+      "./internal/orchestrator/terminalmaintenance",
+      "./internal/task/repository/sqlite",
+      "./internal/orchestrator/messagequeue",
+      "./internal/agentctl/server/adapter/transport/codexappserver"
+    ],
+    [
+      "go",
+      "run",
+      "./cmd/sqlguard",
+      "./internal"
+    ]
+  ],
+  "native_auth_custody_Store_fence_dispatch_fixtures": "explicit mocks in engine; real private SQLite in domain/queue reader tests; private actual source/protocol background methods",
+  "actual_target_execution_authorized": false,
+  "no_replay_red": "private Go overlay omits only new instruction disposition checks; red receipt is not an upstream-baseline failure"
+}

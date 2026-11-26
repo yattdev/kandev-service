@@ -1,0 +1,27 @@
+{
+  "state": "NOT_QUALIFIED_NOT_ADMITTED_NO_EXECUTABLE_COMMAND",
+  "completion_already_occurred": true,
+  "forbidden": [
+    "another compaction payload",
+    "original-entry reservation merely to create workflow proof",
+    "queue replay or forced drain",
+    "probe/observer installation into retained controller",
+    "restart/rebind/new actor under unchanged original-birth contract",
+    "workflow or causal proof fabricated from queue/plan/bodyboolean"
+  ],
+  "required_before_any_separately_bound_operation": [
+    "authoritative compatible original-controller custody/protocol and complete epoch/generation/background admission coverage",
+    "canonical causal disposition for already-completed instruction; missing linkage remains unknown",
+    "real same-writer Store/journal with normal-intake/startup fence and independent canonical reader",
+    "independent native/Store/admission semantic integration review",
+    "exact all-hotfix source/build/rollback and qualified preserving activation"
+  ],
+  "future_acceptance_only_after_qualified": [
+    "canonical fully_settled terminal/workflow proof for the real existing cause",
+    "genuine original-entry linkage to the already-completed compaction, without creating another delivery",
+    "one supported complete current-plan read below200000B",
+    "unchanged original caller/task/session/profile/cwd/runtime birth/source/background registrations/FIFO/resources"
+  ],
+  "unknown_means": "STOP_NO_REPLAY_NOT_RETRY",
+  "current_command": null
+}

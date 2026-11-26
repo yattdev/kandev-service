@@ -1,0 +1,10 @@
+{
+  "apps/backend/internal/agent/runtime/agentctl/availability.go": "144f61b9a4072039ef175478fbee6811f3ded771e197813889fdde25eed0533f",
+  "apps/backend/internal/agent/runtime/lifecycle/delivery_record_evidence.go": "12d832625aa5e99cae09189346b6a67992fd88c493bcd9655535bcf54cd6e544",
+  "apps/backend/internal/agentctl/types/streams/background_work_contract.go": "a49e25a106217f23a68b4bb021583be55c4bd4d75c7888ce82cb1730104edc52",
+  "apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_work.go": "ec9b857f28af9539fa16b97852ff4a27c61c4324f5e5b9093641fb43c1efdc7e",
+  "apps/backend/internal/agentctl/server/process/manager.go": "41719ba3c620a9fe1c8db16af404f1bf495c8324afc64ba1f92b9552dfc9d2a9",
+  "apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go": "2ecc84ee02b51972b50dd53b1c26950f426e8401e011be0b9d82890e0451545b",
+  "apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go": "2d493a9e65e22c32d58c9193898a3ede7fb360773344734e4d6b0cac55d99e00",
+  "apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go": "758f218c2be3a4364c9bf09a6f4f69f83b7add637f4f947a0f742634cc6f6347"
+}

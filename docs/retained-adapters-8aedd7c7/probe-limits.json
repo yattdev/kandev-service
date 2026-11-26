@@ -1,0 +1,9 @@
+{
+  "bytes": 599,
+  "sha256": "a47a54befea7b302371f5d80d7a29764325257efdb2cc5e30cd9ff7844924edb",
+  "raw_utf8": "=== RUN   TestOrphanScan_EnvironmentReadError_NeverUnknown\n--- PASS: TestOrphanScan_EnvironmentReadError_NeverUnknown (0.00s)\n=== RUN   TestOrphanScan_NoEnvironmentCapability_DescendantOnlyResult\n--- PASS: TestOrphanScan_NoEnvironmentCapability_DescendantOnlyResult (0.00s)\n=== RUN   TestProbeWithReader_AllDescendantsPreTurn_Settled\n--- PASS: TestProbeWithReader_AllDescendantsPreTurn_Settled (0.00s)\n=== RUN   TestProbeWithReader_RootAbsentYieldsUnknown\n--- PASS: TestProbeWithReader_RootAbsentYieldsUnknown (0.00s)\nPASS\nok  \tgithub.com/kandev/kandev/internal/agentctl/server/process/probe\t1.013s\n",
+  "top_level_passes": 4,
+  "named_passes": 4,
+  "race": true,
+  "returncode": 0
+}

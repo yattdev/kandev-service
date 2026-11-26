@@ -1,0 +1,462 @@
+diff --git a/apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_custody_limit_test.go b/apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_custody_limit_test.go
+new file mode 100644
+index 0000000000..618ea4a9db
+--- /dev/null
++++ b/apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_custody_limit_test.go
+@@ -0,0 +1,61 @@
++package codexappserver
++
++import (
++	"testing"
++
++	"github.com/kandev/kandev/internal/common/logger"
++	protocol "github.com/kandev/kandev/pkg/codexappserver"
++	"github.com/stretchr/testify/require"
++)
++
++// This characterizes the actual legacy reader, without connecting a provider.
++// An empty response cannot be promoted into verified-empty custody evidence.
++func TestLegacyBackgroundEmptyResponseDoesNotProveAbsentRegistrations(t *testing.T) {
++	for _, mode := range []string{"missing-client", "closed", "wrong-session", "healthy-empty"} {
++		t.Run(mode, func(t *testing.T) {
++			a := NewAdapter(nil, logger.Default())
++			a.threadID = "synthetic-thread"
++			a.client = &protocol.Client{}
++			session := a.threadID
++			if mode != "healthy-empty" {
++				a.backgrounds["synthetic-work"] = protocol.BackgroundTerminal{ItemID: "synthetic-work", ProcessID: "synthetic-process"}
++			}
++			switch mode {
++			case "missing-client":
++				a.client = nil
++			case "closed":
++				a.closed = true
++			case "wrong-session":
++				session = "different-thread"
++			}
++			rows, err := a.ListBackgroundWorkloads(t.Context(), session)
++			require.NoError(t, err)
++			require.Empty(t, rows)
++			if mode != "healthy-empty" {
++				require.Len(t, a.backgrounds, 1, "reading must preserve existing registrations")
++			}
++		})
++	}
++}
++
++func TestLegacyBackgroundSnapshotDoesNotHoldRegistrationAdmission(t *testing.T) {
++	a := NewAdapter(nil, logger.Default())
++	a.threadID = "synthetic-thread"
++	a.client = &protocol.Client{}
++	before, err := a.BackgroundWorkSnapshot(t.Context())
++	require.NoError(t, err)
++	require.Empty(t, before.Workloads)
++	registered := make(chan struct{})
++	go func() {
++		a.mu.Lock()
++		a.backgrounds["synthetic-work"] = protocol.BackgroundTerminal{ItemID: "synthetic-work", ProcessID: "synthetic-process"}
++		a.mu.Unlock()
++		close(registered)
++	}()
++	<-registered
++	after, err := a.BackgroundWorkSnapshot(t.Context())
++	require.NoError(t, err)
++	require.Len(t, after.Workloads, 1)
++	require.Empty(t, before.Workloads)
++	require.Equal(t, "synthetic-work", after.Workloads[0].WorkID)
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/contract.go b/apps/backend/internal/orchestrator/terminalmaintenance/contract.go
+index 9ffc1aac01..c868f8f70f 100644
+--- a/apps/backend/internal/orchestrator/terminalmaintenance/contract.go
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/contract.go
+@@ -84,0 +85 @@ type Snapshot struct {
++	InstructionDisposition                          InstructionDisposition
+@@ -85,0 +87,12 @@ type Snapshot struct {
++
++// InstructionDisposition is derived by Store from authoritative causal history,
++// never from the request, plan size or an asserted completion flag. Unknown
++// history cannot authorize reservation or delivery of the instruction again.
++type InstructionDisposition string
++
++const (
++	InstructionRequired          InstructionDisposition = "required"
++	InstructionCompletedLinked   InstructionDisposition = "completed_linked"
++	InstructionCompletedUnlinked InstructionDisposition = "completed_unlinked"
++)
++
+@@ -105,0 +119,8 @@ type Receipt struct {
++
++const (
++	phaseCommitted         = "committed"
++	phaseDispatchAttempted = "dispatch_attempted"
++	phaseAccepted          = "accepted"
++	phaseUncertain         = "uncertain"
++)
++
+@@ -122,0 +144,3 @@ type Commit struct {
++// Its revision and transaction CAS must cover InstructionDisposition, deriving
++// and revalidating required from causal history under the same admission fence.
++// Queue presence, plan size and a caller's completion assertion are insufficient.
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/engine.go b/apps/backend/internal/orchestrator/terminalmaintenance/engine.go
+index 433282ce4e..82b0f2685c 100644
+--- a/apps/backend/internal/orchestrator/terminalmaintenance/engine.go
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/engine.go
+@@ -80 +80 @@ func (e *Engine) commitAndDeliver(ctx context.Context, commit Commit, lease Leas
+-	if !qualifiedReceipt(request, fingerprint, receipt) || receipt.Phase != "committed" {
++	if !qualifiedReceipt(request, fingerprint, receipt) || receipt.Phase != phaseCommitted {
+@@ -85,0 +86,3 @@ func (e *Engine) commitAndDeliver(ctx context.Context, commit Commit, lease Leas
++	if code := e.instructionStillRequired(ctx, request.Binding); code != "" {
++		return e.uncertain(ctx, request, fingerprint, code)
++	}
+@@ -102 +105 @@ func (e *Engine) deliver(ctx context.Context, request Request, fingerprint strin
+-	if !qualifiedReceipt(request, fingerprint, claimed) || claimed.Phase != "dispatch_attempted" || claimed.Reservation != receipt.Reservation || claimed.Settlement != receipt.Settlement {
++	if !qualifiedReceipt(request, fingerprint, claimed) || claimed.Phase != phaseDispatchAttempted || claimed.Reservation != receipt.Reservation || claimed.Settlement != receipt.Settlement {
+@@ -107,0 +111,3 @@ func (e *Engine) deliver(ctx context.Context, request Request, fingerprint strin
++	if code := e.instructionStillRequired(ctx, request.Binding); code != "" {
++		return e.uncertain(ctx, request, fingerprint, code)
++	}
+@@ -122 +128 @@ func (e *Engine) recordAcceptance(ctx context.Context, request Request, fingerpr
+-	if err != nil || !qualifiedReceipt(request, fingerprint, accepted) || accepted.Phase != "accepted" || accepted.CompactionTurnID != delivery.TurnID || accepted.Reservation != claimed.Reservation || accepted.Settlement != claimed.Settlement {
++	if err != nil || !qualifiedReceipt(request, fingerprint, accepted) || accepted.Phase != phaseAccepted || accepted.CompactionTurnID != delivery.TurnID || accepted.Reservation != claimed.Reservation || accepted.Settlement != claimed.Settlement {
+@@ -150 +156 @@ func recorded(request Request, fingerprint string, receipt Receipt) Outcome {
+-	if receipt.Phase != "committed" && receipt.Phase != "dispatch_attempted" && receipt.Phase != "accepted" && receipt.Phase != "uncertain" {
++	if receipt.Phase != phaseCommitted && receipt.Phase != phaseDispatchAttempted && receipt.Phase != phaseAccepted && receipt.Phase != phaseUncertain {
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go
+index 0c2f6c3d5b..af06e339cb 100644
+--- a/apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go
+@@ -24 +24 @@ func TestExactOperationAcceptsOneOriginalEntry(t *testing.T) {
+-	if got.Code != "DELIVERY_ACCEPTED" || got.Receipt == nil || got.Receipt.Phase != "accepted" {
++	if got.Code != "DELIVERY_ACCEPTED" || got.Receipt == nil || got.Receipt.Phase != phaseAccepted {
+@@ -164 +164 @@ func TestChangedLeaseAfterCommitNeverDispatches(t *testing.T) {
+-	if f.run().Code != "CUSTODY_CHANGED_AFTER_COMMIT" || f.dispatcher.calls != 0 || f.store.rows[f.request.OperationID].Phase != "uncertain" {
++	if f.run().Code != "CUSTODY_CHANGED_AFTER_COMMIT" || f.dispatcher.calls != 0 || f.store.rows[f.request.OperationID].Phase != phaseUncertain {
+@@ -208 +208 @@ func TestAcceptanceWriteCrashDoesNotResend(t *testing.T) {
+-	f.store.fault = "accepted"
++	f.store.fault = phaseAccepted
+@@ -239 +239 @@ func TestDependencyExceptionsNeverLeak(t *testing.T) {
+-	for _, fault := range []string{"lookup", "inspect", "commit-before", "claim", "accepted"} {
++	for _, fault := range []string{"lookup", "inspect", "commit-before", "claim", phaseAccepted} {
+@@ -265 +265 @@ func TestCommitCASRecognizesReplayDespiteStaleLookup(t *testing.T) {
+-	if got.Code != "RECORDED_NO_REPLAY" || f.store.rows[f.request.OperationID].Phase != "accepted" || f.dispatcher.calls != 1 {
++	if got.Code != "RECORDED_NO_REPLAY" || f.store.rows[f.request.OperationID].Phase != phaseAccepted || f.dispatcher.calls != 1 {
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
+index 5da4cbe4d2..4579c68402 100644
+--- a/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
+@@ -129 +129 @@ func (s *fakeStore) Commit(_ context.Context, c Commit) (Receipt, bool, error) {
+-	r := Receipt{OperationID: c.Request.OperationID, RequestSHA256: c.RequestSHA256, Binding: b, Phase: "committed", AuditSHA256: hash(8), Reservation: Reservation{EntryID: b.QueueEntryID, PayloadSHA256: b.QueuePayloadSHA256, Position: b.QueuePosition, ClaimID: uid(14), SubmissionID: "queue:" + uid(14), Durable: true, AdmissionReserved: true}, Settlement: Settlement{FullySettled: true, EffectState: "completed", WorkflowKey: "workflow.on_turn_complete:" + b.TerminalTurnID, WorkflowOutcome: "not_required", TerminalStreamID: b.StreamID, TerminalSequence: b.TerminalSequence, TerminalTurnID: b.TerminalTurnID, ClosedWakeupTurnID: b.WakeupTurnID}}
++	r := Receipt{OperationID: c.Request.OperationID, RequestSHA256: c.RequestSHA256, Binding: b, Phase: phaseCommitted, AuditSHA256: hash(8), Reservation: Reservation{EntryID: b.QueueEntryID, PayloadSHA256: b.QueuePayloadSHA256, Position: b.QueuePosition, ClaimID: uid(14), SubmissionID: "queue:" + uid(14), Durable: true, AdmissionReserved: true}, Settlement: Settlement{FullySettled: true, EffectState: "completed", WorkflowKey: "workflow.on_turn_complete:" + b.TerminalTurnID, WorkflowOutcome: "not_required", TerminalStreamID: b.StreamID, TerminalSequence: b.TerminalSequence, TerminalTurnID: b.TerminalTurnID, ClosedWakeupTurnID: b.WakeupTurnID}}
+@@ -156 +156 @@ func (s *fakeStore) ClaimDispatch(_ context.Context, r Receipt) (Receipt, bool,
+-	if old.Phase != "committed" {
++	if old.Phase != phaseCommitted {
+@@ -159 +159 @@ func (s *fakeStore) ClaimDispatch(_ context.Context, r Receipt) (Receipt, bool,
+-	old.Phase = "dispatch_attempted"
++	old.Phase = phaseDispatchAttempted
+@@ -170 +170 @@ func (s *fakeStore) Accepted(_ context.Context, r Receipt, d Delivery) (Receipt,
+-	if s.fault == "accepted" {
++	if s.fault == phaseAccepted {
+@@ -173 +173 @@ func (s *fakeStore) Accepted(_ context.Context, r Receipt, d Delivery) (Receipt,
+-	r.Phase = "accepted"
++	r.Phase = phaseAccepted
+@@ -187,2 +187,2 @@ func (s *fakeStore) Uncertain(_ context.Context, r Receipt, _ string) error {
+-	if ok && old.RequestSHA256 == r.RequestSHA256 && old.Binding == r.Binding && old.Phase != "accepted" {
+-		old.Phase = "uncertain"
++	if ok && old.RequestSHA256 == r.RequestSHA256 && old.Binding == r.Binding && old.Phase != phaseAccepted {
++		old.Phase = phaseUncertain
+@@ -228 +228 @@ func newFixture() *fixture {
+-	snapshot := Snapshot{Binding: b, RevisionSHA256: hash(7), CanonicalTerminalState: "completed", EffectState: "block_resolved", ProjectedSequence: b.TerminalSequence, WakeupOpen: true, OriginalQueueHead: true, AdmissionAllowed: true}
++	snapshot := Snapshot{Binding: b, RevisionSHA256: hash(7), CanonicalTerminalState: "completed", EffectState: "block_resolved", ProjectedSequence: b.TerminalSequence, WakeupOpen: true, OriginalQueueHead: true, AdmissionAllowed: true, InstructionDisposition: InstructionRequired}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition.go b/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition.go
+new file mode 100644
+index 0000000000..aceeca19e4
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition.go
+@@ -0,0 +1,27 @@
++package terminalmaintenance
++
++import "context"
++
++const (
++	instructionCompletedNoReplay = "INSTRUCTION_COMPLETED_NO_REPLAY"
++	instructionHistoryUnproven   = "INSTRUCTION_HISTORY_UNPROVEN"
++)
++
++func instructionDispositionCode(disposition InstructionDisposition) string {
++	switch disposition {
++	case InstructionRequired:
++		return ""
++	case InstructionCompletedLinked, InstructionCompletedUnlinked:
++		return instructionCompletedNoReplay
++	default:
++		return instructionHistoryUnproven
++	}
++}
++
++func (e *Engine) instructionStillRequired(ctx context.Context, b Binding) string {
++	snapshot, err := e.Store.Inspect(ctx, b)
++	if err != nil || snapshot.Binding != b {
++		return instructionHistoryUnproven
++	}
++	return instructionDispositionCode(snapshot.InstructionDisposition)
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition_test.go
+new file mode 100644
+index 0000000000..49845fea74
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition_test.go
+@@ -0,0 +1,106 @@
++package terminalmaintenance
++
++import (
++	"encoding/json"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++// Store, custody and admission remain explicit fakes. These regressions guard
++// the core's no-replay decision; they do not qualify production adapters.
++func TestCompletedInstructionDoesNotReserveOrRedeliver(t *testing.T) {
++	for _, disposition := range []InstructionDisposition{
++		InstructionRequired, "", "unknown", "arbitrary", InstructionCompletedLinked, InstructionCompletedUnlinked,
++	} {
++		t.Run(string(disposition), func(t *testing.T) {
++			f := newFixture()
++			f.store.snapshot.InstructionDisposition = disposition
++			result := f.run()
++			if disposition == InstructionRequired {
++				require.Equal(t, "DELIVERY_ACCEPTED", result.Code)
++				require.Equal(t, 1, f.store.commitCalls)
++				require.Equal(t, 1, f.dispatcher.calls)
++				return
++			}
++			expected := instructionHistoryUnproven
++			if disposition == InstructionCompletedLinked || disposition == InstructionCompletedUnlinked {
++				expected = instructionCompletedNoReplay
++			}
++			require.Equal(t, expected, result.Code)
++			require.Equal(t, expected, f.run().Code)
++			require.Zero(t, f.store.commitCalls)
++			require.Zero(t, f.store.claimCalls)
++			require.Zero(t, f.dispatcher.calls)
++			require.Empty(t, f.store.rows)
++		})
++	}
++}
++
++func TestCompletionObservedAfterCommitOrClaimNeverDispatches(t *testing.T) {
++	for _, stage := range []string{"commit", "claim"} {
++		for _, disposition := range []InstructionDisposition{"", InstructionCompletedLinked, InstructionCompletedUnlinked} {
++			t.Run(stage+"/"+string(disposition), func(t *testing.T) {
++				f := newFixture()
++				change := func() { f.store.snapshot.InstructionDisposition = disposition }
++				if stage == "commit" {
++					f.store.alterCommit = func(*Receipt) { change() }
++				} else {
++					f.store.claimHook = change
++				}
++				expected := instructionCompletedNoReplay
++				if disposition == "" {
++					expected = instructionHistoryUnproven
++				}
++				require.Equal(t, expected, f.run().Code)
++				require.Zero(t, f.dispatcher.calls)
++				require.Equal(t, 1, f.store.commitCalls)
++				require.Equal(t, "RECORDED_NO_REPLAY", f.run().Code)
++				require.Zero(t, f.dispatcher.calls)
++			})
++		}
++	}
++}
++
++func TestInstructionDispositionCannotComeFromRequest(t *testing.T) {
++	f := newFixture()
++	body, err := json.Marshal(f.request)
++	require.NoError(t, err)
++	var fields map[string]any
++	require.NoError(t, json.Unmarshal(body, &fields))
++	fields["instruction_disposition"] = "required"
++	body, err = json.Marshal(fields)
++	require.NoError(t, err)
++	result := f.engine.Run(t.Context(), body)
++	require.Equal(t, "INVALID_REQUEST", result.Code)
++	require.Zero(t, f.observer.acquires)
++	require.Zero(t, f.store.commitCalls)
++	require.Zero(t, f.dispatcher.calls)
++}
++
++func TestInstructionReinspectionFailureRetainsNoReplayJournal(t *testing.T) {
++	for _, stage := range []string{"commit", "claim"} {
++		for _, failure := range []string{"read-error", "wrong-binding"} {
++			t.Run(stage+"/"+failure, func(t *testing.T) {
++				f := newFixture()
++				change := func() {
++					if failure == "read-error" {
++						f.store.fault = "inspect"
++					} else {
++						f.store.snapshot.Binding.ExecutionID = uid(90)
++					}
++				}
++				if stage == "commit" {
++					f.store.alterCommit = func(*Receipt) { change() }
++				} else {
++					f.store.claimHook = change
++				}
++				require.Equal(t, instructionHistoryUnproven, f.run().Code)
++				require.Equal(t, phaseUncertain, f.store.rows[f.request.OperationID].Phase)
++				require.Equal(t, "RECORDED_NO_REPLAY", f.run().Code)
++				require.Zero(t, f.dispatcher.calls)
++				require.Equal(t, 1, f.store.commitCalls)
++			})
++		}
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/qualification.go b/apps/backend/internal/orchestrator/terminalmaintenance/qualification.go
+index 8d898f0081..0da2cb984a 100644
+--- a/apps/backend/internal/orchestrator/terminalmaintenance/qualification.go
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/qualification.go
+@@ -91,0 +92,3 @@ func SnapshotDigest(e Evidence, s Snapshot) string {
++func qualifiedSnapshotRevision(r Request, e Evidence, s Snapshot) bool {
++	return validHash(e.RevisionSHA256) && validHash(s.RevisionSHA256) && r.ExpectedSnapshotSHA256 == SnapshotDigest(e, s)
++}
+@@ -97 +100 @@ func qualify(r Request, e Evidence, s Snapshot, now time.Time) string {
+-	if !validHash(e.RevisionSHA256) || !validHash(s.RevisionSHA256) || r.ExpectedSnapshotSHA256 != SnapshotDigest(e, s) {
++	if !qualifiedSnapshotRevision(r, e, s) {
+@@ -102,0 +106,3 @@ func qualify(r Request, e Evidence, s Snapshot, now time.Time) string {
++	if code := instructionDispositionCode(s.InstructionDisposition); code != "" {
++		return code
++	}
+diff --git a/docs/plans/terminal-wakeup-maintenance/n384-retained-adapters.md b/docs/plans/terminal-wakeup-maintenance/n384-retained-adapters.md
+new file mode 100644
+index 0000000000..6144a8c849
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/n384-retained-adapters.md
+@@ -0,0 +1,92 @@
++# N384 retained-controller compatibility disposition
++
++Request `8aedd7c7-539e-43af-ae04-6f34afefd1df` owns this source-only follow-through.
++Historical c120 and45c4 remain unchanged. No installation, registration or live operation is admitted.
++
++## Completed objective supersedes delivery checklist
++
++The supplied changed evidence says original-owner compaction already executed to168595 bytes,
++version `5ef558ec-fd21-4f8f-9878-a258a7f8bee0`, SHA256
++`19abcfd7f55d6d631ea2beecc2120babd544eb7860abe18d1241c8f6bf5b1b2c`.
++This is supplied incident context, not a fresh observation or a new domain proof produced here.
++Its original-entry causal linkage and canonical full settlement remain unknown. Do not infer
++current queue/wakeup/runtime state from the older45c4 evidence or invent missing UUIDs.
++
++The earlier activation contract's requirement to deliver the original entry and obtain a new
++linked compaction receipt is superseded for this incident. The existing result must be preserved.
++Neither small plan size nor missing linkage licenses another reservation, delivery or compaction.
++Do not fabricate a workflow disposition, original-entry linkage or successful settlement.
++
++## Concrete source correction
++
++The unregistered engine now requires Store's server-owned InstructionDisposition. Only required
++may continue. Missing/invalid/unknown or completed linked/unlinked values stop before Commit;
++changed/failed readback after commit or claim stops dispatch and retains uncertain/no-replay state.
++The request schema is unchanged and rejects a caller-supplied disposition. A required value must
++describe this bound instruction's causal state, not generic terminal state or queue presence.
++
++The future real Store must cover disposition in its authoritative revision/CAS and derive/recheck
++it within the same writer transaction/admission fence. Reinspection is sampled detection only.
++The synthetic positive fixture explicitly supplies required so all other side effects are reachable.
++The producer, mutation Store, fence, authenticator and dispatcher in those fixtures remain fakes.
++No code here constructs a successful real controller lease or workflow proof from test booleans.
++
++## Architectural boundary
++
++The source controller exposes a runtime binding/retirement RuntimeLease, authenticated delivery
++descriptor readers, and background map snapshots. Those do not own all per-execution foreground,
++accepted prompt, route/reset/cancel and background registration admissions coherently. Codex's
++reader releases its map lock before returning, admits registration afterwards, and returns the
++same empty collection for healthy-empty and several unavailable/mismatched states. Per-workload
++Revision and a capture timestamp do not prove collection completeness or unregistered-work absence.
++CloseAdmission begins permanent teardown, cancels lifetime work and invokes BeginStop; it is not
++a reversible preserving lease.
++
++Retained-process adoption reconnects to an existing server, retaining its existing compiled routes
++and in-memory state. It does not install a new producer, reconstruct unobserved registration history,
++or add a dynamic custody protocol. No supported source hot-reload/state handover implementing that
++protocol is present in the inspected controller. Newly compiled Go cannot become that old process's
++code through a per-request Python module. Restart/recreate changes birth identity; injection of a
++new observer is forbidden. These routes cannot activate a newly implemented complete producer for
++the retained actor under the unchanged contract.
++
++Historical backend/agentctl binary hashes are not a complete reproducible source/capability
++attestation. No live descriptor/process/binary query was performed. Consequently this is a proven
++incompatibility of the proposed new-code activation methods, plus absence of a qualified existing
++mechanism in inspected source, not an assertion that an unqueried real server was capability-probed.
++Actual retained support cannot be certified. A producer that reports unsupported is safe; it is not
++the complete versioned custody producer requested.
++
++The production SQLite Store would depend on that genuine lease and a lawful causal outcome for
++the already-completed instruction. The existing same-writer queue seam and independent reader do
++not supply those facts. Adding a journal/fence table alone would not establish them; manufacturing
++not_required from queue presence would violate the frozen contract. No partial Store or fake
++producer is advertised as implemented. No new normal intake/startup behavior is installed or registered.
++
++## Smallest preserving disposition and prerequisites
++
++Keep the old runtime, registrations, completed result and queue untouched. Preserve unknown linkage
++as unknown. The existing orchestrator/lifecycle maintainer must first establish a genuinely existing
++compatible retained-controller capability from authoritative source/build/protocol provenance, or
++separately disposition an alternative that preserves work while changing the incompatible custody/
++birth premise. A prospective custody protocol for newly launched controllers cannot retroactively
++prove full coverage of this old execution. This is an architectural/provenance decision, not renewed
++Human approval of compaction and not a request for a diagnostic replay.
++
++Complete native coverage must precede any real Store writer. Then independently qualify one
++same-writer transaction tying authorized causal history, lawful exact reservation only if still
++required, orphan closure, workflow/full settlement, immutable journal and normal-intake/startup
++fence. For this already-completed incident the writer must reconcile existing evidence without new
++delivery. No acceptance operation is qualified by this package.
++
++A future build proposal requires exact running core/controller source/build provenance and every
++still-required hotfix, including the separate Python operations lineage. The retired .local-hotfix
++history is not the current binary manifest. Historical hashes alone cannot produce a reproducible
++all-hotfix superset. No build/exposure/rollback recipe is falsely certified here; no binary or module
++is replaced. A future installation must retain journal/fence schema compatibility and cannot blindly
++reverse terminal/workflow history or requeue an uncertain submission. Conventional deployment, if
++ever separately admitted, must use kandev-safe-deploy and still resolve the retained-birth conflict.
++
++Only after those conditions and a separately bound operation may Root verify canonical full
++settlement and original-entry linkage of the already-completed result, plus one supported bounded
++current-plan read below200000 bytes. Unknown linkage stops; it never requests another compaction.
+diff --git a/docs/plans/terminal-wakeup-maintenance/plan.md b/docs/plans/terminal-wakeup-maintenance/plan.md
+index 9a1d16acf6..5aa308b264 100644
+--- a/docs/plans/terminal-wakeup-maintenance/plan.md
++++ b/docs/plans/terminal-wakeup-maintenance/plan.md
+@@ -6,0 +7,4 @@ Authorized scope is source implementation and isolated tests only. Deployment an
++N384 changed objective: compaction has already completed. Read `n384-retained-adapters.md`
++before any exposure work. Historical requirements for another queue delivery/new compaction
++receipt do not apply to this incident; missing linkage never authorizes replay.
++
+@@ -20,0 +25,6 @@ Current pass2 verification: real SQLite canonical proof10/42, full engine34/75,
++
++N384 adds a server-owned instruction-disposition guard before reservation and after commit/claim.
++Unknown/completed instruction history cannot lead to new delivery. Source tests characterize actual
++legacy background snapshot limitations. Production custody/Store/fence integration remains blocked
++by the retained-runtime compatibility boundary documented in the N384 supplement, not implemented
++by those tests or replaced by another reader. No route or API is registered.
+diff --git a/docs/specs/terminal-wakeup-maintenance/spec.md b/docs/specs/terminal-wakeup-maintenance/spec.md
+index 53708b79d5..8b3406841e 100644
+--- a/docs/specs/terminal-wakeup-maintenance/spec.md
++++ b/docs/specs/terminal-wakeup-maintenance/spec.md
+@@ -26,0 +27,14 @@ The engine must independently reread actual canonical settlement after the commi
++
++For an instruction already completed, unknown original-entry linkage is evidence debt, not
++authority to reserve/deliver it again. The trusted Store must derive the bound instruction's
++disposition from authoritative causal history, include it in its revision/CAS and revalidate it
++inside the writer transaction/admission fence. Only explicit required may enter a new-delivery
++path; unknown, unavailable and completed linked/unlinked states stop. Readback after commit and
++after dispatch claim also stops on changed/unknown completion. These reads are sampled detection,
++not a substitute for native custody or normal-admission fencing.
++
++N384 reports compaction already complete. Historical acceptance clauses above describing a new
++entry delivery/new compaction receipt are superseded for that incident by preservation of the
++existing result and independent canonical/linkage proof, without another delivery. The source
++guard is not an already-completed reconciliation writer, a complete custody producer, or a
++production transactional Store. See the N384 activation supplement for the exact boundary.

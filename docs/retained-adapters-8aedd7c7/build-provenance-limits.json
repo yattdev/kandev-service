@@ -1,0 +1,25 @@
+{
+  "canonical_remote": "https://github.com/kdlbs/kandev.git",
+  "freshly_fetched_upstream_main": "f675a554a5b984cdb6d141c6e9f6a91e50d33694",
+  "existing_worktree_merge_base": "f675a554a5b984cdb6d141c6e9f6a91e50d33694",
+  "source_parent": "44b95676d70f8110546cbb1058d947181d9bf97c",
+  "source_head": "7f742e03c88a163687123a889bb2a8be8745ac51",
+  "historical_core_pair_hashes_only": {
+    "backend": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+    "agentctl": "933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917"
+  },
+  "fresh_installed_or_target_read_this_request": false,
+  "complete_running_pair_source_build_attestation": false,
+  "reproducible_all_hotfix_superset": "NOT_QUALIFIED",
+  "live_replacement_build_or_recipe": "NOT_QUALIFIED_NONE_PERFORMED",
+  "retired_overlay_history": {
+    "file": ".local-hotfix/README.md",
+    "sha256": "35491c912be18a81be54c63fd04bf1c6fe0877a78a120e6a99eb5df4fba7b849",
+    "current_pair_attestation": false
+  },
+  "separate_operations_last_reported": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "separate_e880_source_sha256": "a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887",
+  "separate_877_core_sha256": "8d14166adbf5a4d511b47c094a7537cce3f6759d7965f0b797c5ea4fedc5ce64",
+  "preservation": "No replacement: 1daf/0297/d6e9/capture/history/image/lifecycle/volume and e880/877 source work untouched",
+  "no_new_worktree_or_fork_base": true
+}

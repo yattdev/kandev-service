@@ -1,0 +1,13 @@
+{
+  "apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_custody_limit_test.go": "502472ab03fc43742b21bcd4d2cee633c4dbd9cf2da3edb27ef749e1832246c1",
+  "apps/backend/internal/orchestrator/terminalmaintenance/contract.go": "08eab8b7f90e6e8eea2427eddb67ccb02ffb6025c44dff826cc8a8acbb108f4c",
+  "apps/backend/internal/orchestrator/terminalmaintenance/engine.go": "ef06538d27e1f36ba9b716e7da61c55fd1a165c837f684966da4d8981960a8dd",
+  "apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go": "674d441613e95c77eab9d5147f29d1b1345cd68dbb81ca60ce51db79e12c97f5",
+  "apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go": "1643512f598970f3a5ca5ec761f5ab2547edf347816d9a751d36cef45eb36a53",
+  "apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition.go": "5c1a531e9a57af23619e4003f9dcfbf6926c87466cfe0d41d0ad0e78d517969a",
+  "apps/backend/internal/orchestrator/terminalmaintenance/instruction_disposition_test.go": "9059e75deb19d4ab892efe56d6de7157b6811faa5a86b7cb41b98a1e644b7dc7",
+  "apps/backend/internal/orchestrator/terminalmaintenance/qualification.go": "d53736f4e69b79e9422c81df82ee55670d257b786bf01a225cb97a52c706009d",
+  "docs/plans/terminal-wakeup-maintenance/n384-retained-adapters.md": "3aecba9b896f4579517e199458b7e34365ff9573112869edb17b6a809a2856da",
+  "docs/plans/terminal-wakeup-maintenance/plan.md": "7ba6be63a0465c12e4cfa5d1372165b3eddf4f8e6ea274a34eba4dfd8688cc8c",
+  "docs/specs/terminal-wakeup-maintenance/spec.md": "8ea7701ba17ab52ef82ef0d2bd69883d73a1bb60791a24af7aa8ded8746eb169"
+}
