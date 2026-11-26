@@ -1,0 +1,10 @@
+{
+  "cases": 24,
+  "returncode": 0,
+  "synthetic_only": true,
+  "owner_operations": 0,
+  "real_engine_calls": 0,
+  "bytes": 285,
+  "sha256": "c0e26eee7a4e7c6f0f32c1575e6716eb5ffafbe0924fa212b507fdc354d7026d",
+  "raw_utf8": "{\"installed_module_sha256\": \"25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf\", \"kind\": \"volume\", \"engine\": \"mocked only\", \"owner_operations\": 0}\n........................\n----------------------------------------------------------------------\nRan 24 tests in 0.543s\n\nOK\n"
+}

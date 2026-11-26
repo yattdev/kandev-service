@@ -56,4 +56,10 @@ Exactly one call, no UUID/build replay or ID fallback. Require terminal0, empty 
 
 ## Installed status
 
-Pending the exact reviewed per-request installation and post-install synthetic/protected-state checks. This source stage is not yet an installed resolution.
+**RESOLVED for the platform repair; original-owner acceptance remains unexecuted.** Source fix commit `737759e` is installed as SHA256 `25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf`, replacing `dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af`. The existing installer's automatic approval gate and all exact source/test/dependency/base checks passed. No broader installed file was replaced.
+
+All **108 installed private cases** passed: native formatter7, image28, capture24, history-reader3, lifecycle22, volume24. These are synthetic engine/parser/transport observations, not actual owner qualification. The original claim/model/ledger/receipt hashes are byte-identical. The receipt remains `486c089ca84cb695cdae307022ab7b48ba8409731d646f03546a77f1fb69f114`; its operation state and chronology were not rewritten. Post-install verification performed no real image query. The audit writer and all ownership/capture/history/lifecycle/volume/worker code outside this method are unchanged; Support did not update original audit records.
+
+Broker/wrapper/client/guard hashes match their pre-install values. Kandev container identity, image, start time and restart count0 are unchanged. The exact private rollback backup is root-owned, mode-private, single-linked and hash-verified as the prior dc838296 module; see `rollback-backup-readback.json`. No rollback was performed or needed.
+
+`result.json`, `source-commit.json`, `installation.json`, `protected-installed-after.json` and `future-owner-acceptance.json` record source/installed hashes and the one separately bindable remaining metadata phase. No owner build/inspect/config/run/test/message, registry/package contact, receipt restoration, resource cleanup or service restart occurred. Evidence is committed locally; no external publication was attempted.

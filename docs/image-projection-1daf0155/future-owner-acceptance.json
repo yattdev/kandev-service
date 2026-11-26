@@ -1,0 +1,57 @@
+{
+  "request_id": "1daf0155-8595-436e-993e-41b00681e6b0",
+  "state": "QUALIFIED_INSTALLED_PENDING_SEPARATE_ROOT_BINDING",
+  "maximum_operations": 1,
+  "owner": {
+    "task_id": "eb68d953-2ec5-4aa9-8b12-e3004784c31d",
+    "session_id": "c34cbefe-12a4-44cf-8ea9-a138b52d436c",
+    "profile_id": "c06ad00e-0da1-429a-8174-54f97164a289",
+    "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd",
+    "cwd": "/data/tasks/feature-8227-importa_gim9c2mm",
+    "binding_source": "user-supplied original binding; Support performed no session/task census"
+  },
+  "environment": {
+    "COMPOSE_PROJECT_NAME": "kd_8227_pair366",
+    "KANDEV_TASK_DOCKER_ACCESS": "restricted"
+  },
+  "argv": [
+    "docker",
+    "image",
+    "inspect",
+    "kd_8227_pair366_db_base:mariadb1011-c381-pin"
+  ],
+  "require": {
+    "exit": 0,
+    "stderr_bytes": 0,
+    "max_stdout_bytes": 65539,
+    "list_length": 1,
+    "exact_object_keys": [
+      "Id",
+      "RepoTags",
+      "RepoDigests",
+      "Os",
+      "Architecture",
+      "Created",
+      "Size",
+      "Config"
+    ],
+    "Id": "sha256:7ae1790030cb6be56dd0fd283ade2cd46654726c4d0fa14d29054388b8ee91b0",
+    "RepoTags": [
+      "kd_8227_pair366_db_base:mariadb1011-c381-pin"
+    ],
+    "Config": {
+      "WorkingDir": ""
+    },
+    "Os": "linux",
+    "Architecture": "amd64",
+    "Size": "nonnegative int, not boolean",
+    "Created": "string",
+    "RepoDigests": "null or list of strings",
+    "no_extra_fields": true
+  },
+  "no_retry_or_ID_fallback": true,
+  "no_build_UUID_replay_or_model_registration": true,
+  "no_following_runtime_DB_or_provider_action": true,
+  "preserve_failed_acceptance_evidence": true,
+  "expected_installed_module_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf"
+}

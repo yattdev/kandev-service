@@ -1,0 +1,7 @@
+{
+  "sha256": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+  "bytes": 100655,
+  "root_owned_private_regular_single_link": true,
+  "backup": "/tmp/kandev-image-inspect-before-6b30-k35ls4tj/operations.py",
+  "rollback_executed": false
+}

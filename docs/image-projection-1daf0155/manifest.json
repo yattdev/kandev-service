@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "bytes": 8297,
-    "sha256": "ad0ca010c2a2479c8eee3309974b73e8c8e4c8a0ae941da575e1784f4e0aea67"
+    "bytes": 9983,
+    "sha256": "d02ecd10cbc0d322b10f770a73a123ac077af04b651ea610d3486f1cd38cdb6d"
   },
   "baseline-red.json": {
     "bytes": 1368,
@@ -31,6 +31,10 @@
     "bytes": 1099,
     "sha256": "559e4d954bf815af74d0362fe7a69a397316880bd500b3d0b41d7e67a2eea8a4"
   },
+  "container-after.json": {
+    "bytes": 231,
+    "sha256": "a4e755b465aa9d4ab9d645066da099a17688f9e38fe396c93ae8bb1d07414562"
+  },
   "container-before.json": {
     "bytes": 210,
     "sha256": "562f42169eaed87b1807bcf7149e6fa5f09f4b08664b2413068fea4bf3d2fc8a"
@@ -43,21 +47,69 @@
     "bytes": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
+  "future-owner-acceptance.json": {
+    "bytes": 1751,
+    "sha256": "2cb18232ebc2ce7dce12bc1e752f3c11d6ff960552f9c6c3b78b5b553923456e"
+  },
   "host-lifecycle-harness-unavailable.json": {
     "bytes": 326,
     "sha256": "f6aa23fc98c04e9a89056f8d4ec0373ecab6127ecfd48e9ddee434530d06de6a"
+  },
+  "installation.json": {
+    "bytes": 851,
+    "sha256": "89bbe8cf74d71cb85a0f213cf2ce8de275c7af9f1bacc61facfdf7366e8b8887"
+  },
+  "installed-capture-pass.json": {
+    "bytes": 4364,
+    "sha256": "c1393405a91879f68a30e21290b5b595579e0322ec0cc163696facc9b85d9fd9"
+  },
+  "installed-history_reader-pass.json": {
+    "bytes": 1209,
+    "sha256": "1b1a5b96f0419d64a950e1c678cfcdb9491ab0d83d3f22a518bccff603e80a34"
+  },
+  "installed-image-pass.json": {
+    "bytes": 4514,
+    "sha256": "7f1128d01f683fac1aecab3d770dd495ad89f23cdd19b18a37ce87081bac8634"
+  },
+  "installed-lifecycle-pass.json": {
+    "bytes": 3751,
+    "sha256": "2f89f35fb752399aaedfcf37ffe89c1457ec25fdf8f71bd4695a3fa7aa76b719"
+  },
+  "installed-native-pass.json": {
+    "bytes": 1559,
+    "sha256": "d4ec600842a976157f299e69501f40bc712915daadf83446e1c9147a5b5dd23c"
+  },
+  "installed-volume-pass.json": {
+    "bytes": 533,
+    "sha256": "4956fe5661567f9662b62fa9e473284332d82b8a998f9990ff3783afbc8189e6"
+  },
+  "protected-installed-after.json": {
+    "bytes": 1688,
+    "sha256": "77db36ed957fd03ddef4a9f0a07822e06593d29bf397b44d0ca89275980f8794"
   },
   "read-exact-state.py": {
     "bytes": 5658,
     "sha256": "531c67830d7aafa47dfbdac8c222539b5dee384e8cca4d1d854afa291f75ed48"
   },
+  "result.json": {
+    "bytes": 1720,
+    "sha256": "1e844c54f99847d2034254bb234f930a5968c00dbde9213441a9132c1e13078e"
+  },
   "reviewed.json": {
     "bytes": 2469,
     "sha256": "61ba669fbba5a3e65fdc950439bd96d5b4440f253865594a3e4a8540f7b15a49"
   },
+  "rollback-backup-readback.json": {
+    "bytes": 258,
+    "sha256": "8ef2a4fe8020450bf78e76c6fb1ca9c9746ce33b469db6f11cc409c64932a90f"
+  },
   "rollback-module.py": {
     "bytes": 2908,
     "sha256": "8f8ffb5ea66bd918a03b494a1627d7247bc15e5089524380c2e4a20365603cfc"
+  },
+  "source-commit.json": {
+    "bytes": 268,
+    "sha256": "5889244e0b2b67375b1e6248d2f0c803619702ea751ffe32699577ddaa006658"
   },
   "source-history-characterization.json": {
     "bytes": 4362,
