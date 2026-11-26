@@ -1,0 +1,23 @@
+{"installed": true, "source_sha256": {"/usr/local/bin/kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91", "/usr/local/bin/kandev-agent-docker-operations.py": "64ec96fa6dc312dd3c4b41b2d3902303c75da7fa70fe2e5a572f451a534e594a"}, "live_task_operations": 0, "real_engine_calls": 0, "builds": 0, "pulls": 0}
+test_current_model_tag_and_id_have_identical_curated_schema (__main__.ImageTests.test_current_model_tag_and_id_have_identical_curated_schema) ... FAIL
+
+======================================================================
+FAIL: test_current_model_tag_and_id_have_identical_curated_schema (__main__.ImageTests.test_current_model_tag_and_id_have_identical_curated_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/image-fixture.py", line 143, in test_current_model_tag_and_id_have_identical_curated_schema
+    self.assertEqual(self.assert_curated(self.op.handle(['image', 'inspect', self.tag])),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/image-fixture.py", line 131, in assert_curated
+    self.assertEqual(set(data), {'Id', 'RepoTags', 'RepoDigests', 'Os', 'Architecture', 'Created', 'Size', 'Config'})
+AssertionError: Items in the first set but not the second:
+'RootFS'
+'Comment'
+'Identity'
+'Descriptor'
+'Metadata'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

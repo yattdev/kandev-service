@@ -1,0 +1,12 @@
+{
+  "prior_sha256": "64ec96fa6dc312dd3c4b41b2d3902303c75da7fa70fe2e5a572f451a534e594a",
+  "candidate_sha256": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+  "allowed_changed_methods": [
+    "Operations.build_images_here",
+    "Operations.image_id_metadata",
+    "Operations.handle"
+  ],
+  "all_other_AST_identical": true,
+  "capture_0297_native_proof_diagnostics_unchanged": true,
+  "lifecycle_volume_selected_worker_history_writers_unchanged": true
+}

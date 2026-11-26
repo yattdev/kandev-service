@@ -75,7 +75,12 @@ class ImageTests(unittest.TestCase):
                     return 1, '', 'No such image'
                 if args[3:-1] == ['--format', '{{json .Id}}']:
                     return 0, 'not json' if self.bad_identity else json.dumps(self.identity), ''
-                return 0, json.dumps([{'Id': IMAGE_ID}]), ''
+                # Synthetic legacy Docker shape, matching the captured field
+                # categories only. No real capture values enter this fixture.
+                return 0, json.dumps([{**self.projection, 'RepoTags': [self.tag],
+                    'Config': {**self.projection['Config'], 'Env': ['SYNTHETIC=private'],
+                               'Entrypoint': ['synthetic-private'], 'Cmd': ['synthetic-private']},
+                    'RootFS': {}, 'Metadata': {}, 'Descriptor': {}, 'Identity': {}, 'Comment': ''}]), ''
             self.assertEqual(target, IMAGE_ID, 'unproven/sibling image reached engine')
             self.assertEqual(args[3], '--format')
             self.assertNotIn('.Env', args[4])
@@ -118,6 +123,90 @@ class ImageTests(unittest.TestCase):
 
     def test_existing_owned_build_tag_route_is_preserved(self):
         self.assertEqual(self.op.handle(['image', 'inspect', self.tag])['returncode'], 0)
+
+    def assert_curated(self, result):
+        self.assertEqual(result['returncode'], 0)
+        self.assertEqual(result['stderr'], '')
+        data = json.loads(result['stdout'])[0]
+        self.assertEqual(set(data), {'Id', 'RepoTags', 'RepoDigests', 'Os', 'Architecture', 'Created', 'Size', 'Config'})
+        self.assertEqual(data['Config'], {'WorkingDir': '/fixture'})
+        self.assertEqual(data['Id'], IMAGE_ID)
+        self.assertEqual(data['RepoTags'], [self.tag])
+        return data
+
+    def pin_output(self):
+        # Synthetic platform receipt only; no real build or legacy migration.
+        operations['record_successful_build_output'](self.op.b, self.root, self.clone,
+                                                     self.project, 'app', self.tag)
+
+    def test_current_model_tag_and_id_have_identical_curated_schema(self):
+        self.assertEqual(self.assert_curated(self.op.handle(['image', 'inspect', self.tag])),
+                         self.assert_curated(self.op.handle(['image', 'inspect', IMAGE_ID])))
+        self.assertFalse(any(a[-1] == self.tag and a[3:-1] != ['--format', '{{json .Id}}'] for a in self.calls))
+
+    def test_generic_tag_and_explicit_image_type_are_curated(self):
+        for args in (['inspect', self.tag], ['inspect', '--type=image', self.tag]):
+            self.assert_curated(self.op.handle(args))
+
+    def test_tag_formats_are_bounded_before_any_engine_read(self):
+        for fmt in ('{{json .Config.Env}}', '{{json .Config.Entrypoint}}', '{{json .Config.Cmd}}', '{{json .Config}}'):
+            self.deny(['image', 'inspect', '--format', fmt, self.tag], 'IMAGE_METADATA_FORMAT')
+        self.assertEqual(self.calls, [])
+        for fmt, expected in [('{{.Id}}', IMAGE_ID), ('{{json .Id}}', json.dumps(IMAGE_ID)),
+                              ('{{json .RepoTags}}', json.dumps([self.tag])),
+                              ('{{json .RepoDigests}}', json.dumps(self.projection['RepoDigests'])),
+                              ('{{.Config.WorkingDir}}', '/fixture')]:
+            self.assertEqual(self.op.handle(['image', 'inspect', '--format', fmt, self.tag])['stdout'].strip(), expected)
+        data = json.loads(self.op.handle(['image', 'inspect', '--format', '{{json .}}', self.tag])['stdout'])
+        self.assertEqual(set(data['Config']), {'WorkingDir'})
+
+    def test_retained_tag_schema_and_protected_files_are_unchanged(self):
+        self.pin_output()
+        broker.save_scoped_model(self.root, self.clone, self.project,
+                                 {'services': {'app': {'image': self.tag}}})
+        before = {str(p): p.read_bytes() for p in broker.MODEL_DIR.rglob('*') if p.is_file()}
+        self.assert_curated(self.op.handle(['image', 'inspect', self.tag]))
+        self.assertEqual(before, {str(p): p.read_bytes() for p in broker.MODEL_DIR.rglob('*') if p.is_file()})
+
+    def test_current_model_cannot_erase_receipt_output_pin(self):
+        self.pin_output()
+        self.identity = REGISTRY_DIGEST
+        self.calls.clear()
+        for target in (self.tag, IMAGE_ID, REGISTRY_DIGEST):
+            self.deny(['image', 'inspect', target], 'IMAGE_NOT_AUTHORIZED')
+        self.assertTrue(all(a[-1] == self.tag for a in self.calls))
+
+    def test_tag_reference_only_unknown_and_foreign_are_denied_without_query(self):
+        broker.save_scoped_model(self.root, self.clone, self.project,
+                                 {'services': {'app': {'image': self.tag}}})
+        for target in (self.tag, 'kd_foreign_app:latest', 'unknown:latest'):
+            self.deny(['image', 'inspect', target], 'IMAGE_NOT_AUTHORIZED')
+        self.assertEqual(self.calls, [])
+
+    def test_tag_only_resolves_selected_tag_even_if_another_owned_tag_shares_id(self):
+        other_project = 'kd_other_own'
+        broker.save_scoped_model(self.root, self.clone, other_project, {'services': {'db': {
+            'image': other_project + '_db:latest', 'build': {'context': str(self.clone)}}}})
+        self.assert_curated(self.op.handle(['image', 'inspect', self.tag]))
+        self.assertTrue(all(a[-1] in (self.tag, IMAGE_ID) for a in self.calls))
+
+    def test_malformed_or_private_projection_is_never_returned(self):
+        original = json.loads(json.dumps(self.projection))
+        for replacement in ({'Config': {'WorkingDir': {'Env': ['synthetic-private']}}},
+                            {'Config': {'WorkingDir': '/fixture', 'Env': ['synthetic-private']}},
+                            {'Cmd': ['synthetic-private']}, {'Size': True}, {'RepoDigests': [{'Env': 'synthetic-private'}]}):
+            self.projection = {**original, **replacement}
+            self.deny(['image', 'inspect', self.tag], 'IMAGE_METADATA_UNAVAILABLE')
+
+    def test_tag_identity_format_and_projection_race_fail_closed(self):
+        self.bad_identity = True
+        self.deny(['image', 'inspect', self.tag], 'IMAGE_METADATA_UNAVAILABLE')
+        self.bad_identity = False
+        self.identity = None
+        self.deny(['image', 'inspect', self.tag], 'IMAGE_METADATA_UNAVAILABLE')
+        self.identity = IMAGE_ID
+        self.final_identity = REGISTRY_DIGEST
+        self.deny(['image', 'inspect', self.tag], 'IMAGE_METADATA_UNAVAILABLE')
 
     def test_bare_id_does_not_implicitly_change_resource_type(self):
         self.deny(['inspect', IMAGE_ID])
@@ -214,11 +303,16 @@ class ImageTests(unittest.TestCase):
                         'KANDEV_TASK_DOCKER_ACCESS': 'restricted', 'COMPOSE_PROJECT_NAME': self.project,
                         'KANDEV_AGENT_DOCKER_ROOT': str(self.root), 'KANDEV_AGENT_DOCKER_TOKEN': request['token'],
                         'KANDEV_AGENT_DOCKER_SOCKET': str(socket_path)}
-                    result = subprocess.run(['/usr/local/bin/docker', 'image', 'inspect', IMAGE_ID],
+                    for target in (IMAGE_ID, self.tag):
+                        result = subprocess.run(['/usr/local/bin/docker', 'image', 'inspect', target],
+                            cwd=self.clone, env=env, input='', capture_output=True, text=True, timeout=10)
+                        self.assert_curated({'returncode': result.returncode, 'stdout': result.stdout, 'stderr': result.stderr})
+                    before = len(self.calls)
+                    env['KANDEV_AGENT_DOCKER_TOKEN'] = 'wrong'
+                    result = subprocess.run(['/usr/local/bin/docker', 'image', 'inspect', self.tag],
                         cwd=self.clone, env=env, input='', capture_output=True, text=True, timeout=10)
-                    self.assertEqual(result.returncode, 0, result.stderr)
-                    self.assertEqual(json.loads(result.stdout)[0]['Id'], IMAGE_ID)
-                    self.assertEqual(result.stderr, '')
+                    self.assertEqual(result.returncode, 78)
+                    self.assertEqual(len(self.calls), before)
                 finally:
                     server.shutdown(); thread.join(timeout=5)
                     self.assertFalse(thread.is_alive())

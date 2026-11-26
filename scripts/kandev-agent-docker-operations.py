@@ -1196,12 +1196,13 @@ class Operations:
                 image = config.get('image')
                 if (config.get('build') and isinstance(image, str)
                         and image == self.b.scoped_build_image(image, project, service)):
-                    images[image] = (project, None)
+                    # A current build model cannot erase a proven output pin.
+                    images.setdefault(image, (project, None))
         if len(images) > 64:
             raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: too many registered build candidates')
         return images
 
-    def image_id_metadata(self, requested, options):
+    def image_id_metadata(self, requested, options, *, selected_tag=None):
         # A service merely citing an arbitrary host image ID is NOT ownership.
         # Resolve only local tags already covered by the existing own-build
         # admission, never inspect an unproven requested ID or a sibling clone.
@@ -1212,6 +1213,8 @@ class Operations:
                 or any(k not in {'--format', '-f', '--type'} for k, _ in options)):
             raise self.b.BrokerError('IMAGE_METADATA_FORMAT: use a supported bounded image metadata format')
         candidates = self.build_images_here()
+        if selected_tag is not None:
+            candidates = {tag: owner for tag, owner in candidates.items() if tag == selected_tag}
         matches = []
         for tag in sorted(candidates):
             result = self.execute(['image', 'inspect', '--format', '{{json .Id}}', tag])
@@ -1219,9 +1222,13 @@ class Operations:
                 continue
             try:
                 identity = json.loads(result['stdout'])
+                if not isinstance(identity, str) or not re.fullmatch(r'sha256:[0-9a-f]{64}', identity):
+                    raise ValueError('invalid local image ID')
             except (ValueError, TypeError):
                 raise self.b.BrokerError('IMAGE_METADATA_UNAVAILABLE: invalid registered image identity') from None
             project, expected_id = candidates[tag]
+            if requested is None and selected_tag is not None:
+                requested = identity
             if identity == requested and (expected_id is None or identity == expected_id):
                 matches.append(tag)
         if not matches:
@@ -1230,8 +1237,8 @@ class Operations:
         if any(current.get(tag) != candidates[tag] for tag in matches):
             raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: registered image ownership changed')
         # Fixed projection: neither image environment nor command/entrypoint
-        # fields enter the broker response. Id is an engine config ID, never
-        # substituted for a registry manifest digest or RepoDigest.
+        # fields enter the broker response. Id is the literal engine ID, never
+        # inferred from a config, platform, output or registry digest.
         template = ('{"Id":{{json .Id}},"RepoDigests":{{json .RepoDigests}},'
                     '"Os":{{json .Os}},"Architecture":{{json .Architecture}},'
                     '"Created":{{json .Created}},"Size":{{json .Size}},'
@@ -1243,7 +1250,13 @@ class Operations:
             data = json.loads(result['stdout'])
             if (not isinstance(data, dict) or data.get('Id') != requested
                     or set(data) != {'Id', 'RepoDigests', 'Os', 'Architecture', 'Created', 'Size', 'Config'}
-                    or not isinstance(data['Config'], dict) or set(data['Config']) != {'WorkingDir'}):
+                    or not isinstance(data['Config'], dict) or set(data['Config']) != {'WorkingDir'}
+                    or not isinstance(data['Config']['WorkingDir'], str)
+                    or any(not isinstance(data[key], str) for key in ('Os', 'Architecture', 'Created'))
+                    or type(data['Size']) is not int or data['Size'] < 0
+                    or (data['RepoDigests'] is not None and
+                        (not isinstance(data['RepoDigests'], list) or
+                         any(not isinstance(value, str) for value in data['RepoDigests'])))):
                 raise ValueError('image projection differs')
             data['RepoTags'] = matches
             if len(json.dumps(data).encode()) > 65536:
@@ -1470,13 +1483,12 @@ class Operations:
                     if kind == 'image':
                         record = successful_build_images(self.b, self.root, self.cwd).get(tail[0])
                         if record is not None:
-                            return self.image_id_metadata(record['image_id'], options)
+                            return self.image_id_metadata(None, options, selected_tag=tail[0])
                         raise self.b.BrokerError('IMAGE_NOT_AUTHORIZED: select this checkout\'s registered build tag or exact local ID') from None
                 else:
                     if any(k == "--type" and v != "image" for k,v in options):
                         raise self.b.BrokerError("requested resource is a task image")
-                    image_options = [a for k,v in options if k != "--type" for a in ([k] if v is None else [k,v])]
-                    return self.execute(["image", "inspect", *image_options, image])
+                    return self.image_id_metadata(None, options, selected_tag=image)
             container_id, project = self.container(tail[0])
             for k,v in options:
                 if k in {"-e", "--env"} and "=" not in v:
