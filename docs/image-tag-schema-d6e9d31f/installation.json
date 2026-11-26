@@ -1,0 +1,12 @@
+{
+  "installed": true,
+  "path": "/usr/local/bin/kandev-agent-docker-operations.py",
+  "previous_sha256": "64ec96fa6dc312dd3c4b41b2d3902303c75da7fa70fe2e5a572f451a534e594a",
+  "installed_sha256": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+  "backup": "/tmp/kandev-image-inspect-before-6b30-xjkmo1cs/operations.py",
+  "restart": false,
+  "request_id": "d6e9d31f-ef0d-4276-a021-ee3b4488c89f",
+  "container_identity_before": "8409b870b5ce55ce6e1a74203c0844d15085785a4a30fe944c5088c424983b57 sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4 2026-11-25T20:31:11.237656793Z",
+  "container_identity_after": "8409b870b5ce55ce6e1a74203c0844d15085785a4a30fe944c5088c424983b57 sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4 2026-11-25T20:31:11.237656793Z",
+  "unchanged_container": true
+}

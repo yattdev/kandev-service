@@ -1,0 +1,55 @@
+{
+  "request_id": "d6e9d31f-ef0d-4276-a021-ee3b4488c89f",
+  "status": "RESOLVED",
+  "scope": "curated metadata adapter repaired and installed; affected-owner acceptance remains Root-owned",
+  "source_deployment_commit": "46bab5f1ef218d5ee8f01825774bae1958a9ea71",
+  "platform_source_commit_inspected": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "platform_source_changed": false,
+  "previous_module_sha256": "64ec96fa6dc312dd3c4b41b2d3902303c75da7fa70fe2e5a572f451a534e594a",
+  "installed_module_sha256": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+  "installed_dependencies": {
+    "kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f"
+  },
+  "review": {
+    "superset_AST_pass": true,
+    "independent_install_gate": "automatic approval review accepted exact hash-gated per-request replacement",
+    "all_other_module_AST_unchanged": true,
+    "prior_0297_fixes_preserved": true
+  },
+  "installed_private_cases": {
+    "image": 27,
+    "capture": 24,
+    "history": 3,
+    "lifecycle": 22,
+    "volume": 24,
+    "total": 100
+  },
+  "tests_use_mocked_engine": true,
+  "real_engine_calls": 0,
+  "actual_owner_commands": 0,
+  "actual_owner_acceptance": false,
+  "exact_old_capture_schema_verified": true,
+  "capture_values_exported": false,
+  "prior_observed_engine_id_equality_preserved_as_limited_success": true,
+  "claim_model_receipt_bytes_unchanged": true,
+  "container_identity_restart_count_unchanged": true,
+  "restart": false,
+  "new_binary_or_broker_wrapper_client_guard_changes": false,
+  "receipt_writes": 0,
+  "rollback": {
+    "source": "rollback-module.py",
+    "backup": "/tmp/kandev-image-inspect-before-6b30-xjkmo1cs/operations.py",
+    "backup_readonly_hash_verified": true,
+    "executed": false
+  },
+  "review_rejection": {
+    "combined_readonly_verification_and_rollback_preview_invocation_rejected": true,
+    "command_executed": false,
+    "safer_readonly_verification_completed_separately": true,
+    "remaining_blocker": false
+  },
+  "next_action": "Root may separately bind exactly one original-owner exact-tag curated metadata acceptance in README; no build, ID fallback, restoration or runtime follows automatically."
+}

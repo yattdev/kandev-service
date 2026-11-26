@@ -41,3 +41,9 @@ COMPOSE_PROJECT_NAME=kd_8227_pair366 KANDEV_TASK_DOCKER_ACCESS=restricted docker
 ```
 
 Require terminal0, empty stderr, one bounded JSON list/object and the exact schema above; Config must contain only WorkingDir. Require Id literally `sha256:b341fecdb97d66942f1eb3501343760ffdb1e26e9c77a603eca31354fd3bd137`, RepoTags exactly the selected tag, Os linux and Architecture amd64. Do not substitute config `0029ce02…` or platform `60936885…`. Preserve the new once-only receipt separately from the consumed failed-schema attempt. If any condition fails, stop without retry, ID fallback, restoration, registration, retag or build. No runtime/test/provider/DB action follows automatically. Support does not execute this acceptance.
+
+## Installed result
+
+Source/deployment fix commit `46bab5f` is installed as SHA256 `dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af`, replacing `64ec96fa6dc312dd3c4b41b2d3902303c75da7fa70fe2e5a572f451a534e594a`. The existing per-request installer passed automatic approval review and its exact dependency/base/candidate hash gates. All 100 installed private cases pass: image27, capture24, history3, lifecycle22, volume24. The engine is mocked; actual native Compose/Buildx parsers and wrapper/client framing are used where recorded. No owner acceptance was run.
+
+Final protected claim, saved model and Polygon receipt hashes are byte-identical. Broker/wrapper/client/guard hashes, container identity, image, start time and restart count remain unchanged. The prior 64ec96fa module backup is hash-verified read-only at the exact path in `installation.json`. No rollback was performed or needed. Automatic review rejected a combined verification command containing the rollback script's preview invocation; that command did not run. All unaffected verification completed separately without invoking rollback. No blocked verification or permission request remains.
