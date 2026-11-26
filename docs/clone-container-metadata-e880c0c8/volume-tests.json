@@ -1,0 +1,7 @@
+{
+  "cases": 24,
+  "private_synthetic_only": true,
+  "bytes": 123,
+  "sha256": "ceda54bceef577a9cd575c1eeddc6c2d46942cac303e5b443789836109406c10",
+  "raw_utf8": "........................\n----------------------------------------------------------------------\nRan 24 tests in 0.704s\n\nOK\n"
+}

@@ -1,0 +1,36 @@
+{
+  "state": "SOURCE_ONLY_NOT_ACTIVATION_ADMITTED",
+  "support_status": "BLOCKED_FULL_PRE_ENGINE_METADATA_CONTRACT",
+  "base_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "candidate_sha256": "a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887",
+  "dependencies": {
+    "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f"
+  },
+  "source_and_tests_sha256": {
+    "scripts/kandev-agent-docker-operations.py": "a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887",
+    "tests/test-clone-container-metadata.py": "9dbfeda4c351f8e6a383fdd32744f157a825076d5e966b4337e186514451c07f",
+    "tests/run-clone-container-metadata-fixture.py": "03844548dacd1fd6652fb88f11e55e33ef24c5a8af46879f838b4d482f72968f",
+    "docs/container-capacity-e642c159/pass2/fixture.py": "24e80f334ed1905a131b0734468b19a6a260bce414d7a438bff82ed99e4f450d",
+    "tests/test-task-image-inspect.py": "9cc57b8a90bbb4540e0cb08b3c67aac4db190a4dd051598736d3a62b96e62ac3",
+    "tests/test-image-optional-workdir.py": "b8281fbc68dc616b60ce5f25be6e01a8b16d18aeaa90bcb7a5114d846e67facd",
+    "tests/test-compose-build-capture.py": "5082a728bdd37bd1fdfa963cf0d9578d3a6ff7e4ea740037511b61e6416c2532",
+    "tests/test-build-history.py": "6e7c7f25aa79eeeb6cbf17793d2150cfd78d209220bedc11b50c42e72d3fd7ba",
+    "tests/test-task-lifecycle.py": "8939b9d6596a924802beca202c04e741f7efcdb2f9ec7853106d45dc01c03254",
+    "tests/test-volume-preservation.py": "518e8994ebecf66ee9520b31ccf50bb9a854fa61a9fea9ed1a3187896c04b833"
+  },
+  "independent_review": "independent-review.json",
+  "loader": "existing per-request operations runpy loader; broker/client/wrapper/guard changes unnecessary",
+  "future_installer": "scripts/install-task-image-inspect.py with a separately admitted reviewed.json matching fresh base/candidate/tests/dependencies",
+  "not_an_installable_review_manifest": true,
+  "prerequisites": [
+    "Root disposition of bounded ID-membership preflight versus literal zero-Engine-metadata denial",
+    "Fresh independent verification of installed base and overlapping fixes",
+    "Separate Root installation/activation binding before any real operation"
+  ],
+  "rollback": "future installer exact private base-module backup; reverse only while current installed hash equals admitted candidate; never overwrite newer repair",
+  "restart_or_binary_replacement_required": false,
+  "current_installation_authorized": false
+}

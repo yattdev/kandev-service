@@ -1,0 +1,1 @@
+KANDEV_TASK_DOCKER_ACCESS=restricted docker kandev container-metadata '<ROOT_BOUND_EXPECTED_PROJECT>' '<ROOT_BOUND_EXACT_FULL_ID>'

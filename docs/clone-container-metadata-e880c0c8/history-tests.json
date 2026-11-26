@@ -1,0 +1,7 @@
+{
+  "cases": 3,
+  "private_synthetic_only": true,
+  "bytes": 941,
+  "sha256": "f168313c70262053408a2a8603b13d3715aa82c143218203b3f9815dac958fa8",
+  "raw_utf8": "{\"candidate\": true, \"baseline\": false, \"reader_only_candidate\": true, \"reader_only_installed\": false, \"broker_sha256\": \"9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91\", \"operations_sha256\": \"a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887\", \"parser\": \"actual installed Compose\", \"engine\": \"mocked only\", \"live_owner_operations\": 0, \"real_builds\": 0, \"registry_contacts\": 0, \"installs_restarts\": 0}\ntest_old_broker_new_reader_retains_proven_output (__main__.ReaderCompatibility.test_old_broker_new_reader_retains_proven_output) ... ok\ntest_old_broker_without_success_receipt_stays_denied (__main__.ReaderCompatibility.test_old_broker_without_success_receipt_stays_denied) ... ok\ntest_old_broker_reader_rejects_changed_output (__main__.ReaderCompatibility.test_old_broker_reader_rejects_changed_output) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.877s\n\nOK\n"
+}

@@ -1105,6 +1105,191 @@ class ComposeBuildCapture:
                 return {'returncode': 78, 'stdout': '', 'stderr': 'BUILD_CAPTURE_UNQUALIFIED: preserve this operation; stop before retry\n', 'project': project}
 
 
+CONTAINER_METADATA_TEMPLATE = '{"Id":{{json .Id}},"Image":{{json .Image}},"ComposeProject":{{json (index .Config.Labels "com.docker.compose.project")}},"ComposeService":{{json (index .Config.Labels "com.docker.compose.service")}},"State":{"Status":{{json .State.Status}},"Running":{{json .State.Running}},"ExitCode":{{json .State.ExitCode}},"OOMKilled":{{json .State.OOMKilled}}},"HostConfig":{"NanoCpus":{{json .HostConfig.NanoCpus}},"Memory":{{json .HostConfig.Memory}},"PidsLimit":{{json (index .HostConfig "PidsLimit")}},"ReadonlyRootfs":{{json .HostConfig.ReadonlyRootfs}},"NetworkMode":{{json .HostConfig.NetworkMode}}},"Config":{"User":{{json .Config.User}}},"Networks":[{{$sep := ""}}{{range $name,$network := .NetworkSettings.Networks}}{{$sep}}{{$sep = ","}}{"Name":{{json $name}},"NetworkID":{{json $network.NetworkID}}}{{end}}],"Mounts":[{{range $i,$mount := .Mounts}}{{if $i}},{{end}}{"Type":{{json $mount.Type}},"Name":{{json (index $mount "Name")}},"Destination":{{json $mount.Destination}},"RW":{{json $mount.RW}}}{{end}}],"Ports":{{json .NetworkSettings.Ports}}}'
+
+
+class CloneContainerMetadata:
+    """Fixed read-only projection for one immutable registered clone/project.
+
+    The task root authenticates the existing transport. A clone here means the
+    exact canonical saved Compose cwd, not a Git top-level or a path prefix.
+    Legacy task-wide inspect/lifecycle selection is deliberately unchanged.
+    """
+    DENIED = 'CONTAINER_METADATA_DENIED'
+
+    def __init__(self, op):
+        self.op, self.b = op, op.b
+        self.pins = {}
+        self.directories = {}
+
+    def require(self, condition):
+        if not condition:
+            raise ValueError(self.DENIED)
+
+    @staticmethod
+    def stamp(info):
+        return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+    def read(self, path):
+        self.require(path.resolve(strict=True) == path)
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            before = os.fstat(stream.fileno())
+            self.require(stat.S_ISREG(before.st_mode) and before.st_uid == os.getuid()
+                         and not before.st_mode & 0o022 and before.st_nlink == 1)
+            data = stream.read(1048577)
+            self.require(len(data) <= 1048576 and self.stamp(before) == self.stamp(os.fstat(stream.fileno()))
+                         == self.stamp(path.stat(follow_symlinks=False)))
+        pin = (data, self.stamp(before))
+        self.require(path not in self.pins or self.pins[path] == pin)
+        if path not in self.pins:
+            self.require(sum(len(value[0]) for value in self.pins.values()) + len(data) <= 2097152)
+        self.pins[path] = pin
+        return json.loads(data)
+
+    def names(self):
+        directory = self.b.MODEL_DIR / hashlib.sha256(str(self.op.root).encode()).hexdigest()
+        self.require(directory.resolve(strict=True) == directory)
+        paths = sorted(directory.glob('*.json'))
+        self.require(len(paths) <= 128)
+        return paths
+
+    def directory(self, path, control=False):
+        self.require(path.resolve(strict=True) == path)
+        info = path.stat(follow_symlinks=False)
+        self.require(stat.S_ISDIR(info.st_mode) and (not control or
+                     info.st_uid == os.getuid() and not info.st_mode & 0o022))
+        pin = (info.st_dev, info.st_ino, info.st_mode, info.st_uid, info.st_gid)
+        self.require(path not in self.directories or self.directories[path] == pin)
+        self.directories[path] = pin
+
+    def scope(self, project):
+        root, cwd = self.op.root, self.op.cwd
+        self.require(root.resolve(strict=True) == root and cwd.resolve(strict=True) == cwd
+                     and (cwd == root or root in cwd.parents))
+        self.directory(root)
+        self.directory(cwd)
+        self.directory(self.b.MODEL_DIR, control=True)
+        self.directory(self.b.MODEL_DIR / 'projects', control=True)
+        self.directory(self.b.MODEL_DIR / hashlib.sha256(str(root).encode()).hexdigest(), control=True)
+        self.model_names = self.names()
+        path = self.b.model_path(root, project)
+        self.require(path in self.model_names)
+        saved = self.read(path)
+        self.require(isinstance(saved, dict) and set(saved) == {'version', 'task_root', 'cwd', 'project', 'model'}
+                     and type(saved['version']) is int and saved['version'] == 1
+                     and saved['task_root'] == str(root) and saved['cwd'] == str(cwd)
+                     and saved['project'] == project and isinstance(saved['model'], dict))
+        expected = {'task_root': str(root), 'cwd': str(cwd), 'project': project}
+        self.require(self.read(self.b.project_claim_path(project)) == expected)
+        services = saved['model'].get('services')
+        self.require(isinstance(services, dict) and 1 <= len(services) <= 16)
+        self.require(all(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}', name)
+                         and isinstance(value, dict) for name, value in services.items()))
+        # Do not inherit an ancestor registration for a mere nested cwd. If a
+        # registered ancestor also covers this exact child registration, require
+        # maintainer disposition instead of choosing a scope by path proximity.
+        for other in self.model_names:
+            record = self.read(other)
+            self.require(isinstance(record, dict))
+            if other != path and record.get('project') == project:
+                self.require(False)  # duplicate/colliding project record
+            directory = record.get('cwd')
+            if not isinstance(directory, str) or record.get('task_root') != str(root):
+                continue
+            directory = Path(directory)
+            if directory != cwd and directory in cwd.parents:
+                # An ancestor record cannot grant authority; even ambiguous
+                # or partially corrupt ancestor metadata fails closed here.
+                self.require(False)
+        return sorted(services)
+
+    def unchanged(self):
+        for path in list(self.directories):
+            self.directory(path, control=path == self.b.MODEL_DIR or self.b.MODEL_DIR in path.parents)
+        self.require(self.names() == self.model_names)
+        for path in list(self.pins):
+            self.read(path)
+
+    def member(self, project, identity, services):
+        matches = []
+        for service in services:
+            self.unchanged()
+            # Authorization lookup returns ID only, filtered by the exact full
+            # ID and an already-admitted project/service. No inspect, aliases,
+            # global inventory, private fields or caller format is involved.
+            code, output, _ = self.b.run_command([
+                self.b.DOCKER_BIN, 'ps', '--all', '--no-trunc', '--format', '{{.ID}}',
+                '--filter', 'id=' + identity,
+                '--filter', 'label=com.docker.compose.project=' + project,
+                '--filter', 'label=com.docker.compose.service=' + service,
+            ], self.op.cwd, timeout=5, max_output=256)
+            self.require(code == 0 and output in ('', identity, identity + '\n'))
+            if output:
+                matches.append(service)
+        self.require(len(matches) == 1)
+        return matches[0]
+
+    def projection(self, data, project, service, identity):
+        self.require(isinstance(data, dict) and set(data) == {'Id', 'Image', 'ComposeProject', 'ComposeService',
+                     'State', 'HostConfig', 'Config', 'Networks', 'Mounts', 'Ports'})
+        self.require(data['Id'] == identity and data['ComposeProject'] == project and data['ComposeService'] == service
+                     and isinstance(data['Image'], str) and re.fullmatch(r'sha256:[0-9a-f]{64}', data['Image']))
+        state, host = data['State'], data['HostConfig']
+        self.require(isinstance(state, dict) and set(state) == {'Status', 'Running', 'ExitCode', 'OOMKilled'}
+                     and isinstance(state['Status'], str) and len(state['Status']) <= 32
+                     and type(state['Running']) is bool and type(state['ExitCode']) is int
+                     and type(state['OOMKilled']) is bool)
+        self.require(isinstance(host, dict) and set(host) == {'NanoCpus', 'Memory', 'PidsLimit', 'ReadonlyRootfs', 'NetworkMode'}
+                     and all(type(host[k]) is int and host[k] >= 0 for k in ('NanoCpus', 'Memory'))
+                     and (host['PidsLimit'] is None or type(host['PidsLimit']) is int)
+                     and type(host['ReadonlyRootfs']) is bool and isinstance(host['NetworkMode'], str))
+        self.require(isinstance(data['Config'], dict) and set(data['Config']) == {'User'}
+                     and isinstance(data['Config']['User'], str))
+        self.require(isinstance(data['Networks'], list) and len(data['Networks']) <= 64)
+        for network in data['Networks']:
+            self.require(isinstance(network, dict) and set(network) == {'Name', 'NetworkID'}
+                         and all(isinstance(network[k], str) for k in network))
+        self.require(isinstance(data['Mounts'], list) and len(data['Mounts']) <= 128)
+        for mount in data['Mounts']:
+            self.require(isinstance(mount, dict) and set(mount) == {'Type', 'Name', 'Destination', 'RW'}
+                         and isinstance(mount['Type'], str) and isinstance(mount['Destination'], str)
+                         and (mount['Name'] is None or isinstance(mount['Name'], str)) and type(mount['RW']) is bool)
+        ports = data['Ports']
+        self.require(ports is None or isinstance(ports, dict) and len(ports) <= 128)
+        for port, bindings in (ports or {}).items():
+            self.require(isinstance(port, str) and re.fullmatch(r'[0-9]{1,5}/(?:tcp|udp|sctp)', port)
+                         and (bindings is None or isinstance(bindings, list) and len(bindings) <= 64))
+            for binding in bindings or []:
+                self.require(isinstance(binding, dict) and set(binding) == {'HostIp', 'HostPort'}
+                             and all(isinstance(binding[k], str) for k in binding))
+
+    def handle(self, args):
+        try:
+            self.require(len(args) == 2)
+            project, identity = args
+            self.require(isinstance(project, str) and self.b.COMPOSE_PROJECT_NAME_RE.fullmatch(project)
+                         and isinstance(identity, str) and re.fullmatch(r'[0-9a-f]{64}', identity))
+            services = self.scope(project)
+            service = self.member(project, identity, services)
+            self.unchanged()
+            code, output, _ = self.b.run_command([
+                self.b.DOCKER_BIN, 'inspect', '--type', 'container', '--format', CONTAINER_METADATA_TEMPLATE, identity,
+            ], self.op.cwd, timeout=15, max_output=65536)
+            self.require(code == 0 and len(output.encode()) <= 65536)
+            data = json.loads(output)
+            self.projection(data, project, service, identity)
+            serialized = json.dumps(data) + '\n'
+            self.require(len(serialized.encode()) <= 65536)
+            self.unchanged()
+            self.b.audit_compose(self.op.root, self.op.cwd, project, project, 'clone container metadata', 'allow', 'ok',
+                                 audit_id=str(uuid.uuid4()), command_class='read-only')
+            self.unchanged()
+            return {'returncode': 0, 'stdout': serialized, 'stderr': ''}
+        except (self.b.BrokerError, OSError, ValueError, KeyError, TypeError, RuntimeError, RecursionError):
+            raise self.b.BrokerError(self.DENIED) from None
+
+
 class Operations:
     def __init__(self, broker, root: Path, cwd: Path, stdin=None):
         self.b, self.root, self.cwd, self.stdin = broker, root, cwd, stdin
@@ -1409,6 +1594,8 @@ class Operations:
         return result
 
     def handle(self, args):
+        if args[:2] == ['kandev', 'container-metadata']:
+            return CloneContainerMetadata(self).handle(args[2:])
         resource_type = None
         if args[:2] == ['kandev', 'compose-build']:
             return ComposeBuildCapture(self).handle(args)

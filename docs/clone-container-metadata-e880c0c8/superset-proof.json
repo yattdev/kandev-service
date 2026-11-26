@@ -1,0 +1,13 @@
+{
+  "base_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "candidate_sha256": "a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887",
+  "changes": [
+    "new constant CONTAINER_METADATA_TEMPLATE",
+    "new CloneContainerMetadata class",
+    "one distinct dispatch branch in Operations.handle"
+  ],
+  "all_other_AST_identical": true,
+  "preserves_1daf_workdir_and_dc838_0297_capture_history_lifecycle_volume_selected_worker": true,
+  "template_bytes_excluding_LF": 1047,
+  "template_sha256": "ad55e4849f9d06a819a1d7267055f6832e94da41f1f9ec75f5f22bc6c365b320"
+}

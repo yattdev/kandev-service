@@ -1,0 +1,86 @@
+{
+  "README.md": {
+    "bytes": 13063,
+    "sha256": "2c5e35bd60860acb51a739daa1c0b24751448fa29359235f3ed84a93b6b02008"
+  },
+  "capture-tests.json": {
+    "bytes": 4302,
+    "sha256": "c01fff5383278870c8b4466c41efa6f9de4ace4f9012cab455fd8e6d4f386fa2"
+  },
+  "format.txt": {
+    "bytes": 1048,
+    "sha256": "5bb3226e318118fd863cd00e599453a08de427ef997aa79ec9b9c69f7e8e93b2"
+  },
+  "future-owner-acceptance.json": {
+    "bytes": 3610,
+    "sha256": "52dbd18c3cd6d6809f3d7ae7a4b39686b99534ed0d26627ed61a25cb3b0a35f7"
+  },
+  "history-tests.json": {
+    "bytes": 1147,
+    "sha256": "62386fbed735bce03d75d5e7b735110deb5ab15dd3a980ebb1ac0845bc41fba8"
+  },
+  "image-tests.json": {
+    "bytes": 4452,
+    "sha256": "3a3b0b6beeb99b6026bd80195eac130410655a3caf3e1ec8fa48d5172318d766"
+  },
+  "independent-review.json": {
+    "bytes": 1446,
+    "sha256": "4382a5d2c3096088311059391d5941b3809535132f82542427ff497a0f8d7150"
+  },
+  "installation-proposal.json": {
+    "bytes": 2760,
+    "sha256": "de70cf5ffed5254f17f1af7e8fc134be662e8c36cbdf5b99c0cbf056f73ed3b3"
+  },
+  "installed-after-source-work.json": {
+    "bytes": 694,
+    "sha256": "124307a236bcdd7fadbc00eea7189d74adaa9602bc222f0a65c4d29411020b99"
+  },
+  "installed-base.json": {
+    "bytes": 595,
+    "sha256": "bd87d28b082039fef953007dc0b5d69e5876b16085aad97f90a7a8408cab747b"
+  },
+  "lifecycle-tests.json": {
+    "bytes": 3510,
+    "sha256": "81290a779828731cd8a16ed6a9e50289571202b5364725374ee6bce65ccaf4d2"
+  },
+  "literal-command.txt": {
+    "bytes": 131,
+    "sha256": "b546d07d3ed2ad2782bd08d6be6a69aace7550ddc21e28dd8d2f05425af71a9f"
+  },
+  "projection-schema.json": {
+    "bytes": 1643,
+    "sha256": "89b24ace751fd038bc81b69e34580765b2ef4acd2e06746e0433d138978b709b"
+  },
+  "result.json": {
+    "bytes": 1535,
+    "sha256": "95812dc4978fbefd3fe32e79a7be3858f3d777c7780b74a5e4ee02de738bb94f"
+  },
+  "source.patch": {
+    "bytes": 12277,
+    "sha256": "3e1c5d5f30354d4593251489159f06825786c16a83ba9c702d953e3f76147f2d"
+  },
+  "strict-tests-final.json": {
+    "bytes": 5501,
+    "sha256": "5986a50c7843d2c3a7e06040f355b955342412ac8acfc8fb6303fa1cdb33bfe0"
+  },
+  "strict-tests-first.json": {
+    "bytes": 26813,
+    "sha256": "ee77065700cd69805d565ba0b1dcbcef0c370dcafcf8dc5a05beb7866197b139"
+  },
+  "strict-tests-native-filter-pass.json": {
+    "bytes": 5167,
+    "sha256": "aff7240b23316f1c8219a8a1deeec7db066527bed610816074fd6573ac57ffe5"
+  },
+  "superset-proof.json": {
+    "bytes": 603,
+    "sha256": "113c49e745dee26d6cc58422f3a30e6fab8653bdcb8eaddbbc519ee92e5bd1e5"
+  },
+  "volume-tests.json": {
+    "bytes": 294,
+    "sha256": "02f9761ff1b98b80624fc0ef6979abae0066a7ef861562999a66b9c85ac9545a"
+  },
+  "workdir-tests.json": {
+    "bytes": 1497,
+    "sha256": "9aef0403b07facab9f0a4b86875bf070e576494960b599eedecf70035768dcec"
+  }
+}
