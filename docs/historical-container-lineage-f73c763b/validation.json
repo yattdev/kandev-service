@@ -1,0 +1,16 @@
+{
+  "one_protected_content_audit_after_source_review": true,
+  "audit_collector_sha256": "48f283ce034dd4a0d17bf5f2047ca47576fa9d1939f64218de0662ce913f86c2",
+  "audit_result_sha256": "ae31d6545692c2c8aacef033430b170064b5a2999e24a8b5a57014fc03bad416",
+  "actual_source_byte_read": 1487241,
+  "complete_stable_snapshot": true,
+  "exact_scoped_candidates": 0,
+  "per_ID_evidence": "All4UNKNOWN, no global absence/native integrity inference",
+  "private_proof_checks": 14,
+  "prior_135_controls_and_RED_oracles": "Source and evidence unchanged, NOT rerun",
+  "protected_source_writes_or_repairs_or_model_claim_registrations": 0,
+  "Engine_container_DB_actor_owner_worktree_or_credential_queries": 0,
+  "no_foreign_payload_or_unscoped_hashes_disclosed": true,
+  "source_production_or_installation_change": false,
+  "independent_reviews": "Source/privacy/semantic reviews only, no independent audit or test execution"
+}

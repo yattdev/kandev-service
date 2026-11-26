@@ -1,0 +1,67 @@
+{
+  "request": "f73c763b-6a94-4af5-b0ea-891a40c0ecaa",
+  "source": "/home/ayattara/.local/share/kandev/logs/agent-compose-audit.jsonl",
+  "mapping": "DECLARED_DEFAULT_NOT_RUNTIME_VERIFIED",
+  "task_identity_binding": "Input selector only; rootHMAC/claims do not certify taskUUID",
+  "results": {
+    "42d8cfef85b31bf59fe09dc3460cebfaf7d1e7c5bc6954235655579835559987": {
+      "evidence": "UNKNOWN",
+      "project_selector": "kd_t2qa_full367",
+      "existence_service_limits_ownership": "UNKNOWN",
+      "selected_candidates": [],
+      "reason": "No exact root+taskUUID+literalID structured record in this observed snapshot; known writer does not index native lineage"
+    },
+    "872839ed40529ee2dd6ad428d492d64836d1bf09b167cc22831f3d205b1de5c1": {
+      "evidence": "UNKNOWN",
+      "project_selector": "kd_t2qa_full366",
+      "existence_service_limits_ownership": "UNKNOWN",
+      "selected_candidates": [],
+      "reason": "No exact root+taskUUID+literalID structured record in this observed snapshot; known writer does not index native lineage"
+    },
+    "d521d998c2d851ddb71faba1f9f74bfc4c4e958999e956ce241fbf8447ca8591": {
+      "evidence": "UNKNOWN",
+      "project_selector": "kd_t2qa_ac5636a2_20261125",
+      "existence_service_limits_ownership": "UNKNOWN",
+      "selected_candidates": [],
+      "reason": "No exact root+taskUUID+literalID structured record in this observed snapshot; known writer does not index native lineage"
+    },
+    "c206f76035fed572ae330a1450307d419e5e0289600cfea1137f4782847295e5": {
+      "evidence": "UNKNOWN",
+      "project_selector": "kd_t2qa_full367",
+      "existence_service_limits_ownership": "UNKNOWN",
+      "selected_candidates": [],
+      "reason": "No exact root+taskUUID+literalID structured record in this observed snapshot; known writer does not index native lineage"
+    }
+  },
+  "source_schema_limit": "Known Compose audit writer has root/cwd/project/decision/result, no taskUUID or native containerID lineage fields",
+  "global_absence_proven": false,
+  "Engine_DB_actor_or_taskFS_queries": 0,
+  "source_read": "COMPLETE",
+  "file_bytes_at_open": 1487241,
+  "bytes_read": 1487241,
+  "snapshot_metadata_stable": true,
+  "current_custody": {
+    "uid": 1000,
+    "gid": 999,
+    "mode": "0o644",
+    "nlink": 1,
+    "parents": [
+      {
+        "kind": "data",
+        "uid": 1000,
+        "gid": 999,
+        "mode": "0o755"
+      },
+      {
+        "kind": "audit_parent",
+        "uid": 1000,
+        "gid": 999,
+        "mode": "0o700"
+      }
+    ],
+    "fixed_directory_chain_revalidated": true
+  },
+  "historical_append_only_or_native_completion_integrity": "NOT_ESTABLISHED",
+  "coverage": "One current declared-default file only; no rotation/override/global history claim",
+  "unscoped_record_hashes_or_metadata_disclosed": false
+}

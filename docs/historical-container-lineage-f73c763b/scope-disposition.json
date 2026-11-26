@@ -1,0 +1,12 @@
+{
+  "request": "f73c763b-6a94-4af5-b0ea-891a40c0ecaa",
+  "requested_clone_selection": "SOURCE_QUALIFIED_COMPATIBLE_WITH_EXISTING_ROOT_AUTHORITY",
+  "authority": "Existing canonical root HMAC plus exact protected registered root/cwd/project model claim",
+  "selection_effect": "Choose one allowlisted registered tuple under authenticated root; narrows legacy owned_models(root), no out-of-root/unregistered/bootstrap fallback",
+  "cwd_semantics": "REQUESTED, not independently observed physical caller cwd",
+  "physical_invoker_clone_principal": "Not selected here; would require separately qualified trusted peer/execution contract",
+  "taskUUID_session_profile_proof": "Not provided by root HMAC/claim; source schema lacks those identities",
+  "container_ID_lineage": "Separate unresolved prerequisite, cannot be minted by requested scope/labels/current models",
+  "actual_owner_caller_tool_permission_or_registration_change": false,
+  "general_reader_or_assignment_or_installation_qualified": false
+}

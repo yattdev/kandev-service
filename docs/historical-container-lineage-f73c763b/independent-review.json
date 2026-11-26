@@ -1,0 +1,35 @@
+{
+  "scope_semantics": {
+    "reviewer": "/root/binding_producer_70dc",
+    "verdict": "PASS_SOURCE_REQUESTED_SCOPE_COMPATIBILITY_ONLY",
+    "findings": [
+      "Existing canonical root HMAC + exact protected root/cwd/project claim permits requested registered tuple",
+      "Selecting one allowlisted tuple narrows root-wide owned_models; no physical-cwd guarantee or new host grant",
+      "Root HMAC/claim does not prove originaltaskUUID/session/profile or historical native ID lineage",
+      "All4historical results UNKNOWN, newcurrentassignment alternative requires separate authority/evidence disposition"
+    ],
+    "reviewed_README_sha256": "8ce6550997b7efd5243d9ae90c15ed23ba253d6f35ea96d5de1759d1b41c1ec8",
+    "actual_record_or_proof_execution_by_reviewer": false
+  },
+  "collector_privacy": {
+    "reviewer": "/root/review_e880",
+    "pre_read_approved_collector_sha256": "48f283ce034dd4a0d17bf5f2047ca47576fa9d1939f64218de0662ce913f86c2",
+    "verdict": "PASS_ONE_FIXED_SCOPED_READ_SOURCE",
+    "required_hardening_before_read": [
+      "Descriptor-relative nofollow pinned directory chain",
+      "No unscoped whole-log fingerprints",
+      "Actual consumed byte count",
+      "Nonblocking leaf open",
+      "Suppress unstable candidates; duplicate/deep JSON closed"
+    ],
+    "final_evidence_verdict": "PASS_CURATED_UNKNOWN_OUTCOMES_AND_SCOPE_LIMITS",
+    "final_README_sha256": "42a9e0b7bd31adfa1e530608fbee6c9e5b80ec18d46ecbf9439198a8de9b54dc",
+    "actual_record_or_proof_execution_by_reviewer": false
+  },
+  "qualification_limits": {
+    "actual_owner_caller_or_current_tool_policy_verified": false,
+    "genuine_native_history_recovered": false,
+    "general_reader_or_assignment_or_installation_or_original_acceptance_approved": false,
+    "global_absence_proven": false
+  }
+}

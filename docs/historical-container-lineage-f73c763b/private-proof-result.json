@@ -1,0 +1,24 @@
+{
+  "scope": "PRIVATE SELECTOR AND UNCHANGED SOURCE PREDICATES ONLY; host audit not invoked",
+  "checks": {
+    "exact_synthetic_candidate_stays_UNKNOWN_and_payload_hidden": true,
+    "wrong_root_even_with_selector_in_payload_is_masked": true,
+    "wrong_task_even_with_selector_in_payload_is_masked": true,
+    "ID_only_in_raw_body_is_not_native_ID_proof": true,
+    "prefix_suffix_unknown_ID_not_substituted": true,
+    "wrong_project_scoped_nonmatch_discloses_no_foreign_metadata": true,
+    "duplicate_metadata_keys_closed": true,
+    "malformed_selected_metadata_closed": true,
+    "excessive_selected_JSON_nesting_closed": true,
+    "same_root_token_scope_does_not_select_physical_clone": true,
+    "requested_registered_clone_B_from_fixture_cwd_A_is_valid_scope": true,
+    "legacy_root_scope_already_spans_both_registered_clones": true,
+    "wrong_root_or_clone_claim_denies_without_registration": true,
+    "claim_is_not_taskUUID_session_profile_or_native_ID_lineage": true
+  },
+  "passed": 14,
+  "Engine_DB_target_or_owner_FS_queries": 0,
+  "synthetic_model_claims": "Only temporary fixture files; no protected live record/registration edits",
+  "requested_scope_semantics": "Compatible with existing root-authorized registered-clone boundary; no physical-cwd claim",
+  "historical_container_lineage": "NOT_QUALIFIED"
+}

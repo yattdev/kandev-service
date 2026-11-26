@@ -1,0 +1,15 @@
+{
+  "649_pass2_manifest_verified": true,
+  "135_prior_controls": "Retained source/case receipts; NOT rerun here",
+  "14_prior_characterizations_and_required_origin_RED": "Unchanged source/record; expectedFailure remains RED, not promoted",
+  "new_private_checks": 14,
+  "production_broker_operations_wrapper_guard_or_registration_change": false,
+  "Engine_DB_owner_or_resource_operations": 0,
+  "protected_record_writes": 0,
+  "other_source_sha256": {
+    "scripts/kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+    "tests/test-launch-acquisition-contract.py": "0707d7b40300ef4778207f3b710c8544c2869154cf8cca3e3df7237b45ac4e41",
+    "tests/test-native-issuer-startup.py": "05b08ea754b6da4c308329870aa81b6dd4691ef22f0986146ad6975e258c217e"
+  },
+  "N389_and_N390_evidence_not_changed": true
+}

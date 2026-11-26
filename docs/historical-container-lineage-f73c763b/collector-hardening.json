@@ -1,0 +1,13 @@
+{
+  "before_protected_read": true,
+  "review_fixes": [
+    "Fixed descriptor-relative directory chain, leaf O_NOFOLLOW/O_NONBLOCK and chain revalidation",
+    "No whole-log/unscoped hashes",
+    "Actual consumed bytes separate from snapshot initial size",
+    "Discard candidates for incomplete/unstable snapshot",
+    "Duplicate keys/explicit16-levelJSONdepth rejection"
+  ],
+  "private_fixture_discovery": "Current JSON parser accepted2000nested arrays without RecursionError; explicit lexicaldepth bound added before any protected record read. Final private14checks pass; no denial oracle relaxed.",
+  "protected_data_reads": "Exactly one approved collector invocation, after source review",
+  "collector_sha256": "48f283ce034dd4a0d17bf5f2047ca47576fa9d1939f64218de0662ce913f86c2"
+}

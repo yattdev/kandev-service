@@ -1,0 +1,28 @@
+{
+  "deployment_parent": "703c1b5211049d123924149e215add2189fc9f3d",
+  "deployment_branch": "main",
+  "platform_primary_HEAD": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "source_sha256": {
+    "scripts/kandev-agent-docker-broker": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+    "scripts/kandev-agent-docker-operations.py": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+    "docker-host-path-wrapper.sh": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "docker-compose.yml": "ba426bb81af0397b89bcee1e4b19d321204f7031462cde17bfb1e0150d951628",
+    "docker-compose.override.yml": "7a868b65c43def471197e65a49c55df24964ffd4ec84b016dc414ada0045a354",
+    "tests/test-container-provenance.py": "22b71e0597123dfa45e5aea29e7f2c362a0678d74e57b692456a805bf8234e91",
+    "tests/run-container-provenance-fixture.py": "cd7ce4f9a2036809ff7d36e6bfd3f14e660f4d53ae6e5bfb23c3ea2096cd1d35"
+  },
+  "cached_installed_broker_sha256": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+  "cached_capture_is_not_fresh_installed_byte_claim": true,
+  "source_definitions_identical_to_cached_installed_broker": {
+    "audit_compose": true,
+    "expected_token": true,
+    "load_scoped_model": true,
+    "claim_project": true,
+    "project_owner": true,
+    "owned_models": true
+  },
+  "root_auth_prelude_identical": true,
+  "default_host_mapping": "docker-compose.yml HOME/.local/share/kandev:/data; no env/runtime/container probe",
+  "native_completion_source_coverage": "Known ordinary broker audit has no UUID/ID lineage fields; standard relay byte-forwards without request/response logging. Image/worker/preview/current model sources do not substitute; their live stores were not read.",
+  "canonical_source": "Retained previously verified upstream provenance; no new worktree, fetch, remote-current claim or upstream-only classification"
+}

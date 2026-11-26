@@ -1,0 +1,160 @@
+# N391 bounded read-only metadata audit. Not a broker operation or lineage writer.
+import contextlib, hashlib, json, os, stat
+from pathlib import Path
+
+ROOT='/data/tasks/8354-adapt-co-up-dat_driff94t'
+TASK='d21b9ef3-e215-4853-b314-9a5276fcd432'
+TARGETS={
+ '42d8cfef85b31bf59fe09dc3460cebfaf7d1e7c5bc6954235655579835559987':'kd_t2qa_full367',
+ '872839ed40529ee2dd6ad428d492d64836d1bf09b167cc22831f3d205b1de5c1':'kd_t2qa_full366',
+ 'd521d998c2d851ddb71faba1f9f74bfc4c4e958999e956ce241fbf8447ca8591':'kd_t2qa_ac5636a2_20261125',
+ 'c206f76035fed572ae330a1450307d419e5e0289600cfea1137f4782847295e5':'kd_t2qa_full367',
+}
+# Source: docker-compose.yml ${HOME}/.local/share/kandev:/data and broker constant.
+# This is the declared default mapping, not a runtime/container/env observation.
+DATA=Path('/home/ayattara/.local/share/kandev')
+AUDIT=DATA/'logs/agent-compose-audit.jsonl'
+MAX_BYTES=64*1024*1024
+MAX_LINE=16384
+SAFE_FIELDS=('audit_id','operation_id','timestamp','command_class','task_id',
+ 'authenticated_task_id','authenticated_task_scope','canonical_project_directory',
+ 'project','resolved_project','service','model_sha256','raw_model_revision',
+ 'container_id','native_container_id','output_container_id','result')
+
+
+def unique_object(pairs):
+    value={}
+    for key,item in pairs:
+        if key in value:raise ValueError('duplicate metadata key')
+        value[key]=item
+    return value
+
+
+def bounded_JSON_depth(line):
+    depth=0;quoted=False;escaped=False
+    for value in line:
+        if quoted:
+            if escaped:escaped=False
+            elif value==92:escaped=True
+            elif value==34:quoted=False
+        elif value==34:quoted=True
+        elif value in (91,123):
+            depth+=1
+            if depth>16:return False
+        elif value in (93,125):
+            depth-=1
+            if depth<0:return False
+    return depth==0 and not quoted
+
+
+def classify_line(line):
+    # Avoid decoding foreign/raw payloads. Match all literal selectors first.
+    hits=[identifier for identifier in TARGETS if identifier.encode() in line]
+    if not hits or ROOT.encode() not in line or TASK.encode() not in line:return {}
+    if not bounded_JSON_depth(line):return {}
+    try: row=json.loads(line,object_pairs_hook=unique_object)
+    except (ValueError,UnicodeError,RecursionError):return {}
+    if not isinstance(row,dict) or row.get('authenticated_task_scope')!=ROOT:return {}
+    if row.get('authenticated_task_id',row.get('task_id'))!=TASK:return {}
+    observed=[]
+    for key in ('container_id','native_container_id','output_container_id'):
+        value=row.get(key)
+        if isinstance(value,str):observed.append(value)
+    if isinstance(row.get('container_ids'),list):
+        observed.extend(value for value in row['container_ids'] if isinstance(value,str))
+    result={}
+    for identifier in hits:
+        if identifier not in observed:continue
+        project=row.get('resolved_project',row.get('project'))
+        if project!=TARGETS[identifier]:
+            result[identifier]={'scoped_nonmatch':True}
+            continue
+        result[identifier]={
+          'candidate_record_sha256':hashlib.sha256(line).hexdigest(),
+          'field_types':{k:type(row[k]).__name__ for k in SAFE_FIELDS if k in row},
+          'qualification':'UNKNOWN_NEEDS_AUTHENTICATED_NATIVE_PRODUCER_AND_CUSTODY_PROOF',
+        }
+    return result
+
+
+def fingerprint(info):
+    return (info.st_dev,info.st_ino,info.st_mode,info.st_uid,info.st_gid,
+            info.st_nlink,info.st_size,info.st_mtime_ns,info.st_ctime_ns)
+
+
+def audit():
+    report={'request':'f73c763b-6a94-4af5-b0ea-891a40c0ecaa',
+      'source':str(AUDIT),'mapping':'DECLARED_DEFAULT_NOT_RUNTIME_VERIFIED',
+      'task_identity_binding':'Input selector only; rootHMAC/claims do not certify taskUUID',
+      'results':{identifier:{'evidence':'UNKNOWN','project_selector':project,
+         'existence_service_limits_ownership':'UNKNOWN'} for identifier,project in TARGETS.items()},
+      'source_schema_limit':'Known Compose audit writer has root/cwd/project/decision/result, no taskUUID or native containerID lineage fields',
+      'global_absence_proven':False,'Engine_DB_actor_or_taskFS_queries':0}
+    try:
+        with contextlib.ExitStack() as descriptors:
+            directory_flags=os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_DIRECTORY
+            parent=os.open('/',directory_flags);descriptors.callback(os.close,parent)
+            chain=[];parents=[]
+            # Every component is fixed by the declared source path; no directory enumeration.
+            for component in AUDIT.parent.parts[1:]:
+                child=os.open(component,directory_flags,dir_fd=parent)
+                descriptors.callback(os.close,child)
+                info=os.fstat(child)
+                if not stat.S_ISDIR(info.st_mode) or info.st_uid not in {0,os.getuid()} or info.st_mode&0o022:
+                    raise ValueError('source parent custody')
+                chain.append((parent,component,child,fingerprint(info)))
+                parent=child
+            for label,path in (('data',DATA),('audit_parent',DATA/'logs')):
+                index=list(AUDIT.parent.parts[1:]).index(path.name)
+                info=os.fstat(chain[index][2])
+                parents.append({'kind':label,'uid':info.st_uid,'gid':info.st_gid,
+                                'mode':oct(stat.S_IMODE(info.st_mode))})
+            before_path=os.stat(AUDIT.name,dir_fd=parent,follow_symlinks=False)
+            if not stat.S_ISREG(before_path.st_mode):raise ValueError('source file type')
+            flags=os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_NOATIME|os.O_NONBLOCK
+            descriptor=os.open(AUDIT.name,flags,dir_fd=parent)
+            with os.fdopen(descriptor,'rb') as stream:
+                before=os.fstat(stream.fileno())
+                if fingerprint(before)!=fingerprint(before_path):raise ValueError('source changed on open')
+                if before.st_nlink!=1 or before.st_mode&0o022 or before.st_uid not in {0,os.getuid()}:
+                    raise ValueError('source current custody')
+                if before.st_size>MAX_BYTES:raise ValueError('source exceeds finite bound')
+                remaining=before.st_size;complete=True;candidates={};consumed=0
+                while remaining:
+                    line=stream.readline(min(MAX_LINE+1,remaining))
+                    if not line:complete=False;break
+                    consumed+=len(line);remaining-=len(line)
+                    if len(line)>MAX_LINE or not line.endswith(b'\n'):
+                        complete=False;break
+                    for identifier,value in classify_line(line).items():
+                        candidates.setdefault(identifier,[]).append(value)
+                        if len(candidates[identifier])>16:raise ValueError('selected candidate bound')
+                after=os.fstat(stream.fileno())
+                after_path=os.stat(AUDIT.name,dir_fd=parent,follow_symlinks=False)
+                stable=fingerprint(before)==fingerprint(after)==fingerprint(after_path)
+                for owner,name,opened,pin in chain:
+                    stable=stable and fingerprint(os.fstat(opened))==pin and (
+                        fingerprint(os.stat(name,dir_fd=owner,follow_symlinks=False))==pin)
+            report.update(source_read='COMPLETE' if complete and stable else 'INCOMPLETE_OR_CHANGED',
+              file_bytes_at_open=before.st_size,bytes_read=consumed,snapshot_metadata_stable=stable,
+              current_custody={'uid':before.st_uid,'gid':before.st_gid,'mode':oct(stat.S_IMODE(before.st_mode)),
+                 'nlink':before.st_nlink,'parents':parents,'fixed_directory_chain_revalidated':stable},
+              historical_append_only_or_native_completion_integrity='NOT_ESTABLISHED',
+              coverage='One current declared-default file only; no rotation/override/global history claim',
+              unscoped_record_hashes_or_metadata_disclosed=False)
+        for identifier,value in report['results'].items():
+            selected=candidates.get(identifier,[]) if complete and stable else []
+            value['selected_candidates']=selected
+            value['reason']=('Snapshot incomplete/changed; all candidates discarded' if not complete or not stable else
+                'Candidate metadata requires independent native-producer/custody validation'
+                if selected else 'No exact root+taskUUID+literalID structured record in this observed snapshot; known writer does not index native lineage')
+    except OSError as error:
+        state='INACCESSIBLE' if error.errno in {1,13} else 'UNKNOWN'
+        report.update(source_read=state,errno=error.errno)
+        for value in report['results'].values():value['evidence']=state
+    except ValueError as error:
+        report.update(source_read='UNKNOWN_CUSTODY_OR_BOUND',reason=str(error))
+    return report
+
+
+if __name__=='__main__':print(json.dumps(audit(),indent=2))

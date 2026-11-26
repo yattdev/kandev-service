@@ -1,0 +1,81 @@
+# N391 private source/selector proof only. Does NOT invoke the host audit.
+import ast, hashlib, hmac, json, os, tempfile, threading
+from pathlib import Path
+from typing import Any
+
+BASE=Path(__file__).resolve().parent
+collector={'__name__':'private_selector_fixture'}
+exec(compile((BASE/'audit-collector.py.txt').read_text(),'<private-collector>','exec'),collector)
+collector.update(ROOT='/fixture/registered-root',TASK='fixture-original-task',TARGETS={'a'*64:'kd_fixture'})
+classify=collector['classify_line'];ID='a'*64
+row={'authenticated_task_scope':collector['ROOT'],'task_id':collector['TASK'],
+     'container_id':ID,'resolved_project':'kd_fixture','operation_id':'fixture-operation',
+     'raw_command_body':'SYNTHETIC_NEVER_EXPORT','environment':{'TOKEN':'SYNTHETIC_NEVER_EXPORT'}}
+encode=lambda value:json.dumps(value,separators=(',',':')).encode()+b'\n'
+checks={}
+value=classify(encode(row));assert value[ID]['qualification'].startswith('UNKNOWN')
+assert 'SYNTHETIC_NEVER_EXPORT' not in json.dumps(value)
+checks['exact_synthetic_candidate_stays_UNKNOWN_and_payload_hidden']=True
+foreign=dict(row,authenticated_task_scope='/fixture/foreign',note=collector['ROOT'])
+assert classify(encode(foreign))=={};checks['wrong_root_even_with_selector_in_payload_is_masked']=True
+foreign=dict(row,task_id='other-task',note=collector['TASK'])
+assert classify(encode(foreign))=={};checks['wrong_task_even_with_selector_in_payload_is_masked']=True
+body_only={k:v for k,v in row.items() if k!='container_id'};body_only['raw_command_body']=ID
+assert classify(encode(body_only))=={};checks['ID_only_in_raw_body_is_not_native_ID_proof']=True
+for wrong in (ID[:12],ID+'0','b'*64):
+ assert classify(encode(dict(row,container_id=wrong)))=={}
+checks['prefix_suffix_unknown_ID_not_substituted']=True
+wrong=classify(encode(dict(row,resolved_project='SYNTHETIC_FOREIGN_PROJECT')))
+assert wrong=={ID:{'scoped_nonmatch':True}};assert 'SYNTHETIC_FOREIGN_PROJECT' not in json.dumps(wrong)
+checks['wrong_project_scoped_nonmatch_discloses_no_foreign_metadata']=True
+duplicate=encode(row).rstrip()[:-1]+b',"task_id":"fixture-original-task"}\n'
+assert classify(duplicate)=={};checks['duplicate_metadata_keys_closed']=True
+assert classify(b'not-json '+collector['ROOT'].encode()+collector['TASK'].encode()+ID.encode())=={}
+checks['malformed_selected_metadata_closed']=True
+deep=encode(row).rstrip()[:-1]+b',"extra":'+b'['*2000+b'0'+b']'*2000+b'}\n'
+assert len(deep)<collector['MAX_LINE'] and classify(deep)=={}
+checks['excessive_selected_JSON_nesting_closed']=True
+
+# Execute only these existing source definitions; do not import/start a broker.
+source=Path('/home/ayattara/Code/kandev/scripts/kandev-agent-docker-broker').read_text()
+tree=ast.parse(source)
+names={'is_within','expected_token','model_path','project_claim_path','project_owner',
+       'claim_project','save_scoped_model','load_scoped_model','owned_models'}
+nodes=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in names]
+assert len(nodes)==len(names)
+namespace={'Path':Path,'hashlib':hashlib,'hmac':hmac,'json':json,'os':os,'threading':threading,
+           'Any':Any,'BrokerError':ValueError}
+exec(compile(ast.Module(body=nodes,type_ignores=[]),'<unchanged-broker-definitions>','exec'),namespace)
+with tempfile.TemporaryDirectory(prefix='n391-scope-proof-',dir='/tmp') as directory:
+ base=Path(directory);root=base/'root';first=root/'clone-a';second=root/'clone-b';outside=base/'other-root'
+ for path in (first,second,outside):path.mkdir(parents=True,exist_ok=True)
+ namespace['MODEL_DIR']=base/'private-protected-fixture'
+ model={'services':{'db':{'image':'synthetic-public-image'}}}
+ namespace['save_scoped_model'](root,first,'kd_fixture_a',model)
+ namespace['save_scoped_model'](root,second,'kd_fixture_b',model)
+ key=b'private-synthetic-root-auth-not-a-live-key'
+ token=namespace['expected_token'](key,root)
+ assert token==namespace['expected_token'](key,root)
+ assert token!=namespace['expected_token'](key,outside)
+ checks['same_root_token_scope_does_not_select_physical_clone']=True
+ original=Path.cwd()
+ try:
+  os.chdir(first)
+  assert namespace['load_scoped_model'](root,second,'kd_fixture_b')==model
+ finally:os.chdir(original)
+ checks['requested_registered_clone_B_from_fixture_cwd_A_is_valid_scope']=True
+ owners=namespace['owned_models'](root)
+ assert {(p.name,project) for p,project,_ in owners}=={('clone-a','kd_fixture_a'),('clone-b','kd_fixture_b')}
+ checks['legacy_root_scope_already_spans_both_registered_clones']=True
+ for args in [(root,second,'kd_fixture_a'),(outside,first,'kd_fixture_a')]:
+  try:namespace['load_scoped_model'](*args)
+  except ValueError:pass
+  else:raise AssertionError('wrong immutable claim admitted')
+ checks['wrong_root_or_clone_claim_denies_without_registration']=True
+ assert set(namespace['project_owner'](root,first,'kd_fixture_a'))=={'task_root','cwd','project'}
+ checks['claim_is_not_taskUUID_session_profile_or_native_ID_lineage']=True
+print(json.dumps({'scope':'PRIVATE SELECTOR AND UNCHANGED SOURCE PREDICATES ONLY; host audit not invoked',
+ 'checks':checks,'passed':len(checks),'Engine_DB_target_or_owner_FS_queries':0,
+ 'synthetic_model_claims':'Only temporary fixture files; no protected live record/registration edits',
+ 'requested_scope_semantics':'Compatible with existing root-authorized registered-clone boundary; no physical-cwd claim',
+ 'historical_container_lineage':'NOT_QUALIFIED'},indent=2))
