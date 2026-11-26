@@ -1,0 +1,33 @@
+diff --git a/scripts/kandev-agent-docker-operations.py b/scripts/kandev-agent-docker-operations.py
+index b3b45e6..5da9e43 100644
+--- a/scripts/kandev-agent-docker-operations.py
++++ b/scripts/kandev-agent-docker-operations.py
+@@ -1242,7 +1242,7 @@ class Operations:
+         template = ('{"Id":{{json .Id}},"RepoDigests":{{json .RepoDigests}},'
+                     '"Os":{{json .Os}},"Architecture":{{json .Architecture}},'
+                     '"Created":{{json .Created}},"Size":{{json .Size}},'
+-                    '"Config":{"WorkingDir":{{json .Config.WorkingDir}}}}')
++                    '"Config":{"WorkingDir":{{json (index .Config "WorkingDir")}}}}')
+         result = self.execute(['image', 'inspect', '--format', template, requested])
+         if result['returncode'] != 0:
+             raise self.b.BrokerError('IMAGE_METADATA_UNAVAILABLE: admitted local image is unavailable')
+@@ -1251,13 +1251,18 @@ class Operations:
+             if (not isinstance(data, dict) or data.get('Id') != requested
+                     or set(data) != {'Id', 'RepoDigests', 'Os', 'Architecture', 'Created', 'Size', 'Config'}
+                     or not isinstance(data['Config'], dict) or set(data['Config']) != {'WorkingDir'}
+-                    or not isinstance(data['Config']['WorkingDir'], str)
++                    or (data['Config']['WorkingDir'] is not None and
++                        not isinstance(data['Config']['WorkingDir'], str))
+                     or any(not isinstance(data[key], str) for key in ('Os', 'Architecture', 'Created'))
+                     or type(data['Size']) is not int or data['Size'] < 0
+                     or (data['RepoDigests'] is not None and
+                         (not isinstance(data['RepoDigests'], list) or
+                          any(not isinstance(value, str) for value in data['RepoDigests'])))):
+                 raise ValueError('image projection differs')
++            # Docker omits an unset WorkingDir. Preserve its empty configured
++            # value without coercing false/zero/objects or inventing runtime cwd.
++            if data['Config']['WorkingDir'] is None:
++                data['Config']['WorkingDir'] = ''
+             data['RepoTags'] = matches
+             if len(json.dumps(data).encode()) > 65536:
+                 raise ValueError('image projection exceeds limit')

@@ -1,0 +1,15 @@
+{
+  "request_id": "1daf0155-8595-436e-993e-41b00681e6b0",
+  "base_sha256": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+  "candidate_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "allowed_changed_methods": [
+    "Operations.image_id_metadata"
+  ],
+  "all_other_AST_identical": true,
+  "0297_capture_native_proof_unchanged": true,
+  "d6e9_tag_curation_and_pin_admission_unchanged": true,
+  "history_volume_lifecycle_selected_worker_unchanged": true,
+  "no_claim_model_receipt_ledger_write_changes": true,
+  "independent_installation_gate": "existing installer automatic approval review plus pinned byte/dependency checks; no human or second-agent signoff claimed",
+  "scope": "Fixed native projection uses optional map lookup; only nil WorkingDir normalizes to empty configured string. No new ownership or output fallback."
+}

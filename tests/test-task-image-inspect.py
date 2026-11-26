@@ -193,10 +193,20 @@ class ImageTests(unittest.TestCase):
     def test_malformed_or_private_projection_is_never_returned(self):
         original = json.loads(json.dumps(self.projection))
         for replacement in ({'Config': {'WorkingDir': {'Env': ['synthetic-private']}}},
+                            {'Config': {'WorkingDir': False}}, {'Config': {'WorkingDir': 0}},
+                            {'Config': {'WorkingDir': []}},
                             {'Config': {'WorkingDir': '/fixture', 'Env': ['synthetic-private']}},
                             {'Cmd': ['synthetic-private']}, {'Size': True}, {'RepoDigests': [{'Env': 'synthetic-private'}]}):
             self.projection = {**original, **replacement}
             self.deny(['image', 'inspect', self.tag], 'IMAGE_METADATA_UNAVAILABLE')
+
+    def test_null_workdir_preserves_string_schema_without_runtime_cwd_guess(self):
+        self.projection['Config']['WorkingDir'] = None
+        for target in (self.tag, IMAGE_ID):
+            result = self.op.handle(['image', 'inspect', target])
+            self.assertEqual(result['returncode'], 0)
+            self.assertEqual(json.loads(result['stdout'])[0]['Config'], {'WorkingDir': ''})
+            self.assertEqual(self.op.handle(['image', 'inspect', '--format', '{{.Config.WorkingDir}}', target])['stdout'], '\n')
 
     def test_tag_identity_format_and_projection_race_fail_closed(self):
         self.bad_identity = True

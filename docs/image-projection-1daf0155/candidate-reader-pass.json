@@ -1,0 +1,5 @@
+{
+  "bytes": 941,
+  "sha256": "ac8013f56de34e856f3861a3d88c3d89a773308ea1385429a81aa0b6ccf97af5",
+  "raw_utf8": "{\"candidate\": true, \"baseline\": false, \"reader_only_candidate\": true, \"reader_only_installed\": false, \"broker_sha256\": \"9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91\", \"operations_sha256\": \"25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf\", \"parser\": \"actual installed Compose\", \"engine\": \"mocked only\", \"live_owner_operations\": 0, \"real_builds\": 0, \"registry_contacts\": 0, \"installs_restarts\": 0}\ntest_old_broker_new_reader_retains_proven_output (__main__.ReaderCompatibility.test_old_broker_new_reader_retains_proven_output) ... ok\ntest_old_broker_without_success_receipt_stays_denied (__main__.ReaderCompatibility.test_old_broker_without_success_receipt_stays_denied) ... ok\ntest_old_broker_reader_rejects_changed_output (__main__.ReaderCompatibility.test_old_broker_reader_rejects_changed_output) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.801s\n\nOK\n"
+}

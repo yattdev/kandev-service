@@ -1,0 +1,38 @@
+{
+  "request_id": "1daf0155-8595-436e-993e-41b00681e6b0",
+  "base_sha256": "dc83829698f943fc50341432867c6b939f4ba7efeea44472bf332579b49f71af",
+  "candidate_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "dependencies": {
+    "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f"
+  },
+  "tests_sha256": {
+    "tests/test-image-optional-workdir.py": "b8281fbc68dc616b60ce5f25be6e01a8b16d18aeaa90bcb7a5114d846e67facd",
+    "tests/run-image-optional-workdir-fixture.py": "5d266c172776a8623330d0333dd7c9cbeaeddbd2fbe6658533657f31e2a35fec",
+    "tests/test-task-image-inspect.py": "9cc57b8a90bbb4540e0cb08b3c67aac4db190a4dd051598736d3a62b96e62ac3",
+    "tests/run-task-image-schema-fixture.py": "e0d358aa5d976bade965d06226546c99af20516031ad52edf442212ebdd41791",
+    "tests/test-compose-build-capture.py": "5082a728bdd37bd1fdfa963cf0d9578d3a6ff7e4ea740037511b61e6416c2532",
+    "tests/run-compose-build-capture-fixture.py": "f4d2dbaafccc675e61d1a1373de9c8c531843af7957f9e3c6fe4a6a46d92e8ad",
+    "tests/test-build-history.py": "6e7c7f25aa79eeeb6cbf17793d2150cfd78d209220bedc11b50c42e72d3fd7ba",
+    "tests/run-build-history-fixture.py": "92623ae018b35f23a640fccfcdab2c724fdb5357e9480f83a8ba288e74edba38",
+    "tests/test-volume-preservation.py": "518e8994ebecf66ee9520b31ccf50bb9a854fa61a9fea9ed1a3187896c04b833",
+    "tests/test-task-lifecycle.py": "8939b9d6596a924802beca202c04e741f7efcdb2f9ec7853106d45dc01c03254",
+    "tests/test-task-access.py": "b560e4db77cda7bdfab964e813c4eed144d41cdd988679acc0475b204f44ed77",
+    "docs/build-capture-native-0297dc65/run-installed-regressions.py": "4fed0a1cec2f01a7353e1c005c9bff1c0ee04a4856c0c36fde490065b6d4c7e9"
+  },
+  "scope": "Fixed native projection uses optional map lookup; only nil WorkingDir normalizes to empty configured string. No new ownership or output fallback.",
+  "review_evidence": "superset-review.json",
+  "protected_snapshot": "diagnosis-before.json",
+  "candidate_cases": {
+    "native_formatter": 7,
+    "image": 28,
+    "capture": 24,
+    "reader": 3,
+    "lifecycle": 22,
+    "volume": 24
+  },
+  "restart_allowed": false,
+  "no_owner_acceptance": true
+}
