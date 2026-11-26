@@ -1,0 +1,36 @@
+{
+  "request": "f73c763b-6a94-4af5-b0ea-891a40c0ecaa",
+  "reviewed_sha256": {
+    "README.md": "fbc5938542c52c2465fe1aff883e04bb2534df977e4e63bbd9d72e8fc92a726f",
+    "static-source-map.json": "36fe9ea1e85ecf5b69b76d2210789f9c5679c82e1d6def90f526da116fd6b8e2",
+    "per-id-results.json": "d23ca9f10e58b1450ea04c4af40d6aa0236e03a17fe4e0224aa8878b0400cff7",
+    "future-contract.json": "d6c526f4b723a972d6bcefd4271d28d5e524d24df8cc006f2614ed21445b1e6d"
+  },
+  "reviews": [
+    {
+      "reviewer": "/root/binding_producer_70dc",
+      "role": "independent semantic and source-contract review",
+      "verdict": "PASS_SCOPED_EVIDENCE_ONLY",
+      "blocking_findings": [],
+      "findings": [
+        "Coordinator access/export records, file-delivery acknowledgments, image receipts and genuine worker native IDs do not establish the required ordinary Compose assignment lineage.",
+        "No compatible exact historical source/key was found in the additional inspected paths; this is not global absence.",
+        "Requested root selection narrows existing authority without proving physical peer cwd, TaskUUID origin or historical container ownership.",
+        "Current-custody alternative remains separately dispositioned, not backfill or an admitted operation."
+      ]
+    },
+    {
+      "reviewer": "/root/review_e880",
+      "role": "independent security and integration review",
+      "verdict": "PASS_SCOPED_EVIDENCE_ONLY",
+      "blocking_findings": [],
+      "findings": [
+        "An audit source name may itself be a full ID; occurrence in a read/access event is not native creation or assignment proof.",
+        "Generic keyword fields and artifact receipts cannot mint container provenance. An external authenticated provenance document remains possible but unknown; no receipt or registry scan is justified.",
+        "Exact subject selectors and all four unrefreshed UNKNOWN results remain unchanged.",
+        "No extra record read, operation, reader, assignment or installation is proposed as qualified."
+      ]
+    }
+  ],
+  "review_scope": "Relevant public source definitions and four pinned local evidence drafts. No source execution, protected record/audit re-read, target/DB/actor/Engine access, tests/builds or edits. Approval covers findings and source semantics only."
+}

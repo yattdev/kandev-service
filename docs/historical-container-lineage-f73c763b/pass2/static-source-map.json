@@ -1,0 +1,108 @@
+{
+  "method": "Static AST parse of public source only; no module import or execution and no record/store access",
+  "sources": {
+    "scripts/kandev-agent-docker-broker": {
+      "bytes": 143440,
+      "sha256": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8"
+    },
+    "scripts/kandev-agent-docker-operations.py": {
+      "bytes": 115994,
+      "sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8"
+    }
+  },
+  "definitions": {
+    "scripts/kandev-agent-docker-broker:load_scoped_model": {
+      "line": 325,
+      "end_line": 343,
+      "ast_sha256": "5b789cc994bee1cfe10fb48cde8a08448bdc1fee9843867818365e4a04802a88",
+      "source_sha256": "de05f618e1889b8d375f7651ea745828770ced456f4e209a1e72f043b20de182"
+    },
+    "scripts/kandev-agent-docker-broker:audit_compose": {
+      "line": 462,
+      "end_line": 494,
+      "ast_sha256": "73c953d75424d11bcdc42215ab5dccada5e9ec7cf2dd9e180fdba72412630dd7",
+      "source_sha256": "0e754526b91f7fab2fb3af3d281b474df26ad47e8dd2d8405cbf9c5ec7c95369",
+      "event_fields": [
+        "audit_id",
+        "timestamp",
+        "command_class",
+        "requested_project",
+        "resolved_project",
+        "canonical_project_directory",
+        "authenticated_task_scope",
+        "command",
+        "ownership_decision",
+        "result"
+      ]
+    },
+    "scripts/kandev-agent-docker-broker:owned_models": {
+      "line": 976,
+      "end_line": 991,
+      "ast_sha256": "2053255dc15ee4f4cf2835182c3abc8901677e195b593384459b423d14e8906e",
+      "source_sha256": "bbc4d5a31c71bda40322d2112d020747d1eb3dd15d11ab01e7d530b85176ec6a"
+    },
+    "scripts/kandev-agent-docker-broker:audit_source": {
+      "line": 1578,
+      "end_line": 1593,
+      "ast_sha256": "0c9ce78943a6b82616fa598351b6e774e08aa4fdaad2fb0b8ac953becabfe3f0",
+      "source_sha256": "b079c48e9b11ebac15f2b83b962b8442ac23eb0ad1d12b249e9decabdeeeceed",
+      "event_fields": [
+        "timestamp",
+        "coordinator_task_id",
+        "workspace_id",
+        "operation",
+        "**fields"
+      ]
+    },
+    "scripts/kandev-agent-docker-broker:artifact_delivery": {
+      "line": 1857,
+      "end_line": 1937,
+      "ast_sha256": "0994f64f33e79b319f7557581eacefbd5385fa27868e3383eb6dac16c1a8f8ca",
+      "source_sha256": "871ae646a35819c5af4987ae3b750480d7312a36b4f1ffbf9b53ceaecebd096b"
+    },
+    "scripts/kandev-agent-docker-broker:artifact_receipt": {
+      "line": 1940,
+      "end_line": 1942,
+      "ast_sha256": "a94e29df5ee4da182effec9094f8dacb6ada4136601ba616d9e64e7251036d13",
+      "source_sha256": "935c1be2f31fea661a41a67a868ce945858baa2a28527e305e46c19f41843f15"
+    },
+    "scripts/kandev-agent-docker-broker:artifact_receipt_locked": {
+      "line": 1945,
+      "end_line": 1995,
+      "ast_sha256": "f851f04e9399bd9b0671ad5506d947cb1c9a2cbfd050921e04caef3e9706fe2b",
+      "source_sha256": "48743d63756da5bbabe1c5217733289bf8e541ecb6e5f94171cf9bea2e566ec7"
+    },
+    "scripts/kandev-agent-docker-broker:handle_coordinator_source": {
+      "line": 2528,
+      "end_line": 2734,
+      "ast_sha256": "c6de8a929c16ae0f2fd877d67513fbbe5917e4193dec5ad7cc128ccd3ff4437a",
+      "source_sha256": "2eeadca858f7abce79cdfe70bb00de59592ea0669aa760d53ff7ab1963cc8d6c"
+    },
+    "scripts/kandev-agent-docker-broker:handle_request": {
+      "line": 2855,
+      "end_line": 3008,
+      "ast_sha256": "48e3abc9ea7c55e49c42a15b7dc6561e2699a9e1882d9d7368c5508f184450f6",
+      "source_sha256": "c9e3306eff719c8e4d0d587e160a1a6907c499c502c97786980b53fee583d6cb"
+    },
+    "scripts/kandev-agent-docker-operations.py:execute": {
+      "line": 1360,
+      "end_line": 1365,
+      "ast_sha256": "b4db1a4a19e22400aaacb1acab61dda888cdedce6ac5ab18beca8f49573ae513",
+      "source_sha256": "a8e362d7e615185691c9ef8a9cf0f593a40480efc9deb62ddbe2cd8f4d0692fb"
+    },
+    "scripts/kandev-agent-docker-operations.py:run": {
+      "line": 1592,
+      "end_line": 1657,
+      "ast_sha256": "71559f8fa090b56c82dc45a257e791b92d186c1aa57b63eb80e253621855b1d9",
+      "source_sha256": "a510afbedd827f0e039d8e2c8ba171380a8aa674ed5b20864feebea6bb1d0a20"
+    }
+  },
+  "schema_disposition": {
+    "compose_audit": "Decision/completion status by authenticated root/cwd/project, not native creation ID or TaskUUID assignment.",
+    "coordinator_source_audit": "Coordinator/workspace plus operation-specific access/export/artifact/support metadata. This is not ordinary Compose native creation or authorized-assignment provenance. Generic **fields is not evidence of a maintained native writer.",
+    "project_artifact_receipts": "Protected filesystem artifact delivery/acknowledgment class keyed delivery UUID; environment/ownership generation is task artifact custody, not Docker container creation/model/service assignment.",
+    "ordinary_compose_completion": "Returns native stdout/stderr and status; generic audit receives ok/error. No protected ordinary container-ID assignment receipt emitted by these inspected paths.",
+    "ordinary_run": "Returns native execution result; caller model/labels/current selection remain insufficient for historical native origin. No exact historical native receipt reader is added.",
+    "worker_class": "Prior pass genuine worker native-ID capture finding preserved; no exact job UUID/index supplied and no live worker records accessed."
+  }
+}

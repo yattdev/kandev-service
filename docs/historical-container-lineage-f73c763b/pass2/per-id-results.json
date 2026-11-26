@@ -1,0 +1,37 @@
+{
+  "original_subject": {
+    "task_id": "d21b9ef3-e215-4853-b314-9a5276fcd432",
+    "root": "/data/tasks/8354-adapt-co-up-dat_driff94t"
+  },
+  "original_observation": "../audit-result.json",
+  "original_observation_sha256": "ae31d6545692c2c8aacef033430b170064b5a2999e24a8b5a57014fc03bad416",
+  "source": "Declared-default /home/ayattara/.local/share/kandev/logs/agent-compose-audit.jsonl, original stable snapshot only",
+  "source_limit": "No override/rotation/external archive search; no native lineage schema or historical append-only attestation established",
+  "refreshed": false,
+  "results": [
+    {
+      "id": "42d8cfef85b31bf59fe09dc3460cebfaf7d1e7c5bc6954235655579835559987",
+      "project_selector": "kd_t2qa_full367",
+      "evidence": "UNKNOWN",
+      "current_existence_service_limits_ownership_inferred": false
+    },
+    {
+      "id": "872839ed40529ee2dd6ad428d492d64836d1bf09b167cc22831f3d205b1de5c1",
+      "project_selector": "kd_t2qa_full366",
+      "evidence": "UNKNOWN",
+      "current_existence_service_limits_ownership_inferred": false
+    },
+    {
+      "id": "d521d998c2d851ddb71faba1f9f74bfc4c4e958999e956ce241fbf8447ca8591",
+      "project_selector": "kd_t2qa_ac5636a2_20261125",
+      "evidence": "UNKNOWN",
+      "current_existence_service_limits_ownership_inferred": false
+    },
+    {
+      "id": "c206f76035fed572ae330a1450307d419e5e0289600cfea1137f4782847295e5",
+      "project_selector": "kd_t2qa_full367",
+      "evidence": "UNKNOWN",
+      "current_existence_service_limits_ownership_inferred": false
+    }
+  ]
+}

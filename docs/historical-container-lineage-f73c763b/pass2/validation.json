@@ -1,0 +1,22 @@
+{
+  "request": "f73c763b-6a94-4af5-b0ea-891a40c0ecaa",
+  "phase": "final escalation pass2",
+  "deployment_parent_HEAD": "a6906a396e4023632a18ab2b5f3b48ec0d2686e3",
+  "deployment_branch": "main",
+  "platform_primary_HEAD": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "prior_manifest_entries_verified": {
+    "parent": 13,
+    "pass1": 6
+  },
+  "public_source_file_pins_verified": 2,
+  "control_fixture_and_other_preservation_pins_verified": 4,
+  "evidence_validation": "JSON parsing, local byte/hash pins and README links; static AST parse without source execution",
+  "new_test_suite_or_build_runs": 0,
+  "new_protected_metadata_reads": 0,
+  "actual_original_audit": "Completed once in parent; no refresh or broadened query",
+  "prior_135_controls_14_characterizations_origin_RED": "Retained unchanged historical evidence, not rerun or reclassified",
+  "requested_clone_scope": "SOURCE_QUALIFIED_ONLY",
+  "general_reader": "NOT_QUALIFIED",
+  "owner_acceptance": "NOT_ADMITTED",
+  "source_implementation_installation_publication": false
+}
