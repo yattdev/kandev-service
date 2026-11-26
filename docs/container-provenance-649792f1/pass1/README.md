@@ -23,7 +23,7 @@ Current source broker `3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a
 
 ## What the additional source implementation proves
 
-[Updated fixture](../../../tests/test-container-provenance.py) adds five characterization cases to the original nine-case suite. The unchanged [runner](../../../tests/run-container-provenance-fixture.py) stages public code in an empty user/network namespace with synthetic registrations and a private fake Engine. No real daemon socket, owner tree or credential is exposed.
+[Updated fixture](../../../tests/test-container-provenance.py) adds five characterization cases to the original nine-case suite. The exact [test delta](source-delta.patch) uses zero-context review format; apply it with `git apply --unidiff-zero`. The unchanged [runner](../../../tests/run-container-provenance-fixture.py) stages public code in an empty user/network namespace with synthetic registrations and a private fake Engine. No real daemon socket, owner tree or credential is exposed.
 
 **Fourteen cases now run: 13 characterization passes and one explicit required-origin RED.** `expectedFailure` checks that the unsafe label-only demonstrator still fails the required denial oracle; harness exit 0 is not general-route qualification. [Case output](counterexamples.stderr) and [summary](counterexamples.stdout) retain this distinction.
 

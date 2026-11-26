@@ -1,7 +1,7 @@
 {
   "docs/container-provenance-649792f1/pass1/README.md": {
-    "bytes": 12867,
-    "sha256": "e145bf6043f0eca1062987a237f883968d7502f0378c064bce079467bab9eff7"
+    "bytes": 12985,
+    "sha256": "3ab9a22433211127a3a90b0fe5a82cf8a9a14e803a872b616e62e5617a71f931"
   },
   "docs/container-provenance-649792f1/pass1/counterexamples.stderr": {
     "bytes": 2211,
@@ -36,8 +36,8 @@
     "sha256": "3467b7a26206f4c7af748c37ebc234c8447c099fbfb2464320e56c324e725935"
   },
   "docs/container-provenance-649792f1/pass1/source-delta.patch": {
-    "bytes": 9151,
-    "sha256": "342ca44d7c1429656a37f8b86b16fdb2d282fa2b05060b18f1aaafcd4e88bddf"
+    "bytes": 7939,
+    "sha256": "f7f7626226a8cc47f0881135db00b6b0acdc624813204b5b978128ea752e3829"
   },
   "docs/container-provenance-649792f1/pass1/superset.json": {
     "bytes": 1537,
