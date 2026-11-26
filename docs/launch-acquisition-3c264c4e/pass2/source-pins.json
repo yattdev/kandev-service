@@ -1,0 +1,24 @@
+{
+  "deployment_parent": "8960783b7f1eb13366255bcbef2355d00b08858c",
+  "deployment_branch": "main",
+  "producer_HEAD": "b3a94e800d62bf3a4cda42873315b985010b16cf",
+  "platform_primary_HEAD": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "retained_candidate_files": {
+    "apps/backend/internal/common/launchwrapper/prepare.go": "c7e34c105f42268abcce6646f1686f54097df7ba20fc50d23711d9652a64f83e",
+    "apps/backend/internal/common/launchwrapper/executable.go": "903e2e30dc0be3611a300a27250472f0d50af368af26337562c5c426e9fc2b6e",
+    "apps/backend/internal/common/launchwrapper/environment.go": "af4aeaed40183f301e18bd00cf65952175b313bf5f26b810155eccaecc3b0509",
+    "apps/backend/internal/common/launchwrapper/spec.go": "0fc5b6d443786c13450a821d3b2dd71896081aa77e303f3180f69211a6f9f59c",
+    "apps/backend/internal/agentctl/server/process/manager.go": "41719ba3c620a9fe1c8db16af404f1bf495c8324afc64ba1f92b9552dfc9d2a9",
+    "apps/backend/internal/agentctl/server/shell/session.go": "9c98fadb548fa0579efedd8fb43849062e73c55d8c0a9e6d240fbef452f97cde",
+    "apps/backend/internal/common/sshlaunch/receipt.go": "981981f36ff4b31eb52a50a5073886885c88b23c6dbed34b22bd4da9eb693f5c",
+    "apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux.go": "f3f6b55658eb7a19a7b752cbe7f9f2fcb625520a9a44749bdf20ab3208e63180",
+    "apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux.go": "76ada1e7992fd0e6e8aa6a21fcad68aa22197cf95c45b03832722c2e32ac11b4"
+  },
+  "distinct_primary_files": {
+    "apps/backend/internal/agentctl/server/process/manager.go": "d9f0fd977b56bec12af1145d0030e1db2d25d7359ea9cc20a4b601c2efe2df77",
+    "apps/backend/internal/agentctl/server/shell/session.go": "9c98fadb548fa0579efedd8fb43849062e73c55d8c0a9e6d240fbef452f97cde"
+  },
+  "deployment_guard_sha256": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+  "actual_retained_runtime_not_probed": true,
+  "source_base": "Prior verified upstream/main da5492db; no new worktree/fetch or remote-current assertion"
+}

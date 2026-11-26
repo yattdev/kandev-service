@@ -1,0 +1,21 @@
+{
+  "request": "3c264c4e-4711-45ca-9a87-5eaceeee0108",
+  "state": "FINAL_SOURCE_PROPOSAL_REVIEW_ONLY; ORIGINAL_ACQUISITION_NOT_QUALIFIED; NOT_INSTALLED",
+  "owner_argv": null,
+  "activation_recipe": null,
+  "LOCAL_READ": "NOT_ADMITTED",
+  "original_recipient_and_auth_source_inputs": "UNKNOWN, not probed",
+  "next_action": "Launch/guard architectural disposition of authentic acquisition and trusted fixed-native preexec custody; preserve exact original AuthView and lifetime; no new metadata objective approval. Do not enable unsigned decoder or restore stripped control inputs.",
+  "gates_before_install": [
+    "Actual preserving original-recipient acquisition, issuer isolation, auth-view/preexec/journal integration and whole-invocation budget tests",
+    "Distinct independent full-path security review",
+    "Exact all-hotfix core/controller/guard/native build and preserving activation/rollback provenance",
+    "Separate Root binding for that concrete operation"
+  ],
+  "whole_HTTP_budget": "LOCAL0 / READ<=1 fixed provider GET including acquisition/canonical/preexec/finalizers; no hidden internal HTTP/WSupgrade",
+  "conditional_later_acceptance": [
+    "After qualified installation only, one separately bound original-owner LOCAL0HTTP; missing/ambiguous/refreshrequired STOP",
+    "Later separate fixed HTTPS GET with original AuthSource, existing10s/16KiBheaders/64KiBbody, noquery/body/redirect/retry/pagination"
+  ],
+  "current_operation_or_bootstrap_or_trust_provisioning": false
+}

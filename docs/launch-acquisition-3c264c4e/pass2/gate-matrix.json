@@ -1,0 +1,43 @@
+{
+  "wrapper_Prepare": {
+    "source": "launchwrapper/prepare.go:19",
+    "establishes": "Validated wrapper spec/context, resolved argv prefix and child path",
+    "does_not_establish": "No process started, no held executable object/digest or issuer/loader policy",
+    "qualified_as_native_preexec_boundary": false
+  },
+  "executable_resolution": {
+    "source": "launchwrapper/executable.go:12,37",
+    "establishes": "Absolute/WorkDir/PATH-from-context resolution; regular file + exec mode",
+    "does_not_establish": "Path/exec-bit test is not immutable image pin, original issuer or interpreter/library/preload custody"
+  },
+  "environment_snapshot": {
+    "source": "process/manager.go:agentEnvSnapshot, buildShellConfigWithAgentEnv, buildProcessRequest",
+    "establishes": "Locked copy of instance AgentEnv and request override merge",
+    "does_not_establish": "No original native-child filesystem/account-source view custody; explicit request overrides remain authoritative"
+  },
+  "shell_environment": {
+    "source": "shell/session.go:start/buildShellEnv",
+    "establishes": "General shell exec with cfgWorkDir; starts with ambient os.Environ and adds overrides/PWD/terminal settings",
+    "does_not_establish": "Not closed original AuthView or trusted fixed-native preexec admission"
+  },
+  "control_and_SSH_receipt": {
+    "source": "launchwrapper/environment.go and sshlaunch/receipt.go",
+    "establishes": "Backend/controller ownership under its existing authenticated bootstrap/SSH contract; generation is identity marker, not provider credential",
+    "does_not_establish": "Generation/control inputs stripped from agent children; no native consumer expected-issuer delivery"
+  },
+  "prepared_native_producer": {
+    "source": "lifecycle/native_caller_binding_linux.go/native_binding_bridge_linux.go",
+    "establishes": "Authenticated original requester and canonical cached own-context facts",
+    "does_not_establish": "Unsigned response/digest not reverse authentication; bridge and fixed-child acquisition not registered"
+  },
+  "parentage_and_immutable_FD": {
+    "source": "Retained source and pass1 private kernel characterization",
+    "establishes": "Data/object/peer properties with specified limits",
+    "does_not_establish": "No trusted acquisition baseline or before-loader custody for unchanged original Review"
+  },
+  "actual_retained_recipient": {
+    "facts": "UNKNOWN; no target refresh",
+    "qualified_source_route": false
+  },
+  "whole_invocation_HTTP": "Acquisition/revalidation/canonical/preexec/finalizers included: LOCAL0, READ<=1 fixed provider GET. Internal HTTP/WSupgrade cannot be excluded."
+}

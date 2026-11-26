@@ -1,0 +1,34 @@
+{
+  "README.md": {
+    "bytes": 10617,
+    "sha256": "3099d1dac1e7d488ade68675fb5e62bf5d6d8260bb3675725b015e1aaf5537f4"
+  },
+  "future-contract.json": {
+    "bytes": 1500,
+    "sha256": "9c963d613703f66f8ea934ce93d08ff494669b67c31db015ecb7f3a34a24c090"
+  },
+  "gate-matrix.json": {
+    "bytes": 2645,
+    "sha256": "29241bbe51a6dad3de61c0528d519a0c129b221954a60e2385aaaded926d2d15"
+  },
+  "independent-review.json": {
+    "bytes": 1781,
+    "sha256": "3db90f9b6e9ee358ee8a9dc4097cef2da7216018344e8a3f8aa9af014b383db2"
+  },
+  "preservation.json": {
+    "bytes": 1555,
+    "sha256": "fabd31cc1b717fdf8c42d43b3ce00036a232b35db598aa50cf916825312a3e6d"
+  },
+  "reserved-decision.json": {
+    "bytes": 1770,
+    "sha256": "07afe8ecbf6142d450e02779543595a8200e9d7d123e58f288374f849c512b24"
+  },
+  "source-pins.json": {
+    "bytes": 2030,
+    "sha256": "a3089bf6e4e037917ef26e6a8566603d5dfb4b45251a6362cb9540e80b27a75c"
+  },
+  "validation.json": {
+    "bytes": 805,
+    "sha256": "bb4153064907c40f7996a37e8c07516d2941493bd0814ed209c9c2ef344dfc1d"
+  }
+}

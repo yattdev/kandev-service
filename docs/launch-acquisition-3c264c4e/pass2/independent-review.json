@@ -1,0 +1,33 @@
+{
+  "architecture": {
+    "reviewer": "/root/binding_producer_70dc",
+    "verdict": "PASS_FINAL_SOURCE_DESIGN_DISPOSITION_ONLY",
+    "reviewed_README_sha256": "3099d1dac1e7d488ade68675fb5e62bf5d6d8260bb3675725b015e1aaf5537f4",
+    "findings": [
+      "Prepare resolves argv and path/exec bits, not held image or loader custody",
+      "agentEnvSnapshot/copy/merge/ambient shell env is not original AuthView lease",
+      "SSH/control forward ownership does not supply native consumer expected issuer",
+      "Reserved newtrust/launch/AuthView/lifetime/originalbirth premises explicit, actual retained capability UNKNOWN"
+    ],
+    "test_build_or_target_access": false
+  },
+  "integration_pre_main": {
+    "reviewer": "/root/review_e880",
+    "verdict": "PASS_FINAL_EVIDENCE_PROPOSAL_ONLY",
+    "reviewed_README_sha256": "3099d1dac1e7d488ade68675fb5e62bf5d6d8260bb3675725b015e1aaf5537f4",
+    "reviewed_hashes": {
+      "gate-matrix.json": "29241bbe51a6dad3de61c0528d519a0c129b221954a60e2385aaaded926d2d15",
+      "reserved-decision.json": "07afe8ecbf6142d450e02779543595a8200e9d7d123e58f288374f849c512b24",
+      "future-contract.json": "9c963d613703f66f8ea934ce93d08ff494669b67c31db015ecb7f3a34a24c090",
+      "source-pins.json": "a3089bf6e4e037917ef26e6a8566603d5dfb4b45251a6362cb9540e80b27a75c"
+    },
+    "findings": [
+      "Source hashes/seams match, no false preexec or original-issuer proof",
+      "Conditional authenticatedFDalternative preserved, no runtimeabsence claim",
+      "Wholeinvocation budget includes acquisition/internalHTTP/upgrades",
+      "Prior cases correctly historical, no newtests or build claimed"
+    ],
+    "test_build_or_target_access": false
+  },
+  "production_integration_original_acquisition_installation_owner_acceptance_qualified": false
+}

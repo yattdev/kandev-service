@@ -1,0 +1,14 @@
+{
+  "scope": "Final static source/design review only",
+  "parent_and_pass1_evidence_manifests_verified": true,
+  "native9_and_producer14_source_manifests_verified": true,
+  "unchanged_native_binary_sha256": "7a40ed9cdb147125a4653539188d063090bb6c05bf776d91e2d8e719d0497a41",
+  "source_implementation_or_registration_changes": 0,
+  "new_tests_builds_or_CLI_executions": 0,
+  "live_recipient_task_or_profile_or_environment_or_credential_process_descriptor_namespace_queries": 0,
+  "provider_HTTP_or_account_source_presence_queries": 0,
+  "issuer_keys_trust_grants_bootstrap_installation_or_activation": 0,
+  "independent_reviews": "Distinct source/security/semantic reviews, not execution",
+  "actual_retained_inputs_or_capabilities": "UNKNOWN; no absence/incompatibility proven",
+  "owner_command": null
+}
