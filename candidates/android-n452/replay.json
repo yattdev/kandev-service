@@ -1,0 +1,91 @@
+{
+  "base_commit": "024bbc5d18be9512634bf2886f3d896e26b0470f",
+  "files": [
+    {
+      "bytes": 20200,
+      "path": "candidates/android-n452/adapter.py",
+      "role": "changed",
+      "sha256": "a004f9b868fabf861919d0c24e473ef09fb9e983a4bbf35c8b8d5cd54b69f631"
+    },
+    {
+      "bytes": 17450,
+      "path": "candidates/android-n452/entrypoint.py",
+      "role": "changed",
+      "sha256": "79ccbcc9fd2222ded7bcd5f5ca863b91623c693c575ce69f01a8b122bb9cbec8"
+    },
+    {
+      "bytes": 4795,
+      "path": "candidates/android-n452/sealing.py",
+      "role": "changed",
+      "sha256": "9f9a2a886aceba751db603403042d3589d2ff948b323403790b92a7c5719b0fd"
+    },
+    {
+      "bytes": 8960,
+      "path": "candidates/android-n452/provision.py",
+      "role": "changed",
+      "sha256": "0c5bdfeda19374d355f473d6ed29992af45af51c0f649fb88fe4f3c0a172f7cc"
+    },
+    {
+      "bytes": 562,
+      "path": "candidates/android-n452/Dockerfile",
+      "role": "changed",
+      "sha256": "21459d96ba6cc41c0eac7937d64e3c2868becf80330f25981e2b32fb2d71f0b3"
+    },
+    {
+      "bytes": 258,
+      "path": "candidates/android-n452/avd-config.ini",
+      "role": "changed",
+      "sha256": "275008046913944003e1d284f0b1c25c4b03dcfba0c20426b2dd1e639e27e3b0"
+    },
+    {
+      "bytes": 1403,
+      "path": "candidates/android-n452/inputs.lock.json",
+      "role": "changed",
+      "sha256": "271d7065a910d00c49a745142109970172f39480cc768dcae05f00819a643bfb"
+    },
+    {
+      "bytes": 32961,
+      "path": "tests/test-android-envelope-n452.py",
+      "role": "changed",
+      "sha256": "00704941dc1c88f466ff662281ffa5acfe337ca9e914660057ec111206604e65"
+    },
+    {
+      "bytes": 11732,
+      "path": "docs/android-envelope-n452.md",
+      "role": "changed",
+      "sha256": "498c824ee7307670f3580a12ab0d030c479da66915d7dae1c3f9c106402f8534"
+    },
+    {
+      "bytes": 145338,
+      "path": "scripts/kandev-test-worker.py",
+      "role": "unchanged replay dependency",
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    {
+      "bytes": 6075,
+      "path": "scripts/kandev-android-envelope-policy.py",
+      "role": "unchanged replay dependency",
+      "sha256": "d8e3f127d543ed396ff01063e4b675fb6f67019e3c253a485eb6ea7123c2968c"
+    }
+  ],
+  "launch_authorized": false,
+  "native_execution": "UNADMITTED",
+  "runtime_attested": false,
+  "test_command": [
+    "timeout",
+    "30s",
+    "python3",
+    "-I",
+    "-B",
+    "tests/test-android-envelope-n452.py"
+  ],
+  "unprovisioned_input_pins": [
+    "artifacts.rootfs.tar",
+    "artifacts.emulator.tar",
+    "artifacts.platform-tools.tar",
+    "artifacts.system-image.tar",
+    "binaries.opt/android/system-image/userdata.img",
+    "builder_sha256"
+  ],
+  "version": 1
+}
