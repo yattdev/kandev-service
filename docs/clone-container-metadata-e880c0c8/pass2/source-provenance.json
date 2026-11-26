@@ -1,0 +1,15 @@
+{
+  "deployment_parent": "d730b3597f4237946d215ed72735e8fcd6ff8e8f",
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "inspected_sources": {
+    "scripts/kandev-task-preview-issue": "3da5991007e0c20d4a5a85623149b53d5141e71899c35d03489a222abc6575ba",
+    "scripts/kandev-task-preview-broker.py": "f6122491786359b4b6f6e6abb9eb3c1931d4243f3bf574881d2b1e1db0c22124",
+    "tests/fixtures/task-preview-issue-template.json": "01ab0c9183db3c37d23a5ee39da4b025add099a2e07986ab35967aa0fe2016a2",
+    "scripts/install-task-image-inspect.py": "99673f96303aed79630ec3b13d19811287d7f39bc5aba2f48e4268454dafd5a3"
+  },
+  "record_source_was_reviewed_not_live_state": true,
+  "new_worktree_or_remote_fork_substitution": false,
+  "proof_reuse_correction": "Existing authentic same-owner identity evidence can be consumed without transferring preview authority. General catalogue/actual matching grant not established.",
+  "one_manifest_cardinality_bound": "one scalar container_id in a single unchanged fixed manifest cannot equal four distinct IDs",
+  "actual_root_or_record_lookup": false
+}

@@ -1,0 +1,17 @@
+{
+  "base_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "candidate_sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+  "all_non_added_base_bytes_identical": true,
+  "changes": "new fixed template/shared clone scope/projection + existing-record attested reader + one narrow dispatch; never-installed bounded prototype dispatch removed",
+  "preserved": "1daf optionalWorkingDir,dc838 tagcuration,0297/806 capture/history,lifecycle,volume,selected-worker; all existing legacy inspect behavior",
+  "current_tests": {
+    "legacy": 15,
+    "recorded_subset": 12,
+    "other_regressions": 108,
+    "total": 135
+  },
+  "archive_only": {
+    "bounded_prototype": 32,
+    "literal_strict_failures": 3
+  }
+}

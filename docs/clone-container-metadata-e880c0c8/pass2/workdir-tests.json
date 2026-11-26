@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "cases": 7,
+  "private_synthetic_only": true,
+  "owner_or_actual_Engine_queries": 0,
+  "candidate_kind": "CURRENT_FBE379_SOURCE",
+  "strict_contract_qualification": null,
+  "stdout": "{\"engine\": \"private fake API + actual native formatter\", \"owner_operations\": 0, \"real_engine_calls\": 0, \"operations_sha256\": \"fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8\"}\n",
+  "stderr": "test_changed_tag_and_missing_exact_output_fail_closed (__main__.OptionalWorkdirTests.test_changed_tag_and_missing_exact_output_fail_closed) ... ok\ntest_empty_null_and_explicit_string_workdirs (__main__.OptionalWorkdirTests.test_empty_null_and_explicit_string_workdirs) ... ok\ntest_formats_and_caller_boundary_preserved (__main__.OptionalWorkdirTests.test_formats_and_caller_boundary_preserved) ... ok\ntest_invalid_workdir_types_are_not_coerced (__main__.OptionalWorkdirTests.test_invalid_workdir_types_are_not_coerced) ... ok\ntest_omitted_workdir_tag_and_exact_id_are_curated (__main__.OptionalWorkdirTests.test_omitted_workdir_tag_and_exact_id_are_curated) ... ok\ntest_receipt_retains_omitted_workdir_metadata_after_runtime_model (__main__.OptionalWorkdirTests.test_receipt_retains_omitted_workdir_metadata_after_runtime_model) ... ok\ntest_reference_only_unknown_foreign_and_sibling_cannot_use_projection (__main__.OptionalWorkdirTests.test_reference_only_unknown_foreign_and_sibling_cannot_use_projection) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 5.435s\n\nOK\n"
+}

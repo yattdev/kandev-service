@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "cases": 24,
+  "private_synthetic_only": true,
+  "owner_or_actual_Engine_queries": 0,
+  "candidate_kind": "CURRENT_FBE379_SOURCE",
+  "strict_contract_qualification": null,
+  "stdout": "",
+  "stderr": "........................\n----------------------------------------------------------------------\nRan 24 tests in 0.744s\n\nOK\n"
+}

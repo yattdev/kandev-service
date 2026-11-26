@@ -1116,6 +1116,7 @@ class CloneContainerMetadata:
     Legacy task-wide inspect/lifecycle selection is deliberately unchanged.
     """
     DENIED = 'CONTAINER_METADATA_DENIED'
+    FORMAT = CONTAINER_METADATA_TEMPLATE
 
     def __init__(self, op):
         self.op, self.b = op, op.b
@@ -1130,15 +1131,15 @@ class CloneContainerMetadata:
     def stamp(info):
         return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
-    def read(self, path):
+    def read(self, path, *, private=False, maximum=1048576):
         self.require(path.resolve(strict=True) == path)
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
         with os.fdopen(fd, 'rb') as stream:
             before = os.fstat(stream.fileno())
             self.require(stat.S_ISREG(before.st_mode) and before.st_uid == os.getuid()
-                         and not before.st_mode & 0o022 and before.st_nlink == 1)
-            data = stream.read(1048577)
-            self.require(len(data) <= 1048576 and self.stamp(before) == self.stamp(os.fstat(stream.fileno()))
+                         and not before.st_mode & (0o077 if private else 0o022) and before.st_nlink == 1)
+            data = stream.read(maximum + 1)
+            self.require(len(data) <= maximum and self.stamp(before) == self.stamp(os.fstat(stream.fileno()))
                          == self.stamp(path.stat(follow_symlinks=False)))
         pin = (data, self.stamp(before))
         self.require(path not in self.pins or self.pins[path] == pin)
@@ -1212,23 +1213,8 @@ class CloneContainerMetadata:
             self.read(path)
 
     def member(self, project, identity, services):
-        matches = []
-        for service in services:
-            self.unchanged()
-            # Authorization lookup returns ID only, filtered by the exact full
-            # ID and an already-admitted project/service. No inspect, aliases,
-            # global inventory, private fields or caller format is involved.
-            code, output, _ = self.b.run_command([
-                self.b.DOCKER_BIN, 'ps', '--all', '--no-trunc', '--format', '{{.ID}}',
-                '--filter', 'id=' + identity,
-                '--filter', 'label=com.docker.compose.project=' + project,
-                '--filter', 'label=com.docker.compose.service=' + service,
-            ], self.op.cwd, timeout=5, max_output=256)
-            self.require(code == 0 and output in ('', identity, identity + '\n'))
-            if output:
-                matches.append(service)
-        self.require(len(matches) == 1)
-        return matches[0]
+        # Only a concrete protected-record reader may admit an identity.
+        self.require(False)
 
     def projection(self, data, project, service, identity):
         self.require(isinstance(data, dict) and set(data) == {'Id', 'Image', 'ComposeProject', 'ComposeService',
@@ -1274,11 +1260,10 @@ class CloneContainerMetadata:
             service = self.member(project, identity, services)
             self.unchanged()
             code, output, _ = self.b.run_command([
-                self.b.DOCKER_BIN, 'inspect', '--type', 'container', '--format', CONTAINER_METADATA_TEMPLATE, identity,
+                self.b.DOCKER_BIN, 'inspect', '--type', 'container', '--format', self.FORMAT, identity,
             ], self.op.cwd, timeout=15, max_output=65536)
             self.require(code == 0 and len(output.encode()) <= 65536)
-            data = json.loads(output)
-            self.projection(data, project, service, identity)
+            data = self.decode(output, project, service, identity)
             serialized = json.dumps(data) + '\n'
             self.require(len(serialized.encode()) <= 65536)
             self.unchanged()
@@ -1288,6 +1273,84 @@ class CloneContainerMetadata:
             return {'returncode': 0, 'stdout': serialized, 'stderr': ''}
         except (self.b.BrokerError, OSError, ValueError, KeyError, TypeError, RuntimeError, RecursionError):
             raise self.b.BrokerError(self.DENIED) from None
+
+    def decode(self, output, project, service, identity):
+        data = json.loads(output)
+        self.projection(data, project, service, identity)
+        return data
+
+
+class AttestedCloneContainerMetadata(CloneContainerMetadata):
+    """Read identity facts from an existing private preview record, never issue one.
+
+    Metadata authority remains the independently checked current clone/model/claim.
+    This supports one active recorded target, not ordinary container provenance.
+    Preview login, keys, cookies, routing and tickets are never opened or granted.
+    """
+    STATE = Path('/run/kandev-task-preview')
+    FORMAT = '{"Metadata":' + CONTAINER_METADATA_TEMPLATE + ',"StartedAt":{{json .State.StartedAt}}}'
+
+    def revoked(self):
+        try:
+            (self.STATE / 'revoked').lstat()
+        except FileNotFoundError:
+            return
+        self.require(False)
+
+    def attestation(self):
+        self.directory(self.STATE, control=True)
+        self.require(not self.STATE.stat(follow_symlinks=False).st_mode & 0o077)
+        self.revoked()
+        path = self.STATE / 'manifest.json'
+        self.read(path, private=True, maximum=16384)
+        def unique(pairs):
+            self.require(len(pairs) == len(dict(pairs)))
+            return dict(pairs)
+        record = json.loads(self.pins[path][0], object_pairs_hook=unique)
+        self.require(isinstance(record, dict))
+        issued, expires = record['issued_at'], record['expires_at']
+        self.require(type(issued) is int and type(expires) is int and issued > 0
+                     and expires - issued == 86400 and issued <= self.b.time.time() < expires)
+        for key in ('id', 'approval_id', 'environment_id', 'task_id', 'workspace_id'):
+            self.require(isinstance(record[key], str) and str(uuid.UUID(record[key])) == record[key])
+        self.require(isinstance(record['approval_sha256'], str)
+                     and re.fullmatch(r'[0-9a-f]{64}', record['approval_sha256']))
+        return record
+
+    def member(self, project, identity, services):
+        record = self.attestation()
+        model = self.b.model_path(self.op.root, project)
+        self.require(all(record[k] == value for k, value in {
+            'task_root': str(self.op.root), 'cwd': str(self.op.cwd), 'project': project,
+            'container_id': identity, 'model_path': str(model),
+            'claim_path': str(self.b.project_claim_path(project)),
+            'model_sha256': hashlib.sha256(self.pins[model][0]).hexdigest(),
+        }.items()))
+        self.require(record['service'] in services and isinstance(record['image_id'], str)
+                     and re.fullmatch(r'sha256:[0-9a-f]{64}', record['image_id']))
+        started = record['container_started_at']
+        self.require(isinstance(started, str) and 0 < len(started) <= 64)
+        stamp = self.b.datetime.fromisoformat(started.replace('Z', '+00:00'))
+        self.require(stamp.tzinfo is not None and 0 < stamp.timestamp() <= self.b.time.time())
+        for key in ('container_port', 'host_port'):
+            self.require(type(record[key]) is int and 1 <= record[key] <= 65535)
+        self.record = record
+        return record['service']
+
+    def unchanged(self):
+        super().unchanged()
+        self.require(self.attestation() == self.record)
+
+    def decode(self, output, project, service, identity):
+        wrapper = json.loads(output)
+        self.require(isinstance(wrapper, dict) and set(wrapper) == {'Metadata', 'StartedAt'}
+                     and wrapper['StartedAt'] == self.record['container_started_at'])
+        data = wrapper['Metadata']
+        self.projection(data, project, service, identity)
+        self.require(data['Image'] == self.record['image_id'] and data['State']['Running']
+                     and data['Ports'] == {str(self.record['container_port']) + '/tcp': [
+                         {'HostIp': '127.0.0.1', 'HostPort': str(self.record['host_port'])}]})
+        return data
 
 
 class Operations:
@@ -1594,8 +1657,8 @@ class Operations:
         return result
 
     def handle(self, args):
-        if args[:2] == ['kandev', 'container-metadata']:
-            return CloneContainerMetadata(self).handle(args[2:])
+        if args[:2] == ['kandev', 'container-metadata-attested']:
+            return AttestedCloneContainerMetadata(self).handle(args[2:])
         resource_type = None
         if args[:2] == ['kandev', 'compose-build']:
             return ComposeBuildCapture(self).handle(args)

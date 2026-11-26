@@ -1,0 +1,26 @@
+{
+  "reviewer": "distinct independent Support reviewer /root/review_e880",
+  "candidate_sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+  "review_kind": "read-only source/parsing/hash semantic review, no live query/edits/execution",
+  "result": "no blocking safety finding for recorded-subset contract; not full4-target qualification",
+  "correction": "proof-only reuse of authentic existing identity facts is not inherently preview-authority transfer; current metadata authority remains independent",
+  "must_preserve": [
+    "private stable manifest custody and no key/login reads",
+    "exact current root/cwd/project/model/service and raw model digest",
+    "expiry/revocation/boot/image/running/ports pins",
+    "no public failed prototype dispatch",
+    "no facts inferred from namespace/labels alone"
+  ],
+  "limits": [
+    "one unchanged fixed manifest<=1 distinct ID",
+    "actual-grant applicability unqueried",
+    "recorded paths must exactly match broker namespace; host/container equivalence unqualified",
+    "historical observed identity, not creation proof or current availability/custody"
+  ],
+  "reviewed_hashes": {
+    "scripts/kandev-agent-docker-operations.py": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+    "tests/test-attested-container-metadata.py": "d65163b9bff9687747dbd4bb8681675fba64edf3a7b9705526f0dc87bb690a31",
+    "tests/test-clone-container-metadata.py": "31bfe46c28ecb64868c0e264613d53743dd9bc249452ae93fe62798527faa2f4",
+    "tests/run-clone-container-metadata-fixture.py": "9e05188ea05634dc09bfb5c9e0c4af765e4a8fffc86b0273b267f66abc68a114"
+  }
+}

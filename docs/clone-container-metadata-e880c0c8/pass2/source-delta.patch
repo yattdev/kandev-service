@@ -1,0 +1,426 @@
+diff --git a/scripts/kandev-agent-docker-operations.py b/scripts/kandev-agent-docker-operations.py
+index d3c01ce..bbb5f49 100644
+--- a/scripts/kandev-agent-docker-operations.py
++++ b/scripts/kandev-agent-docker-operations.py
+@@ -1118,0 +1119 @@ class CloneContainerMetadata:
++    FORMAT = CONTAINER_METADATA_TEMPLATE
+@@ -1133 +1134 @@ class CloneContainerMetadata:
+-    def read(self, path):
++    def read(self, path, *, private=False, maximum=1048576):
+@@ -1139,3 +1140,3 @@ class CloneContainerMetadata:
+-                         and not before.st_mode & 0o022 and before.st_nlink == 1)
+-            data = stream.read(1048577)
+-            self.require(len(data) <= 1048576 and self.stamp(before) == self.stamp(os.fstat(stream.fileno()))
++                         and not before.st_mode & (0o077 if private else 0o022) and before.st_nlink == 1)
++            data = stream.read(maximum + 1)
++            self.require(len(data) <= maximum and self.stamp(before) == self.stamp(os.fstat(stream.fileno()))
+@@ -1215,17 +1216,2 @@ class CloneContainerMetadata:
+-        matches = []
+-        for service in services:
+-            self.unchanged()
+-            # Authorization lookup returns ID only, filtered by the exact full
+-            # ID and an already-admitted project/service. No inspect, aliases,
+-            # global inventory, private fields or caller format is involved.
+-            code, output, _ = self.b.run_command([
+-                self.b.DOCKER_BIN, 'ps', '--all', '--no-trunc', '--format', '{{.ID}}',
+-                '--filter', 'id=' + identity,
+-                '--filter', 'label=com.docker.compose.project=' + project,
+-                '--filter', 'label=com.docker.compose.service=' + service,
+-            ], self.op.cwd, timeout=5, max_output=256)
+-            self.require(code == 0 and output in ('', identity, identity + '\n'))
+-            if output:
+-                matches.append(service)
+-        self.require(len(matches) == 1)
+-        return matches[0]
++        # Only a concrete protected-record reader may admit an identity.
++        self.require(False)
+@@ -1277 +1263 @@ class CloneContainerMetadata:
+-                self.b.DOCKER_BIN, 'inspect', '--type', 'container', '--format', CONTAINER_METADATA_TEMPLATE, identity,
++                self.b.DOCKER_BIN, 'inspect', '--type', 'container', '--format', self.FORMAT, identity,
+@@ -1280,2 +1266 @@ class CloneContainerMetadata:
+-            data = json.loads(output)
+-            self.projection(data, project, service, identity)
++            data = self.decode(output, project, service, identity)
+@@ -1291,0 +1277,78 @@ class CloneContainerMetadata:
++    def decode(self, output, project, service, identity):
++        data = json.loads(output)
++        self.projection(data, project, service, identity)
++        return data
++
++
++class AttestedCloneContainerMetadata(CloneContainerMetadata):
++    """Read identity facts from an existing private preview record, never issue one.
++
++    Metadata authority remains the independently checked current clone/model/claim.
++    This supports one active recorded target, not ordinary container provenance.
++    Preview login, keys, cookies, routing and tickets are never opened or granted.
++    """
++    STATE = Path('/run/kandev-task-preview')
++    FORMAT = '{"Metadata":' + CONTAINER_METADATA_TEMPLATE + ',"StartedAt":{{json .State.StartedAt}}}'
++
++    def revoked(self):
++        try:
++            (self.STATE / 'revoked').lstat()
++        except FileNotFoundError:
++            return
++        self.require(False)
++
++    def attestation(self):
++        self.directory(self.STATE, control=True)
++        self.require(not self.STATE.stat(follow_symlinks=False).st_mode & 0o077)
++        self.revoked()
++        path = self.STATE / 'manifest.json'
++        self.read(path, private=True, maximum=16384)
++        def unique(pairs):
++            self.require(len(pairs) == len(dict(pairs)))
++            return dict(pairs)
++        record = json.loads(self.pins[path][0], object_pairs_hook=unique)
++        self.require(isinstance(record, dict))
++        issued, expires = record['issued_at'], record['expires_at']
++        self.require(type(issued) is int and type(expires) is int and issued > 0
++                     and expires - issued == 86400 and issued <= self.b.time.time() < expires)
++        for key in ('id', 'approval_id', 'environment_id', 'task_id', 'workspace_id'):
++            self.require(isinstance(record[key], str) and str(uuid.UUID(record[key])) == record[key])
++        self.require(isinstance(record['approval_sha256'], str)
++                     and re.fullmatch(r'[0-9a-f]{64}', record['approval_sha256']))
++        return record
++
++    def member(self, project, identity, services):
++        record = self.attestation()
++        model = self.b.model_path(self.op.root, project)
++        self.require(all(record[k] == value for k, value in {
++            'task_root': str(self.op.root), 'cwd': str(self.op.cwd), 'project': project,
++            'container_id': identity, 'model_path': str(model),
++            'claim_path': str(self.b.project_claim_path(project)),
++            'model_sha256': hashlib.sha256(self.pins[model][0]).hexdigest(),
++        }.items()))
++        self.require(record['service'] in services and isinstance(record['image_id'], str)
++                     and re.fullmatch(r'sha256:[0-9a-f]{64}', record['image_id']))
++        started = record['container_started_at']
++        self.require(isinstance(started, str) and 0 < len(started) <= 64)
++        stamp = self.b.datetime.fromisoformat(started.replace('Z', '+00:00'))
++        self.require(stamp.tzinfo is not None and 0 < stamp.timestamp() <= self.b.time.time())
++        for key in ('container_port', 'host_port'):
++            self.require(type(record[key]) is int and 1 <= record[key] <= 65535)
++        self.record = record
++        return record['service']
++
++    def unchanged(self):
++        super().unchanged()
++        self.require(self.attestation() == self.record)
++
++    def decode(self, output, project, service, identity):
++        wrapper = json.loads(output)
++        self.require(isinstance(wrapper, dict) and set(wrapper) == {'Metadata', 'StartedAt'}
++                     and wrapper['StartedAt'] == self.record['container_started_at'])
++        data = wrapper['Metadata']
++        self.projection(data, project, service, identity)
++        self.require(data['Image'] == self.record['image_id'] and data['State']['Running']
++                     and data['Ports'] == {str(self.record['container_port']) + '/tcp': [
++                         {'HostIp': '127.0.0.1', 'HostPort': str(self.record['host_port'])}]})
++        return data
++
+@@ -1597,2 +1660,2 @@ class Operations:
+-        if args[:2] == ['kandev', 'container-metadata']:
+-            return CloneContainerMetadata(self).handle(args[2:])
++        if args[:2] == ['kandev', 'container-metadata-attested']:
++            return AttestedCloneContainerMetadata(self).handle(args[2:])
+diff --git a/tests/run-clone-container-metadata-fixture.py b/tests/run-clone-container-metadata-fixture.py
+index bde5e12..3459c2a 100644
+--- a/tests/run-clone-container-metadata-fixture.py
++++ b/tests/run-clone-container-metadata-fixture.py
+@@ -5,0 +6 @@ import subprocess
++import sys
+@@ -7,0 +9 @@ root = Path(__file__).resolve().parents[1]
++assert sys.argv[1:] in ([], ['--strict-pre-engine-contract'], ['--bounded-prototype'], ['--attested'])
+@@ -10 +12,11 @@ payload = {'candidate': (root / 'scripts/kandev-agent-docker-operations.py').rea
+-           'tests': (root / 'tests/test-clone-container-metadata.py').read_text()}
++           'tests': (root / 'tests/test-clone-container-metadata.py').read_text(),
++           'attested_tests': (root / 'tests/test-attested-container-metadata.py').read_text(),
++           'issuer': (root / 'scripts/kandev-task-preview-issue').read_text(),
++           'preview_template': (root / 'tests/fixtures/task-preview-issue-template.json').read_text(),
++           'argv': sys.argv[1:]}
++if sys.argv[1:] in (['--strict-pre-engine-contract'], ['--bounded-prototype']):
++    payload['candidate'] = subprocess.check_output([
++        'git', 'show', '3feef31ed52fc24c0ab98ce615db1ab3124b1f7e:scripts/kandev-agent-docker-operations.py'
++    ], cwd=root).decode()
++    import hashlib
++    assert hashlib.sha256(payload['candidate'].encode()).hexdigest() == 'a7257457f7056d7e5207088987b1a5c8b45b443029a73811f7abc8d4587bb887'
+@@ -22 +34,9 @@ pathlib.Path('/tmp/strict-capacity.py').write_text(p['tests'])
+-os.execv('/usr/bin/python3',['python3','-I','/tmp/strict-capacity.py'])
++pathlib.Path('/tmp/attested-capacity.py').write_text(p['attested_tests'])
++pathlib.Path('/tmp/preview-issuer.py').write_text(p['issuer'])
++pathlib.Path('/tmp/preview-template.json').write_text(p['preview_template'])
++if p['argv']==['--attested']:
++ script,argv='/tmp/attested-capacity.py',[]
++else:
++ script='/tmp/strict-capacity.py'
++ argv=[] if p['argv']==['--bounded-prototype'] else (['--legacy-only'] if not p['argv'] else p['argv'])
++os.execv('/usr/bin/python3',['python3','-I',script,*argv])
+diff --git a/tests/test-clone-container-metadata.py b/tests/test-clone-container-metadata.py
+index 2ad969d..773cd41 100644
+--- a/tests/test-clone-container-metadata.py
++++ b/tests/test-clone-container-metadata.py
+@@ -276,0 +277,29 @@ class CloneTests(legacy.CapacityTests):
++class PreEngineContractTests(CloneTests):
++    """Literal requested boundary: a failure here is not a bounded-route pass."""
++
++    def strict_denial_without_engine(self, identity):
++        # Establish that the genuine positive is reachable with the same
++        # source, immutable fixture claims and actual native formatter.
++        self.assert_projection(self.strict())
++        self.commands.clear(); self.engine.calls.clear()
++        self.denied(self.strict(identity=identity))
++        self.assertEqual(self.protected_bytes(), self.before)
++        self.assertEqual(self.engine.calls, [], 'literal contract forbids Engine reads before this denial')
++        self.assertEqual(self.commands, [])
++
++    def test_unknown_before_any_engine_metadata(self):
++        self.strict_denial_without_engine(legacy.UNKNOWN)
++
++    def test_foreign_before_any_engine_metadata(self):
++        self.strict_denial_without_engine(legacy.OTHER_TASK)
++
++    def test_wrong_service_before_any_engine_metadata(self):
++        self.assert_projection(self.strict())
++        self.engine.records[legacy.OWN]['Config']['Labels']['com.docker.compose.service'] = 'unknown'
++        self.commands.clear(); self.engine.calls.clear()
++        self.denied(self.strict())
++        self.assertEqual(self.protected_bytes(), self.before)
++        self.assertEqual(self.engine.calls, [], 'literal contract forbids Engine reads before this denial')
++        self.assertEqual(self.commands, [])
++
++
+@@ -280,3 +309,9 @@ if __name__ == '__main__':
+-    suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(legacy.CapacityTests))
+-    for name in sorted(CloneTests.__dict__):
+-        if name.startswith('test_clone_'): suite.addTest(CloneTests(name))
++    if sys.argv[1:] == ['--strict-pre-engine-contract']:
++        suite = unittest.TestSuite(PreEngineContractTests(name) for name in sorted(PreEngineContractTests.__dict__)
++                                  if name.startswith('test_'))
++    else:
++        assert sys.argv[1:] in ([], ['--legacy-only'])
++        suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(legacy.CapacityTests))
++        if not sys.argv[1:]:
++            for name in sorted(CloneTests.__dict__):
++                if name.startswith('test_clone_'): suite.addTest(CloneTests(name))
+diff --git a/tests/test-attested-container-metadata.py b/tests/test-attested-container-metadata.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test-attested-container-metadata.py
+@@ -0,0 +1,215 @@
++#!/usr/bin/env python3
++"""Recorded-subset qualification, never a live grant or owner operation."""
++from contextlib import redirect_stdout
++import copy
++import hashlib
++import importlib.util
++import io
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import unittest
++from unittest import mock
++
++def load(name, path):
++    spec = importlib.util.spec_from_file_location(name, path)
++    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
++    return module
++
++strict = load('strict_capacity', '/tmp/strict-capacity.py')
++legacy = strict.legacy
++issuer = load('preview_issuer', '/tmp/preview-issuer.py')
++
++class AttestedTests(strict.CloneTests):
++    def native_formatter(self, args, cwd, **kwargs):
++        wrapper = '{"Metadata":' + legacy.TEMPLATE + ',"StartedAt":{{json .State.StartedAt}}}'
++        self.assertEqual(args[1], 'inspect', 'attested route cannot list or look up unknown IDs')
++        self.assertEqual(args[4:6], ['--format', wrapper])
++        # Preserve the original native formatter fixture's closed argv checks,
++        # with the new fixed internal boot wrapper instead of caller formatting.
++        with mock.patch.object(legacy, 'TEMPLATE', wrapper):
++            result = legacy.CapacityTests.native_formatter(self, args, cwd, **kwargs)
++        if self.inject_projection is not None:
++            result = self.inject_projection
++        if self.after_projection:
++            hook, self.after_projection = self.after_projection, None; hook()
++        return result
++
++    def setUp(self):
++        super().setUp()
++        self.state = Path('/run/kandev-task-preview')
++        self.assertFalse(self.state.exists())
++        self.addCleanup(lambda: shutil.rmtree(self.state) if self.state.exists() else None)
++        info = self.engine.records[legacy.OWN]
++        info['State']['StartedAt'] = '2023-01-01T00:00:00.123456789Z'
++        info['NetworkSettings']['Ports'] = {'3306/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '41234'}]}
++        model = legacy.broker.model_path(self.root, legacy.PROJECT)
++        template = json.loads(Path('/tmp/preview-template.json').read_text())
++        template.update(id='00000000-0000-0000-0000-000000000001',
++                        approval_id='00000000-0000-0000-0000-000000000002',
++                        environment_id='00000000-0000-0000-0000-000000000003',
++                        task_id='00000000-0000-0000-0000-000000000004',
++                        workspace_id='00000000-0000-0000-0000-000000000005',
++                        main_origin='https://main.fixture.invalid',
++                        preview_origin='https://preview.fixture.invalid:41235',
++                        listen_address='127.0.0.1:41235', task_root=str(self.root), cwd=str(self.clone),
++                        project=legacy.PROJECT, service='db', container_id=legacy.OWN,
++                        image_id=info['Image'], container_port=3306, host_port=41234,
++                        model_sha256=hashlib.sha256(model.read_bytes()).hexdigest())
++        source = self.base / 'synthetic-reviewed-preview.json'; source.write_text(json.dumps(template))
++        # Real issuer function and real native formatter, with ONLY its Engine
++        # socket replaced by the private fake API. No actual daemon is reachable.
++        def native(args, **kwargs):
++            self.assertEqual(args[:5], ['/usr/bin/docker', 'inspect', '--type', 'container', '--format'])
++            self.assertEqual(args[-1], legacy.OWN)
++            self.assertEqual(kwargs['env']['DOCKER_HOST'], 'unix:///var/run/docker.sock')
++            env = {'PATH': '/usr/bin:/bin', 'DOCKER_HOST': 'unix://' + str(self.base / 'engine.sock'),
++                   'DOCKER_API_VERSION': '1.45', 'DOCKER_CONFIG': str(self.base / 'empty-config')}
++            result = subprocess.run(args, env=env, cwd=self.clone, capture_output=True, timeout=10)
++            self.assertEqual(result.returncode, 0, result.stderr)
++            return result.stdout
++        with mock.patch.object(issuer.subprocess, 'check_output', native), redirect_stdout(io.StringIO()):
++            issuer.issue(source, self.state, legacy.broker.MODEL_DIR)
++        self.manifest = self.state / 'manifest.json'
++        self.original_record = json.loads(self.manifest.read_text())
++        self.engine.calls.clear(); self.commands.clear()
++
++    def strict(self, project=legacy.PROJECT, identity=legacy.OWN, cwd=None, extra=()):
++        return subprocess.run(['/usr/local/bin/docker', 'kandev', 'container-metadata-attested', project, identity, *extra],
++                              cwd=cwd or self.clone, env=dict(self.env), input='', capture_output=True,
++                              text=True, timeout=20)
++
++    def record(self, **changes):
++        value = copy.deepcopy(self.original_record); value.update(changes)
++        self.manifest.write_text(json.dumps(value)); self.manifest.chmod(0o600)
++
++    def assert_no_engine(self, result):
++        self.denied(result); self.assertEqual(self.commands, []); self.assertEqual(self.engine.calls, [])
++
++    def test_attested_actual_issuer_positive_closed_projection_without_membership_listing(self):
++        seen = []
++        native_open = os.open
++        def opened(path, *args, **kwargs):
++            seen.append(str(path)); return native_open(path, *args, **kwargs)
++        with mock.patch.object(os, 'open', opened):
++            result = self.strict()
++        self.assert_projection(result)
++        self.assertEqual(len(self.inspect_calls()), 1)
++        self.assertTrue(all(args[1] == 'inspect' for args in self.commands))
++        self.assertTrue(all(not path.endswith('/key') and not path.endswith('/login.json') for path in seen))
++        data = json.loads(result.stdout)
++        self.assertNotIn('StartedAt', data); self.assertNotIn('Metadata', data)
++        self.assertEqual(self.protected_bytes(), self.before)
++        self.assertEqual(json.loads(self.manifest.read_text()), self.original_record)
++
++    def test_attested_unknown_foreign_sibling_and_wrong_type_deny_before_engine(self):
++        for identity in (legacy.UNKNOWN, legacy.FOREIGN, legacy.OTHER_TASK, legacy.SIBLING, 'sha256:' + legacy.OWN):
++            self.assert_no_engine(self.strict(identity=identity))
++        self.assert_no_engine(self.strict(legacy.SIBLING_PROJECT, legacy.SIBLING, cwd=self.sibling))
++        self.assert_no_engine(self.strict(extra=(legacy.OWN,)))
++
++    def test_attested_old_uninstalled_prototype_spelling_is_not_exposed(self):
++        result = subprocess.run(['/usr/local/bin/docker', 'kandev', 'container-metadata', legacy.PROJECT, legacy.OWN],
++                                cwd=self.clone, env=dict(self.env), capture_output=True, text=True, timeout=20)
++        self.assertEqual((result.returncode, result.stdout), (78, ''))
++        self.assertIn('unsupported', result.stderr)
++        self.assertEqual((self.commands, self.engine.calls), ([], []))
++
++    def test_attested_other_authenticated_task_cannot_inherit_record_identity(self):
++        root = self.base / 'other-task'
++        self.env.update(KANDEV_AGENT_DOCKER_ROOT=str(root),
++                        KANDEV_AGENT_DOCKER_TOKEN=legacy.broker.expected_token(self.key, root),
++                        COMPOSE_PROJECT_NAME='kd_other_task')
++        self.assert_no_engine(self.strict(project='kd_other_task', identity=legacy.OTHER_TASK, cwd=root))
++
++    def test_attested_model_service_and_identity_record_mismatches_deny_before_engine(self):
++        changes = [{'task_root': str(self.base)}, {'cwd': str(self.sibling)}, {'project': legacy.SIBLING_PROJECT},
++                   {'service': 'missing'}, {'container_id': legacy.UNKNOWN}, {'model_sha256': '0' * 64},
++                   {'model_path': '/never-open-this-path'}, {'claim_path': '/never-open-this-path'},
++                   {'image_id': 'image:untyped'}, {'approval_sha256': 'bad'}, {'container_port': True},
++                   {'container_started_at': 'not-a-boot'}, {'id': 'not-a-uuid'}]
++        for change in changes:
++            self.record(**change); self.assert_no_engine(self.strict())
++        self.record()
++
++    def test_attested_missing_record_and_revocation_objects_deny_before_engine(self):
++        saved = self.manifest.read_bytes(); self.manifest.unlink()
++        self.assert_no_engine(self.strict()); self.manifest.write_bytes(saved); self.manifest.chmod(0o600)
++        revoked = self.state / 'revoked'
++        for kind in ('file', 'directory', 'dangling-link'):
++            if kind == 'file': revoked.write_text('revoked')
++            elif kind == 'directory': revoked.mkdir()
++            else: revoked.symlink_to('/missing-private-fixture')
++            self.assert_no_engine(self.strict())
++            if kind == 'directory': revoked.rmdir()
++            else: revoked.unlink()
++
++    def test_attested_ttl_and_duplicate_json_are_not_valid_proof(self):
++        issued = self.original_record['issued_at']
++        for change in ({'issued_at': True}, {'expires_at': float('nan')}, {'expires_at': issued + 86401},
++                       {'issued_at': issued - 172800, 'expires_at': issued - 86400},
++                       {'issued_at': issued + 86400, 'expires_at': issued + 172800}):
++            self.record(**change); self.assert_no_engine(self.strict())
++        self.record()
++        body = self.manifest.read_text()
++        self.manifest.write_text('{"container_id":"' + legacy.OWN + '",' + body[1:])
++        self.assert_no_engine(self.strict())
++
++    def test_attested_private_record_custody_and_symlinks_fail_closed(self):
++        for mode in (0o644, 0o666):
++            self.manifest.chmod(mode); self.assert_no_engine(self.strict())
++        self.manifest.chmod(0o600)
++        self.state.chmod(0o755); self.assert_no_engine(self.strict()); self.state.chmod(0o700)
++        backup = self.state / 'saved'; self.manifest.rename(backup); self.manifest.symlink_to(backup)
++        self.assert_no_engine(self.strict()); self.manifest.unlink(); backup.rename(self.manifest)
++        os.link(self.manifest, backup); self.assert_no_engine(self.strict()); backup.unlink()
++
++    def test_attested_native_boot_image_ports_and_projection_change_never_return_data(self):
++        original = copy.deepcopy(self.engine.records[legacy.OWN])
++        for target, key, value in [('State', 'StartedAt', '2024-01-01T00:00:00Z'),
++                                   ('State', 'Running', False), ('NetworkSettings', 'Ports', {}),
++                                   (None, 'Image', 'sha256:' + '9' * 64)]:
++            self.engine.records[legacy.OWN] = copy.deepcopy(original)
++            (self.engine.records[legacy.OWN] if target is None else self.engine.records[legacy.OWN][target])[key] = value
++            self.denied(self.strict())
++        self.engine.records[legacy.OWN] = original
++        self.inject_projection = (0, '{"Metadata":{},"StartedAt":"wrong","Env":["CANARY"]}', '')
++        self.denied(self.strict())
++
++    def test_attested_revocation_or_model_drift_after_inspect_or_audit_denies(self):
++        self.after_projection = lambda: (self.state / 'revoked').write_text('revoked')
++        self.denied(self.strict()); (self.state / 'revoked').unlink()
++        audit = legacy.broker.audit_compose
++        def revoked_after_audit(*args, **kwargs):
++            audit(*args, **kwargs); (self.state / 'revoked').write_text('revoked')
++        with mock.patch.object(legacy.broker, 'audit_compose', revoked_after_audit):
++            self.denied(self.strict())
++        (self.state / 'revoked').unlink()
++        model = legacy.broker.model_path(self.root, legacy.PROJECT)
++        self.after_projection = lambda: model.write_text(model.read_text() + ' ')
++        self.denied(self.strict())
++
++    def test_attested_expiry_after_native_read_never_returns_projection(self):
++        clock = mock.patch.object(legacy.broker.time, 'time', return_value=self.original_record['expires_at'])
++        self.addCleanup(clock.stop)
++        self.after_projection = clock.start
++        self.denied(self.strict())
++
++    def test_attested_optional_zero_null_fields_are_preserved(self):
++        info = self.engine.records[legacy.OWN]
++        info['HostConfig'].update(NanoCpus=0, Memory=0, PidsLimit=None)
++        info['Mounts'] = []; info['NetworkSettings']['Networks'] = {}
++        result = self.strict()
++        self.assertEqual((result.returncode, result.stderr), (0, ''))
++        data = json.loads(result.stdout)
++        self.assertEqual((data['HostConfig']['NanoCpus'], data['HostConfig']['Memory'], data['HostConfig']['PidsLimit']), (0, 0, None))
++        self.assertEqual((data['Mounts'], data['Networks']), ([], []))
++        self.assertNotIn('CANARY_PRIVATE', result.stdout)
++
++if __name__ == '__main__':
++    suite = unittest.TestSuite(AttestedTests(name) for name in sorted(AttestedTests.__dict__)
++                              if name.startswith('test_attested_'))
++    result = unittest.TextTestRunner(verbosity=2).run(suite)
++    raise SystemExit(not result.wasSuccessful())

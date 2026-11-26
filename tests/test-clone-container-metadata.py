@@ -274,11 +274,46 @@ class CloneTests(legacy.CapacityTests):
         self.engine.records[legacy.OWN]['Config']['Labels']['com.docker.compose.project'] = legacy.SIBLING_PROJECT
         self.denied(self.strict()); self.assertEqual(self.inspect_calls(), [])
 
+class PreEngineContractTests(CloneTests):
+    """Literal requested boundary: a failure here is not a bounded-route pass."""
+
+    def strict_denial_without_engine(self, identity):
+        # Establish that the genuine positive is reachable with the same
+        # source, immutable fixture claims and actual native formatter.
+        self.assert_projection(self.strict())
+        self.commands.clear(); self.engine.calls.clear()
+        self.denied(self.strict(identity=identity))
+        self.assertEqual(self.protected_bytes(), self.before)
+        self.assertEqual(self.engine.calls, [], 'literal contract forbids Engine reads before this denial')
+        self.assertEqual(self.commands, [])
+
+    def test_unknown_before_any_engine_metadata(self):
+        self.strict_denial_without_engine(legacy.UNKNOWN)
+
+    def test_foreign_before_any_engine_metadata(self):
+        self.strict_denial_without_engine(legacy.OTHER_TASK)
+
+    def test_wrong_service_before_any_engine_metadata(self):
+        self.assert_projection(self.strict())
+        self.engine.records[legacy.OWN]['Config']['Labels']['com.docker.compose.service'] = 'unknown'
+        self.commands.clear(); self.engine.calls.clear()
+        self.denied(self.strict())
+        self.assertEqual(self.protected_bytes(), self.before)
+        self.assertEqual(self.engine.calls, [], 'literal contract forbids Engine reads before this denial')
+        self.assertEqual(self.commands, [])
+
+
 if __name__ == '__main__':
     print(json.dumps({'candidate_operations_sha256': hashlib.sha256(Path('/usr/local/bin/kandev-agent-docker-operations.py').read_bytes()).hexdigest(),
                      'legacy_cases_retained': 15, 'real_engine_calls': 0, 'owner_operations': 0}), flush=True)
-    suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(legacy.CapacityTests))
-    for name in sorted(CloneTests.__dict__):
-        if name.startswith('test_clone_'): suite.addTest(CloneTests(name))
+    if sys.argv[1:] == ['--strict-pre-engine-contract']:
+        suite = unittest.TestSuite(PreEngineContractTests(name) for name in sorted(PreEngineContractTests.__dict__)
+                                  if name.startswith('test_'))
+    else:
+        assert sys.argv[1:] in ([], ['--legacy-only'])
+        suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(legacy.CapacityTests))
+        if not sys.argv[1:]:
+            for name in sorted(CloneTests.__dict__):
+                if name.startswith('test_clone_'): suite.addTest(CloneTests(name))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     raise SystemExit(not result.wasSuccessful())
