@@ -1,0 +1,5 @@
+{
+  "bytes": 784,
+  "sha256": "5aadd678e3d4b8166918293a0238b16ac963ff16d11760d92037ed8d6975d552",
+  "raw_utf8": "=== RUN   TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence\n=== RUN   TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-wakeup\n    agent_delivery_maintenance_proof_test.go:124: \n        \tError Trace:\tgithub.com/kandev/kandev/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go:124\n        \tError:      \tShould be false\n        \tTest:       \tTestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-wakeup\n--- FAIL: TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence (0.23s)\n    --- FAIL: TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence/missing-wakeup (0.23s)\nFAIL\nFAIL\tgithub.com/kandev/kandev/internal/task/repository/sqlite\t0.314s\nFAIL\n"
+}

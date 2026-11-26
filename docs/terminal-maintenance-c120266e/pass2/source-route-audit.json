@@ -1,0 +1,30 @@
+{
+  "apps/backend/internal/agent/runtime/agentctl/availability.go": {
+    "sha256": "144f61b9a4072039ef175478fbee6811f3ded771e197813889fdde25eed0533f",
+    "finding": "RuntimeLease pins runtime binding/retirement, not per-execution work or background collection admission."
+  },
+  "apps/backend/internal/agent/runtime/lifecycle/delivery_record_evidence.go": {
+    "sha256": "12d832625aa5e99cae09189346b6a67992fd88c493bcd9655535bcf54cd6e544",
+    "finding": "Authenticated exact descriptor reader is available; not a background custody lease."
+  },
+  "apps/backend/internal/agentctl/server/process/probe/probe.go": {
+    "sha256": "00a3cc7961981186f3a19f6591355dc23b8f542b5d43bca999e58403ae14441a",
+    "finding": "Turn-relative liveness classifier; orphan read failure is skipped and no freeze/collection revision supplied."
+  },
+  "apps/backend/internal/agentctl/types/streams/background_work_contract.go": {
+    "sha256": "a49e25a106217f23a68b4bb021583be55c4bd4d75c7888ce82cb1730104edc52",
+    "finding": "BackgroundWorkSnapshot workloads/captured_at has no complete custody/revision/lease."
+  },
+  "apps/backend/internal/agentctl/server/adapter/transport/codexappserver/background_work.go": {
+    "sha256": "ec9b857f28af9539fa16b97852ff4a27c61c4324f5e5b9093641fb43c1efdc7e",
+    "finding": "Snapshot assembly/list availability is not stable custody."
+  },
+  "apps/backend/internal/orchestrator/session_delivery_recovery.go": {
+    "sha256": "d63e1c6ccf6c897a9b660270c4c6124093b9750b9c42922a92d7aae3f6476c51",
+    "finding": "Legacy delivery-recovery settled semantics retained, not used as canonical certificate."
+  },
+  "apps/backend/internal/task/repository/sqlite/agent_delivery_settlement.go": {
+    "sha256": "63f06650efdab825caf32151481b3879b3753007626ff240c4de3b26a3e49b4b",
+    "finding": "Existing exact canonical terminal/full settlement/workflow predicates reused."
+  }
+}

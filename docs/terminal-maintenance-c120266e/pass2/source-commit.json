@@ -1,0 +1,32 @@
+{
+  "request_id": "c120266e-5f09-424f-bde0-0257e5c3c672",
+  "canonical_remote": "https://github.com/kdlbs/kandev.git",
+  "verified_canonical_base": "f675a554a5b984cdb6d141c6e9f6a91e50d33694",
+  "parent": "62273d775c5681702af48f8b87ff843dae890a18",
+  "head": "44b95676d70f8110546cbb1058d947181d9bf97c",
+  "clean_source_worktree": true,
+  "pre_commit_active": true,
+  "commit_msg_active": true,
+  "normal_hooks": "PASS",
+  "bypass": false,
+  "independent_semantic_review": false,
+  "source_changed_files": [
+    "apps/backend/internal/orchestrator/terminalmaintenance/canonical.go",
+    "apps/backend/internal/orchestrator/terminalmaintenance/canonical_readback_test.go",
+    "apps/backend/internal/orchestrator/terminalmaintenance/canonical_sqlite_test.go",
+    "apps/backend/internal/orchestrator/terminalmaintenance/contract.go",
+    "apps/backend/internal/orchestrator/terminalmaintenance/custody_alias_test.go",
+    "apps/backend/internal/orchestrator/terminalmaintenance/engine.go",
+    "apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go",
+    "apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go",
+    "apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go",
+    "docs/plans/terminal-wakeup-maintenance/activation-contract.md",
+    "docs/plans/terminal-wakeup-maintenance/plan.md",
+    "docs/plans/terminal-wakeup-maintenance/task-01-engine.md",
+    "docs/plans/terminal-wakeup-maintenance/task-04-canonical-proof.md",
+    "docs/specs/terminal-wakeup-maintenance/spec.md"
+  ],
+  "production_activation": false,
+  "publication": false,
+  "patch_check": "PASS"
+}

@@ -1,0 +1,16 @@
+{
+  "apps/backend/internal/orchestrator/terminalmaintenance/canonical.go": "60d628371ee2e09a0841c95decff967140c0d8d9f3f4b5ae0724c539a1813aa0",
+  "apps/backend/internal/orchestrator/terminalmaintenance/canonical_readback_test.go": "d1f4a9814b65b4664ef93b9e0cd0ecadeef14636babea64c4b2dac96f8527fb6",
+  "apps/backend/internal/orchestrator/terminalmaintenance/canonical_sqlite_test.go": "a87019d0d175a5f39022fb047c8742d2e94024d2dc84ad700b3147417a3f9429",
+  "apps/backend/internal/orchestrator/terminalmaintenance/contract.go": "2507cf4867edb42fd1701b63fd61533ed8988c0b82868df53b5579957767b8d1",
+  "apps/backend/internal/orchestrator/terminalmaintenance/custody_alias_test.go": "331fd513adf2d2173e3aa1688f0c7340a8e3d423bd2711913822c4f1ec3ac9f7",
+  "apps/backend/internal/orchestrator/terminalmaintenance/engine.go": "838d7837fd761e5af0f5823a38ced9933b6392f81be9a02f87061fa957e1889c",
+  "apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go": "fe6196c69d4afa7c3fdc5e98ce2927456fbe26120ad36bec0efe4d6c949ac6db",
+  "apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go": "758f218c2be3a4364c9bf09a6f4f69f83b7add637f4f947a0f742634cc6f6347",
+  "apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go": "1c59ff26b701bb66578ac0dc471338c84441e90c1d396fc91ec80d46b820689e",
+  "docs/plans/terminal-wakeup-maintenance/activation-contract.md": "04e8e2c5c371f786606f9decdf874172c88400abba2f2347bcc2612b610d8b6a",
+  "docs/plans/terminal-wakeup-maintenance/plan.md": "15f435d665f68ef011c709ae64379565178c0818f7d2caad2de502b1b961f4f9",
+  "docs/plans/terminal-wakeup-maintenance/task-01-engine.md": "c0e8450de33d7979e2997e7a9dd1d4cd29f004243936d1675c792b1bde9b3c13",
+  "docs/plans/terminal-wakeup-maintenance/task-04-canonical-proof.md": "7ad32b70324c114709312f1a4b95f974e0be4693b1378257365a5b9a73e1cd01",
+  "docs/specs/terminal-wakeup-maintenance/spec.md": "776e4e98d7c344a4207a577c2a77d3bb66392d66af6202777ff6aad5afb21db3"
+}

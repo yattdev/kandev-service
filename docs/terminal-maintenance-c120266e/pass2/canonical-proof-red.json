@@ -1,0 +1,5 @@
+{
+  "bytes": 751,
+  "sha256": "fb98c4327c76157d6aac00682b0f966fe3c39e194d87e4f507c3406d470ff296",
+  "raw_utf8": "=== RUN   TestTerminalMaintenanceCanonicalProofReadsFullSettlementWithoutWrites\n    agent_delivery_maintenance_proof_test.go:73: \n        \tError Trace:\tgithub.com/kandev/kandev/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go:22\n        \t            \t\t\t\tgithub.com/kandev/kandev/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go:73\n        \tError:      \tShould be true\n        \tTest:       \tTestTerminalMaintenanceCanonicalProofReadsFullSettlementWithoutWrites\n        \tMessages:   \tcanonical maintenance proof reader is not implemented\n--- FAIL: TestTerminalMaintenanceCanonicalProofReadsFullSettlementWithoutWrites (0.22s)\nFAIL\nFAIL\tgithub.com/kandev/kandev/internal/task/repository/sqlite\t0.306s\nFAIL\n"
+}

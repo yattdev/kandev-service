@@ -1,0 +1,86 @@
+{
+  "README.md": {
+    "bytes": 11977,
+    "sha256": "d87ba1a37655edbddbba56ca410615bcea8fbe6993a38a99838e34e78aaa9b41"
+  },
+  "activation-contract.md": {
+    "bytes": 15881,
+    "sha256": "04e8e2c5c371f786606f9decdf874172c88400abba2f2347bcc2612b610d8b6a"
+  },
+  "canonical-disposition-red.json": {
+    "bytes": 929,
+    "sha256": "c1afdf96e55047959c5ddb99e79080a659d38ffd61d6e310004fc2197efc2818"
+  },
+  "canonical-proof-red.json": {
+    "bytes": 894,
+    "sha256": "005032f6e3c5dbb6e819f05a0ecca2d5bd7f63a9c9165f86be6e46f73b432b7f"
+  },
+  "canonical-wakeup-red.json": {
+    "bytes": 920,
+    "sha256": "c6d5cf4ae2ebaea1e3315bc890d5313c4dcb723bd4fe67b820d12568467d0033"
+  },
+  "complete-source.patch": {
+    "bytes": 137242,
+    "sha256": "b7b2320a2be105ed1b44611e7d361ab2253719b7f216c8e303c438df7c0bca41"
+  },
+  "custody-alias-red.json": {
+    "bytes": 1302,
+    "sha256": "ee1470f3af6e9132198a94a49438e61ac21a116ec152662ad61b2bf25122b840"
+  },
+  "custody-release-red.json": {
+    "bytes": 444,
+    "sha256": "8e0e05409461761ca439b8533bdb945672a0dcd5114deffcd3705ad7be9cd1e8"
+  },
+  "pass2-all-core-tests.json": {
+    "bytes": 9882,
+    "sha256": "0722b164fa6a047a87bbbb083e1008de1fb2c8a9e747a2f78ca2d6faa72fd5d9"
+  },
+  "pass2-existing-probe-limits.json": {
+    "bytes": 728,
+    "sha256": "0110b2c881f7770f26606bd3aeb1772611ffb7dbea14275c1c6743e6c27363a7"
+  },
+  "pass2-focused-tests.json": {
+    "bytes": 14906,
+    "sha256": "cf6a394051921df5b1cc950c7a8ce775f7b48750e56bad25b225052c721db041"
+  },
+  "pass2-source-commit-hooks.json": {
+    "bytes": 2825,
+    "sha256": "fb8d0294cd1a9b6c0877a4fe6ab2bc692044ba250d2e4b291a7ad75f4071069f"
+  },
+  "pass2-source.patch": {
+    "bytes": 50800,
+    "sha256": "02a55e5b4f57a96297ece7da3db6d6c0aac30d87af891fd98ccbe0e0b3859d50"
+  },
+  "pass2-sqlguard.json": {
+    "bytes": 115,
+    "sha256": "847a5ab50bd8e09a34947ef169ff565c97206bdb13db4384502ba54cc4be419f"
+  },
+  "pass2-vet.json": {
+    "bytes": 115,
+    "sha256": "847a5ab50bd8e09a34947ef169ff565c97206bdb13db4384502ba54cc4be419f"
+  },
+  "readback-gate-red.json": {
+    "bytes": 1327,
+    "sha256": "ce6d227900337b818a019a9a8c15d0264e85b7c931e39ec81bb973609d786498"
+  },
+  "result.json": {
+    "bytes": 1102,
+    "sha256": "8eee989e231faceec201e839cb2f825e1f025b0253495acf0b4018643b016e99"
+  },
+  "source-commit.json": {
+    "bytes": 1648,
+    "sha256": "526fbacd3733b463e3eea9b38ccd787a47a8cde41ba7664adb9af4286d445ff8"
+  },
+  "source-file-hashes.json": {
+    "bytes": 1981,
+    "sha256": "9fb0b1671ff3484407b44d66a4707a84b19254f93248d650523386c4671ee6c5"
+  },
+  "source-route-audit.json": {
+    "bytes": 1886,
+    "sha256": "5db51dec9c78899f292e5cf5180cf1b638185ad0e15c7000b75c20ece640c652"
+  },
+  "task-04-canonical-proof.md": {
+    "bytes": 4117,
+    "sha256": "7ad32b70324c114709312f1a4b95f974e0be4693b1378257365a5b9a73e1cd01"
+  }
+}

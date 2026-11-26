@@ -1,0 +1,41 @@
+{
+  "request_id": "c120266e-5f09-424f-bde0-0257e5c3c672",
+  "status": "BLOCKED",
+  "source_head": "44b95676d70f8110546cbb1058d947181d9bf97c",
+  "source_only_candidate": true,
+  "canonical_sqlite_proof": {
+    "top_level": 10,
+    "named": 42,
+    "race": "PASS"
+  },
+  "full_core": {
+    "top_level": 34,
+    "named": 75,
+    "race": "PASS"
+  },
+  "queue_seam": {
+    "top_level": 13,
+    "named": 31,
+    "race": "PASS"
+  },
+  "existing_fake_probe_limits": {
+    "top_level": 4,
+    "named": 4,
+    "race": "PASS"
+  },
+  "vet": "PASS",
+  "sqlguard": "PASS",
+  "normal_hooks": "PASS",
+  "full_queue_suite": "NOT_GREEN_CANONICAL_BASE_FAILURE_PRESERVED_IN_PASS1",
+  "unqualified": [
+    "original_controller_per_execution_background_admission_custody",
+    "production_canonical_mutation_store_journal_and_durable_admission_fence",
+    "independent_integration_review",
+    "preserving_core_controller_exposure_and_complete_build_superset_provenance"
+  ],
+  "current_pass_target_probes": 0,
+  "live_target_operations": 0,
+  "installed": false,
+  "published": false,
+  "historical_45c4_unchanged": true
+}

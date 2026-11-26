@@ -1,0 +1,835 @@
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/canonical.go b/apps/backend/internal/orchestrator/terminalmaintenance/canonical.go
+new file mode 100644
+index 0000000000..da2ba1768f
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/canonical.go
+@@ -0,0 +1,19 @@
++package terminalmaintenance
++
++import (
++	"context"
++
++	"github.com/kandev/kandev/internal/task/models"
++)
++
++const canonicalReadbackUnqualified = "CANONICAL_READBACK_UNQUALIFIED"
++
++func (e *Engine) canonicalReadback(ctx context.Context, b Binding) bool {
++	qualified, err := e.Canonical.HasExactTerminalMaintenanceSettlement(ctx, models.AgentDeliverySessionStateRequest{
++		TaskID: b.TaskID, SessionID: b.SessionID, ExecutionID: b.ExecutionID,
++		IncarnationID: b.IncarnationID, HarnessGeneration: b.HarnessGeneration,
++		StreamID: b.StreamID, Sequence: b.TerminalSequence, SubmissionID: b.SubmissionID,
++		TurnID: b.TerminalTurnID, Outcome: string(models.DeliverySubmissionCompleted),
++	}, b.WakeupTurnID)
++	return err == nil && qualified
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/canonical_readback_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/canonical_readback_test.go
+new file mode 100644
+index 0000000000..d90c1f38bb
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/canonical_readback_test.go
+@@ -0,0 +1,44 @@
++package terminalmaintenance
++
++import (
++	"encoding/json"
++	"errors"
++	"strings"
++	"testing"
++)
++
++func TestCanonicalReadbackCannotBeReplacedByReceiptBooleans(t *testing.T) {
++	for _, mode := range []string{"false", "error", "before-delivery"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newFixture()
++			switch mode {
++			case "false":
++				f.canonical.qualified = false
++			case "error":
++				f.canonical.err = errors.New("private-canonical-reader-detail")
++			case "before-delivery":
++				f.canonical.failAt = 2
++			}
++			outcome := f.run()
++			if outcome.Code != "CANONICAL_READBACK_UNQUALIFIED" || f.dispatcher.calls != 0 || f.store.commitCalls != 1 || f.store.uncertainCalls != 1 {
++				t.Fatalf("unproven canonical state authorized dispatch: %s", outcome.Code)
++			}
++			body, _ := json.Marshal(outcome)
++			if strings.Contains(string(body), "private-canonical") {
++				t.Fatal("private readback error escaped")
++			}
++			calls := f.canonical.calls
++			if f.run().Code != "RECORDED_NO_REPLAY" || f.dispatcher.calls != 0 || f.canonical.calls != calls {
++				t.Fatal("uncertain canonical result was retried")
++			}
++		})
++	}
++}
++
++func TestMissingCanonicalReaderNeverCommits(t *testing.T) {
++	f := newFixture()
++	f.engine.Canonical = nil
++	if f.run().Code != "ADAPTERS_UNAVAILABLE" || f.store.commitCalls != 0 {
++		t.Fatal("missing canonical reader created authority")
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/canonical_sqlite_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/canonical_sqlite_test.go
+new file mode 100644
+index 0000000000..da0451a5c3
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/canonical_sqlite_test.go
+@@ -0,0 +1,115 @@
++package terminalmaintenance
++
++import (
++	"encoding/json"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/kandev/kandev/internal/db"
++	"github.com/kandev/kandev/internal/task/models"
++	tasksqlite "github.com/kandev/kandev/internal/task/repository/sqlite"
++	"github.com/stretchr/testify/require"
++)
++
++// This tests actual SQL readback and engine wiring. Authentication, custody,
++// domain/queue Commit and native delivery are still the explicit unit fakes;
++// it is not a qualified production Store or an original-owner acceptance.
++func TestCanonicalReadbackUsesActualSQLiteInsteadOfStoreClaims(t *testing.T) {
++	for _, mode := range []string{"complete", "block-resolved", "missing-workflow", "wakeup-after-claim"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newFixture()
++			rebindCanonicalSQLFixture(f)
++			repo := canonicalSQLTestRepo(t)
++			seedCanonicalSQLScope(t, repo, f.request.Binding)
++			seedCanonicalSQLTerminal(t, repo, f.request.Binding, mode != "block-resolved")
++			f.engine.Canonical = repo
++			if mode == "missing-workflow" {
++				_, err := repo.DB().Exec(`DELETE FROM agent_delivery_effects WHERE effect_type='workflow.on_turn_complete'`)
++				require.NoError(t, err)
++			}
++			if mode == "wakeup-after-claim" {
++				f.store.claimHook = func() {
++					require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: uid(90), TaskID: f.request.Binding.TaskID, TaskSessionID: f.request.Binding.SessionID, StartedAt: time.Now().UTC()}))
++				}
++			}
++			result := f.run()
++			if mode == "complete" {
++				require.Equal(t, "DELIVERY_ACCEPTED", result.Code)
++				require.Equal(t, 1, f.dispatcher.calls)
++			} else {
++				require.Equal(t, canonicalReadbackUnqualified, result.Code)
++				require.Zero(t, f.dispatcher.calls)
++				require.Equal(t, "RECORDED_NO_REPLAY", f.run().Code)
++				require.Zero(t, f.dispatcher.calls)
++			}
++			if mode == "wakeup-after-claim" {
++				var open int
++				require.NoError(t, repo.DB().QueryRowContext(t.Context(), `SELECT COUNT(*) FROM task_session_turns WHERE completed_at IS NULL`).Scan(&open))
++				require.Equal(t, 1, open, "readback swept a new wakeup")
++			}
++		})
++	}
++}
++
++func rebindCanonicalSQLFixture(f *fixture) {
++	b := f.request.Binding
++	b.HarnessGeneration, b.TerminalSequence = 1, 1
++	b.StreamID = b.IncarnationID + ":g1"
++	f.request.Binding = b
++	f.store.snapshot.Binding, f.store.snapshot.ProjectedSequence = b, 1
++	f.lease.proof.Binding = b
++	f.lease.proof.NativeHighWater, f.lease.proof.NativeAcknowledgedSequence = 1, 1
++}
++
++func canonicalSQLTestRepo(t *testing.T) *tasksqlite.Repository {
++	t.Helper()
++	path := filepath.Join(t.TempDir(), "canonical-proof.db")
++	w, err := db.OpenSQLite(path)
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = w.Close() })
++	r, err := db.OpenSQLiteReader(path)
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = r.Close() })
++	repo, err := tasksqlite.NewWithDB(sqlx.NewDb(w, "sqlite3"), sqlx.NewDb(r, "sqlite3"), nil)
++	require.NoError(t, err)
++	return repo
++}
++
++func seedCanonicalSQLScope(t *testing.T, repo *tasksqlite.Repository, b Binding) {
++	t.Helper()
++	now := time.Now().UTC()
++	require.NoError(t, repo.CreateTask(t.Context(), &models.Task{ID: b.TaskID, Title: "Synthetic canonical proof"}))
++	require.NoError(t, repo.CreateTaskSession(t.Context(), &models.TaskSession{ID: b.SessionID, TaskID: b.TaskID, State: models.TaskSessionStateRunning, QueueIncarnationID: b.IncarnationID, AgentExecutionID: b.ExecutionID, StartedAt: now}))
++	require.NoError(t, repo.UpsertExecutorRunning(t.Context(), &models.ExecutorRunning{ID: uid(80), TaskID: b.TaskID, SessionID: b.SessionID, ExecutorID: uid(81), AgentExecutionID: b.ExecutionID, Status: "ready"}))
++	require.NoError(t, repo.CreateHarnessSessionGeneration(t.Context(), &models.HarnessSessionGeneration{SessionID: b.SessionID, IncarnationID: b.IncarnationID, Generation: 1, NativeSessionID: "synthetic-native", CreationReason: "test"}))
++	require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: b.TerminalTurnID, TaskID: b.TaskID, TaskSessionID: b.SessionID, StartedAt: now, CompletedAt: &now}))
++	require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: b.WakeupTurnID, TaskID: b.TaskID, TaskSessionID: b.SessionID, StartedAt: now, CompletedAt: &now}))
++}
++
++func seedCanonicalSQLTerminal(t *testing.T, repo *tasksqlite.Repository, b Binding, full bool) {
++	t.Helper()
++	now := time.Now().UTC()
++	_, err := repo.PrepareAgentDeliverySubmission(t.Context(), &models.AgentDeliverySubmission{ID: b.SubmissionID, SessionID: b.SessionID, IncarnationID: b.IncarnationID, HarnessGeneration: 1, OwnerGeneration: 1, PayloadHash: hash(9), Payload: []byte("synthetic instruction"), State: models.DeliverySubmissionDispatching})
++	require.NoError(t, err)
++	payload, err := json.Marshal(map[string]string{"type": "complete", "turn_id": b.TerminalTurnID})
++	require.NoError(t, err)
++	event := &models.AgentDeliveryEvent{SessionID: b.SessionID, IncarnationID: b.IncarnationID, HarnessGeneration: 1, StreamID: b.StreamID, Sequence: 1, SubmissionID: b.SubmissionID, EventType: "complete", Terminal: true, Payload: payload, ReceivedAt: now}
++	_, err = repo.ReceiveAgentDeliveryEvent(t.Context(), event, 1)
++	require.NoError(t, err)
++	_, err = repo.ProjectAgentDeliveryEvent(t.Context(), event, nil)
++	require.NoError(t, err)
++	changed, err := repo.SettleAgentDeliveryTerminal(t.Context(), b.StreamID, 1, models.DeliverySubmissionCompleted, now)
++	require.NoError(t, err)
++	require.True(t, changed)
++	if full {
++		workflow := &models.AgentDeliveryEffect{EffectKey: "workflow.on_turn_complete:" + b.TerminalTurnID, EffectType: "workflow.on_turn_complete", State: models.DeliveryEffectCompleted, TaskID: b.TaskID, SessionID: b.SessionID, IncarnationID: b.IncarnationID, HarnessGeneration: 1, SubmissionID: b.SubmissionID, StreamID: b.StreamID, Sequence: 1, TurnID: b.TerminalTurnID, Outcome: "not_required", CompletedAt: &now}
++		changed, err = repo.RecordAgentDeliveryWorkflowOutcome(t.Context(), b.TaskID, workflow)
++		require.NoError(t, err)
++		require.True(t, changed)
++		changed, err = repo.CompleteAgentDeliveryTerminalSettlement(t.Context(), "agent_delivery.terminal:"+b.StreamID+":1", now)
++		require.NoError(t, err)
++		require.True(t, changed)
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/contract.go b/apps/backend/internal/orchestrator/terminalmaintenance/contract.go
+index 225de14236..9ffc1aac01 100644
+--- a/apps/backend/internal/orchestrator/terminalmaintenance/contract.go
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/contract.go
+@@ -8,0 +9,2 @@ import (
++
++	"github.com/kandev/kandev/internal/task/models"
+@@ -142,0 +145,7 @@ type Dispatcher interface {
++
++// CanonicalReader independently reads actual persisted canonical evidence after
++// commit and before delivery. Store receipt booleans alone are insufficient.
++// A snapshot is not a replacement for Store's atomic CAS/admission fence.
++type CanonicalReader interface {
++	HasExactTerminalMaintenanceSettlement(context.Context, models.AgentDeliverySessionStateRequest, string) (bool, error)
++}
+@@ -151,0 +161 @@ type Engine struct {
++	Canonical  CanonicalReader
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/custody_alias_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/custody_alias_test.go
+new file mode 100644
+index 0000000000..d9a9d9b70d
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/custody_alias_test.go
+@@ -0,0 +1,49 @@
++package terminalmaintenance
++
++import (
++	"errors"
++	"testing"
++)
++
++func TestInPlaceCustodyChangesCannotRewriteExpectedProof(t *testing.T) {
++	for phase, name := range map[int]string{1: "before-commit", 2: "after-commit", 3: "before-delivery"} {
++		t.Run(name, func(t *testing.T) {
++			f := newFixture()
++			f.lease.proof.Registrations = []Registration{{ID: "original:shell", BirthSHA256: hash(1), Active: true, Detached: true, Verified: true}}
++			f.lease.checkHook = func(n int) {
++				if n == phase {
++					f.lease.proof.Registrations[0].Active = false
++				}
++			}
++			result := f.run()
++			if result.Code == "DELIVERY_ACCEPTED" || f.dispatcher.calls != 0 {
++				t.Fatal("in-place registry change rewrote the expected proof")
++			}
++			if len(f.lease.proof.Registrations) != 1 || f.lease.proof.Registrations[0].Active {
++				t.Fatal("engine rewrote or deleted the observed registration")
++			}
++		})
++	}
++}
++
++func TestStoreEvidenceCopyCannotRewriteCustodyBaseline(t *testing.T) {
++	f := newFixture()
++	f.lease.proof.Registrations = []Registration{{ID: "original:shell", BirthSHA256: hash(1), Active: true, Detached: true, Verified: true}}
++	f.store.commitEvidenceHook = func(e *Evidence) {
++		e.Registrations[0].Active = false
++		f.lease.proof.Registrations[0].Active = false
++	}
++	result := f.run()
++	if result.Code == "DELIVERY_ACCEPTED" || f.store.commitCalls != 1 || f.dispatcher.calls != 0 {
++		t.Fatal("Store mutated the custody comparison baseline")
++	}
++}
++
++func TestPartialCustodyAcquireFailureReleasesReturnedLease(t *testing.T) {
++	f := newFixture()
++	f.observer.err = errors.New("private-acquire-detail")
++	result := f.run()
++	if result.Code != "CUSTODY_UNAVAILABLE" || f.lease.released != 1 || f.store.commitCalls != 0 || f.dispatcher.calls != 0 {
++		t.Fatal("failed custody acquisition retained a lease or caused an effect")
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/engine.go b/apps/backend/internal/orchestrator/terminalmaintenance/engine.go
+index 02cbe7901d..433282ce4e 100644
+--- a/apps/backend/internal/orchestrator/terminalmaintenance/engine.go
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/engine.go
+@@ -14 +14 @@ func (e *Engine) Run(ctx context.Context, body []byte) Outcome {
+-	if e.Auth == nil || e.Observer == nil || e.Store == nil || e.Dispatcher == nil {
++	if e.Auth == nil || e.Observer == nil || e.Store == nil || e.Dispatcher == nil || e.Canonical == nil {
+@@ -46,0 +47,3 @@ func (e *Engine) observeAndCommit(ctx context.Context, request Request, principa
++	if lease != nil {
++		defer lease.Release()
++	}
+@@ -50,2 +53 @@ func (e *Engine) observeAndCommit(ctx context.Context, request Request, principa
+-	defer lease.Release()
+-	evidence := lease.Evidence()
++	evidence := cloneEvidence(lease.Evidence())
+@@ -69,0 +72 @@ func (e *Engine) commitAndDeliver(ctx context.Context, commit Commit, lease Leas
++	commit.Evidence = cloneEvidence(evidence)
+@@ -79,0 +83,3 @@ func (e *Engine) commitAndDeliver(ctx context.Context, commit Commit, lease Leas
++	if !e.canonicalReadback(ctx, request.Binding) {
++		return e.uncertain(ctx, request, fingerprint, canonicalReadbackUnqualified)
++	}
+@@ -98,0 +105,3 @@ func (e *Engine) deliver(ctx context.Context, request Request, fingerprint strin
++	if !e.canonicalReadback(ctx, request.Binding) {
++		return e.uncertain(ctx, request, fingerprint, canonicalReadbackUnqualified)
++	}
+@@ -171,0 +181,10 @@ func stableLease(ctx context.Context, lease Lease, expected Evidence) bool {
++
++// Pin independent registry storage while preserving unknown nil versus a
++// verified empty collection. Adapters must still synchronize Evidence itself.
++// Store receives a separate copy so it cannot rewrite the comparison baseline.
++func cloneEvidence(e Evidence) Evidence {
++	if e.Registrations != nil {
++		e.Registrations = append([]Registration{}, e.Registrations...)
++	}
++	return e
++}
+diff --git a/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go b/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
+index c2ef291187..5da4cbe4d2 100644
+--- a/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
++++ b/apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
+@@ -9,0 +10,2 @@ import (
++
++	"github.com/kandev/kandev/internal/task/models"
+@@ -11,0 +14,15 @@ import (
++type fakeCanonicalProof struct {
++	mu        sync.Mutex
++	qualified bool
++	err       error
++	calls     int
++	failAt    int
++}
++
++func (r *fakeCanonicalProof) HasExactTerminalMaintenanceSettlement(context.Context, models.AgentDeliverySessionStateRequest, string) (bool, error) {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.calls++
++	return r.qualified && r.calls != r.failAt, r.err
++}
++
+@@ -69,0 +87 @@ type fakeStore struct {
++	commitEvidenceHook                                     func(*Evidence)
+@@ -97,0 +116,3 @@ func (s *fakeStore) Commit(_ context.Context, c Commit) (Receipt, bool, error) {
++	if s.commitEvidenceHook != nil {
++		s.commitEvidenceHook(&c.Evidence)
++	}
+@@ -198,0 +220 @@ type fixture struct {
++	canonical  *fakeCanonicalProof
+@@ -208,0 +231 @@ func newFixture() *fixture {
++	f.canonical = &fakeCanonicalProof{qualified: true}
+@@ -210 +233 @@ func newFixture() *fixture {
+-	f.engine = &Engine{Auth: f.auth, Observer: f.observer, Store: f.store, Dispatcher: f.dispatcher, Now: func() time.Time { return f.now }}
++	f.engine = &Engine{Auth: f.auth, Observer: f.observer, Store: f.store, Dispatcher: f.dispatcher, Canonical: f.canonical, Now: func() time.Time { return f.now }}
+diff --git a/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go b/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go
+new file mode 100644
+index 0000000000..35d49499c5
+--- /dev/null
++++ b/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof.go
+@@ -0,0 +1,144 @@
++package sqlite
++
++import (
++	"context"
++	"database/sql"
++	"errors"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/kandev/kandev/internal/task/models"
++)
++
++var errMaintenanceProofReaderUnavailable = errors.New("canonical maintenance proof reader unavailable")
++
++// HasExactTerminalMaintenanceSettlement reads a single committed SQL snapshot.
++// It is not an API, authorization grant, custody lease or dispatch admission.
++// A maintenance writer must revalidate inside its guarded transaction, including
++// caller/profile/workspace/root, native custody and original queue reservation.
++// This method never settles a block/turn, writes a workflow receipt or repairs
++// missing schema. The existing Retry connection result contract is unchanged.
++func (r *Repository) HasExactTerminalMaintenanceSettlement(ctx context.Context, request models.AgentDeliverySessionStateRequest, wakeupTurnID string) (bool, error) {
++	if !validMaintenanceProofRequest(request, wakeupTurnID) {
++		return false, nil
++	}
++	if r == nil || r.ro == nil || r.db == nil || r.ro == r.db || r.ro.DriverName() != "sqlite3" {
++		return false, errMaintenanceProofReaderUnavailable
++	}
++	tx, err := r.ro.BeginTxx(ctx, &sql.TxOptions{ReadOnly: true})
++	if err != nil {
++		return false, err
++	}
++	defer func() { _ = tx.Rollback() }()
++	return r.hasExactTerminalMaintenanceSettlementTx(ctx, tx, request, wakeupTurnID)
++}
++
++func validMaintenanceProofRequest(request models.AgentDeliverySessionStateRequest, wakeupTurnID string) bool {
++	return validDeliverySessionStateRequest(request) && request.TaskID != "" && request.ExecutionID != "" && wakeupTurnID != "" && wakeupTurnID != request.TurnID
++}
++
++func (r *Repository) hasExactTerminalMaintenanceSettlementTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest, wakeupTurnID string) (bool, error) {
++	if !validMaintenanceProofRequest(request, wakeupTurnID) {
++		return false, nil
++	}
++	owned, err := r.hasExactMaintenanceOwnerTx(ctx, tx, request)
++	if err != nil || !owned {
++		return false, err
++	}
++	effect, err := r.loadTerminalDeliveryEffectTx(ctx, tx, request.StreamID, request.Sequence)
++	if err != nil || !exactMaintenanceTerminalMatches(request, effect) {
++		return false, err
++	}
++	settled, err := r.exactMaintenanceCanonicalStateTx(ctx, tx, request, effect)
++	if err != nil || !settled {
++		return false, err
++	}
++	valid, err := r.maintenanceTerminalDependenciesMatchTx(ctx, tx, request)
++	if err != nil || !valid {
++		return false, err
++	}
++	var closed int
++	err = tx.QueryRowxContext(ctx, r.db.Rebind(`
++		SELECT COUNT(*) FROM task_session_turns
++		WHERE id=? AND task_id=? AND task_session_id=? AND completed_at IS NOT NULL`),
++		wakeupTurnID, request.TaskID, request.SessionID).Scan(&closed)
++	return err == nil && closed == 1, err
++}
++
++func (r *Repository) exactMaintenanceCanonicalStateTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest, effect *models.AgentDeliveryEffect) (bool, error) {
++	settled, err := r.agentDeliveryTerminalFullySettledTx(ctx, tx, effect)
++	if err != nil || !settled {
++		return false, err
++	}
++	var disposition string
++	err = tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT outcome FROM agent_delivery_effects WHERE effect_key=?`),
++		"workflow.on_turn_complete:"+request.TurnID).Scan(&disposition)
++	if err != nil || disposition != models.DeliveryWorkflowOutcomeNotRequired {
++		return false, err
++	}
++	state, matches, err := loadDeliverySubmissionStateTx(ctx, tx, r.db, effect)
++	if err != nil || !matches || state != models.DeliverySubmissionState(request.Outcome) {
++		return false, err
++	}
++	latest, err := latestDeliveryTerminalSequenceTx(ctx, tx, r.db, effect)
++	return err == nil && latest == request.Sequence, err
++}
++
++func (r *Repository) hasExactMaintenanceOwnerTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest) (bool, error) {
++	var owners int
++	err := tx.QueryRowxContext(ctx, r.db.Rebind(`
++		SELECT COUNT(*) FROM task_sessions s
++		JOIN tasks t ON t.id=s.task_id
++		JOIN executors_running e ON e.session_id=s.id AND e.task_id=t.id
++		WHERE t.id=? AND t.archived_at IS NULL AND s.id=?
++		  AND s.queue_incarnation_id=? AND e.agent_execution_id=?
++		  AND s.state IN (?,?,?)`), request.TaskID, request.SessionID,
++		request.IncarnationID, request.ExecutionID, models.TaskSessionStateStarting,
++		models.TaskSessionStateRunning, models.TaskSessionStateWaitingForInput).Scan(&owners)
++	if err != nil || owners != 1 {
++		return false, err
++	}
++	generation, err := currentHarnessGenerationTx(ctx, tx, r.db, request)
++	return err == nil && generation == request.HarnessGeneration, err
++}
++
++func exactMaintenanceTerminalMatches(request models.AgentDeliverySessionStateRequest, effect *models.AgentDeliveryEffect) bool {
++	return effect != nil && effect.State == models.DeliveryEffectCompleted && effect.CompletedAt != nil &&
++		effect.SessionID == request.SessionID && effect.IncarnationID == request.IncarnationID &&
++		effect.HarnessGeneration == request.HarnessGeneration && effect.SubmissionID == request.SubmissionID &&
++		effect.TurnID == request.TurnID && effect.Outcome == request.Outcome
++}
++
++func (r *Repository) maintenanceTerminalDependenciesMatchTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest) (bool, error) {
++	for _, verify := range []func(context.Context, *sqlx.Tx, *sqlx.DB, models.AgentDeliverySessionStateRequest) (models.AgentDeliverySessionStateOutcome, error){
++		verifyTerminalProjectionTx, verifyTerminalSubmissionTx, verifySettledTurnTx, verifyNoOpenSessionTurnsTx,
++	} {
++		outcome, err := verify(ctx, tx, r.db, request)
++		if err != nil || outcome != "" {
++			return false, err
++		}
++	}
++	successors, err := countCurrentOwnerSuccessorsTx(ctx, tx, r.db, request)
++	if err != nil || successors != 0 {
++		return false, err
++	}
++	var openBlocks int
++	err = tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT COUNT(*) FROM session_recovery_blocks WHERE session_id=? AND state=?`),
++		request.SessionID, models.RecoveryBlockOpen).Scan(&openBlocks)
++	if err != nil || openBlocks != 0 {
++		return false, err
++	}
++	return r.maintenanceTerminalEnvelopeMatchesTx(ctx, tx, request)
++}
++
++func (r *Repository) maintenanceTerminalEnvelopeMatchesTx(ctx context.Context, tx *sqlx.Tx, request models.AgentDeliverySessionStateRequest) (bool, error) {
++	var retired int64
++	err := tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT retired_sequence FROM agent_delivery_cursors WHERE stream_id=?`), request.StreamID).Scan(&retired)
++	if err != nil {
++		return false, err
++	}
++	if retired >= request.Sequence {
++		return true, nil
++	}
++	outcome, err := verifyTerminalInboxTx(ctx, tx, r.db, request)
++	return err == nil && outcome == "", err
++}
+diff --git a/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go b/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go
+new file mode 100644
+index 0000000000..eee4abb573
+--- /dev/null
++++ b/apps/backend/internal/task/repository/sqlite/agent_delivery_maintenance_proof_test.go
+@@ -0,0 +1,263 @@
++package sqlite
++
++import (
++	"context"
++	"encoding/json"
++	"testing"
++	"time"
++
++	"github.com/jmoiron/sqlx"
++	"github.com/kandev/kandev/internal/task/models"
++	"github.com/stretchr/testify/require"
++)
++
++const maintenanceWakeupID = "closed-maintenance-wakeup"
++
++type maintenanceCanonicalProofReader interface {
++	HasExactTerminalMaintenanceSettlement(context.Context, models.AgentDeliverySessionStateRequest, string) (bool, error)
++}
++
++func newMaintenanceCanonicalFixture(t *testing.T, full bool) (*Repository, settledSessionStateFixture, maintenanceCanonicalProofReader) {
++	t.Helper()
++	repo, _, _, _ := newCompletionGateReadTestRepo(t)
++	reader, ok := any(repo).(maintenanceCanonicalProofReader)
++	require.True(t, ok, "canonical maintenance proof reader is not implemented")
++	f := seedSettledSessionStateFixture(t, repo, "maintenance-proof")
++	closedAt := time.Now().UTC()
++	require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: maintenanceWakeupID, TaskID: f.taskID, TaskSessionID: f.sessionID, StartedAt: closedAt, CompletedAt: &closedAt}))
++	event := terminalDeliveryEvent("maintenance-proof", f.submission, f.streamID, 2, "complete")
++	event.SessionID, event.IncarnationID = f.sessionID, f.incarnation
++	event.Payload, _ = json.Marshal(map[string]string{"type": "complete", "turn_id": f.turnID})
++	projectDeliveryEvent(t, repo, t.Context(), event)
++	changed, err := repo.SettleAgentDeliveryTerminal(t.Context(), f.streamID, 2, models.DeliverySubmissionCompleted, time.Time{})
++	require.NoError(t, err)
++	require.True(t, changed)
++	f.request.Sequence, f.request.Outcome = 2, string(models.DeliverySubmissionCompleted)
++	if full {
++		now := time.Now().UTC()
++		workflow := &models.AgentDeliveryEffect{EffectKey: "workflow.on_turn_complete:" + f.turnID,
++			EffectType: "workflow.on_turn_complete", State: models.DeliveryEffectCompleted,
++			TaskID: f.taskID, SessionID: f.sessionID, IncarnationID: f.incarnation,
++			HarnessGeneration: 1, SubmissionID: f.submission, StreamID: f.streamID,
++			Sequence: 2, TurnID: f.turnID, Outcome: "not_required", CompletedAt: &now}
++		changed, err = repo.RecordAgentDeliveryWorkflowOutcome(t.Context(), f.taskID, workflow)
++		require.NoError(t, err)
++		require.True(t, changed)
++		changed, err = repo.CompleteAgentDeliveryTerminalSettlement(t.Context(), "agent_delivery.terminal:"+f.streamID+":2", now)
++		require.NoError(t, err)
++		require.True(t, changed)
++	}
++	return repo, f, reader
++}
++
++func maintenanceProofRows(t *testing.T, db *sqlx.DB) string {
++	t.Helper()
++	var snapshot []any
++	for _, table := range []string{"tasks", "task_sessions", "executors_running", "harness_session_generations", "task_session_turns", "agent_delivery_submissions", "agent_delivery_effects", "agent_delivery_cursors", "session_recovery_blocks"} {
++		rows, err := db.Queryx("SELECT * FROM " + table + " ORDER BY rowid")
++		require.NoError(t, err)
++		var values []any
++		for rows.Next() {
++			row, err := rows.SliceScan()
++			require.NoError(t, err)
++			values = append(values, row)
++		}
++		require.NoError(t, rows.Err())
++		require.NoError(t, rows.Close())
++		snapshot = append(snapshot, values)
++	}
++	body, err := json.Marshal(snapshot)
++	require.NoError(t, err)
++	return string(body)
++}
++
++// @covers AC-PLATFORM-DELIVERY-RETENTION-003.2
++// @covers AC-PLATFORM-DELIVERY-RETENTION-003.3
++func TestTerminalMaintenanceCanonicalProofReadsFullSettlementWithoutWrites(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	before := maintenanceProofRows(t, repo.db)
++	for range 2 {
++		qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++		require.NoError(t, err)
++		require.True(t, qualified)
++	}
++	require.Equal(t, before, maintenanceProofRows(t, repo.db), "proof read mutated canonical state")
++}
++
++func TestTerminalMaintenanceCanonicalProofRejectsBlockResolvedOnly(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, false)
++	before := maintenanceProofRows(t, repo.db)
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.False(t, qualified, "block resolution was treated as full settlement")
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
++
++func TestTerminalMaintenanceCanonicalProofRejectsIncompleteAndChangedEvidence(t *testing.T) {
++	for name, query := range map[string]string{
++		"block-resolved":         `UPDATE agent_delivery_effects SET state='block_resolved' WHERE effect_type='agent_delivery.terminal_settlement'`,
++		"missing-full":           `UPDATE agent_delivery_submissions SET fully_settled_at=NULL`,
++		"wrong-terminal":         `UPDATE agent_delivery_submissions SET terminal_sequence=777`,
++		"missing-wakeup":         `DELETE FROM task_session_turns WHERE id='closed-maintenance-wakeup'`,
++		"wrong-disposition":      `UPDATE agent_delivery_effects SET outcome='no_automatic_transition' WHERE effect_type='workflow.on_turn_complete'`,
++		"missing-completed-time": `UPDATE agent_delivery_effects SET completed_at=NULL WHERE effect_type='agent_delivery.terminal_settlement'`,
++		"state-mismatch":         `UPDATE agent_delivery_submissions SET state='cancelled'`,
++		"missing-workflow":       `DELETE FROM agent_delivery_effects WHERE effect_type='workflow.on_turn_complete'`,
++		"unfinished-workflow":    `UPDATE agent_delivery_effects SET completed_at=NULL WHERE effect_type='workflow.on_turn_complete'`,
++		"foreign-workflow":       `UPDATE agent_delivery_effects SET session_id='foreign' WHERE effect_type='workflow.on_turn_complete'`,
++		"unfinished-turn":        `UPDATE task_session_turns SET completed_at=NULL`,
++		"projection":             `UPDATE agent_delivery_cursors SET projected_sequence=0`,
++		"execution":              `UPDATE executors_running SET agent_execution_id='replacement'`,
++		"archived":               `UPDATE tasks SET archived_at=CURRENT_TIMESTAMP`,
++		"outcome":                `UPDATE agent_delivery_submissions SET outcome='failed'`,
++	} {
++		t.Run(name, func(t *testing.T) {
++			repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++			qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.True(t, qualified, "negative case lacked a positive control")
++			_, err = repo.db.Exec(query)
++			require.NoError(t, err)
++			before := maintenanceProofRows(t, repo.db)
++			qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.False(t, qualified)
++			require.Equal(t, before, maintenanceProofRows(t, repo.db))
++		})
++	}
++}
++
++func TestTerminalMaintenanceCanonicalProofRejectsWrongOrMissingIdentity(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.True(t, qualified)
++	before := maintenanceProofRows(t, repo.db)
++	for name, mutate := range map[string]func(*models.AgentDeliverySessionStateRequest){
++		"task":              func(r *models.AgentDeliverySessionStateRequest) { r.TaskID = "foreign" },
++		"session":           func(r *models.AgentDeliverySessionStateRequest) { r.SessionID = "foreign" },
++		"execution":         func(r *models.AgentDeliverySessionStateRequest) { r.ExecutionID = "foreign" },
++		"incarnation":       func(r *models.AgentDeliverySessionStateRequest) { r.IncarnationID = "foreign" },
++		"stream":            func(r *models.AgentDeliverySessionStateRequest) { r.StreamID = "foreign" },
++		"submission":        func(r *models.AgentDeliverySessionStateRequest) { r.SubmissionID = "foreign" },
++		"turn":              func(r *models.AgentDeliverySessionStateRequest) { r.TurnID = "foreign" },
++		"generation":        func(r *models.AgentDeliverySessionStateRequest) { r.HarnessGeneration++ },
++		"sequence":          func(r *models.AgentDeliverySessionStateRequest) { r.Sequence++ },
++		"missing-task":      func(r *models.AgentDeliverySessionStateRequest) { r.TaskID = "" },
++		"missing-execution": func(r *models.AgentDeliverySessionStateRequest) { r.ExecutionID = "" },
++	} {
++		t.Run(name, func(t *testing.T) {
++			request := f.request
++			mutate(&request)
++			qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.False(t, qualified)
++		})
++	}
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
++
++func TestTerminalMaintenanceCanonicalProofPreservesOpenWakeupAndSuccessors(t *testing.T) {
++	for _, mode := range []string{"wakeup", "generation", "submission", "independent-block"} {
++		t.Run(mode, func(t *testing.T) {
++			repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++			qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.True(t, qualified)
++			seedMaintenanceProofSuccessor(t, repo, f, mode)
++			before := maintenanceProofRows(t, repo.db)
++			qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.False(t, qualified)
++			require.Equal(t, before, maintenanceProofRows(t, repo.db))
++		})
++	}
++}
++
++func seedMaintenanceProofSuccessor(t *testing.T, repo *Repository, f settledSessionStateFixture, mode string) {
++	t.Helper()
++	switch mode {
++	case "wakeup":
++		require.NoError(t, repo.CreateTurn(t.Context(), &models.Turn{ID: "unowned-wakeup", TaskID: f.taskID, TaskSessionID: f.sessionID, StartedAt: time.Now().UTC()}))
++	case "generation":
++		require.NoError(t, repo.CreateHarnessSessionGeneration(t.Context(), &models.HarnessSessionGeneration{SessionID: f.sessionID, IncarnationID: f.incarnation, Generation: 2, NativeSessionID: "successor", CreationReason: "test"}))
++	case "submission":
++		_, err := repo.PrepareAgentDeliverySubmission(t.Context(), &models.AgentDeliverySubmission{ID: "in-flight-successor", SessionID: f.sessionID, IncarnationID: f.incarnation, HarnessGeneration: 1, OwnerGeneration: 2, PayloadHash: "successor-hash", Payload: []byte("synthetic successor"), State: models.DeliverySubmissionDispatching})
++		require.NoError(t, err)
++	case "independent-block":
++		require.NoError(t, repo.UpsertSessionRecoveryBlock(t.Context(), &models.SessionRecoveryBlock{ID: "independent-proof-block", SessionID: f.sessionID, IncarnationID: f.incarnation, ExpectedGeneration: 1, Reason: "mcp_auth_required", ConsumerReference: "mcp", State: models.RecoveryBlockOpen}))
++	}
++}
++
++func TestTerminalMaintenanceCanonicalProofSupportsRetiredEnvelopeOnlyWithCheckpoint(t *testing.T) {
++	for _, retired := range []bool{false, true} {
++		t.Run(map[bool]string{false: "unretired", true: "retired"}[retired], func(t *testing.T) {
++			repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++			qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.True(t, qualified)
++			_, err = repo.db.Exec(`DELETE FROM agent_delivery_inbox`)
++			require.NoError(t, err)
++			if retired {
++				_, err = repo.db.Exec(`UPDATE agent_delivery_cursors SET retired_sequence=2`)
++				require.NoError(t, err)
++			}
++			before := maintenanceProofRows(t, repo.db)
++			qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++			require.NoError(t, err)
++			require.Equal(t, retired, qualified)
++			require.Equal(t, before, maintenanceProofRows(t, repo.db))
++		})
++	}
++}
++
++func TestTerminalMaintenanceCanonicalProofUsesReaderSnapshotDuringWriter(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	before := maintenanceProofRows(t, repo.db)
++	tx, err := repo.db.BeginTxx(t.Context(), nil)
++	require.NoError(t, err)
++	defer func() { _ = tx.Rollback() }()
++	_, err = tx.Exec(`UPDATE agent_delivery_effects SET completed_at=NULL`)
++	require.NoError(t, err)
++	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
++	defer cancel()
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(ctx, f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.True(t, qualified, "reader did not preserve the last committed snapshot")
++	require.NoError(t, tx.Rollback())
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
++
++func TestTerminalMaintenanceCanonicalProofReaderFailureIsNotProof(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.True(t, qualified)
++	before := maintenanceProofRows(t, repo.db)
++	require.NoError(t, repo.ro.Close())
++	qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.Error(t, err)
++	require.False(t, qualified)
++	require.Equal(t, before, maintenanceProofRows(t, repo.db))
++}
++
++func TestTerminalMaintenanceCanonicalProofRefusesWriterAsReader(t *testing.T) {
++	repo, f, reader := newMaintenanceCanonicalFixture(t, true)
++	qualified, err := reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.NoError(t, err)
++	require.True(t, qualified)
++	original := repo.ro
++	repo.ro = repo.db
++	qualified, err = reader.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	repo.ro = original
++	require.ErrorIs(t, err, errMaintenanceProofReaderUnavailable)
++	require.False(t, qualified)
++}
++
++func TestTerminalMaintenanceCanonicalProofNilRepositoryIsUnavailable(t *testing.T) {
++	_, f, _ := newMaintenanceCanonicalFixture(t, true)
++	var missing *Repository
++	qualified, err := missing.HasExactTerminalMaintenanceSettlement(t.Context(), f.request, maintenanceWakeupID)
++	require.ErrorIs(t, err, errMaintenanceProofReaderUnavailable)
++	require.False(t, qualified)
++}
+diff --git a/docs/plans/terminal-wakeup-maintenance/activation-contract.md b/docs/plans/terminal-wakeup-maintenance/activation-contract.md
+index 937761f2ad..f0daf3f907 100644
+--- a/docs/plans/terminal-wakeup-maintenance/activation-contract.md
++++ b/docs/plans/terminal-wakeup-maintenance/activation-contract.md
+@@ -3 +3 @@
+-This is a source candidate, not a supported installed command. Engine.Run is unregistered. No new MCP tool, HTTP route, permission grant or operator identity is supplied by this patch. Default construction returns ADAPTERS_UNAVAILABLE. The engine's tests use synthetic authority, custody and transactional adapters; they do not qualify the real controller or database adapter.
++This is a source candidate, not a supported installed command. Engine.Run is unregistered. No new MCP tool, HTTP route, permission grant or operator identity is supplied by this patch. Default construction returns ADAPTERS_UNAVAILABLE. The engine's authority, custody and transactional mutation adapters remain synthetic in tests. Pass2 adds a real SQLite canonical proof reader and engine-to-reader integration; it does not qualify the real controller or production mutation Store.
+@@ -47,0 +48,14 @@ The shared-writer seam is qualified only for the exact sqlite3 writer. Its priva
++
++## Escalation pass2: canonical readback and existing native limits
++
++The source candidate now requires a backend-owned `CanonicalReader`. After a newly created Commit and again after its durable dispatch claim, the engine calls `HasExactTerminalMaintenanceSettlement` before native delivery. It derives exact task/session/execution/incarnation/harness/stream/sequence/submission/captured-turn and closed-wakeup selection from the already-validated Binding, never a second caller claim. A missing reader stops before Commit; false/unavailable readback records uncertainty without dispatch and without reflecting private dependency errors. The same operation remains lookup-only. Existing Retry connection semantics remain unchanged; its delivery-recovery `settled` response is not used by this path.
++
++The concrete repository reader uses a dedicated deferred/read-only SQLite pool. It requires the current nonarchived task/session/execution/incarnation/generation; exact completed terminal effect and full-settlement association; exact matching completed workflow receipt with outcome `not_required`; consistent terminal submission state/outcome and latest terminal; projected cursor and retained envelope or retirement checkpoint; closed captured turn; the exact original wakeup row still present and closed; no open turn, in-flight successor or independent recovery block. It creates no schema and performs no write. A writer-pool alias, nil/unavailable reader and unsupported driver fail closed. Its private transaction predicate can be reused inside a future task-owned guarded writer; an external read snapshot cannot replace the writer CAS/fence.
++
++Actual SQLite/domain fixtures qualify those SQL predicates and their engine wiring. Authentication, original-runtime custody, normal queue reservation, operation Commit/fence and native delivery remain explicit fakes in the combined engine tests. The synthetic workflow receipt is test data supplied through the normal repository method; these tests do not establish a real guarded reservation as its cause. The production Store must still establish that cause from the actual original claim and atomically preserve the queue, proof and audit. No current target receipt or workflow outcome was inserted.
++
++The audit also distinguishes existing capabilities instead of claiming no native evidence route exists. `RuntimeLease` in `agent/runtime/agentctl/availability.go` pins an immutable runtime binding and checks retirement; `InspectDeliveryRecordEvidence` reads authenticated exact descriptors under that binding. Neither freezes per-execution foreground/background registration or proves complete detached/unregistered-work custody. The existing `agent.background.probe` is a point-in-time liveness classifier. Its own contract ignores pre-turn descendants and can return `settled` after an unreadable orphan candidate is skipped. Four existing fake-table tests demonstrate those limits without reading any live process/environment. No probe or authenticated target RPC was called here. These mechanisms cannot be substituted for the frozen custody contract merely because they use the word lease or settled.
++
++Consequently the remaining activation dependency is still substantive: a genuine original-controller execution/background admission lease, production canonical Store/journal/fence integration, independently reviewed existing-auth exposure, and a preserving compiled-core/controller activation. No code or observation in this source-only pass establishes that the retained controller can acquire a new lease without replacement. A normal recreate violates its pinned original birth identity. Do not activate a hot Python module, use reconnect, or fabricate orphan/workflow proof as a substitute. All source-only improvements remain unregistered and uninstalled.
++
++Custody evidence is now copied into engine-owned registration storage before callbacks and copied again for Store, preserving unknown-nil versus verified-empty. In-place updates with an unchanged revision can no longer revise the comparison baseline. This does not cure an unsynchronized or incomplete native producer; Lease.Evidence must still provide a coherent snapshot. A partial Acquire failure releases any returned lease without committing or dispatching. No workload registration is stopped, deleted or rewritten by this handling.
+diff --git a/docs/plans/terminal-wakeup-maintenance/plan.md b/docs/plans/terminal-wakeup-maintenance/plan.md
+index 5ebfad0714..9a1d16acf6 100644
+--- a/docs/plans/terminal-wakeup-maintenance/plan.md
++++ b/docs/plans/terminal-wakeup-maintenance/plan.md
+@@ -16,0 +17,4 @@ Escalation pass1 adds task03, complete: concrete exact-head shared-writer queue/
++
++Escalation pass2 task04 is complete: a genuine read-only canonical settlement proof reader with real SQLite/domain fixtures; preserve the public Retry connection semantics and all live state. This is not the missing canonical mutation adapter or original-runtime custody lease.
++
++Current pass2 verification: real SQLite canonical proof10/42, full engine34/75, unchanged queue seam13/31, and four existing fake-table native-probe characterization tests pass. Vet and SQL guard pass. Mandatory canonical readback and immutable custody evidence are now implemented in source. Task02 remains blocked: genuine original-controller admission/background custody, production mutation Store/journal/fence, independent review and preserving activation are not fabricated or qualified by these tests.
+diff --git a/docs/plans/terminal-wakeup-maintenance/task-01-engine.md b/docs/plans/terminal-wakeup-maintenance/task-01-engine.md
+index cf71ab54c0..0d824eb3fb 100644
+--- a/docs/plans/terminal-wakeup-maintenance/task-01-engine.md
++++ b/docs/plans/terminal-wakeup-maintenance/task-01-engine.md
+@@ -15,0 +16,2 @@ Result: guarded engine implemented; race-enabled private adapter tests pass. Thi
++
++Pass2 hardening preserves the existing stable-custody contract: Evidence registration storage is copied independently at observation and Store handoff, so in-place mutation cannot rewrite the expected snapshot. A nonnil lease returned with an acquisition error is released. New red/green cases exercise all three lease-check phases, Store aliasing and partial-acquire cleanup. The new mandatory canonical readback is recorded in task04; no production exposure or runtime lease implementation is inferred.
+diff --git a/docs/plans/terminal-wakeup-maintenance/task-04-canonical-proof.md b/docs/plans/terminal-wakeup-maintenance/task-04-canonical-proof.md
+new file mode 100644
+index 0000000000..53201bfe29
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/task-04-canonical-proof.md
+@@ -0,0 +1,25 @@
++---
++id: 04
++title: Read exact canonical settlement proof without recovery side effects
++status: done
++wave: 3
++depends_on: [01, 03]
++plan: plan.md
++requirements: [REQ-PLATFORM-DELIVERY-RETENTION-003]
++acceptance_criteria: [AC-PLATFORM-DELIVERY-RETENTION-003.2, AC-PLATFORM-DELIVERY-RETENTION-003.3]
++system_design: ../../specs/platform/system-design/backend-agent-delivery-retention.md
++---
++
++Escalation pass2 retains the existing Retry connection result contract. Its `settled` response describes delivery recovery and is not the stronger maintenance certificate. Do not change it or call it on the target.
++
++Implement a backend-internal repository proof reader using the existing canonical effect/submission/workflow predicates in one read-only/deferred snapshot. Require exact task/session/execution/incarnation/current generation, fully-settled terminal association, completed terminal effect and matching completed workflow proof, closed captured turn, no open wakeup/other turn, no in-flight successor or independent recovery block. Accept retained compact terminal evidence only with the matching retirement checkpoint when the inbox envelope has been pruned. No API/tool registers it. Native custody, caller/profile/workspace/physical-root authorization, actual queue reservation and transaction CAS remain independent obligations; a snapshot is not a lease or dispatch grant.
++
++Checks: real private SQLite fixtures through normal domain projection/settlement and workflow methods; a positive control before every mutation; wrong/missing/stale identity, block-resolved-only, missing/incomplete/foreign proof, open wakeup, successor/generation/execution replacement, archived task, read failure, retired/unretired missing envelope; unchanged row snapshots and a nonblocking reader while the writer owns an uncommitted change. No source task state or live database is used. Lifecycle ownership/stale-proof scenarios map to003.2; no writes/replay/recovery operations map to003.3. Pause/resume, installation and native delivery remain excluded because this component is read-only and unregistered.
++
++Exact targeted command: `GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go test -trimpath -race -count=1 -v -run '^TestTerminalMaintenanceCanonicalProof' ./internal/task/repository/sqlite` from apps/backend. Run focused existing terminal state/retention tests and unchanged core/queue contract checks; preserve the known canonical-base auto-merge test failure rather than bypass it. Use normal commit hooks. No live activation is authorized.
++
++The reader is now mandatory in the unregistered engine after Commit and after ClaimDispatch. The SQLite implementation requires the exact `not_required` disposition and original closed-wakeup row. Engine+real-SQL integration keeps authentication/custody/domain reservation/native dispatch mocked and labels that boundary explicitly. No API/tool or caller grant is added. Public Retry connection behavior is preserved.
++
++Result: 10 real SQLite proof tests/42 named cases pass under `-trimpath -race`; the full engine suite passes34 tests/75 named cases, including actual SQLite readback with auth/custody/mutation/delivery fakes. Existing queue transaction13/31 and four selected fake-table probe-limit cases pass. `go vet` for both changed packages and SQL guard pass. The broader queue auto-merge failure remains the independently reproduced canonical-base failure in pass1; no full-suite green or PostgreSQL qualification is claimed. No native/controller/target operation or installation occurred.
++
++Verification also exposed an in-place registry alias in the earlier source candidate: copying Evidence by value retained shared registration backing storage. The engine now pins its own registration snapshot and gives Store a separate copy, preserving nil versus verified-empty. In-place adapter changes at each lease boundary and coordinated Store/raw-lease mutation fail closed; returned partial leases are released on Acquire failure. These correct the existing task01 stable-proof/lease-lifetime contract, without changing the required native coverage or granting a substitute lease.
+diff --git a/docs/specs/terminal-wakeup-maintenance/spec.md b/docs/specs/terminal-wakeup-maintenance/spec.md
+index c78495a6fe..53708b79d5 100644
+--- a/docs/specs/terminal-wakeup-maintenance/spec.md
++++ b/docs/specs/terminal-wakeup-maintenance/spec.md
+@@ -24,0 +25,2 @@ The exact FIFO reservation/domain join must use the same authoritative writer an
++
++The engine must independently reread actual canonical settlement after the committed operation and immediately before native delivery, using a backend-owned reader. Store receipt booleans cannot substitute for the exact completed SQL terminal/submission/workflow binding and retained closed wakeup row. Missing rows, a different workflow disposition, unresolved wakeups/successors or read failure deny delivery and preserve an uncertain, non-replayable operation. A read snapshot does not authorize mutation or replace original-runtime custody, the actual reservation's domain cause, or the writer transaction/fence.

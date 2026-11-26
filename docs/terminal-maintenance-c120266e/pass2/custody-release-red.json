@@ -1,0 +1,5 @@
+{
+  "bytes": 319,
+  "sha256": "fc3eaf87890f2003f0e9326ed9695a12c5959f2735f84d33f1e4c1b82d8f1d30",
+  "raw_utf8": "=== RUN   TestPartialCustodyAcquireFailureReleasesReturnedLease\n    custody_alias_test.go:47: failed custody acquisition retained a lease or caused an effect\n--- FAIL: TestPartialCustodyAcquireFailureReleasesReturnedLease (0.00s)\nFAIL\nFAIL\tgithub.com/kandev/kandev/internal/orchestrator/terminalmaintenance\t0.050s\nFAIL\n"
+}
