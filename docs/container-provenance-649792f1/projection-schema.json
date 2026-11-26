@@ -1,0 +1,64 @@
+{
+  "schema": "clone-container-metadata/v1",
+  "closed_keys_every_level": true,
+  "max_stdout_bytes_including_LF": 65536,
+  "Id": "exact requested lowercase64hex",
+  "Image": "literal sha256:64lowerhex engine container image identity",
+  "ComposeProject": "exact immutable admitted project",
+  "ComposeService": "must equal the independently admitted protected-model service; matching labels do not establish creation/assignment origin",
+  "State": {
+    "Status": "string <=32 characters",
+    "Running": "boolean",
+    "ExitCode": "integer, not boolean",
+    "OOMKilled": "boolean"
+  },
+  "HostConfig": {
+    "NanoCpus": "nonnegative integer, not boolean",
+    "Memory": "nonnegative integer, not boolean",
+    "PidsLimit": "null or signed integer, not boolean",
+    "ReadonlyRootfs": "boolean",
+    "NetworkMode": "string"
+  },
+  "Config": {
+    "User": "string"
+  },
+  "Networks": {
+    "max_items": 64,
+    "items": {
+      "Name": "string",
+      "NetworkID": "string"
+    }
+  },
+  "Mounts": {
+    "max_items": 128,
+    "items": {
+      "Type": "string",
+      "Name": "null or string",
+      "Destination": "container destination string",
+      "RW": "boolean"
+    }
+  },
+  "Ports": {
+    "max_keys": 128,
+    "key": "[0-9]{1,5}/(tcp|udp|sctp)",
+    "value": "null or list (max64) of closed {HostIp:string,HostPort:string}"
+  },
+  "forbidden": [
+    "Env",
+    "Cmd",
+    "Entrypoint",
+    "arbitrary labels",
+    "Mount.Source",
+    "host source paths",
+    "logs"
+  ],
+  "does_not_prove": [
+    "capacity headroom",
+    "current utilization",
+    "consumer custody",
+    "volume exclusivity",
+    "broker creation origin",
+    "database allocation permission"
+  ],
+  "qualification": "PROJECTION_ONLY; general provenance route NOT_QUALIFIED and NOT_INSTALLED"
+}

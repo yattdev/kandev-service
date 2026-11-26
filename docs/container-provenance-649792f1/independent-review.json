@@ -1,0 +1,30 @@
+{
+  "request": "649792f1-24f9-44f7-abaf-0106d9da6f3a",
+  "reviewers": [
+    {
+      "agent": "/root/review_e880",
+      "scope": "Complete private counterexample, final runner, and README; trust/guard semantics, actual sibling creator cwd, native framing and no production exposure",
+      "verdict": "NO_BLOCKING_FINDINGS_FOR_SOURCE_SECURITY_ARTIFACTS; GENERAL_ROUTE_NOT_QUALIFIED",
+      "required_refinements_resolved": [
+        "Exact sole-service filter in fixed lookup",
+        "Create from actual registered sibling cwd, with independently recorded fixture origin",
+        "Volume-only nonroot namespace executes permission-denial oracle without skips"
+      ],
+      "reviewed_hashes": {
+        "tests/run-container-provenance-fixture.py": "cd7ce4f9a2036809ff7d36e6bfd3f14e660f4d53ae6e5bfb23c3ea2096cd1d35",
+        "tests/test-container-provenance.py": "3761c0a0c6532aa3fb58866d0ea76311d87bb04f15a01a5399eb9f6b4d46ba27",
+        "scripts/kandev-agent-docker-operations.py": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8"
+      },
+      "limitations": "No independently executed tests; synthetic daemon acceptance only, no real daemon/owner proof."
+    },
+    {
+      "agent": "/root/binding_producer_70dc",
+      "scope": "Existing source guard/creation/model/audit/provenance semantics and revised counterexample",
+      "verdict": "Read adapter cannot infer genuine ordinary-container origin from current protected claims/model plus caller-selected labels. Existing authoritative exact-ID linkage or protected producer required.",
+      "historical_ids": "New producer cannot backfill supplied historical IDs from labels/models. Authoritative contemporaneous lineage availability remains UNKNOWN.",
+      "limitations": "Read-only review; no query, edits or independently executed tests."
+    }
+  ],
+  "installation_approval": false,
+  "whole_general_route_approval": false
+}

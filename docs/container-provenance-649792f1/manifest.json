@@ -1,0 +1,58 @@
+{
+  "docs/container-provenance-649792f1/README.md": {
+    "bytes": 12393,
+    "sha256": "7da777f81a7134acc5fd66b64c79c3ad47bc327e91d71fab355abb07b9aba0f4"
+  },
+  "docs/container-provenance-649792f1/counterexample.stderr": {
+    "bytes": 1424,
+    "sha256": "a1cbcb08ff10d463ed03c328fd1d6f669a3df668ac8f23852e4c97cf0dfbe952"
+  },
+  "docs/container-provenance-649792f1/counterexample.stdout": {
+    "bytes": 217,
+    "sha256": "4c26a5a5d849407f2b0361fe2eb321066f8d3eeaf8eac0c2771088fb73c4a8f4"
+  },
+  "docs/container-provenance-649792f1/format.txt": {
+    "bytes": 1048,
+    "sha256": "5bb3226e318118fd863cd00e599453a08de427ef997aa79ec9b9c69f7e8e93b2"
+  },
+  "docs/container-provenance-649792f1/future-acceptance.json": {
+    "bytes": 1925,
+    "sha256": "af4d937d6dc6b477cf69bc0612036a7d8e193608dfc0e1ff59261361097dc55b"
+  },
+  "docs/container-provenance-649792f1/harness-adaptation.json": {
+    "bytes": 57780,
+    "sha256": "3debb6ebcf33529fbee84a169c54134e132e5323a6ff3a450694f92e0773f98b"
+  },
+  "docs/container-provenance-649792f1/independent-review.json": {
+    "bytes": 1911,
+    "sha256": "6f777a34bc65fdd64ff69329a0068123e1ca0b5c16c19ea6129d40a0105e72ba"
+  },
+  "docs/container-provenance-649792f1/installed-public-base.json": {
+    "bytes": 1733,
+    "sha256": "4af7d0a92a9cf2f4487223fb7af0475723c5e98ca9cfd5a93317bc15e7c211ee"
+  },
+  "docs/container-provenance-649792f1/projection-schema.json": {
+    "bytes": 1771,
+    "sha256": "d38e6824ddad9afcd15b43d1d2b0a07bd589c76ea461b0fa641752ee51eb6254"
+  },
+  "docs/container-provenance-649792f1/source.patch": {
+    "bytes": 20525,
+    "sha256": "aa152aea9ad8a91bb3cc78df0282cb666949d81bc1520b41df10c30c0a3f88be"
+  },
+  "docs/container-provenance-649792f1/superset-proof.json": {
+    "bytes": 1203,
+    "sha256": "22c660139eef3411e469e545faa84785cb6c02fb08064ce2e57933d4beba07ae"
+  },
+  "docs/container-provenance-649792f1/tests.json": {
+    "bytes": 21202,
+    "sha256": "ef9d5bdb98e7b9337bad9aef48cd302477cb60f014522de3b58e813bf73d004d"
+  },
+  "tests/run-container-provenance-fixture.py": {
+    "bytes": 6129,
+    "sha256": "cd7ce4f9a2036809ff7d36e6bfd3f14e660f4d53ae6e5bfb23c3ea2096cd1d35"
+  },
+  "tests/test-container-provenance.py": {
+    "bytes": 13624,
+    "sha256": "3761c0a0c6532aa3fb58866d0ea76311d87bb04f15a01a5399eb9f6b4d46ba27"
+  }
+}

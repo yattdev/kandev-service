@@ -1,0 +1,46 @@
+{
+  "scope": "exact public code archive reads only; no exec, Engine inventory, owner/resource query or credential access",
+  "archive_reads": 8,
+  "files": {
+    "docker": {
+      "path": "/usr/local/bin/docker",
+      "bytes": 13670,
+      "sha256": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41"
+    },
+    "kandev-agent-docker-client": {
+      "path": "/usr/local/bin/kandev-agent-docker-client",
+      "bytes": 10272,
+      "sha256": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"
+    },
+    "kandev-agent-docker-broker": {
+      "path": "/usr/local/bin/kandev-agent-docker-broker",
+      "bytes": 141219,
+      "sha256": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91"
+    },
+    "kandev-agent-docker-operations.py": {
+      "path": "/usr/local/bin/kandev-agent-docker-operations.py",
+      "bytes": 100999,
+      "sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf"
+    },
+    "kandev-agent-guard": {
+      "path": "/usr/local/bin/kandev-agent-guard",
+      "bytes": 30177,
+      "sha256": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f"
+    },
+    "native-docker": {
+      "path": "/usr/bin/docker",
+      "bytes": 47324530,
+      "sha256": "4b3afc083d4b1424fa12af5220d14dde7ae3690f3f0080c45301b3f4481ce003"
+    },
+    "native-compose": {
+      "path": "/usr/libexec/docker/cli-plugins/docker-compose",
+      "bytes": 33952322,
+      "sha256": "af426722a8af5de812fcee30cc1c39f0639f5f723cbadefb25e5d4db054064cf"
+    },
+    "native-buildx": {
+      "path": "/usr/libexec/docker/cli-plugins/docker-buildx",
+      "bytes": 75886035,
+      "sha256": "c928ca76b5f4417029086635d8aa34145e6df2c4ab4b2727c6564c51bca47bd0"
+    }
+  }
+}

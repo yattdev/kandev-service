@@ -1,0 +1,31 @@
+{
+  "request": "649792f1-24f9-44f7-abaf-0106d9da6f3a",
+  "state": "BLOCKED_PROVENANCE",
+  "SOURCE_QUALIFIED_GENERAL_ROUTE": false,
+  "installed": false,
+  "acceptance": "NOT_ADMITTED",
+  "owner_argv": null,
+  "reason": "No protected general ordinary-container native creation/assignment ID lineage is available in the inspected supported source. Matching current claim/model and caller-selected labels cannot supply it.",
+  "projection_only": {
+    "template": "format.txt",
+    "schema": "projection-schema.json",
+    "bytes_excluding_LF": 1047,
+    "sha256_excluding_LF": "ad55e4849f9d06a819a1d7267055f6832e94da41f1f9ec75f5f22bc6c365b320"
+  },
+  "native_diagnostic_budget_if_later_qualified": {
+    "identity_query": 1,
+    "typed_projection": 1,
+    "unmatched_projection": 0,
+    "note": "Native CLI also sends HEAD /_ping. Docker list API returns richer daemon data than ID-only CLI stdout; no public result listing is admitted."
+  },
+  "required_dependency": [
+    "Protected genuine successful native creation/assignment record binding full container ID to authenticated task/root/registered clone/project/service/model revision and operation identity.",
+    "Independent verification of any existing authoritative contemporaneous historical linkage; availability remains UNKNOWN. No backfill from supplied IDs/labels/models.",
+    "Source review and private qualification of the complete provenance reader and current-model checks.",
+    "Separate Root binding of a fresh exact installation candidate/base/dependency/superset/rollback recipe.",
+    "Separate Root binding of original-owner observations; no automatic DB allocation."
+  ],
+  "four_historical_ID_live_coverage": "UNKNOWN; zero live reads performed",
+  "installation_recipe": null,
+  "rollback": "No installed candidate; no rollback required. Existing installed operations remain25fdd24. Never use this private fixture dispatch as a production route."
+}

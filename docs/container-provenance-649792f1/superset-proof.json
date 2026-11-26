@@ -1,0 +1,32 @@
+{
+  "request": "649792f1-24f9-44f7-abaf-0106d9da6f3a",
+  "installed_operations_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "source_operations_sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+  "N387_production_code_changed": false,
+  "existing_added_code_removal_reconstructs_installed_base": true,
+  "unmodified_superset": [
+    "1daf optionalWorkingDir",
+    "dc838 tagcuration",
+    "0297/806 capture",
+    "nativehistory",
+    "lifecycle",
+    "volume",
+    "selected-worker",
+    "legacy root selector"
+  ],
+  "historical_archive": {
+    "bounded_prototype": 32,
+    "strict_before_engine_RED": 3,
+    "not_reclassified_by_new_contract": true
+  },
+  "source_base": {
+    "deployment": "b2a06419b86a4c472ca94342a936be67cd0be197",
+    "platform": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+    "canonical_remote": "https://github.com/kdlbs/kandev.git",
+    "canonical_ref_inspected": "9c5ca21a4059dd98d32e800029a95ebc7125af9c",
+    "new_worktree": false,
+    "network_fetch_this_phase": false
+  },
+  "format_bytes_excluding_lf": 1047,
+  "format_sha256_excluding_lf": "ad55e4849f9d06a819a1d7267055f6832e94da41f1f9ec75f5f22bc6c365b320"
+}

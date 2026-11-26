@@ -1,0 +1,14 @@
+test_REQUIRED_origin_oracle_rejects_label_only_demonstrator (__main__.ProvenanceTests.test_REQUIRED_origin_oracle_rejects_label_only_demonstrator) ... expected failure
+test_claim_drift_after_lookup_zero_inspect (__main__.ProvenanceTests.test_claim_drift_after_lookup_zero_inspect) ... ok
+test_duplicate_prefix_wrong_deleted_lookup_result_zero_inspect (__main__.ProvenanceTests.test_duplicate_prefix_wrong_deleted_lookup_result_zero_inspect) ... ok
+test_four_ordinary_shapes_projection_only_not_origin_coverage (__main__.ProvenanceTests.test_four_ordinary_shapes_projection_only_not_origin_coverage) ... ok
+test_model_drift_after_projection_empty_output (__main__.ProvenanceTests.test_model_drift_after_projection_empty_output) ... ok
+test_private_normal_wrapper_can_submit_reserved_compose_tuple (__main__.ProvenanceTests.test_private_normal_wrapper_can_submit_reserved_compose_tuple) ... ok
+test_unknown_sibling_foreign_one_lookup_zero_inspect (__main__.ProvenanceTests.test_unknown_sibling_foreign_one_lookup_zero_inspect) ... ok
+test_wrong_authenticated_root_token_before_lookup (__main__.ProvenanceTests.test_wrong_authenticated_root_token_before_lookup) ... ok
+test_wrong_project_malformed_multiple_before_lookup (__main__.ProvenanceTests.test_wrong_project_malformed_multiple_before_lookup) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.720s
+
+OK (expected failures=1)
