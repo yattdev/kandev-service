@@ -1,0 +1,64 @@
+=== RUN   TestExactHeadTransactionCommitsOriginalClaimAndDomainTogether
+--- PASS: TestExactHeadTransactionCommitsOriginalClaimAndDomainTogether (0.01s)
+=== RUN   TestExactHeadTransactionRollsBackDomainAndReservation
+--- PASS: TestExactHeadTransactionRollsBackDomainAndReservation (0.01s)
+=== RUN   TestExactHeadTransactionCommitFailureRollsBackEverything
+--- PASS: TestExactHeadTransactionCommitFailureRollsBackEverything (0.01s)
+=== RUN   TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy
+=== RUN   TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/tail
+=== RUN   TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/claim
+=== RUN   TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/policy
+--- PASS: TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy (0.02s)
+    --- PASS: TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/tail (0.01s)
+    --- PASS: TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/claim (0.01s)
+    --- PASS: TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy/policy (0.01s)
+=== RUN   TestExactHeadTransactionWrongSelectionCannotReserveOrClean
+=== RUN   TestExactHeadTransactionWrongSelectionCannotReserveOrClean/incarnation
+=== RUN   TestExactHeadTransactionWrongSelectionCannotReserveOrClean/session
+=== RUN   TestExactHeadTransactionWrongSelectionCannotReserveOrClean/entry
+=== RUN   TestExactHeadTransactionWrongSelectionCannotReserveOrClean/position
+=== RUN   TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload
+=== RUN   TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload-drift
+=== RUN   TestExactHeadTransactionWrongSelectionCannotReserveOrClean/task
+--- PASS: TestExactHeadTransactionWrongSelectionCannotReserveOrClean (0.03s)
+    --- PASS: TestExactHeadTransactionWrongSelectionCannotReserveOrClean/incarnation (0.00s)
+    --- PASS: TestExactHeadTransactionWrongSelectionCannotReserveOrClean/session (0.00s)
+    --- PASS: TestExactHeadTransactionWrongSelectionCannotReserveOrClean/entry (0.00s)
+    --- PASS: TestExactHeadTransactionWrongSelectionCannotReserveOrClean/position (0.00s)
+    --- PASS: TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload (0.01s)
+    --- PASS: TestExactHeadTransactionWrongSelectionCannotReserveOrClean/payload-drift (0.00s)
+    --- PASS: TestExactHeadTransactionWrongSelectionCannotReserveOrClean/task (0.00s)
+=== RUN   TestExactHeadTransactionDoesNotSkipHeadOrConsumeTwice
+--- PASS: TestExactHeadTransactionDoesNotSkipHeadOrConsumeTwice (0.01s)
+=== RUN   TestExactHeadTransactionRequiresSameWriterAndCallback
+--- PASS: TestExactHeadTransactionRequiresSameWriterAndCallback (0.00s)
+=== RUN   TestExactHeadTransactionMissingSchemaNeverInstallsIt
+--- PASS: TestExactHeadTransactionMissingSchemaNeverInstallsIt (0.00s)
+=== RUN   TestExactHeadTransactionHonorsAutoRunArchiveAndReservation
+=== RUN   TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/auto-run-off
+=== RUN   TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/archived
+=== RUN   TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/reserved
+=== RUN   TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/attempted
+--- PASS: TestExactHeadTransactionHonorsAutoRunArchiveAndReservation (0.02s)
+    --- PASS: TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/auto-run-off (0.00s)
+    --- PASS: TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/archived (0.00s)
+    --- PASS: TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/reserved (0.00s)
+    --- PASS: TestExactHeadTransactionHonorsAutoRunArchiveAndReservation/attempted (0.01s)
+=== RUN   TestExactHeadTransactionPanicAbortsAndReleasesAdmission
+--- PASS: TestExactHeadTransactionPanicAbortsAndReleasesAdmission (0.01s)
+=== RUN   TestExactHeadTransactionRejectsUnqualifiedDriver
+--- PASS: TestExactHeadTransactionRejectsUnqualifiedDriver (0.00s)
+=== RUN   TestExactHeadTransactionHonorsLocalAndDurableEditLeases
+=== RUN   TestExactHeadTransactionHonorsLocalAndDurableEditLeases/local
+=== RUN   TestExactHeadTransactionHonorsLocalAndDurableEditLeases/durable
+--- PASS: TestExactHeadTransactionHonorsLocalAndDurableEditLeases (0.01s)
+    --- PASS: TestExactHeadTransactionHonorsLocalAndDurableEditLeases/local (0.00s)
+    --- PASS: TestExactHeadTransactionHonorsLocalAndDurableEditLeases/durable (0.00s)
+=== RUN   TestExactHeadTransactionLeaseTimestampQualification
+=== RUN   TestExactHeadTransactionLeaseTimestampQualification/expired-offset
+=== RUN   TestExactHeadTransactionLeaseTimestampQualification/unreadable
+--- PASS: TestExactHeadTransactionLeaseTimestampQualification (0.01s)
+    --- PASS: TestExactHeadTransactionLeaseTimestampQualification/expired-offset (0.01s)
+    --- PASS: TestExactHeadTransactionLeaseTimestampQualification/unreadable (0.01s)
+PASS
+ok  	github.com/kandev/kandev/internal/orchestrator/messagequeue	1.204s

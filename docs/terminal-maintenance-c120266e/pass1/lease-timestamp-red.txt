@@ -1,0 +1,10 @@
+=== RUN   TestExactHeadTransactionLeaseTimestampQualification
+=== RUN   TestExactHeadTransactionLeaseTimestampQualification/expired-offset
+=== RUN   TestExactHeadTransactionLeaseTimestampQualification/unreadable
+    exact_head_transaction_test.go:339: unreadable timestamp treated as an expired lease
+--- FAIL: TestExactHeadTransactionLeaseTimestampQualification (0.01s)
+    --- PASS: TestExactHeadTransactionLeaseTimestampQualification/expired-offset (0.00s)
+    --- FAIL: TestExactHeadTransactionLeaseTimestampQualification/unreadable (0.00s)
+FAIL
+FAIL	github.com/kandev/kandev/internal/orchestrator/messagequeue	0.054s
+FAIL

@@ -1,0 +1,78 @@
+{
+  "README.md": {
+    "bytes": 9314,
+    "sha256": "2f7fa8c72731f51ee981d85c94cfa7ac919c180efbe612d125504a5108f20b96"
+  },
+  "activation-contract.md": {
+    "bytes": 11410,
+    "sha256": "4178b56b6d7de34a8c91c2aa1602b69359104d8df9a6879858c8291071c0f59d"
+  },
+  "canonical-baseline-failure.json": {
+    "bytes": 1527,
+    "sha256": "6b55f5f6207389e0d4cb66849289f82633ef349ce18b37d1e68bed12f2cda9b7"
+  },
+  "combined-race-tests.json": {
+    "bytes": 55680,
+    "sha256": "72a08a26310c2f3287d5365543326a51d84348f1031c9c4223416e5731a49314"
+  },
+  "complete-source.patch": {
+    "bytes": 91373,
+    "sha256": "2ad20f34acb22cd854933f9342b8eb485e50c823f0b8dc02cb84012888663f46"
+  },
+  "durable-edit-lease-red.txt": {
+    "bytes": 4507,
+    "sha256": "04a691a552fcb5f41059a161a0db16f188fce52e2c64d14012d3ef09c29cd734"
+  },
+  "escalation-source.patch": {
+    "bytes": 32523,
+    "sha256": "9fff89d70f5693596fb881290c3cde1ced299dcbd54c959d8de7004251fd6519"
+  },
+  "exact-head-commit-hooks.txt": {
+    "bytes": 2347,
+    "sha256": "1e5ebe7b079750e26fd9b0db31935602d64910d67d1ce5271f5c31e527198d37"
+  },
+  "exact-head-existing-regressions.txt": {
+    "bytes": 72,
+    "sha256": "9cd48ddb1843da6a34cea145772210b0f93f8f26ccc4a918728009cf0f8ad10e"
+  },
+  "exact-head-final-vet.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "exact-head-tests-final.txt": {
+    "bytes": 4887,
+    "sha256": "d96b4b745f4eddf93142023d1dddc78b629e37af10f970f2ebf9b776bfbcdbe6"
+  },
+  "hook-receipt.json": {
+    "bytes": 288,
+    "sha256": "e9b3d8a991b5edeb851aabdc9f608960f98adad805692fb6f7b528b5e60488fb"
+  },
+  "lease-commit-hooks.txt": {
+    "bytes": 1994,
+    "sha256": "fd5c57497697b6fa208f309c60103002a1993518ab813664b71adab520c549d6"
+  },
+  "lease-timestamp-red.txt": {
+    "bytes": 627,
+    "sha256": "65cae950b16518424329120b4fab88522a3c9bd2aa8a42137dab1a6cfb2d7de5"
+  },
+  "qualification-commit-hooks.txt": {
+    "bytes": 1988,
+    "sha256": "5fbe272ba3f425662d98e242fcf9e3c376b3174b0e8a7568f87d6e9cf2fa0453"
+  },
+  "result.json": {
+    "bytes": 1072,
+    "sha256": "912e24c0c76dff9d76c411413f3be896db16e6bc5371fc7398fc0500c1845106"
+  },
+  "source-commits.json": {
+    "bytes": 815,
+    "sha256": "4f583581fd9e422a0f90706479ffd9e90756e66de223a82b6920e9ffdfa33f04"
+  },
+  "source-file-hashes.json": {
+    "bytes": 1932,
+    "sha256": "45f86cc6be3d4167c4bf25c6abe09cd7b1271fea471f6cf7b0911cebf04db5c8"
+  },
+  "task-03-shared-writer.md": {
+    "bytes": 2518,
+    "sha256": "532f1b978d5054e59d69fb23dfad011f791ede1ae791648ae212f50f4ba085eb"
+  }
+}

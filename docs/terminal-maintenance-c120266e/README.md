@@ -1,5 +1,7 @@
 # C379 exact terminal maintenance source candidate
 
+Escalation pass1 adds a real SQLite shared-writer queue seam and qualification evidence; see [the subsequent result](pass1/README.md). The original result below is retained as historical evidence. No activation or target recovery has occurred.
+
 Request **c120266e-5f09-424f-bde0-0257e5c3c672** is new source implementation scope following historical 45c4. **Source work was implemented and tested; the complete production route/activation remains BLOCKED.** Historical 45c4 remains unchanged. This package is not a live recovery receipt, and no original owner operation was performed.
 
 ## Implemented source

@@ -1,0 +1,29 @@
+Harness file lint........................................................Passed
+Documentation catalog validation.........................................Passed
+Architecture lint and compatibility expiry...............................Passed
+Specification structure and size lint....................................Passed
+gofmt (backend)..........................................................Passed
+Go lint (changed packages)...............................................Passed
+Prettier format (web/cli/packages)...................(no files to check)Skipped
+Web lint (changed files only)........................(no files to check)Skipped
+i18n guard (new code only)...........................(no files to check)Skipped
+E2E sleep guard (new code only)......................(no files to check)Skipped
+Public copy em-dash guard................................................Passed
+Validate commit message (Conventional Commits)...........................Passed
+Harness file lint........................................................Passed
+Documentation catalog validation.....................(no files to check)Skipped
+Architecture lint and compatibility expiry...............................Passed
+Specification structure and size lint................(no files to check)Skipped
+gofmt (backend)......................................(no files to check)Skipped
+Go lint (changed packages)...........................(no files to check)Skipped
+Prettier format (web/cli/packages)...................(no files to check)Skipped
+Web lint (changed files only)........................(no files to check)Skipped
+i18n guard (new code only)...........................(no files to check)Skipped
+E2E sleep guard (new code only)......................(no files to check)Skipped
+Public copy em-dash guard................................................Passed
+[support/terminal-reconcile-c120266e 25c95df724] feat: add exact FIFO shared-writer transaction seam
+ 7 files changed, 587 insertions(+)
+ create mode 100644 apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go
+ create mode 100644 apps/backend/internal/orchestrator/messagequeue/exact_head_transaction_test.go
+ create mode 100644 apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go
+ create mode 100644 docs/plans/terminal-wakeup-maintenance/task-03-shared-writer.md

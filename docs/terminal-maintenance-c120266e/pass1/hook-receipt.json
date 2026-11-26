@@ -1,0 +1,11 @@
+{
+  "source_head": "62273d775c5681702af48f8b87ff843dae890a18",
+  "normal_pre_commit_and_commit_msg": true,
+  "bypassed": false,
+  "logs": [
+    "exact-head-commit-hooks.txt",
+    "lease-commit-hooks.txt",
+    "qualification-commit-hooks.txt"
+  ],
+  "independent_semantic_review": false
+}

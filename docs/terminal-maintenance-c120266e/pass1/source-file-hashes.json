@@ -1,0 +1,16 @@
+{
+  "apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go": "2ecc84ee02b51972b50dd53b1c26950f426e8401e011be0b9d82890e0451545b",
+  "apps/backend/internal/orchestrator/messagequeue/exact_head_transaction_test.go": "e34a14f29fc12f38e46c8ef28bdf4231a3cec9d01bde116d94dee17e26a5b2e7",
+  "apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go": "2d493a9e65e22c32d58c9193898a3ede7fb360773344734e4d6b0cac55d99e00",
+  "apps/backend/internal/orchestrator/terminalmaintenance/contract.go": "ea841798c779c08aa363646c91ee640589cddb6eada9df095611eafd02386820",
+  "apps/backend/internal/orchestrator/terminalmaintenance/engine.go": "83c632492ac5786ecffa68c0344c70502a2ff7093990f5c7809b5e4f9e3d269b",
+  "apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go": "430a21ddf354562df4aed79c5b75f276fcca23d082c32bb78266f8f70cf55930",
+  "apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go": "2c330f785c0fd10dbff23363cc1eb51bb1a13e8f68d2d51e719ccc8c7743caf6",
+  "apps/backend/internal/orchestrator/terminalmaintenance/qualification.go": "0a21b5d19f3863dab7ea49f4e8a8b5ac249f233d436be88f771fdb0847a50342",
+  "docs/plans/terminal-wakeup-maintenance/activation-contract.md": "4178b56b6d7de34a8c91c2aa1602b69359104d8df9a6879858c8291071c0f59d",
+  "docs/plans/terminal-wakeup-maintenance/plan.md": "8e2a1064a9103d6da5341850a1046b3ae1258971b784bfb3ab988ebc6e9e5a4f",
+  "docs/plans/terminal-wakeup-maintenance/task-01-engine.md": "4f091a5841dc0420921f93a62dbc8b8fec01c77d1def3b03c0b8093aa9e5e567",
+  "docs/plans/terminal-wakeup-maintenance/task-02-exposure.md": "8c71108cf5c3a7952668a78895f3823c2e77320f872b6d37f04a2439c9b74256",
+  "docs/plans/terminal-wakeup-maintenance/task-03-shared-writer.md": "532f1b978d5054e59d69fb23dfad011f791ede1ae791648ae212f50f4ba085eb",
+  "docs/specs/terminal-wakeup-maintenance/spec.md": "0f71f10126f90d0818c4183839ddc1cc987c1eaab4ba30193584d3ed2bd5e134"
+}

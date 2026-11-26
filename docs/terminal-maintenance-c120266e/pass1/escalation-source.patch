@@ -1,0 +1,702 @@
+diff --git a/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go b/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go
+new file mode 100644
+index 0000000000..9792a7018b
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction.go
+@@ -0,0 +1,84 @@
++package messagequeue
++
++import (
++	"context"
++	"crypto/sha256"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++
++	"github.com/jmoiron/sqlx"
++)
++
++var ErrExactHeadTransactionUnavailable = errors.New("exact queue transaction unavailable")
++var ErrExactHeadMismatch = errors.New("exact ordinary queue head changed or is not admissible")
++
++type ExactHeadSelection struct {
++	Identity      QueueSessionIdentity
++	EntryID       string
++	Position      int64
++	PayloadSHA256 string
++}
++
++// ExactHeadReservation contains only metadata. Prompt/model/attachment contents
++// stay in the original durable claim and are not exposed to the domain callback.
++type ExactHeadReservation struct {
++	EntryID, SessionID, TaskID, ClaimID, SubmissionID, PayloadSHA256 string
++	Position                                                         int64
++}
++
++// ExactHeadPayloadSHA256 binds all original dispatch inputs, including peer
++// provenance metadata. Identity and FIFO position are separately bound.
++func ExactHeadPayloadSHA256(msg *QueuedMessage) string {
++	if msg == nil {
++		return ""
++	}
++	metadata := msg.Metadata
++	if metadata == nil {
++		metadata = map[string]interface{}{}
++	}
++	attachments := msg.Attachments
++	if attachments == nil {
++		attachments = []MessageAttachment{}
++	}
++	body, err := json.Marshal(struct {
++		Content, Model, QueuedBy string
++		PlanMode                 bool
++		Attachments              []MessageAttachment
++		Metadata                 map[string]interface{}
++	}{msg.Content, msg.Model, msg.QueuedBy, msg.PlanMode, attachments, metadata})
++	if err != nil {
++		return ""
++	}
++	sum := sha256.Sum256(body)
++	return hex.EncodeToString(sum[:])
++}
++
++// WithExactOrdinaryHeadTransaction is a backend-only shared-writer seam, NOT a
++// prompt or repair API. The caller must already hold the orchestrator's exact
++// authenticated custody/cancel/reset/route admission guards. It enforces the
++// existing queue-side guards; it does not replace the caller's task admission.
++// apply must perform only bounded domain SQL on tx, never external I/O or a
++// second transaction. Pre-commit failures roll back reservation and domain
++// changes. An ambiguous commit error must be resolved through the caller's
++// immutable operation journal; it never authorizes reservation or delivery
++// retry. No work is dispatched, acknowledged, replayed or automatically retried.
++func (s *Service) WithExactOrdinaryHeadTransaction(ctx context.Context, writer *sqlx.DB, selection ExactHeadSelection, apply func(context.Context, *sqlx.Tx, ExactHeadReservation) error) (ExactHeadReservation, error) {
++	var result ExactHeadReservation
++	repository, ok := s.repo.(*sqliteRepository)
++	if !ok || writer == nil || writer != repository.db || writer.DriverName() != "sqlite3" || apply == nil {
++		return result, ErrExactHeadTransactionUnavailable
++	}
++	err := s.WithSessionAdmission(ctx, selection.Identity.SessionID, func(admitted context.Context) error {
++		blocked, err := s.editLeaseBlocksHead(admitted, selection.Identity.SessionID)
++		if err != nil {
++			return err
++		}
++		if blocked {
++			return ErrExactHeadMismatch
++		}
++		result, err = repository.withExactOrdinaryHeadTx(admitted, selection, apply)
++		return err
++	})
++	return result, err
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction_test.go b/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction_test.go
+new file mode 100644
+index 0000000000..84f68a6b82
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/exact_head_transaction_test.go
+@@ -0,0 +1,351 @@
++package messagequeue
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/jmoiron/sqlx"
++)
++
++var errSyntheticExactRollback = errors.New("synthetic domain rollback")
++
++type exactHeadFixture struct {
++	repo       *sqliteRepository
++	queue      *Service
++	selection  ExactHeadSelection
++	head, tail *QueuedMessage
++}
++
++func newExactHeadFixture(t *testing.T) *exactHeadFixture {
++	t.Helper()
++	repo := newTestSQLiteRepo(t).(*sqliteRepository)
++	queue := setupService(t)
++	queue.repo = repo
++	identity := QueueSessionIdentity{TaskID: "task-exact", SessionID: "session-exact", SessionIncarnationID: "incarnation-exact"}
++	seedQueueSessionIdentity(t, repo, identity)
++	if err := repo.ensureQueueDispatchRecoverySchema(context.Background()); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := repo.db.Exec(`CREATE TABLE maintenance_domain_fixture(id TEXT PRIMARY KEY,state TEXT);INSERT INTO maintenance_domain_fixture VALUES('original','block_resolved');CREATE TABLE maintenance_audit_fixture(id TEXT PRIMARY KEY,state TEXT)`); err != nil {
++		t.Fatal(err)
++	}
++	head := insertTestEntry(t, repo, identity.SessionID, identity.TaskID, "original synthetic instruction", QueuedByAgent, nil, map[string]interface{}{MetadataSenderTaskID: "original-coordinator"})
++	tail := insertTestEntry(t, repo, identity.SessionID, identity.TaskID, "preserved synthetic tail", QueuedByUser, nil, nil)
++	selection := ExactHeadSelection{Identity: identity, EntryID: head.ID, Position: head.Position, PayloadSHA256: ExactHeadPayloadSHA256(head)}
++	return &exactHeadFixture{repo, queue, selection, head, tail}
++}
++func (f *exactHeadFixture) run(apply func(context.Context, *sqlx.Tx, ExactHeadReservation) error) (ExactHeadReservation, error) {
++	return f.queue.WithExactOrdinaryHeadTransaction(context.Background(), f.repo.db, f.selection, apply)
++}
++func (f *exactHeadFixture) domainApply(ctx context.Context, tx *sqlx.Tx, reservation ExactHeadReservation) error {
++	var count int
++	if err := tx.GetContext(ctx, &count, `SELECT COUNT(*) FROM queue_dispatch_claims WHERE entry_id=? AND attempt_id=? AND submission_id=?`, reservation.EntryID, reservation.ClaimID, reservation.SubmissionID); err != nil {
++		return err
++	}
++	if count != 1 {
++		return errors.New("callback ran without actual durable reservation")
++	}
++	_, err := tx.ExecContext(ctx, `UPDATE maintenance_domain_fixture SET state='completed' WHERE id='original';INSERT INTO maintenance_audit_fixture VALUES('operation','committed')`)
++	return err
++}
++func (f *exactHeadFixture) assertUnchanged(t *testing.T) {
++	t.Helper()
++	rows, err := f.repo.ListBySession(context.Background(), f.head.SessionID)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(rows) != 2 || rows[0].ID != f.head.ID || rows[0].Position != f.head.Position || ExactHeadPayloadSHA256(&rows[0]) != f.selection.PayloadSHA256 || rows[1].ID != f.tail.ID || rows[1].Position != f.tail.Position || ExactHeadPayloadSHA256(&rows[1]) != ExactHeadPayloadSHA256(f.tail) {
++		t.Fatal("original FIFO changed")
++	}
++	var claims, audit int
++	var state string
++	if err = f.repo.db.Get(&claims, `SELECT COUNT(*) FROM queue_dispatch_claims`); err != nil {
++		t.Fatal(err)
++	}
++	if err = f.repo.db.Get(&audit, `SELECT COUNT(*) FROM maintenance_audit_fixture`); err != nil {
++		t.Fatal(err)
++	}
++	if err = f.repo.db.Get(&state, `SELECT state FROM maintenance_domain_fixture WHERE id='original'`); err != nil {
++		t.Fatal(err)
++	}
++	if claims != 0 || audit != 0 || state != "block_resolved" {
++		t.Fatal("partial transaction survived")
++	}
++}
++func TestExactHeadTransactionCommitsOriginalClaimAndDomainTogether(t *testing.T) {
++	f := newExactHeadFixture(t)
++	reservation, err := f.run(f.domainApply)
++	if err != nil {
++		t.Fatal(err)
++	}
++	rows, err := f.repo.ListBySession(context.Background(), f.head.SessionID)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(rows) != 1 || rows[0].ID != f.tail.ID || rows[0].Position != f.tail.Position || ExactHeadPayloadSHA256(&rows[0]) != ExactHeadPayloadSHA256(f.tail) {
++		t.Fatal("tail reordered or mutated")
++	}
++	pending, err := f.repo.ListPendingQueueDispatches(context.Background())
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(pending) != 1 || pending[0].Message.ID != f.head.ID || ExactHeadPayloadSHA256(&pending[0].Message) != f.selection.PayloadSHA256 || reservation.SubmissionID != pending[0].SubmissionID {
++		t.Fatal("claim is not original entry")
++	}
++	var state string
++	if err = f.repo.db.Get(&state, `SELECT state FROM maintenance_domain_fixture WHERE id='original'`); err != nil || state != "completed" {
++		t.Fatal("domain did not commit", err)
++	}
++}
++func TestExactHeadTransactionRollsBackDomainAndReservation(t *testing.T) {
++	f := newExactHeadFixture(t)
++	called := false
++	_, err := f.run(func(ctx context.Context, tx *sqlx.Tx, r ExactHeadReservation) error {
++		called = true
++		if err := f.domainApply(ctx, tx, r); err != nil {
++			return err
++		}
++		return errSyntheticExactRollback
++	})
++	if !errors.Is(err, errSyntheticExactRollback) || !called {
++		t.Fatal("domain callback not reached", err)
++	}
++	f.assertUnchanged(t)
++}
++func TestExactHeadTransactionCommitFailureRollsBackEverything(t *testing.T) {
++	f := newExactHeadFixture(t)
++	if _, err := f.repo.db.Exec(`CREATE TABLE parent_exact_fixture(id TEXT PRIMARY KEY);CREATE TABLE deferred_exact_fixture(id TEXT REFERENCES parent_exact_fixture(id) DEFERRABLE INITIALLY DEFERRED)`); err != nil {
++		t.Fatal(err)
++	}
++	callbackSucceeded := false
++	_, err := f.run(func(ctx context.Context, tx *sqlx.Tx, r ExactHeadReservation) error {
++		if err := f.domainApply(ctx, tx, r); err != nil {
++			return err
++		}
++		_, err := tx.ExecContext(ctx, `INSERT INTO deferred_exact_fixture VALUES('absent')`)
++		callbackSucceeded = err == nil
++		return err
++	})
++	if err == nil || !callbackSucceeded {
++		t.Fatal("deferred commit failure not exercised", err)
++	}
++	f.assertUnchanged(t)
++}
++func TestExactHeadTransactionCallbackCannotAlterFIFOClaimOrPolicy(t *testing.T) {
++	for name, query := range map[string]string{"tail": `UPDATE queued_messages SET content='changed'`, "claim": `UPDATE queue_dispatch_claims SET accepted=1`, "policy": `UPDATE queue_session_state SET auto_run=0`} {
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			if err := f.repo.SetAutoRun(context.Background(), f.head.SessionID, true); err != nil {
++				t.Fatal(err)
++			}
++			_, err := f.run(func(ctx context.Context, tx *sqlx.Tx, r ExactHeadReservation) error {
++				if err := f.domainApply(ctx, tx, r); err != nil {
++					return err
++				}
++				_, err := tx.ExecContext(ctx, query)
++				return err
++			})
++			if !errors.Is(err, ErrExactHeadMismatch) {
++				t.Fatal("callback queue mutation not rejected", err)
++			}
++			f.assertUnchanged(t)
++		})
++	}
++}
++func TestExactHeadTransactionWrongSelectionCannotReserveOrClean(t *testing.T) {
++	mutations := map[string]func(*ExactHeadSelection){"entry": func(s *ExactHeadSelection) { s.EntryID = "foreign" }, "position": func(s *ExactHeadSelection) { s.Position++ }, "payload": func(s *ExactHeadSelection) { s.PayloadSHA256 = "bad" },
++		"payload-drift": func(s *ExactHeadSelection) { s.PayloadSHA256 = strings.Repeat("0", 64) }, "task": func(s *ExactHeadSelection) { s.Identity.TaskID = "foreign" }, "incarnation": func(s *ExactHeadSelection) { s.Identity.SessionIncarnationID = "foreign" }, "session": func(s *ExactHeadSelection) { s.Identity.SessionID = "foreign" }}
++	for name, mutate := range mutations {
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			original := f.selection
++			mutate(&f.selection)
++			called := false
++			_, err := f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++			if err == nil || called {
++				t.Fatal("wrong selection accepted")
++			}
++			f.selection = original
++			f.assertUnchanged(t)
++		})
++	}
++}
++func TestExactHeadTransactionDoesNotSkipHeadOrConsumeTwice(t *testing.T) {
++	f := newExactHeadFixture(t)
++	original := f.selection
++	f.selection.EntryID = f.tail.ID
++	f.selection.Position = f.tail.Position
++	f.selection.PayloadSHA256 = ExactHeadPayloadSHA256(f.tail)
++	_, err := f.run(f.domainApply)
++	if !errors.Is(err, ErrExactHeadMismatch) {
++		t.Fatal("tail bypassed head", err)
++	}
++	f.selection = original
++	if _, err = f.run(f.domainApply); err != nil {
++		t.Fatal(err)
++	}
++	called := false
++	_, err = f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++	if err == nil || called {
++		t.Fatal("entry consumed twice")
++	}
++}
++func TestExactHeadTransactionRequiresSameWriterAndCallback(t *testing.T) {
++	f := newExactHeadFixture(t)
++	foreign, err := sqlx.Open("sqlite3", filepath.Join(t.TempDir(), "foreign.db"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer func() { _ = foreign.Close() }()
++	called := false
++	_, err = f.queue.WithExactOrdinaryHeadTransaction(context.Background(), foreign, f.selection, func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++	if !errors.Is(err, ErrExactHeadTransactionUnavailable) || called {
++		t.Fatal("foreign writer accepted", err)
++	}
++	_, err = f.run(nil)
++	if !errors.Is(err, ErrExactHeadTransactionUnavailable) {
++		t.Fatal("nil callback accepted")
++	}
++	f.assertUnchanged(t)
++}
++func TestExactHeadTransactionMissingSchemaNeverInstallsIt(t *testing.T) {
++	f := newExactHeadFixture(t)
++	if _, err := f.repo.db.Exec(`DROP TABLE queue_dispatch_claims`); err != nil {
++		t.Fatal(err)
++	}
++	called := false
++	_, err := f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++	if err == nil || called {
++		t.Fatal("missing schema accepted")
++	}
++	var count int
++	if err = f.repo.db.Get(&count, `SELECT COUNT(*) FROM sqlite_master WHERE name='queue_dispatch_claims'`); err != nil || count != 0 {
++		t.Fatal("schema created during operation", err)
++	}
++	rows, err := f.repo.ListBySession(context.Background(), f.head.SessionID)
++	if err != nil || len(rows) != 2 || rows[0].ID != f.head.ID {
++		t.Fatal("queue changed", err)
++	}
++}
++func TestExactHeadTransactionHonorsAutoRunArchiveAndReservation(t *testing.T) {
++	for _, mode := range []string{"auto-run-off", "archived", "reserved", "attempted"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			switch mode {
++			case "auto-run-off":
++				if err := f.repo.SetAutoRun(context.Background(), f.head.SessionID, false); err != nil {
++					t.Fatal(err)
++				}
++			case "archived":
++				if _, err := f.repo.db.Exec(`UPDATE tasks SET archived_at=CURRENT_TIMESTAMP WHERE id=?`, f.head.TaskID); err != nil {
++					t.Fatal(err)
++				}
++			default:
++				key := MetadataLifecycleReserved
++				if mode == "attempted" {
++					key = MetadataDeliveryAttempted
++				}
++				f.head.Metadata[key] = true
++				raw, _ := json.Marshal(f.head.Metadata)
++				if _, err := f.repo.db.Exec(`UPDATE queued_messages SET metadata_json=? WHERE id=?`, string(raw), f.head.ID); err != nil {
++					t.Fatal(err)
++				}
++				f.selection.PayloadSHA256 = ExactHeadPayloadSHA256(f.head)
++			}
++			called := false
++			_, err := f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++			if err == nil || called {
++				t.Fatal("blocked head admitted", mode)
++			}
++			f.assertUnchanged(t)
++		})
++	}
++}
++
++func TestExactHeadTransactionPanicAbortsAndReleasesAdmission(t *testing.T) {
++	f := newExactHeadFixture(t)
++	recovered := false
++	func() {
++		defer func() { recovered = recover() != nil }()
++		_, _ = f.run(func(ctx context.Context, tx *sqlx.Tx, r ExactHeadReservation) error {
++			if err := f.domainApply(ctx, tx, r); err != nil {
++				t.Fatal(err)
++			}
++			panic("synthetic callback crash")
++		})
++	}()
++	if !recovered {
++		t.Fatal("callback crash not exercised")
++	}
++	f.assertUnchanged(t)
++	if _, err := f.run(f.domainApply); err != nil {
++		t.Fatal("transaction/admission remained held", err)
++	}
++}
++
++func TestExactHeadTransactionRejectsUnqualifiedDriver(t *testing.T) {
++	f := newExactHeadFixture(t)
++	original := f.repo.db
++	f.repo.db = sqlx.NewDb(original.DB, "pgx")
++	_, err := f.run(f.domainApply)
++	f.repo.db = original
++	if !errors.Is(err, ErrExactHeadTransactionUnavailable) {
++		t.Fatal("unqualified driver admitted", err)
++	}
++	f.assertUnchanged(t)
++}
++
++func TestExactHeadTransactionHonorsLocalAndDurableEditLeases(t *testing.T) {
++	for _, durable := range []bool{false, true} {
++		name := "local"
++		if durable {
++			name = "durable"
++		}
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			lease := &QueueEditLease{SessionID: f.head.SessionID, EntryID: f.head.ID, LeaseID: "existing-editor", ExpiresAt: time.Now().In(time.FixedZone("offset", -7*60*60)).Add(time.Hour)}
++			if durable {
++				if err := f.repo.acquireEditLease(context.Background(), lease); err != nil {
++					t.Fatal(err)
++				}
++			} else {
++				f.queue.editLeases[f.queue.editLeaseKey(lease.SessionID, lease.EntryID)] = lease
++			}
++			called := false
++			_, err := f.run(func(context.Context, *sqlx.Tx, ExactHeadReservation) error { called = true; return nil })
++			if err == nil || called {
++				t.Fatal("active editor bypassed", name)
++			}
++			f.assertUnchanged(t)
++		})
++	}
++}
++
++func TestExactHeadTransactionLeaseTimestampQualification(t *testing.T) {
++	for name, expiry := range map[string]interface{}{"expired-offset": time.Now().In(time.FixedZone("offset", 7*60*60)).Add(-time.Hour), "unreadable": "invalid-time"} {
++		t.Run(name, func(t *testing.T) {
++			f := newExactHeadFixture(t)
++			if _, err := f.repo.db.Exec(`INSERT INTO queue_edit_leases(session_id,entry_id,lease_id,expires_at) VALUES(?,?,?,?)`, f.head.SessionID, f.head.ID, "retained-editor", expiry); err != nil {
++				t.Fatal(err)
++			}
++			_, err := f.run(f.domainApply)
++			if name == "unreadable" {
++				if err == nil {
++					t.Fatal("unreadable timestamp treated as an expired lease")
++				}
++				f.assertUnchanged(t)
++			} else if err != nil {
++				t.Fatal("truly expired lease blocks admission", err)
++			}
++			var remaining int
++			if err := f.repo.db.Get(&remaining, `SELECT COUNT(*) FROM queue_edit_leases WHERE lease_id='retained-editor'`); err != nil || remaining != 1 {
++				t.Fatal("lease registration was cleaned up", err)
++			}
++		})
++	}
++}
+diff --git a/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go b/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go
+new file mode 100644
+index 0000000000..9e3849e79f
+--- /dev/null
++++ b/apps/backend/internal/orchestrator/messagequeue/repository_exact_head.go
+@@ -0,0 +1,197 @@
++package messagequeue
++
++import (
++	"context"
++	"crypto/sha256"
++	"database/sql"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"time"
++
++	"github.com/jmoiron/sqlx"
++)
++
++func (r *sqliteRepository) withExactOrdinaryHeadTx(ctx context.Context, selection ExactHeadSelection, apply func(context.Context, *sqlx.Tx, ExactHeadReservation) error) (ExactHeadReservation, error) {
++	var result ExactHeadReservation
++	if !validExactHeadSelection(selection) || !r.tasksTablePresent || !r.taskSessionsTaskIDPresent {
++		return result, ErrExactHeadMismatch
++	}
++	unlock := r.withSessionLock(selection.Identity.SessionID)
++	defer unlock()
++	tx, err := r.db.BeginTxx(ctx, nil)
++	if err != nil {
++		return result, err
++	}
++	defer func() { _ = tx.Rollback() }()
++	if err = r.guardExactHeadIdentityTx(ctx, tx, selection.Identity); err != nil {
++		return result, err
++	}
++	msg, err := r.loadExactOrdinaryHeadTx(ctx, tx, selection)
++	if err != nil {
++		return result, err
++	}
++	result, err = r.reserveExactOrdinaryClaimTx(ctx, tx, msg, selection.PayloadSHA256)
++	if err != nil {
++		return ExactHeadReservation{}, err
++	}
++	before, err := r.exactQueueStateHashTx(ctx, tx, msg.SessionID)
++	if err != nil {
++		return ExactHeadReservation{}, err
++	}
++	if err = apply(ctx, tx, result); err != nil {
++		return ExactHeadReservation{}, err
++	}
++	after, err := r.exactQueueStateHashTx(ctx, tx, msg.SessionID)
++	if err != nil {
++		return ExactHeadReservation{}, err
++	}
++	if before != after {
++		return ExactHeadReservation{}, ErrExactHeadMismatch
++	}
++	if err = tx.Commit(); err != nil {
++		return ExactHeadReservation{}, err
++	}
++	return result, nil
++}
++func (r *sqliteRepository) reserveExactOrdinaryClaimTx(ctx context.Context, tx *sqlx.Tx, msg *QueuedMessage, payloadSHA string) (ExactHeadReservation, error) {
++	var result ExactHeadReservation
++	if err := r.captureReservationGenerationsTx(ctx, tx, msg); err != nil {
++		return result, err
++	}
++	if err := r.persistQueueDispatchClaimTx(ctx, tx, msg); err != nil {
++		return result, err
++	}
++	changed, err := tx.ExecContext(ctx, r.db.Rebind(`DELETE FROM queued_messages WHERE id=? AND session_id=? AND position=?`), msg.ID, msg.SessionID, msg.Position)
++	if err != nil {
++		return result, err
++	}
++	count, err := changed.RowsAffected()
++	if err != nil {
++		return result, err
++	}
++	if count != 1 {
++		return result, ErrExactHeadMismatch
++	}
++	return ExactHeadReservation{EntryID: msg.ID, SessionID: msg.SessionID, TaskID: msg.TaskID, ClaimID: msg.dispatchAttemptID, SubmissionID: msg.deliverySubmissionID, PayloadSHA256: payloadSHA, Position: msg.Position}, nil
++}
++func validExactHeadSelection(s ExactHeadSelection) bool {
++	identity := s.Identity
++	decoded, err := hex.DecodeString(s.PayloadSHA256)
++	return identity.TaskID != "" && identity.SessionID != "" && identity.SessionIncarnationID != "" && s.EntryID != "" && s.Position > 0 && err == nil && len(decoded) == sha256.Size
++}
++func (r *sqliteRepository) guardExactHeadIdentityTx(ctx context.Context, tx *sqlx.Tx, identity QueueSessionIdentity) error {
++	if err := r.guardOptionalActiveTaskTx(ctx, tx, &identity); err != nil {
++		return err
++	}
++	if err := r.lockSessionTx(ctx, tx, identity.SessionID); err != nil {
++		return err
++	}
++	if err := r.validateSessionIdentityTx(ctx, tx, identity); err != nil {
++		return err
++	}
++	enabled, err := r.getAutoRunTx(ctx, tx, &identity, identity.SessionID)
++	if err != nil {
++		return err
++	}
++	if !enabled {
++		return ErrExactHeadMismatch
++	}
++	return nil
++}
++func (r *sqliteRepository) loadExactOrdinaryHeadTx(ctx context.Context, tx *sqlx.Tx, s ExactHeadSelection) (*QueuedMessage, error) {
++	row := tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT id,session_id,task_id,position,content,model,plan_mode,attachments_json,metadata_json,queued_at,queued_by FROM queued_messages WHERE session_id=? ORDER BY position ASC,id ASC LIMIT 1`), s.Identity.SessionID)
++	msg, _, err := scanQueuedRowWithMetadataJSON(row)
++	if errors.Is(err, sql.ErrNoRows) {
++		return nil, ErrExactHeadMismatch
++	}
++	if err != nil {
++		return nil, err
++	}
++	if !matchesExactOrdinaryHead(msg, s) {
++		return nil, ErrExactHeadMismatch
++	}
++	stale, err := r.taskManagementFenceIsStaleTx(ctx, tx, msg.ID, msg.TaskID)
++	if err != nil {
++		return nil, err
++	}
++	if stale {
++		return nil, ErrExactHeadMismatch
++	}
++	claimed, err := r.sendNowClaimOwnsEntryTx(ctx, tx, msg.SessionID, msg.ID)
++	if err != nil {
++		return nil, err
++	}
++	if claimed {
++		return nil, ErrExactHeadMismatch
++	}
++	blocked, err := r.exactHeadEditLeaseBlocksTx(ctx, tx, msg.SessionID, msg.ID)
++	if err != nil {
++		return nil, err
++	}
++	if blocked {
++		return nil, ErrExactHeadMismatch
++	}
++	return msg, nil
++}
++
++func matchesExactOrdinaryHead(msg *QueuedMessage, s ExactHeadSelection) bool {
++	return msg.ID == s.EntryID && msg.TaskID == s.Identity.TaskID && msg.Position == s.Position && ExactHeadPayloadSHA256(msg) == s.PayloadSHA256 && !msg.IsDurableDelivery() && !msg.IsReservedInFlight() && !msg.IsDeliveryAttempted()
++}
++
++// Hash only the exact session's remaining queue, all claims and policy. A
++// domain callback cannot silently edit another entry or alter the claim it
++// just received. Values never leave the writer; only the digest is compared.
++func (r *sqliteRepository) exactQueueStateHashTx(ctx context.Context, tx *sqlx.Tx, session string) (string, error) {
++	queries := []string{
++		`SELECT id,task_id,position,content,model,plan_mode,attachments_json,metadata_json,queued_at,queued_by FROM queued_messages WHERE session_id=? ORDER BY position,id`,
++		`SELECT entry_id,attempt_id,message_json,accepted,protocol_mode,submission_id,payload_hash,created_at FROM queue_dispatch_claims WHERE session_id=? ORDER BY entry_id`,
++		`SELECT * FROM queue_session_state WHERE session_id=?`,
++	}
++	digest := sha256.New()
++	for _, query := range queries {
++		rows, err := tx.QueryxContext(ctx, r.db.Rebind(query), session)
++		if err != nil {
++			return "", err
++		}
++		for rows.Next() {
++			values, scanErr := rows.SliceScan()
++			if scanErr != nil {
++				_ = rows.Close()
++				return "", scanErr
++			}
++			body, encodeErr := json.Marshal(values)
++			if encodeErr != nil {
++				_ = rows.Close()
++				return "", encodeErr
++			}
++			_, _ = digest.Write(body)
++			_, _ = digest.Write([]byte("\n"))
++		}
++		err = rows.Err()
++		_ = rows.Close()
++		if err != nil {
++			return "", err
++		}
++		_, _ = digest.Write([]byte{0})
++	}
++	return hex.EncodeToString(digest.Sum(nil)), nil
++}
++
++// Read the timestamp as an instant. SQLite text comparisons can misorder
++// future expiries stored with a different timezone offset. A malformed row
++// fails closed; absence is the only no-lease fallback.
++func (r *sqliteRepository) exactHeadEditLeaseBlocksTx(ctx context.Context, tx *sqlx.Tx, sessionID, entryID string) (bool, error) {
++	var expires time.Time
++	err := tx.QueryRowxContext(ctx, r.db.Rebind(`SELECT expires_at FROM queue_edit_leases WHERE session_id=? AND entry_id=?`), sessionID, entryID).Scan(&expires)
++	if errors.Is(err, sql.ErrNoRows) {
++		return false, nil
++	}
++	if err != nil {
++		return false, err
++	}
++	if expires.IsZero() {
++		return false, ErrExactHeadMismatch
++	}
++	return expires.After(time.Now().UTC()), nil
++}
+diff --git a/docs/plans/terminal-wakeup-maintenance/activation-contract.md b/docs/plans/terminal-wakeup-maintenance/activation-contract.md
+index 74e283c3d0..937761f2ad 100644
+--- a/docs/plans/terminal-wakeup-maintenance/activation-contract.md
++++ b/docs/plans/terminal-wakeup-maintenance/activation-contract.md
+@@ -39,0 +40,8 @@ No currently runnable acceptance or activation command is supplied: the actual a
++
++## Escalation pass1: concrete transaction seam
++
++`messagequeue.Service.WithExactOrdinaryHeadTransaction` now provides a source-only, backend-internal shared-writer seam. It rejects a different writer handle and nil callback, holds the existing queue admission and repository/session transaction guards, and reserves only a matching ordinary FIFO head. The payload hash covers content/model/plan mode/attachments/metadata and producer kind. Actual normal dispatch-claim persistence occurs before the callback; queue presence is not a substitute. A callback failure, deferred SQL commit failure, changed remaining FIFO, changed claim or changed queue policy aborts everything. Missing dispatch schema is an error, not permission to install it in the operation. Existing ordinary reserve paths are unchanged.
++
++This removes the need to hand-roll a second independent queue transaction in a future Store adapter. It is NOT that complete adapter: the callback must still implement real canonical turn/terminal/workflow verification, operation journal and the normal-admission fence under authenticated runtime custody. It must not open a second transaction, perform external I/O, run asynchronously, or infer policy from this helper's successful return. No API/tool calls this seam, and it never dispatches. The real SQLite tests use synthetic domain marker/audit SQL and do not attest genuine canonical settlement or native coverage.
++
++The shared-writer seam is qualified only for the exact sqlite3 writer. Its private tests include real callback/deferred-constraint/panic rollback, but do not promise that every possible I/O/commit error proves no commit occurred. A future Store must write the immutable operation journal and fence in that same transaction and treat ambiguous commit results as lookup-only, never automatic reservation or resend. The new seam parses durable editor expiry as an absolute instant, rejects malformed/zero timestamps, and preserves the registration. The broader legacy queue suite has an independently reproduced canonical-base auto-merge lease-test failure; it is not reported as green or skipped.
+diff --git a/docs/plans/terminal-wakeup-maintenance/plan.md b/docs/plans/terminal-wakeup-maintenance/plan.md
+index b18bf7f3e5..5ebfad0714 100644
+--- a/docs/plans/terminal-wakeup-maintenance/plan.md
++++ b/docs/plans/terminal-wakeup-maintenance/plan.md
+@@ -14,0 +15,2 @@ Current result: task01 complete (28 race-enabled engine tests, 59 including name
++
++Escalation pass1 adds task03, complete: concrete exact-head shared-writer queue/domain transaction with real private SQLite rollback proof. Task02 remains blocked on genuine native custody, full canonical/admission-fence adapter, semantic review and preserving exposure. No target probe or activation occurred.
+diff --git a/docs/plans/terminal-wakeup-maintenance/task-03-shared-writer.md b/docs/plans/terminal-wakeup-maintenance/task-03-shared-writer.md
+new file mode 100644
+index 0000000000..6ac6a24020
+--- /dev/null
++++ b/docs/plans/terminal-wakeup-maintenance/task-03-shared-writer.md
+@@ -0,0 +1,19 @@
++---
++id: 03
++title: Exact ordinary FIFO reservation and shared-writer domain transaction
++status: done
++wave: 2
++depends_on: [01]
++plan: plan.md
++spec: ../../specs/terminal-wakeup-maintenance/spec.md
++parallelism: sequential
++---
++Escalation c120 pass1 implements a backend-internal transaction seam rather than leaving all reservation guarantees behind a mocked Store. It uses the exact existing queue writer, session admission, immutable incarnation, active-task, transfer, auto-run, edit and send-now guards. It accepts only the exact ordinary head and full dispatch-input hash. It creates the normal durable dispatch claim, deletes just that head and invokes bounded domain SQL in the same transaction. It commits or rolls back together; no stale-row cleanup, dispatch, acknowledgement, forced drain or retry occurs.
++
++The callback receives only reservation metadata and the shared SQL transaction. Fingerprints reject callback changes to the remaining FIFO, claim collection or queue policy. This does not implement native custody, canonical orphan/terminal policy, the durable maintenance-admission fence or a public route. Production use still needs the task02 integration contract.
++
++Verification: 13 real private SQLite tests (31 with named subcases) under `go test -race -run '^TestExactHeadTransaction' ./internal/orchestrator/messagequeue`. Tests prove original-claim/domain commit, domain-error, deferred-commit-error and panic rollback, policy/claim/FIFO preservation, wrong identity/head/hash/position denial, no duplicate consumption, same-writer enforcement, no schema installation, and archive/auto-run/reservation/local-and-durable-editor denial. The domain SQL is a synthetic marker/audit table; this is not actual canonical settlement or owner acceptance.
++
++The seam is intentionally qualified only for the shared sqlite3 writer. Other drivers fail before mutation; PostgreSQL semantics are not claimed.
++
++The added durable-editor case first failed: the legacy SQL text comparison can treat a future non-UTC expiry as expired. The new seam reads that exact lease as a parsed instant and compares absolute times, failing closed on an unreadable or zero parsed row. Explicit-offset future, expired and malformed timestamps are covered without deleting the registration. Only the new seam uses this correction; the existing canonical auto-merge test fails with the same timezone-shaped fixture on the verified upstream base. Its failing full-package result is retained rather than skipped or represented as green.
+diff --git a/docs/specs/terminal-wakeup-maintenance/spec.md b/docs/specs/terminal-wakeup-maintenance/spec.md
+index 70c0da706a..c78495a6fe 100644
+--- a/docs/specs/terminal-wakeup-maintenance/spec.md
++++ b/docs/specs/terminal-wakeup-maintenance/spec.md
+@@ -22,0 +23,2 @@ Rollback before commit is the store transaction's full abort. After durable comm
++
++The exact FIFO reservation/domain join must use the same authoritative writer and all normal queue guards. Unknown/stale/reserved/durable heads are refused without cleanup or skipping ahead. A domain callback may not mutate the remaining queue, dispatch claim or auto-run policy. Callback and deferred commit failures must restore the original entry and roll back domain/audit changes. New schema installation is never an operation fallback.
