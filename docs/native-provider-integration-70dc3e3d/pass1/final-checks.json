@@ -1,0 +1,100 @@
+[
+  {
+    "name": "comments",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "run",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "./scripts/comment-overlap",
+      "-max-findings",
+      "0",
+      "internal/nativeexact/entry.go",
+      "internal/nativeexact/entry_test.go"
+    ],
+    "exit": 0,
+    "bytes": 28,
+    "sha256": "4f24882c18228dfae4407e3aabdbfc5a7d0b416846c149d69b7aeae564f2bbd9"
+  },
+  {
+    "name": "second-offline-build",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "build",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "-trimpath",
+      "-buildvcs=false",
+      "-o",
+      "/tmp/kandev-70dc3e3d/bin/glab-reproduced-pass1",
+      "./cmd/glab"
+    ],
+    "exit": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "xdg-helper-build",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "build",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "-trimpath",
+      "-buildvcs=false",
+      "-o",
+      "/tmp/kandev-70dc3e3d/pass1/xdg-base-fixture/fixture",
+      "/tmp/kandev-70dc3e3d/pass1/xdg-base-fixture/main.go"
+    ],
+    "exit": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "original-module-postverify",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "mod",
+      "verify"
+    ],
+    "exit": 0,
+    "bytes": 21,
+    "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+  },
+  {
+    "name": "build-info",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "version",
+      "-m",
+      "/tmp/kandev-70dc3e3d/bin/glab-candidate-pass1"
+    ],
+    "exit": 0,
+    "bytes": 13708,
+    "sha256": "65cfef41b07399e24671fc2764745c3dd1ba0edc1e58bca47a3b99f3aba09513"
+  },
+  {
+    "name": "prior-native-functions",
+    "argv": [
+      "/usr/bin/python3",
+      "docs/provider-exact-read-87746b5f/pass2/run-native-resolver-fixture.py",
+      "/tmp/kandev-70dc3e3d/baseline-source/internal/api/client.go"
+    ],
+    "exit": 0,
+    "bytes": 21442,
+    "sha256": "617fe87daef81a6724e07b0d1f85fd933b739eb0594f94fbf5e0fd9aa1285bb6"
+  },
+  {
+    "name": "prior-transport-edge",
+    "argv": [
+      "/usr/bin/python3",
+      "docs/provider-exact-read-87746b5f/pass1/run-candidate-edge-tests.py"
+    ],
+    "exit": 0,
+    "bytes": 66031,
+    "sha256": "3c3e8e25af68f996ee426ac975c3acd556f925d08b7d59316769b7dc9a3a06cd"
+  }
+]

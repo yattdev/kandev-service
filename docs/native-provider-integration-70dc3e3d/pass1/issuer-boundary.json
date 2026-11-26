@@ -1,0 +1,17 @@
+{
+  "facts": [
+    "broker starts via gosu kandev, same task UID in reviewed startup contract",
+    "known caller root HMAC and nonce authenticate caller scope/request freshness, not issuer",
+    "SCM_RIGHTS + kernel credentials/pidfd in backend authenticate original client, not reverse server identity",
+    "nested user/mount and optional private PID namespaces defeat a relative-namespace-equals-original-issuer assumption",
+    "existing inherited FD3 is backend-to-agentctl parent liveness only, not native CLI issuer protocol",
+    "provider launch passes no ExtraFiles and strips controller credentials",
+    "worker registration proves launcher ancestry server-side and gives no native issuer anchor"
+  ],
+  "missing_component": "maintained native-consumer authentication of original launcher/server before configuration/credentials, under unchanged Review actor/profile",
+  "not_blocked_by_support_host_read_authority": true,
+  "owner": "Kandev launch/guard maintainer; native GitLab command/client maintainer owns consumer integration",
+  "production_gate": "CALLER_ISSUER_UNQUALIFIED; native main returns78 without IPC; bootstrap remains unregistered",
+  "scope": "static public source only; no target runtime/config/process/socket observations",
+  "smallest_next_action": "Disposition a concrete authenticated original-server/launch channel. No supported existing channel was found; introducing a new pinned key, trusted FD/namespace anchor or actor replacement cannot be relabeled existing permission. Return for separately scoped integration before any activation."
+}

@@ -1,0 +1,9 @@
+{
+  "commit": "ea77cd04299bccb59e4abf603be478ea31e511b7",
+  "parent": "abb89a86b506f0690fcebe8db30ff7e1e1d8f78d",
+  "reviewed_manifest_sha256": "5050d34999b63de7932bf907cd1d822290803169a683fa6e31c35b9af46b12fd",
+  "normal_git_commit_exit": 0,
+  "active_native_hooks": [],
+  "optional_lefthook": "not installed; no hooks bypassed; no full-native lint claim",
+  "worktree_clean": true
+}

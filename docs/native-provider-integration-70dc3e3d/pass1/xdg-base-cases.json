@@ -1,0 +1,49 @@
+[
+  {
+    "argv": [
+      "normal"
+    ],
+    "exit": 0,
+    "passed": true,
+    "stdout_sha256": "7f5b66ad87907ac3abd151cb2e67f79426b2f668bae0550847bf9ce2e2ba9c01",
+    "scope": "XDG dependency initialization fixture, not native authenticated LOCAL/READ"
+  },
+  {
+    "argv": [
+      "kandev-exact-read"
+    ],
+    "exit": 0,
+    "passed": true,
+    "stdout_sha256": "081396ee286f1954431507e06906c0ac45c304f07717a68aafe6077681335343",
+    "scope": "XDG dependency initialization fixture, not native authenticated LOCAL/READ"
+  },
+  {
+    "argv": [
+      "kandev-exact-read",
+      "reload"
+    ],
+    "exit": 0,
+    "passed": true,
+    "stdout_sha256": "67b2cdaff0189804eba5ad8410e1c9447ec18120e9ed1467e3db4d1fee0a3e0e",
+    "scope": "XDG dependency initialization fixture, not native authenticated LOCAL/READ"
+  },
+  {
+    "argv": [
+      "kandev-exact-read-bad"
+    ],
+    "exit": 0,
+    "passed": true,
+    "stdout_sha256": "7f5b66ad87907ac3abd151cb2e67f79426b2f668bae0550847bf9ce2e2ba9c01",
+    "scope": "XDG dependency initialization fixture, not native authenticated LOCAL/READ"
+  },
+  {
+    "argv": [
+      "normal",
+      "kandev-exact-read"
+    ],
+    "exit": 0,
+    "passed": true,
+    "stdout_sha256": "7f5b66ad87907ac3abd151cb2e67f79426b2f668bae0550847bf9ce2e2ba9c01",
+    "scope": "XDG dependency initialization fixture, not native authenticated LOCAL/READ"
+  }
+]

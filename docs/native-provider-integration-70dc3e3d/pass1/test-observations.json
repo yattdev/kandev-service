@@ -1,0 +1,1500 @@
+{
+  "native_hooks": "no active native repo hooks or optional Lefthook installed; normal commit without bypass; no full-native-lint claim",
+  "observations": {
+    "native-race": {
+      "bytes": 216882,
+      "cases": [
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateWithoutKeyIgnoresUnreadablePassword",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_PKCS12PasswordReadErrorIsWrapped",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfigProxy/configured_proxy",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfigProxy/missing_host_uses_the_environment",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfigProxy/GLAB_PROXY_environment_variable",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfigProxy/invalid_configured_proxy",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfigProxy",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig/OAuth2_access_token",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig/PAT_auth",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig/job_token_from_env_without_CI",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig/custom_protocol_from_env",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig/CI_auto-login_uses_CI_variables",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig/CI_auto-login_with_custom_protocol",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig/CI_auto-login_PAT_takes_precedence_over_job_token",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig/CI_auto-login_disabled_falls_back_to_PAT_and_passed-in_host",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_EnvTokenScopedToTrustedHosts/withheld_from_a_host_that_is_neither_default_nor_configured",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_EnvTokenScopedToTrustedHosts/sent_to_the_default_host",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_EnvTokenScopedToTrustedHosts/sent_to_the_default_host_named_by_GITLAB_HOST",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_EnvTokenScopedToTrustedHosts/sent_to_the_default_host_named_by_GITLAB_HOST_with_a_subfolder",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_EnvTokenScopedToTrustedHosts/sent_to_a_configured_host",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_EnvTokenScopedToTrustedHosts",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AuthContextPrecedence/GITLAB_TOKEN_PAT_overrides_stored_OAuth",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AuthContextPrecedence/GITLAB_ACCESS_TOKEN_PAT_overrides_stored_OAuth",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AuthContextPrecedence/OAUTH_TOKEN_preserves_stored_OAuth_context",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AuthContextPrecedence/stored_OAuth_is_preserved_without_an_override",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AuthContextPrecedence/explicit_environment_OAuth_is_preserved",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AuthContextPrecedence",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoWorkflowID/header_injected_when_env_var_is_set",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoWorkflowID/no_header_when_env_var_is_empty",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoWorkflowID/env_var_overrides_X-Gitlab-Duo-Workflow-Id_from_config_headers",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoWorkflowID/malformed_workflow_ID_is_ignored",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoWorkflowID",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_OAuth2NoTokenReturnsError",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_SurfacesKeyringReadError",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_KeyringTokenMissing/returns_an_actionable_error",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_KeyringTokenMissing/a_token_from_the_environment_still_wins",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_KeyringTokenMissing/a_job_token_still_authenticates",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_KeyringTokenMissing/a_host_without_use_keyring_stays_unauthenticated",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_KeyringTokenMissing/GLAB_USE_KEYRING_does_not_apply_to_a_host_without_use_keyring",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_KeyringTokenMissing/a_top-level_use_keyring_does_not_apply_to_a_host_without_use_keyring",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_KeyringTokenMissing/a_top-level_use_keyring_keeps_the_token_from_the_host_entry",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_KeyringTokenMissing",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_WithoutAuthentication",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_WithoutAuthenticationSkipsKeyringRead",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_WithoutTokenFromEnvironment/the_environment_wins_by_default",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_WithoutTokenFromEnvironment/the_option_restricts_resolution_to_config",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_WithoutTokenFromEnvironment/a_host_without_a_stored_token_yields_an_unauthenticated_client",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_WithoutTokenFromEnvironment/the_option_also_ignores_GLAB_IS_OAUTH2",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_WithoutTokenFromEnvironment/the_option_does_not_affect_job_token",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_WithoutTokenFromEnvironment",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AccessTokenOnlyCarriesStoredExpiry/RFC3339",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AccessTokenOnlyCarriesStoredExpiry/absent",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AccessTokenOnlyCarriesStoredExpiry/unparseable_is_ignored_rather_than_fatal",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_AccessTokenOnlyCarriesStoredExpiry",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_EnvTokenIgnoresStoredExpiry",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DoesNotRetryPostOnServerError",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_RetriesPostOnRateLimit",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoAgentPlatformContract/default_HTTPS_port",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoAgentPlatformContract/non-default_port",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoAgentPlatformContract/relative_URL_root",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoAgentPlatformContract/HTTP_instance",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_DuoAgentPlatformContract",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalProviderSelectionCannotBeSubstituted",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalWhitespaceEnvironmentCannotFallBackToStoredToken",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataPrecedence/host_PAT",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataPrecedence/environment_PAT_overrides_stored_OAuth",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataPrecedence/first_native_environment_token_wins",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataPrecedence/stored_OAuth_usable_without_refresh",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataPrecedence/explicit_environment_OAuth",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataPrecedence",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed/keyring_configured",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed/nonstring_credential",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed/legacy_keyring_fallback_unknown",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed/job-only_cannot_skip_possible_legacy_PAT",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed/OAuth_missing_refresh_metadata",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed/OAuth_expired",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed/OAuth_invalid_date",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed/duplicate_token_key",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalNativeMetadataStopsClosed",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalCustomHeaderCommandNeverExecutes",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalDebugAndHeaderEnvironmentStopsBeforeMetadata/GLAB_DEBUG",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalDebugAndHeaderEnvironmentStopsBeforeMetadata/GLAB_DEBUG_HTTP",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalDebugAndHeaderEnvironmentStopsBeforeMetadata/DEBUG",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalDebugAndHeaderEnvironmentStopsBeforeMetadata/DUO_WORKFLOW_WORKFLOW_ID",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalDebugAndHeaderEnvironmentStopsBeforeMetadata",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalMissingAccountDoesNotInferRemoteIdentity",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactLocalRealPrivateConfigIsNotWritten",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestAuthenticationConfigRejectsUnsafeFileTypesWithoutBlocking/fifo",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigRejectsUnsafeFileTypesWithoutBlocking/symlink",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigRejectsUnsafeFileTypesWithoutBlocking/parent_symlink",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigRejectsUnsafeFileTypesWithoutBlocking/directory",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigRejectsUnsafeFileTypesWithoutBlocking/oversize",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigRejectsUnsafeFileTypesWithoutBlocking/permissions",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigRejectsUnsafeFileTypesWithoutBlocking/malformed",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigRejectsUnsafeFileTypesWithoutBlocking",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationOpenKeepsSameFileDescriptionAcrossPathReplacement",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationRootHonorsCancelledContext",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationGitShadowCannotExecute",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationGitEligiblePathSwapCannotExecuteShadow",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigDoesNotLoadAliasesOrWrite",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestAuthenticationConfigPreservesNativeLocalMerge",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_644",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_600",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_664",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_666",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_646",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_credential_in_a_world-readable_shared_file_is_read",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_shared_aliases.yml_does_not_fail_the_whole_CLI",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_shared_config_is_readable_with_HOME_unset",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/GLAB_CONFIG_DIR_pointing_at_a_shared_directory_stays_shared",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_symlinked_shared_directory_is_still_shared",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_user_config_is_still_held_to_600",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/an_unreadable_user_config_keeps_the_actionable_error",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/the_legacy_directory_is_a_user_config_even_when_listed_in_ConfigDirs",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/200",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/301",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/302",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/307",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/308",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/401",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/403",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/404",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/429",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport/500",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadRealResolverAndTransport",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExclusiveMissingBindingBeforeConfiguration",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestExclusiveArgumentsDoNotFallThrough",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestIssuerRequiredBeforeBrokerCredentialsOrGlabConfiguration",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestConditionalSocketReplyIsNotAnIssuer",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity/task",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity/session",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity/workspace",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity/profile",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity/execution",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity/incarnation",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity/generation",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity/digest",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestBindingClosedSchemaAndIdentity",
+          "package": "gitlab.com/gitlab-org/cli/internal/nativeexact"
+        },
+        {
+          "name": "TestUnambiguous",
+          "package": "gitlab.com/gitlab-org/cli/internal/jsonstrict"
+        },
+        {
+          "name": "TestExactNativeTLSFailuresStopBeforeHTTPRequest/untrusted_CA",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeTLSFailuresStopBeforeHTTPRequest/wrong_hostname",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeTLSFailuresStopBeforeHTTPRequest",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/body_overflow",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/headers_overflow",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/wrong_name",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/wrong_commit",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/duplicate_branch",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/duplicate_commit",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/case_alias_branch",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/case_alias_commit_id",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop/case_alias_commit",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeReadOverflowAndSchemaStop",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeWrongBindingAndPolicyBeforeTransport/api_host",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeWrongBindingAndPolicyBeforeTransport/api_protocol",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeWrongBindingAndPolicyBeforeTransport/subfolder",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeWrongBindingAndPolicyBeforeTransport/skip_tls_verify",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeWrongBindingAndPolicyBeforeTransport/proxy",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeWrongBindingAndPolicyBeforeTransport",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeGateRejectsHiddenRetryAndHeaders",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestExactNativeGateRejectsEmptyEffectiveCredentials",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_OAuthFlagProvenance/environment_token_alone_is_a_PAT",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_OAuthFlagProvenance/environment_token_with_environment_OAuth_flag_is_OAuth",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_OAuthFlagProvenance/environment_token_with_stored_OAuth_flag_is_a_PAT",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_OAuthFlagProvenance/environment_token_with_stored_and_environment_OAuth_flags_is_OAuth",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_OAuthFlagProvenance/stored_token_with_stored_OAuth_flag_is_OAuth",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_OAuthFlagProvenance",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateErrors/unknown_certificate_format_with_a_key",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateFormats/DER_certificate_and_PKCS#8_key",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateFormats/PKCS#12_bundle_without_a_password",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateFormats/DER_certificate_and_EC_key",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateFormats/PKCS#12_bundle",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateErrors/client_cert_password_with_a_missing_file",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateFormats/DER_certificate_and_PKCS#1_key",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateErrors/client_cert_password_with_a_PEM_certificate",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateErrors/PKCS#12_bundle_without_a_private_key",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateFormats/PEM_certificate_and_PKCS#8_key",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateFormats",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_HTTPSProxyOfferingHTTP2/websocket_upgrades_without_a_proxy_use_HTTP/1.1",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateErrors/wrong_PKCS#12_password",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateErrors",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_HTTPSProxyOfferingHTTP2/direct_connections_keep_HTTP/2",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateWithoutKeyNotPKCS12IsNotSent/DER_certificate",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_HTTPSProxyOfferingHTTP2/tunnels_through_the_proxy_over_HTTP/1.1",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_HTTPSProxyOfferingHTTP2",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateWithoutKeyNotPKCS12IsNotSent/missing_file",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateWithoutKeyNotPKCS12IsNotSent/unknown_format",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateWithoutKeyNotPKCS12IsNotSent/PEM_certificate",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        },
+        {
+          "name": "TestNewClientFromConfig_ClientCertificateWithoutKeyNotPKCS12IsNotSent",
+          "package": "gitlab.com/gitlab-org/cli/internal/api"
+        }
+      ],
+      "failed": [],
+      "named_pass": 190,
+      "private_log": "/tmp/kandev-70dc3e3d/pass1/native-race.txt",
+      "sha256": "2c325a44003de65eca9ee46372669cdf91271a6b77b84a00592db06227989638",
+      "skipped": [],
+      "top_level_pass": 51
+    },
+    "normal-native-config": {
+      "bytes": 46657,
+      "cases": [
+        {
+          "name": "Test_parseConfig",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfig_multipleHosts",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfig_Hosts",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfig_Local",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_Get_configReadSequence",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfig_AliasesFile",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfig_hostFallback",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfigFile/contents:_\"\"",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfigFile/contents:_\"_\"",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfigFile/contents:_\"\\n\"",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfigFile",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_ParseConfigFilePermissions/bad_permissions",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_ParseConfigFilePermissions/normal_permissions",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_ParseConfigFilePermissions",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfigHostEnv",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_SearchConfigFile_UserConfig",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_SearchConfigFile_SystemConfig",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_SearchConfigFile_Precedence",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_SearchConfigFile_NotFound",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_SearchConfigFile_GLABConfigDirOverride",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_SearchConfigFile_GLABConfigDirNotFound",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_ConfigFile_XDGCompliance",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_ConfigDir_XDGCompliance",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_ConfigFile_PureFunction",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_ConfigDir_LegacyBackwardCompatibility",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_ConfigDir_NewInstallation",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_SearchConfigFile_LegacyLocation",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_checkForDuplicateConfigs_SymlinkSameFile",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_checkForDuplicateConfigs_RealDuplicates",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestHasSafeSharedPerms",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_644",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_600",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_664",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_666",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/shared_mode_646",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_credential_in_a_world-readable_shared_file_is_read",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_shared_aliases.yml_does_not_fail_the_whole_CLI",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_shared_config_is_readable_with_HOME_unset",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/GLAB_CONFIG_DIR_pointing_at_a_shared_directory_stays_shared",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_symlinked_shared_directory_is_still_shared",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/a_user_config_is_still_held_to_600",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/an_unreadable_user_config_keeps_the_actionable_error",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions/the_legacy_directory_is_a_user_config_even_when_listed_in_ConfigDirs",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "TestParseConfigFile_Permissions",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfig_AllowsMissingLocalConfig",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfigHostLocal",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfigHostGlobal",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfig_ReportsBrokenLocalConfig",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        },
+        {
+          "name": "Test_parseConfig_MergesLocalFromExplicitPath",
+          "package": "gitlab.com/gitlab-org/cli/internal/config"
+        }
+      ],
+      "failed": [],
+      "named_pass": 49,
+      "private_log": "/tmp/kandev-70dc3e3d/pass1/normal-native-config.txt",
+      "sha256": "7f266553e00b2b357fd8c37493d8fa055de68b676968480e713b80a3cb9a29ac",
+      "skipped": [],
+      "top_level_pass": 31
+    },
+    "prior-native-functions": {
+      "bytes": 21442,
+      "cases": [
+        {
+          "name": "TestPinnedResolverSelection/envPATOverridesStoredOAuth",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverSelection/explicitEnvOAuthPreserved",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverSelection/storedPATPreferredToCIJob",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverSelection/keyringPAT",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverSelection/storedOAuthAccessOnly",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverSelection/CIJobOnly",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverSelection/missingSourcePublicFallback",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverSelection",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback/token",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback/job_token",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback/proxy",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback/headers",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverErrorsAndOAuthFallback",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedResolverIsNotAPresenceOperation",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedPublicFallbackBuildsRequestWithoutAuth",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedStoredExpiryAndOriginalOption/config-file",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedStoredExpiryAndOriginalOption/keyring",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround",
+          "package": "fixture/api"
+        },
+        {
+          "name": "TestPinnedStoredExpiryAndOriginalOption",
+          "package": "fixture/api"
+        }
+      ],
+      "failed": [],
+      "named_pass": 25,
+      "private_log": "/tmp/kandev-70dc3e3d/pass1/prior-native-functions.txt",
+      "sha256": "617fe87daef81a6724e07b0d1f85fd933b739eb0594f94fbf5e0fd9aa1285bb6",
+      "skipped": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "top_level_pass": 5
+    },
+    "prior-transport-edge": {
+      "bytes": 66031,
+      "cases": [
+        {
+          "name": "TestLateRedirectPolicyOverrideCannotSendAnotherRequest",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestHiddenRetryWrapperCannotSendAnotherRequest/429",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestHiddenRetryWrapperCannotSendAnotherRequest/500",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestHiddenRetryWrapperCannotSendAnotherRequest/503",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestHiddenRetryWrapperCannotSendAnotherRequest",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRefreshAttemptStopsBeforeAnyProviderRequest",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestSeparateStartupClientIsOutsidePerClientBudgetCharacterization",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestCuratedSuccessAndTransportPreservation",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/301/https",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/301/https#01",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/301/http",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/302/https",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/302/https#01",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/302/http",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/303/https",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/303/https#01",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/303/http",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/307/https",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/307/https#01",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/307/http",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/308/https",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/308/https#01",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest/308/http",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestRedirectsStopAfterOneRequest",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongScopeRejectedAtCreationAndBeforeWire/task",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongScopeRejectedAtCreationAndBeforeWire/session",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongScopeRejectedAtCreationAndBeforeWire/workspace",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongScopeRejectedAtCreationAndBeforeWire/profile",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongScopeRejectedAtCreationAndBeforeWire",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/extra_header",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/host_header",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/multiple_auth",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/project",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/encoded",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/fragment",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/huge_auth",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/port",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/branch",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/query",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/post",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/body",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/missing_auth",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/http",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire/host",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestWrongRequestAndSecretHeadersDeniedWithoutWire",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied/account",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied/auth",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied/base",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied/debug",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied/headers",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied/include",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied/paginate",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied/tls",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestUnsafeOptionsMissingAuthAndDeadlineDenied",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestNoRetryOrSecondSubmission/429",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestNoRetryOrSecondSubmission/500",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestNoRetryOrSecondSubmission/503",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestNoRetryOrSecondSubmission",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestProxyIsNotBypassed",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestResponseOverflowHeaderRejectionAndSchema/overflow",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestResponseOverflowHeaderRejectionAndSchema/secret_header",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestResponseOverflowHeaderRejectionAndSchema/header_overflow",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestResponseOverflowHeaderRejectionAndSchema/wrong_branch",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestResponseOverflowHeaderRejectionAndSchema/malformed",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestResponseOverflowHeaderRejectionAndSchema/bad_commit",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestResponseOverflowHeaderRejectionAndSchema",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestCancellationAndStalledHeadersOrBody/pre_cancel",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestCancellationAndStalledHeadersOrBody/headers",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestCancellationAndStalledHeadersOrBody/body",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestCancellationAndStalledHeadersOrBody",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestSecretErrorsOnlyProduceConstantCategories",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestPinnedUpstreamGETFollowsSameAndCrossOriginRedirect/https://gitlab.savoirfairelinux.com/api/v4/projects/1635/repository/branches/dev",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestPinnedUpstreamGETFollowsSameAndCrossOriginRedirect/https://other.invalid/",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        },
+        {
+          "name": "TestPinnedUpstreamGETFollowsSameAndCrossOriginRedirect",
+          "package": "support.invalid/glab-native-exactread-candidate"
+        }
+      ],
+      "failed": [],
+      "named_pass": 74,
+      "private_log": "/tmp/kandev-70dc3e3d/pass1/prior-transport-edge.txt",
+      "sha256": "3c3e8e25af68f996ee426ac975c3acd556f925d08b7d59316769b7dc9a3a06cd",
+      "skipped": [],
+      "top_level_pass": 15
+    },
+    "xdg-normal-race": {
+      "bytes": 22141,
+      "cases": [
+        {
+          "name": "TestDefaultBaseDirs",
+          "package": "github.com/adrg/xdg"
+        },
+        {
+          "name": "TestCustomBaseDirs",
+          "package": "github.com/adrg/xdg"
+        },
+        {
+          "name": "TestDefaultUserDirs",
+          "package": "github.com/adrg/xdg"
+        },
+        {
+          "name": "TestCustomUserDirs",
+          "package": "github.com/adrg/xdg"
+        },
+        {
+          "name": "TestHomeNotSet",
+          "package": "github.com/adrg/xdg"
+        },
+        {
+          "name": "TestBaseDirFuncs",
+          "package": "github.com/adrg/xdg"
+        },
+        {
+          "name": "TestInvalidPaths",
+          "package": "github.com/adrg/xdg"
+        },
+        {
+          "name": "TestNonExistentRuntimeDir",
+          "package": "github.com/adrg/xdg"
+        },
+        {
+          "name": "TestExists",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestCreate",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestSearch",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestEnvPath",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestEnvPathList",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestUserHomeDir",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestExpandHome",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestUnique",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestFirst",
+          "package": "github.com/adrg/xdg/internal/pathutil"
+        },
+        {
+          "name": "TestParseConfigFile",
+          "package": "github.com/adrg/xdg/internal/userdirs"
+        },
+        {
+          "name": "TestParseConfig",
+          "package": "github.com/adrg/xdg/internal/userdirs"
+        }
+      ],
+      "failed": [],
+      "named_pass": 19,
+      "private_log": "/tmp/kandev-70dc3e3d/pass1/xdg-normal-race.txt",
+      "sha256": "ba02b86fbf50e472453db25653c97069e3aaf5fb0f91492c0b6b45a2b735e97f",
+      "skipped": [],
+      "top_level_pass": 19
+    }
+  },
+  "ordinary_xdg_base_paths": "5 dependency-helper cases pass, not native authenticated entry",
+  "platform40": "retained first-pass real private platform fixtures; backend source bytes unchanged; not freshly rerun in this pass",
+  "prior99": "5/25 native function doubles +15/74 transport/edge, unchanged counterexample labels preserved",
+  "private_source_fixtures_only": true,
+  "python_build_provenance": "7 tests pass; includes extra source, unpatched-file mutation, symlink/FIFO, pinned-input FIFO, patch/native-module pins, existing-output preservation",
+  "whole_binary": "6 closed rejection cases pass, not authenticated LOCAL/READ acceptance"
+}

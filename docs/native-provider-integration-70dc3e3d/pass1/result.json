@@ -1,0 +1,16 @@
+{
+  "binary_sha256": "7a40ed9cdb147125a4653539188d063090bb6c05bf776d91e2d8e719d0497a41",
+  "complete_route": "UNQUALIFIED",
+  "escalation_pass": 1,
+  "installed": false,
+  "maintainer_owner": "Kandev launch/guard maintainer",
+  "missing_dependency": "native-consumer original-server issuer channel and bootstrap",
+  "new_source_commit": "ea77cd04299bccb59e4abf603be478ea31e511b7",
+  "no_owner_provider_or_installed_operation": true,
+  "owner_acceptance": "NOT_ADMITTED",
+  "owner_account_source_presence": "UNKNOWN",
+  "request": "70dc3e3d-d51a-47c0-a69c-a90723494dac",
+  "source_component": "QUALIFIED_PRE_MAIN_INITIALIZATION_AND_BUILD_INPUTS",
+  "source_semantics": "reserved entry deferred initialization; normal native paths preserved",
+  "status": "BLOCKED"
+}

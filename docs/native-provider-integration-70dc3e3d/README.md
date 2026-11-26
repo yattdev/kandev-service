@@ -1,5 +1,10 @@
 # N385 native provider integration — source components, whole route blocked
 
+Escalation pass1 adds a supported private-source dependency repair and narrows
+the initial regular-file trace claim: XDG could follow an authentication-file
+alias or block before main. See [the newer source/build/review result](pass1/README.md).
+The historical plain-build recipe does not produce that repaired artifact.
+
 Request `70dc3e3d-d51a-47c0-a69c-a90723494dac`. This is the separately authorized native integration/build phase after terminal `87746b5f`. **SOURCE COMPONENTS QUALIFIED; WHOLE ROUTE UNQUALIFIED; NOT INSTALLED; owner acceptance NOT ADMITTED.** The original Review account/source presence remains **UNKNOWN**.
 
 The supported SDK and complete-source build gap is resolved. The authentic original-launch issuer boundary is not. A production entry deliberately returns `EXACT_READ_UNQUALIFIED`, exit 78, before glab/auth configuration or broker IPC. There is no activation flag or runnable owner LOCAL/READ command in this result.
@@ -21,7 +26,7 @@ The reserved native entry is selected at the beginning of main, before ordinary 
 
 The strict path uses actual native config/YAML, native auth resolver, keyring dependency and original HTTP transport construction in private fixtures. Local metadata selection precedes AuthSource/header/custom-header-command/refresh construction. Native environment/config/CI/OAuth precedence is retained; ambiguous account/source, unavailable metadata-only keyring proof, missing credentials or refresh requirement stops instead of choosing a public fallback. Local configured account presence is not remote account identity or provider permission.
 
-Config reading is bounded and uses directory-by-directory no-follow opens and one regular-file FD, with ownership/permission/type/size checks. Native Git selection stops on executable ambiguity and executes the pinned `/usr/bin/git` only after identity validation. Errors and reports omit credential values, usernames, source paths and dependency errors.
+Config reading is bounded and uses directory-by-directory no-follow opens and one regular-file FD, with permission-mode/type/size checks. Native Git selection stops on executable ambiguity and executes the pinned `/usr/bin/git` only after identity validation. Errors and reports omit credential values, usernames, source paths and dependency errors.
 
 The conditional READ uses the same native AuthSource and transport builder. Its gate is attached before AuthSource construction. It fixes HTTPS host, GET, project1635 and branchdev with no query/body, redirects, SDK retries or pagination. The bounds are 10 seconds, 16KiB wire headers and 64KiB body. Ambiguous proxy/TLS/auth policy stops. Empty authentication cannot become anonymous fallback. Responses are projected to status and exact branch name/commit ID; duplicate or case-alias fields reject, and error bodies are not emitted. These components are exercised through real native dependencies, not only extracted function doubles.
 

@@ -1,0 +1,616 @@
+diff --git a/compat/exactread-xdg/LICENSE.upstream b/compat/exactread-xdg/LICENSE.upstream
+new file mode 100644
+index 0000000..7307e1b
+--- /dev/null
++++ b/compat/exactread-xdg/LICENSE.upstream
+@@ -0,0 +1,21 @@
++The MIT License (MIT)
++
++Copyright (c) 2014 Adrian-George Bostan <adrg@epistack.com>
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in
++all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++THE SOFTWARE.
+diff --git a/compat/exactread-xdg/README.md b/compat/exactread-xdg/README.md
+new file mode 100644
+index 0000000..1300968
+--- /dev/null
++++ b/compat/exactread-xdg/README.md
+@@ -0,0 +1,26 @@
++# Exact-read XDG source compatibility patch
++
++This is an explicit patch of MIT-licensed `github.com/adrg/xdg@v0.5.3`, built
++through Go's supported `-modfile` and local source replacement. The shared
++module cache, original go.mod and go.sum stay unchanged. Module sums verify the
++original dependency, not these modified compiled bytes; the manifest separately
++pins both source forms. Go rejects overlays inside GOMODCACHE; this build does
++not bypass that check.
++
++For the exact reserved first argument, defer XDG initialization until the
++native entry's identity gate succeeds. Its explicit Reload then initializes
++the unchanged base-directory selection but skips unused user-directory file
++loading. Ordinary invocations take the original complete initialization path.
++This Linux source candidate does not add an identity grant or enable the
++unqualified issuer gate. It must not be installed as an operational route.
++
++`prepare.py` checks original and replacement hashes, creates a fresh private
++dependency copy and writes alternate candidate.mod/candidate.sum files. Every
++candidate build/test must explicitly use `-modfile <private>/candidate.mod`
++with `-mod=readonly`; omitting it retains the characterized pre-main gap. The
++copy contains the original full dependency and license with two declared source
++patches. No shared cache file or installed module is changed.
++
++The complete upstream license is retained. Whole-binary regular-file,
++authentication-alias and FIFO fixtures qualify rejection before any fixture
++config read. Normal XDG selection and native config tests remain required.
+diff --git a/compat/exactread-xdg/manifest.json b/compat/exactread-xdg/manifest.json
+new file mode 100644
+index 0000000..fa7417e
+--- /dev/null
++++ b/compat/exactread-xdg/manifest.json
+@@ -0,0 +1,18 @@
++{
++  "module": "github.com/adrg/xdg",
++  "version": "v0.5.3",
++  "source_sum": "h1:xRnxJXne7+oWDatRhR1JLnvuccuIeCoBu2rtuLqQB78=",
++  "scope": "Explicit isolated dependency source patch, not pristine module bytes or authority grant; Linux candidate only",
++  "files": {
++    "xdg.go": {
++      "original_sha256": "6fcff1b842cba4f83514ad0ad1bd83f8d2004ece0eef7cb4367e30341d725aae",
++      "replacement": "xdg.go.txt",
++      "patched_sha256": "9266da6dc2b6eb5f433c0c837fa138ba0a4e7179965898073793d32d7e6b175f"
++    },
++    "paths_unix.go": {
++      "original_sha256": "39fdabd86f705b4c8902fc764f4f34d08f9332ca0b400f9127b08dd8c93a3ff0",
++      "replacement": "paths_unix.go.txt",
++      "patched_sha256": "ec94d9e46d81156cebd59c1e3eb663204e893ba9695c96fc1b815f674fe3ccc6"
++    }
++  }
++}
+diff --git a/compat/exactread-xdg/paths_unix.go.txt b/compat/exactread-xdg/paths_unix.go.txt
+new file mode 100644
+index 0000000..0000555
+--- /dev/null
++++ b/compat/exactread-xdg/paths_unix.go.txt
+@@ -0,0 +1,72 @@
++//go:build aix || dragonfly || freebsd || (js && wasm) || nacl || linux || netbsd || openbsd || solaris
++
++package xdg
++
++import (
++	"os"
++	"path/filepath"
++	"strconv"
++
++	"github.com/adrg/xdg/internal/pathutil"
++	"github.com/adrg/xdg/internal/userdirs"
++)
++
++func initDirs(home string) {
++	initBaseDirs(home)
++	if !exclusiveInvocation() {
++		initUserDirs(home, baseDirs.configHome)
++	}
++}
++
++func initBaseDirs(home string) {
++	// Initialize standard directories.
++	baseDirs.dataHome = pathutil.EnvPath(envDataHome, filepath.Join(home, ".local", "share"))
++	baseDirs.data = pathutil.EnvPathList(envDataDirs, "/usr/local/share", "/usr/share")
++	baseDirs.configHome = pathutil.EnvPath(envConfigHome, filepath.Join(home, ".config"))
++	baseDirs.config = pathutil.EnvPathList(envConfigDirs, "/etc/xdg")
++	baseDirs.stateHome = pathutil.EnvPath(envStateHome, filepath.Join(home, ".local", "state"))
++	baseDirs.cacheHome = pathutil.EnvPath(envCacheHome, filepath.Join(home, ".cache"))
++	baseDirs.runtime = pathutil.EnvPath(envRuntimeDir, filepath.Join("/run/user", strconv.Itoa(os.Getuid())))
++
++	// Initialize non-standard directories.
++	baseDirs.binHome = pathutil.EnvPath(envBinHome, filepath.Join(home, ".local", "bin"))
++
++	appDirs := []string{
++		filepath.Join(baseDirs.dataHome, "applications"),
++		filepath.Join(home, ".local/share/applications"),
++		"/usr/local/share/applications",
++		"/usr/share/applications",
++	}
++
++	fontDirs := []string{
++		filepath.Join(baseDirs.dataHome, "fonts"),
++		filepath.Join(home, ".fonts"),
++		filepath.Join(home, ".local/share/fonts"),
++		"/usr/local/share/fonts",
++		"/usr/share/fonts",
++	}
++
++	for _, dir := range baseDirs.data {
++		appDirs = append(appDirs, filepath.Join(dir, "applications"))
++		fontDirs = append(fontDirs, filepath.Join(dir, "fonts"))
++	}
++
++	baseDirs.applications = pathutil.Unique(appDirs)
++	baseDirs.fonts = pathutil.Unique(fontDirs)
++}
++
++func initUserDirs(home, configHome string) {
++	dirs, err := userdirs.ParseConfigFile(filepath.Join(configHome, "user-dirs.dirs"))
++	if err != nil {
++		dirs = &UserDirectories{}
++	}
++
++	UserDirs.Desktop = pathutil.EnvPath(userdirs.EnvDesktopDir, dirs.Desktop, filepath.Join(home, "Desktop"))
++	UserDirs.Download = pathutil.EnvPath(userdirs.EnvDownloadDir, dirs.Download, filepath.Join(home, "Downloads"))
++	UserDirs.Documents = pathutil.EnvPath(userdirs.EnvDocumentsDir, dirs.Documents, filepath.Join(home, "Documents"))
++	UserDirs.Music = pathutil.EnvPath(userdirs.EnvMusicDir, dirs.Music, filepath.Join(home, "Music"))
++	UserDirs.Pictures = pathutil.EnvPath(userdirs.EnvPicturesDir, dirs.Pictures, filepath.Join(home, "Pictures"))
++	UserDirs.Videos = pathutil.EnvPath(userdirs.EnvVideosDir, dirs.Videos, filepath.Join(home, "Videos"))
++	UserDirs.Templates = pathutil.EnvPath(userdirs.EnvTemplatesDir, dirs.Templates, filepath.Join(home, "Templates"))
++	UserDirs.PublicShare = pathutil.EnvPath(userdirs.EnvPublicShareDir, dirs.PublicShare, filepath.Join(home, "Public"))
++}
+diff --git a/compat/exactread-xdg/prepare.py b/compat/exactread-xdg/prepare.py
+new file mode 100644
+index 0000000..5659407
+--- /dev/null
++++ b/compat/exactread-xdg/prepare.py
+@@ -0,0 +1,89 @@
++#!/usr/bin/env python3
++"""Prepare an isolated pinned dependency copy and alternate Go module file."""
++import argparse
++import base64
++import hashlib
++import json
++import stat
++from pathlib import Path
++
++parser = argparse.ArgumentParser()
++parser.add_argument("--module-cache", type=Path, required=True)
++parser.add_argument("--output", type=Path, required=True)
++args = parser.parse_args()
++here = Path(__file__).resolve().parent
++manifest = json.loads((here / "manifest.json").read_text())
++module = args.module_cache.resolve(strict=True) / "github.com/adrg/xdg@v0.5.3"
++output = args.output.resolve()
++original_files = {}
++original_bytes = {}
++patched_bytes = {}
++module_bytes = {}
++source_root = here.parents[1]
++for name, expected in {
++    "go.mod": "3322cf283cea7d5b4966e00385eeac29b57ab7749444bda77166eccb88c18584",
++    "go.sum": "e76e4eea94be69a86a588efa04dbc105911eeb7ac4e98f087eed1be22bbd1ad6",
++}.items():
++    module_bytes[name] = (source_root / name).read_bytes()
++    if hashlib.sha256(module_bytes[name]).hexdigest() != expected:
++        raise SystemExit("pinned native module files changed")
++for name, record in manifest["files"].items():
++    original = module / name
++    compiled = here / record["replacement"]
++    for file, expected in ((original, record["original_sha256"]),
++                           (compiled, record["patched_sha256"])):
++        if not stat.S_ISREG(file.lstat().st_mode):
++            raise SystemExit("pinned input is not a regular source file")
++        data = file.read_bytes()
++        if hashlib.sha256(data).hexdigest() != expected:
++            raise SystemExit("pinned source/patch mismatch; no build input created")
++        if file == compiled:
++            patched_bytes[name] = data
++for original in sorted(module.rglob("*")):
++    mode = original.lstat().st_mode
++    if stat.S_ISDIR(mode):
++        continue
++    if not stat.S_ISREG(mode):
++        raise SystemExit("unexpected public module file type")
++    relative = str(original.relative_to(module))
++    if "\n" in relative:
++        raise SystemExit("unexpected public module filename")
++    original_bytes[relative] = original.read_bytes()
++    original_files[relative] = hashlib.sha256(original_bytes[relative]).hexdigest()
++lines = "".join(original_files[name] + "  github.com/adrg/xdg@v0.5.3/" + name + "\n"
++                for name in sorted(original_files))
++module_sum = "h1:" + base64.b64encode(hashlib.sha256(lines.encode()).digest()).decode()
++if module_sum != manifest["source_sum"]:
++    raise SystemExit("whole public module checksum mismatch; no build input created")
++output.mkdir(mode=0o700)
++copy = output / "xdg-source"
++copy.mkdir(mode=0o700)
++for relative, data in original_bytes.items():
++    destination = copy / relative
++    destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
++    with destination.open("xb") as file:
++        file.write(data)
++for name, record in manifest["files"].items():
++    (copy / name).write_bytes(patched_bytes[name])
++modfile = output / "candidate.mod"
++modfile.write_text(module_bytes["go.mod"].decode() + "\nreplace github.com/adrg/xdg => " + json.dumps(str(copy)) + "\n")
++(output / "candidate.sum").write_bytes(module_bytes["go.sum"])
++expected_files = dict(original_files)
++expected_files.update({name: record["patched_sha256"] for name, record in manifest["files"].items()})
++actual_files = {str(file.relative_to(copy)): hashlib.sha256(file.read_bytes()).hexdigest()
++                for file in copy.rglob("*") if file.is_file()}
++if expected_files != actual_files:
++    raise SystemExit("isolated source copy mismatch; stop before build")
++report = {
++    "original_module_h1": module_sum,
++    "original_files": original_files,
++    "compiled_files": actual_files,
++    "patched_files": manifest["files"],
++    "source_module_files_unchanged": True,
++    "build_modfile": str(modfile),
++    "build_modfile_sha256": hashlib.sha256(modfile.read_bytes()).hexdigest(),
++    "private_source_copy": str(copy),
++}
++with (output / "source-inputs.json").open("x") as file:
++    json.dump(report, file, indent=2)
++    file.write("\n")
+diff --git a/compat/exactread-xdg/test_prepare.py b/compat/exactread-xdg/test_prepare.py
+new file mode 100644
+index 0000000..0fcebbb
+--- /dev/null
++++ b/compat/exactread-xdg/test_prepare.py
+@@ -0,0 +1,106 @@
++"""Private build-input provenance cases; no SDK or provider invocation."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++import unittest
++
++
++class PreparationTests(unittest.TestCase):
++    def setUp(self):
++        fixture = tempfile.TemporaryDirectory(prefix="xdg-source-provenance-")
++        self.addCleanup(fixture.cleanup)
++        self.root = Path(fixture.name)
++        here = Path(__file__).resolve().parent
++        source = here.parents[1]
++        self.helper = self.root / "source/compat/exactread-xdg"
++        self.helper.mkdir(parents=True)
++        for name in ("prepare.py", "manifest.json", "xdg.go.txt", "paths_unix.go.txt"):
++            shutil.copyfile(here / name, self.helper / name)
++        for name in ("go.mod", "go.sum"):
++            shutil.copyfile(source / name, self.root / "source" / name)
++        self.cache = self.root / "cache"
++        self.module = self.cache / "github.com/adrg/xdg@v0.5.3"
++        original = Path("/tmp/kandev-70dc3e3d/modules/github.com/adrg/xdg@v0.5.3")
++        shutil.copytree(original, self.module, copy_function=shutil.copyfile)
++        self.module.chmod(0o700)
++        for directory in self.module.rglob("*"):
++            if directory.is_dir():
++                directory.chmod(0o700)
++        self.output = self.root / "build-input"
++
++    def prepare(self):
++        return subprocess.run(
++            [sys.executable, "-B", str(self.helper / "prepare.py"),
++             "--module-cache", str(self.cache), "--output", str(self.output)],
++            env={"PATH": "/usr/bin:/bin", "HOME": str(self.root)},
++            capture_output=True, timeout=10,
++        )
++
++    def test_full_pinned_source_and_two_declared_changes(self):
++        before = (self.module / "xdg.go").read_bytes()
++        result = self.prepare()
++        self.assertEqual(result.returncode, 0, result.stderr.decode())
++        report = json.loads((self.output / "source-inputs.json").read_text())
++        self.assertEqual(report["original_module_h1"], "h1:xRnxJXne7+oWDatRhR1JLnvuccuIeCoBu2rtuLqQB78=")
++        changed = {name for name, value in report["original_files"].items()
++                   if report["compiled_files"][name] != value}
++        self.assertEqual(changed, {"xdg.go", "paths_unix.go"})
++        self.assertEqual((self.module / "xdg.go").read_bytes(), before)
++        self.assertEqual((self.output / "candidate.sum").read_bytes(),
++                         (self.root / "source/go.sum").read_bytes())
++
++    def test_extra_source_file_rejected_before_copy(self):
++        (self.module / "unexpected.go").write_text("package xdg\n")
++        self.assertNotEqual(self.prepare().returncode, 0)
++        self.assertFalse(self.output.exists())
++
++    def test_changed_unpatched_dependency_file_rejected(self):
++        path = self.module / "internal/userdirs/config_unix.go"
++        path.write_bytes(path.read_bytes() + b"\n")
++        self.assertNotEqual(self.prepare().returncode, 0)
++        self.assertFalse(self.output.exists())
++
++    def test_symlink_and_fifo_rejected_without_read(self):
++        path = self.module / "unexpected"
++        for kind in ("symlink", "fifo"):
++            with self.subTest(kind=kind):
++                if kind == "symlink":
++                    path.symlink_to(self.root / "never-read")
++                else:
++                    os.mkfifo(path)
++                self.assertNotEqual(self.prepare().returncode, 0)
++                self.assertFalse(self.output.exists())
++                path.unlink()
++
++    def test_patch_and_native_module_pins_rejected(self):
++        for path in (self.helper / "xdg.go.txt", self.root / "source/go.mod"):
++            with self.subTest(file=path.name):
++                before = path.read_bytes()
++                path.write_bytes(before + b"\n")
++                self.assertNotEqual(self.prepare().returncode, 0)
++                self.assertFalse(self.output.exists())
++                path.write_bytes(before)
++
++    def test_existing_output_is_not_replaced(self):
++        self.output.mkdir()
++        sentinel = self.output / "preserve"
++        sentinel.write_bytes(b"public synthetic sentinel")
++        expected = hashlib.sha256(sentinel.read_bytes()).hexdigest()
++        self.assertNotEqual(self.prepare().returncode, 0)
++        self.assertEqual(hashlib.sha256(sentinel.read_bytes()).hexdigest(), expected)
++
++    def test_pinned_input_fifo_rejected_before_open(self):
++        path = self.module / "xdg.go"
++        path.unlink()
++        os.mkfifo(path)
++        self.assertNotEqual(self.prepare().returncode, 0)
++        self.assertFalse(self.output.exists())
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/compat/exactread-xdg/xdg.go.txt b/compat/exactread-xdg/xdg.go.txt
+new file mode 100644
+index 0000000..ee06291
+--- /dev/null
++++ b/compat/exactread-xdg/xdg.go.txt
+@@ -0,0 +1,219 @@
++package xdg
++
++import (
++	"os"
++	"github.com/adrg/xdg/internal/pathutil"
++	"github.com/adrg/xdg/internal/userdirs"
++)
++
++// UserDirectories defines the locations of well known user directories.
++type UserDirectories = userdirs.Directories
++
++var (
++	// Home contains the path of the user's home directory.
++	Home string
++
++	// DataHome defines the base directory relative to which user-specific
++	// data files should be stored. This directory is defined by the
++	// $XDG_DATA_HOME environment variable. If the variable is not set,
++	// a default equal to $HOME/.local/share should be used.
++	DataHome string
++
++	// DataDirs defines the preference-ordered set of base directories to
++	// search for data files in addition to the DataHome base directory.
++	// This set of directories is defined by the $XDG_DATA_DIRS environment
++	// variable. If the variable is not set, the default directories
++	// to be used are /usr/local/share and /usr/share, in that order. The
++	// DataHome directory is considered more important than any of the
++	// directories defined by DataDirs. Therefore, user data files should be
++	// written relative to the DataHome directory, if possible.
++	DataDirs []string
++
++	// ConfigHome defines the base directory relative to which user-specific
++	// configuration files should be written. This directory is defined by
++	// the $XDG_CONFIG_HOME environment variable. If the variable is
++	// not set, a default equal to $HOME/.config should be used.
++	ConfigHome string
++
++	// ConfigDirs defines the preference-ordered set of base directories to
++	// search for configuration files in addition to the ConfigHome base
++	// directory. This set of directories is defined by the $XDG_CONFIG_DIRS
++	// environment variable. If the variable is not set, a default equal
++	// to /etc/xdg should be used. The ConfigHome directory is considered
++	// more important than any of the directories defined by ConfigDirs.
++	// Therefore, user config files should be written relative to the
++	// ConfigHome directory, if possible.
++	ConfigDirs []string
++
++	// StateHome defines the base directory relative to which user-specific
++	// state files should be stored. This directory is defined by the
++	// $XDG_STATE_HOME environment variable. If the variable is not set,
++	// a default equal to ~/.local/state should be used.
++	StateHome string
++
++	// CacheHome defines the base directory relative to which user-specific
++	// non-essential (cached) data should be written. This directory is
++	// defined by the $XDG_CACHE_HOME environment variable. If the variable
++	// is not set, a default equal to $HOME/.cache should be used.
++	CacheHome string
++
++	// RuntimeDir defines the base directory relative to which user-specific
++	// non-essential runtime files and other file objects (such as sockets,
++	// named pipes, etc.) should be stored. This directory is defined by the
++	// $XDG_RUNTIME_DIR environment variable. If the variable is not set,
++	// applications should fall back to a replacement directory with similar
++	// capabilities. Applications should use this directory for communication
++	// and synchronization purposes and should not place larger files in it,
++	// since it might reside in runtime memory and cannot necessarily be
++	// swapped out to disk.
++	RuntimeDir string
++
++	// BinHome defines the base directory relative to which user-specific
++	// binary files should be written. This directory is defined by
++	// the non-standard $XDG_BIN_HOME environment variable. If the variable is
++	// not set, a default equal to $HOME/.local/bin should be used.
++	BinHome string
++
++	// UserDirs defines the locations of well known user directories.
++	UserDirs UserDirectories
++
++	// FontDirs defines the common locations where font files are stored.
++	FontDirs []string
++
++	// ApplicationDirs defines the common locations of applications.
++	ApplicationDirs []string
++
++	// baseDirs defines the locations of base directories.
++	baseDirs baseDirectories
++)
++
++func init() {
++	if !exclusiveInvocation() {
++		Reload()
++	}
++}
++
++func exclusiveInvocation() bool {
++	return len(os.Args) > 1 && os.Args[1] == "kandev-exact-read"
++}
++
++// Reload refreshes base and user directories by reading the environment.
++// Defaults are applied for XDG variables which are empty or not present
++// in the environment.
++func Reload() {
++	// Initialize home directory.
++	Home = pathutil.UserHomeDir()
++
++	// Initialize base and user directories.
++	initDirs(Home)
++
++	// Set standard directories.
++	DataHome = baseDirs.dataHome
++	DataDirs = baseDirs.data
++	ConfigHome = baseDirs.configHome
++	ConfigDirs = baseDirs.config
++	StateHome = baseDirs.stateHome
++	CacheHome = baseDirs.cacheHome
++	RuntimeDir = baseDirs.runtime
++
++	// Set non-standard directories.
++	BinHome = baseDirs.binHome
++	FontDirs = baseDirs.fonts
++	ApplicationDirs = baseDirs.applications
++}
++
++// DataFile returns a suitable location for the specified data file.
++// The relPath parameter must contain the name of the data file, and
++// optionally, a set of parent directories (e.g. appname/app.data).
++// If the specified directories do not exist, they will be created relative
++// to the base data directory. On failure, an error containing the
++// attempted paths is returned.
++func DataFile(relPath string) (string, error) {
++	return baseDirs.dataFile(relPath)
++}
++
++// ConfigFile returns a suitable location for the specified config file.
++// The relPath parameter must contain the name of the config file, and
++// optionally, a set of parent directories (e.g. appname/app.yaml).
++// If the specified directories do not exist, they will be created relative
++// to the base config directory. On failure, an error containing the
++// attempted paths is returned.
++func ConfigFile(relPath string) (string, error) {
++	return baseDirs.configFile(relPath)
++}
++
++// StateFile returns a suitable location for the specified state file. State
++// files are usually volatile data files, not suitable to be stored relative
++// to the $XDG_DATA_HOME directory.
++// The relPath parameter must contain the name of the state file, and
++// optionally, a set of parent directories (e.g. appname/app.state).
++// If the specified directories do not exist, they will be created relative
++// to the base state directory. On failure, an error containing the
++// attempted paths is returned.
++func StateFile(relPath string) (string, error) {
++	return baseDirs.stateFile(relPath)
++}
++
++// CacheFile returns a suitable location for the specified cache file.
++// The relPath parameter must contain the name of the cache file, and
++// optionally, a set of parent directories (e.g. appname/app.cache).
++// If the specified directories do not exist, they will be created relative
++// to the base cache directory. On failure, an error containing the
++// attempted paths is returned.
++func CacheFile(relPath string) (string, error) {
++	return baseDirs.cacheFile(relPath)
++}
++
++// RuntimeFile returns a suitable location for the specified runtime file.
++// The relPath parameter must contain the name of the runtime file, and
++// optionally, a set of parent directories (e.g. appname/app.pid).
++// If the specified directories do not exist, they will be created relative
++// to the base runtime directory. If the base runtime directory does not exist,
++// the operating system's temporary directory is used as a fallback. On failure,
++// an error containing the attempted paths is returned.
++func RuntimeFile(relPath string) (string, error) {
++	return baseDirs.runtimeFile(relPath)
++}
++
++// SearchDataFile searches for specified file in the data search paths.
++// The relPath parameter must contain the name of the data file, and
++// optionally, a set of parent directories (e.g. appname/app.data). If the
++// file cannot be found, an error specifying the searched paths is returned.
++func SearchDataFile(relPath string) (string, error) {
++	return baseDirs.searchDataFile(relPath)
++}
++
++// SearchConfigFile searches for the specified file in config search paths.
++// The relPath parameter must contain the name of the config file, and
++// optionally, a set of parent directories (e.g. appname/app.yaml). If the
++// file cannot be found, an error specifying the searched paths is returned.
++func SearchConfigFile(relPath string) (string, error) {
++	return baseDirs.searchConfigFile(relPath)
++}
++
++// SearchStateFile searches for the specified file in the state search path.
++// The relPath parameter must contain the name of the state file, and
++// optionally, a set of parent directories (e.g. appname/app.state). If the
++// file cannot be found, an error specifying the searched path is returned.
++func SearchStateFile(relPath string) (string, error) {
++	return baseDirs.searchStateFile(relPath)
++}
++
++// SearchCacheFile searches for the specified file in the cache search path.
++// The relPath parameter must contain the name of the cache file, and
++// optionally, a set of parent directories (e.g. appname/app.cache). If the
++// file cannot be found, an error specifying the searched path is returned.
++func SearchCacheFile(relPath string) (string, error) {
++	return baseDirs.searchCacheFile(relPath)
++}
++
++// SearchRuntimeFile searches for the specified file in the runtime search path.
++// The relPath parameter must contain the name of the runtime file, and
++// optionally, a set of parent directories (e.g. appname/app.pid). The runtime
++// file is also searched in the operating system's temporary directory in order
++// to cover cases in which the runtime base directory does not exist or is not
++// accessible. If the file cannot be found, an error specifying the searched
++// paths is returned.
++func SearchRuntimeFile(relPath string) (string, error) {
++	return baseDirs.searchRuntimeFile(relPath)
++}
+diff --git a/internal/nativeexact/entry.go b/internal/nativeexact/entry.go
+index 537a3e6..1e136b3 100644
+--- a/internal/nativeexact/entry.go
++++ b/internal/nativeexact/entry.go
+@@ -8,0 +9,2 @@ import (
++	"github.com/adrg/xdg"
++
+@@ -29,0 +32 @@ func Execute(ctx context.Context, args []string, out, errOut io.Writer) (bool, i
++	xdg.Reload()
+diff --git a/internal/nativeexact/entry_test.go b/internal/nativeexact/entry_test.go
+index a1aa688..9b97398 100644
+--- a/internal/nativeexact/entry_test.go
++++ b/internal/nativeexact/entry_test.go
+@@ -12,0 +13,2 @@ import (
++
++	"github.com/adrg/xdg"
+@@ -15,0 +18,2 @@ func TestExclusiveMissingBindingBeforeConfiguration(t *testing.T) {
++	before := xdg.ConfigHome
++	t.Setenv("XDG_CONFIG_HOME", filepath.Join(t.TempDir(), "xdg-must-not-reload"))
+@@ -28,0 +33,3 @@ func TestExclusiveMissingBindingBeforeConfiguration(t *testing.T) {
++		if xdg.ConfigHome != before {
++			t.Fatal("XDG reloaded before issuer qualification")
++		}

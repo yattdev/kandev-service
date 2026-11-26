@@ -1,0 +1,1 @@
+go: overlay contains a replacement for /tmp/kandev-70dc3e3d/modules/github.com/adrg/xdg@v0.5.3/paths_unix.go. Files beneath GOMODCACHE (/tmp/kandev-70dc3e3d/modules) must not be replaced.

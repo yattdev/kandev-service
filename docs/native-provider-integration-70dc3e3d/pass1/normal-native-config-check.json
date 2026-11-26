@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+    "test",
+    "-modfile",
+    "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+    "-mod=readonly",
+    "-trimpath",
+    "-race",
+    "-count=1",
+    "-json",
+    "-run",
+    "^(Test_(parseConfig|Get_configReadSequence|ParseConfigFilePermissions|SearchConfigFile|ConfigFile|ConfigDir|checkForDuplicateConfigs)|TestHasSafeSharedPerms|TestParseConfigFile_Permissions)",
+    "./internal/config"
+  ],
+  "exit": 0,
+  "bytes": 46657,
+  "sha256": "7f266553e00b2b357fd8c37493d8fa055de68b676968480e713b80a3cb9a29ac"
+}

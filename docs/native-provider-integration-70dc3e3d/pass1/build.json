@@ -1,0 +1,28 @@
+{
+  "all_other_locked_public_dependencies": "first-pass158module manifest retained; original cache verified again before/after current checks",
+  "base_public_source": "9b430a11f95ec78d87f19be071d1c381d8803630",
+  "binary": {
+    "bytes": 77122635,
+    "installed": false,
+    "path": "/tmp/kandev-70dc3e3d/bin/glab-candidate-pass1",
+    "release": "DEV source candidate, not installed release",
+    "sha256": "7a40ed9cdb147125a4653539188d063090bb6c05bf776d91e2d8e719d0497a41"
+  },
+  "build_mode": "supported alternate-modfile + readonly dependency graph + explicit private source replacement",
+  "build_recipe": "run-checks.py and final-checks.py; prepare.py in committed compat/exactread-xdg produces a fresh source input; commands are Support source builds, not owner commands",
+  "dependency_input_manifest": "compiled-dependency-inputs.json",
+  "parent_component_commit": "abb89a86b506f0690fcebe8db30ff7e1e1d8f78d",
+  "pristine_module_sum_attests_compiled_patch": false,
+  "reproducibility_limit": "exact original+patched sources, SDK, flags and private replacement path are recorded. Local replacement path appears in build metadata; no independent cross-machine/path reproducibility claim.",
+  "root_go_mod_sha256": "3322cf283cea7d5b4966e00385eeac29b57ab7749444bda77166eccb88c18584",
+  "root_go_sum_sha256": "e76e4eea94be69a86a588efa04dbc105911eeb7ac4e98f087eed1be22bbd1ad6",
+  "root_module_files_and_shared_cache_unchanged": true,
+  "same_machine_second_fresh_cache_build_identical": true,
+  "sdk": "go1.27.4 linux/amd64, previously verified official isolated SDK reused",
+  "sdk_archive_sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+  "sdk_executable_sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+  "source_commit": "ea77cd04299bccb59e4abf603be478ea31e511b7",
+  "source_manifest_sha256": "5050d34999b63de7932bf907cd1d822290803169a683fa6e31c35b9af46b12fd",
+  "source_prepare_h1": "h1:xRnxJXne7+oWDatRhR1JLnvuccuIeCoBu2rtuLqQB78=",
+  "unsupported_attempt": "Go rejected overlays within GOMODCACHE; no bypass/cache mutation; replaced by supported private source copy and -modfile"
+}

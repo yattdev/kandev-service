@@ -1,0 +1,19 @@
+{
+  "fixed_findings": [
+    "pre-main XDG symlink read/FIFO hang",
+    "verify entire original copied module, not just two files",
+    "narrow initial README claim: permission/type/size checks, no UID/GID owner comparison"
+  ],
+  "method": "distinct read-only source semantics, whole-module hash and exact source-manifest verification; no independent test execution",
+  "not_approved": [
+    "server/launcher issuer provenance",
+    "bootstrap exposure",
+    "actual original-recipient LOCAL/READ",
+    "universal exec-to-exit timing outside application-controlled startup"
+  ],
+  "reviewed_source_manifest_sha256": "5050d34999b63de7932bf907cd1d822290803169a683fa6e31c35b9af46b12fd",
+  "separate_launch_review": "/root/binding_producer_70dc independently audited peer UID/PID/namespace, inherited pipe and worker-control alternatives; no supported existing issuer contract found",
+  "source_reviewer": "/root/review_e880",
+  "unchanged_authority": "currentBinding still always rejects; no new key, FD handoff, actor, wrapper or issuer activation",
+  "verdict": "QUALIFIED_STARTUP_AND_BUILD_PROVENANCE_COMPONENT_ONLY"
+}

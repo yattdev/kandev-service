@@ -1,0 +1,35 @@
+[
+  {
+    "name": "original-modules",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "mod",
+      "verify"
+    ],
+    "exit": 0,
+    "bytes": 21,
+    "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+  },
+  {
+    "name": "native-race",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "test",
+      "-overlay",
+      "/tmp/kandev-70dc3e3d/pass1/overlay.json",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestExact|TestAuthentication|TestNewClientFromConfig|TestParseConfig|TestLocalConfig|TestBinding|TestExclusive|TestIssuer|TestConditional|TestUnambiguous)",
+      "./internal/api",
+      "./internal/config",
+      "./internal/nativeexact",
+      "./internal/jsonstrict"
+    ],
+    "exit": 1,
+    "bytes": 188,
+    "sha256": "f6b42aaa736ec90a00c95cbd8fb75a7757a884ded4807f6ab3a449cff896bdc4"
+  }
+]

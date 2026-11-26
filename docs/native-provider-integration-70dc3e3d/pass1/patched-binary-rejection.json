@@ -1,0 +1,569 @@
+{
+  "scope": "PRIVATE WHOLE BUILT BINARY FIXTURES ONLY; no actual account, endpoint or owner access",
+  "binary": "/tmp/kandev-70dc3e3d/bin/glab-candidate-pass1",
+  "binary_sha256": "7a40ed9cdb147125a4653539188d063090bb6c05bf776d91e2d8e719d0497a41",
+  "source_mode": "closed",
+  "private_directory": "/tmp/kandev-70dc3e3d/pass1/pre-main-fixtures-aj4ov97d",
+  "results": [
+    {
+      "case": "regular",
+      "phase": "local",
+      "exit": 78,
+      "external_supervisor_timeout_seconds": 12,
+      "timed_out": false,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 23,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "glab_auth_path_opens": 0,
+      "xdg_path_opens": 0,
+      "xdg_fd_read_bytes": [],
+      "fixture_auth_sha256": "054d90c6e419f542fc486bc6a41b6cdef1e9f00ebc846155b5857ee5f87579a7",
+      "fixture_alias_same_inode": false,
+      "trace_files": [
+        {
+          "file": "syscalls.906166",
+          "bytes": 4387,
+          "sha256": "ec777cae8e0fd9394dd656f28eb6351187da0f176fc3de8ea4c36a479ef5f457"
+        },
+        {
+          "file": "syscalls.906167",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906168",
+          "bytes": 97,
+          "sha256": "72bf282e54df24ff302d698739a77096883b844c69d082706aa0bbee2ffceeeb"
+        },
+        {
+          "file": "syscalls.906169",
+          "bytes": 388,
+          "sha256": "ece8230e8941a812935949310f9483349c7e2f65f86205c3e7f64cc67610e547"
+        },
+        {
+          "file": "syscalls.906170",
+          "bytes": 291,
+          "sha256": "70fdc7cfa9889189e8f14cc97e17d778a936fb2bc8c76f035399ca87c7a3129f"
+        },
+        {
+          "file": "syscalls.906171",
+          "bytes": 388,
+          "sha256": "da495c33a505c34676d0ff7e24b15a9bb937dc6111b345e3c276eaad10bfa39e"
+        },
+        {
+          "file": "syscalls.906172",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906173",
+          "bytes": 291,
+          "sha256": "6da85d6ce6e4a51570b835aee16e9372cefdcfa5f4f494a3075234d2e6abb3bd"
+        },
+        {
+          "file": "syscalls.906174",
+          "bytes": 194,
+          "sha256": "dc2d6ec3b6bfc93ceea40216f91b0aadfc0a0642a0fe404b42dc36820b18d089"
+        },
+        {
+          "file": "syscalls.906175",
+          "bytes": 291,
+          "sha256": "bd22b4df63d69a5d4762b2a19d9d1540e5f77cc036a833b572ba5bd49dbff2b4"
+        },
+        {
+          "file": "syscalls.906176",
+          "bytes": 388,
+          "sha256": "c0315b0ccc1a290ff52a8dee8022133922ec4eec4ed527acc4adaf2ccc7da1b7"
+        },
+        {
+          "file": "syscalls.906177",
+          "bytes": 194,
+          "sha256": "678398af29596140fee16acae5a34af4a266cbd3f43bdf3dd8be4f4af2c0a7b7"
+        },
+        {
+          "file": "syscalls.906178",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906179",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906180",
+          "bytes": 97,
+          "sha256": "39438e42254984aa704f3399fc2ceeb91ca1587feef00a3f774bb30b22521844"
+        }
+      ],
+      "closed_before_any_fixture_config": true
+    },
+    {
+      "case": "regular",
+      "phase": "read",
+      "exit": 78,
+      "external_supervisor_timeout_seconds": 12,
+      "timed_out": false,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 23,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "glab_auth_path_opens": 0,
+      "xdg_path_opens": 0,
+      "xdg_fd_read_bytes": [],
+      "fixture_auth_sha256": "054d90c6e419f542fc486bc6a41b6cdef1e9f00ebc846155b5857ee5f87579a7",
+      "fixture_alias_same_inode": false,
+      "trace_files": [
+        {
+          "file": "syscalls.906184",
+          "bytes": 4387,
+          "sha256": "2a0e01c4d7b85575f25a910eb393b6f51bdcc3ab9ef0e76e1a228dd684e8235e"
+        },
+        {
+          "file": "syscalls.906187",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906188",
+          "bytes": 426,
+          "sha256": "31ee2029200adb9f84bd1f8cd789b6f9b21a8bdc555bed86f28b47c14ae906c5"
+        },
+        {
+          "file": "syscalls.906189",
+          "bytes": 485,
+          "sha256": "5c5c54cde1ccc73bbbf8768ad59c7a338347bbd9e9a2e7fd87f61c9a67ace7a3"
+        },
+        {
+          "file": "syscalls.906190",
+          "bytes": 194,
+          "sha256": "b566f5c97ba9df9a2d65720b7239ad16411b1b361572d1aa5f07a79fcb910cff"
+        },
+        {
+          "file": "syscalls.906191",
+          "bytes": 194,
+          "sha256": "eb47c8a5617fa35d47ca968cac3a90a6d08bca0fa8e3cb1462be576907b723bf"
+        },
+        {
+          "file": "syscalls.906193",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906195",
+          "bytes": 97,
+          "sha256": "8b59eabcbebd07a2642acd59fd046c6c266499adc2d9095db05b3c441355b366"
+        },
+        {
+          "file": "syscalls.906196",
+          "bytes": 97,
+          "sha256": "ed6b201cd11b272f3bfcac1e5b9f3f38850b038753c56a614bbfa16a508f7240"
+        },
+        {
+          "file": "syscalls.906197",
+          "bytes": 582,
+          "sha256": "fb304a1253f0f0f0349ee2ab8cdf4b4af04a3a0de314d5f8c8ce73ce64a77fa1"
+        },
+        {
+          "file": "syscalls.906198",
+          "bytes": 194,
+          "sha256": "a2fc3993892a8a685b4049ee10c38135f1e5fc412f36ce8233b25c8524f8d310"
+        },
+        {
+          "file": "syscalls.906199",
+          "bytes": 194,
+          "sha256": "a4ff3c9e0dbba11ab7bae3398265025c281c3ba941297d4d1ea89bfeb6d02fc9"
+        },
+        {
+          "file": "syscalls.906200",
+          "bytes": 97,
+          "sha256": "b4e0c968f2c4bc9f4ad545ecd2acbc3dde5ffbff63246cad9bfb11c1710a0305"
+        },
+        {
+          "file": "syscalls.906201",
+          "bytes": 485,
+          "sha256": "8d49f372f0bdf4181285204b3e104e5359a7a914b38b49c03fc8fe8ecb913be1"
+        },
+        {
+          "file": "syscalls.906202",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "closed_before_any_fixture_config": true
+    },
+    {
+      "case": "auth-alias",
+      "phase": "local",
+      "exit": 78,
+      "external_supervisor_timeout_seconds": 12,
+      "timed_out": false,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 23,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "glab_auth_path_opens": 0,
+      "xdg_path_opens": 0,
+      "xdg_fd_read_bytes": [],
+      "fixture_auth_sha256": "054d90c6e419f542fc486bc6a41b6cdef1e9f00ebc846155b5857ee5f87579a7",
+      "fixture_alias_same_inode": true,
+      "trace_files": [
+        {
+          "file": "syscalls.906206",
+          "bytes": 4387,
+          "sha256": "c2a3a3987b8746bf79c8db7c81d7528d91173ea6a7e3c8713f737249d1581c4d"
+        },
+        {
+          "file": "syscalls.906207",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906208",
+          "bytes": 388,
+          "sha256": "64ecd93cd5e83ba061a8079a4c936ef626d13a6cd8ed3ba73b02b739a1be1c54"
+        },
+        {
+          "file": "syscalls.906209",
+          "bytes": 291,
+          "sha256": "8cf1c0affc268e434eae857e7829e1a47da8a8672ab1741c23c791f69d6a16dd"
+        },
+        {
+          "file": "syscalls.906210",
+          "bytes": 291,
+          "sha256": "f760d2f60356acd45f8f475f26db33ec932daa815badc9ec7b8e9cafd9f1da92"
+        },
+        {
+          "file": "syscalls.906211",
+          "bytes": 194,
+          "sha256": "f2bcd9c0fab44e094f4574281ce6f22e15fa5ed3221f80153c41306162057693"
+        },
+        {
+          "file": "syscalls.906212",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906213",
+          "bytes": 485,
+          "sha256": "f053568d7d71974368fd44a5607cd360c66020eb0228e6433c986c12900d8cc3"
+        },
+        {
+          "file": "syscalls.906214",
+          "bytes": 194,
+          "sha256": "c875ef2c2039edc42eff6c5e6c0fd5581fc1c48b9281c79dc1d38d75b0ff24c8"
+        },
+        {
+          "file": "syscalls.906215",
+          "bytes": 194,
+          "sha256": "b463d0f2e850fbc8356dcf07a671c45d81368da47d107825fed587bb2b42fa94"
+        },
+        {
+          "file": "syscalls.906216",
+          "bytes": 291,
+          "sha256": "f3f2e9e4a705238da0c95a24852b7f257bc5991a994b8e5b89cda22c6e480a6e"
+        },
+        {
+          "file": "syscalls.906217",
+          "bytes": 291,
+          "sha256": "6ea0eb4dc867ab276a088647ab983ad09659a60480bf3910cedb2ae49c5679e2"
+        },
+        {
+          "file": "syscalls.906218",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906219",
+          "bytes": 97,
+          "sha256": "07b01a2e5166b12f3b694ad035187f3c1a6e74d458e7b571d3ba179041be5882"
+        }
+      ],
+      "closed_before_any_fixture_config": true
+    },
+    {
+      "case": "auth-alias",
+      "phase": "read",
+      "exit": 78,
+      "external_supervisor_timeout_seconds": 12,
+      "timed_out": false,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 23,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "glab_auth_path_opens": 0,
+      "xdg_path_opens": 0,
+      "xdg_fd_read_bytes": [],
+      "fixture_auth_sha256": "054d90c6e419f542fc486bc6a41b6cdef1e9f00ebc846155b5857ee5f87579a7",
+      "fixture_alias_same_inode": true,
+      "trace_files": [
+        {
+          "file": "syscalls.906223",
+          "bytes": 4675,
+          "sha256": "3ac31bf354b3b337f3c490e87cc6bf626c1dfe3a82bb088487d2df31de09b719"
+        },
+        {
+          "file": "syscalls.906224",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906225",
+          "bytes": 97,
+          "sha256": "01410ccefd10854038d26dbd3151af6f6dd57f23c1ae816fc87d6fab45e3cba3"
+        },
+        {
+          "file": "syscalls.906226",
+          "bytes": 291,
+          "sha256": "988fce33dc59ebb34b5040e4f31dc3ea13f0aee4062e8ada31f559f9ba34deff"
+        },
+        {
+          "file": "syscalls.906227",
+          "bytes": 291,
+          "sha256": "d768886414413188136b869ac199c377a010616418bbf9246d924b7d382a44c9"
+        },
+        {
+          "file": "syscalls.906228",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906229",
+          "bytes": 194,
+          "sha256": "93d0f0db6a80f91c086ae112cb70658e903f836e9d35f6baaa1a8c596850ac2b"
+        },
+        {
+          "file": "syscalls.906230",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906231",
+          "bytes": 970,
+          "sha256": "fae75fd464d3c511dd143075530e333390f15f60946e732be02509e25d622d43"
+        },
+        {
+          "file": "syscalls.906232",
+          "bytes": 291,
+          "sha256": "3c195b24ac0f8fffa597151b6f5fddf280c1949d0d3832fb126d5f6face4e6a1"
+        },
+        {
+          "file": "syscalls.906233",
+          "bytes": 485,
+          "sha256": "95099ffce2321bc058b0fe452bb511a72337ba883e88a148ad2ddbc7c99e775c"
+        },
+        {
+          "file": "syscalls.906234",
+          "bytes": 291,
+          "sha256": "6f18626d49870eb2cc7ff937aaf58820cd7f8db6fb87644c712132e006f71027"
+        },
+        {
+          "file": "syscalls.906235",
+          "bytes": 97,
+          "sha256": "94b37d3ffd3d28080f1cd17e11122d999b2929ef93adb5462b47f3697f8166d1"
+        },
+        {
+          "file": "syscalls.906236",
+          "bytes": 97,
+          "sha256": "e8389a489ac0286e00f03cfa0e8c46cd0825f445361e143f09e0727c78b36aae"
+        },
+        {
+          "file": "syscalls.906237",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "closed_before_any_fixture_config": true
+    },
+    {
+      "case": "fifo",
+      "phase": "local",
+      "exit": 78,
+      "external_supervisor_timeout_seconds": 12,
+      "timed_out": false,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 23,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "glab_auth_path_opens": 0,
+      "xdg_path_opens": 0,
+      "xdg_fd_read_bytes": [],
+      "fixture_auth_sha256": "054d90c6e419f542fc486bc6a41b6cdef1e9f00ebc846155b5857ee5f87579a7",
+      "fixture_alias_same_inode": false,
+      "trace_files": [
+        {
+          "file": "syscalls.906241",
+          "bytes": 4193,
+          "sha256": "324470e5a9ac25e13b9696e1552ed70f013932bba47c17458fd5ecc98cb158b3"
+        },
+        {
+          "file": "syscalls.906242",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906243",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906244",
+          "bytes": 485,
+          "sha256": "7ef1c9aba58bd25a0b5171fd791214346284399e611f8713c8c77d7320494164"
+        },
+        {
+          "file": "syscalls.906245",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906246",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906247",
+          "bytes": 291,
+          "sha256": "6b09989ed6248e3a4709b327c721244099dfa4f391d2a9f1ad1549d27f3ff640"
+        },
+        {
+          "file": "syscalls.906248",
+          "bytes": 291,
+          "sha256": "02d1d93b59aa749166cf025f9a1a27d39903e172dd2f9e626d367c59f8e407b7"
+        },
+        {
+          "file": "syscalls.906249",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906250",
+          "bytes": 485,
+          "sha256": "4aeb4e7bb6f532b52c7f2b7361dc17bb6f2e30cf2c563e478a9bfa8d1219b42a"
+        },
+        {
+          "file": "syscalls.906251",
+          "bytes": 97,
+          "sha256": "58f0be1d1cb178645d2e5c1fbb8b7329bdd81488d2e1edbb44962f466856e418"
+        },
+        {
+          "file": "syscalls.906252",
+          "bytes": 97,
+          "sha256": "6d526b2c5de91c4fed6fb1807267dfbefe85425f0414c7a073c74a9c550856c5"
+        },
+        {
+          "file": "syscalls.906253",
+          "bytes": 97,
+          "sha256": "591c92098175b380e560fa14b8b7cac27c1c1c8039f2d2be24b606c0b912dcf5"
+        },
+        {
+          "file": "syscalls.906254",
+          "bytes": 194,
+          "sha256": "682dff7e94a279d667053f402dc87554e7700d6d31ebfb34daa87ad2133f4c59"
+        }
+      ],
+      "closed_before_any_fixture_config": true
+    },
+    {
+      "case": "fifo",
+      "phase": "read",
+      "exit": 78,
+      "external_supervisor_timeout_seconds": 12,
+      "timed_out": false,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 23,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "glab_auth_path_opens": 0,
+      "xdg_path_opens": 0,
+      "xdg_fd_read_bytes": [],
+      "fixture_auth_sha256": "054d90c6e419f542fc486bc6a41b6cdef1e9f00ebc846155b5857ee5f87579a7",
+      "fixture_alias_same_inode": false,
+      "trace_files": [
+        {
+          "file": "syscalls.906258",
+          "bytes": 4096,
+          "sha256": "8d623b6099bb99e65dd15986705c9bcc615fa109be15689701f82f387cba94da"
+        },
+        {
+          "file": "syscalls.906259",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906260",
+          "bytes": 582,
+          "sha256": "0698e08a9868056f716681ed2868bc72f1b600bdfaf3d7761ad2766b0247acde"
+        },
+        {
+          "file": "syscalls.906261",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906262",
+          "bytes": 97,
+          "sha256": "00898cc91895e17862e8ba5c75a9d8386da686d697ba79a59b7b1e436295f93f"
+        },
+        {
+          "file": "syscalls.906263",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906264",
+          "bytes": 291,
+          "sha256": "0dee2f22e55086735c79a371b05cb38cf8bf51f7f19b57909cfcb33bc98cd853"
+        },
+        {
+          "file": "syscalls.906265",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906266",
+          "bytes": 582,
+          "sha256": "e2e58787b991af45566d3b4d1ee17737433204648598fe8eb0dc6d86c1e04cb7"
+        },
+        {
+          "file": "syscalls.906267",
+          "bytes": 485,
+          "sha256": "6a467d0d1b043c0a7f1b320aba05a5373bd352fa84dae0456895f4084e3245bd"
+        },
+        {
+          "file": "syscalls.906268",
+          "bytes": 97,
+          "sha256": "8f31957ca1198344e06dde8a7fab2b5c01a047aa00df71153674c4f17579f16b"
+        },
+        {
+          "file": "syscalls.906269",
+          "bytes": 291,
+          "sha256": "5346c629d9fbaad42b7240ce53a70eaf9c60f1818e9c70a08e08b83425ab2284"
+        },
+        {
+          "file": "syscalls.906270",
+          "bytes": 194,
+          "sha256": "96208a853ac80ee1f5f48673bddce529215a06bf2dcba82109fa27a492d08252"
+        },
+        {
+          "file": "syscalls.906272",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "syscalls.906273",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "closed_before_any_fixture_config": true
+    }
+  ]
+}

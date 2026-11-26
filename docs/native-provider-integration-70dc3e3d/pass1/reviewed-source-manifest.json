@@ -1,0 +1,11 @@
+{
+  "compat/exactread-xdg/LICENSE.upstream": "fb119fabde05e05b70b07f445b3f41863b22326c0ebb5b7bee9f0309112d3640",
+  "compat/exactread-xdg/README.md": "8f0e32df9978408ddd9ab7d8a1e93ddbc034f1e0050a25f25415ea4119d5060e",
+  "compat/exactread-xdg/manifest.json": "03b22bcbf96f38998658773eed17bb74ba8dcf04227688fd80e211103de20b69",
+  "compat/exactread-xdg/paths_unix.go.txt": "ec94d9e46d81156cebd59c1e3eb663204e893ba9695c96fc1b815f674fe3ccc6",
+  "compat/exactread-xdg/prepare.py": "7abf957a575c2b554c4d50febcecbb3cf36c18fc2296825a2791a58c1d27b744",
+  "compat/exactread-xdg/test_prepare.py": "59c3bd5c28f28a827d4735d6d029b3dd2fc55d31becb79b12802c6c913c3723e",
+  "compat/exactread-xdg/xdg.go.txt": "9266da6dc2b6eb5f433c0c837fa138ba0a4e7179965898073793d32d7e6b175f",
+  "internal/nativeexact/entry.go": "c18c2ce4ef20b920220cf3b6bf56eaf3bea96cf7f66b1d8bcb9ba4306015afbf",
+  "internal/nativeexact/entry_test.go": "268954999a8058e825413bc3e07796428f1fa704820fb7efd17fdae488aaf350"
+}

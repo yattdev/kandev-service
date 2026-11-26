@@ -1,0 +1,9 @@
+[support/native-exact-read-70dc3e3d ea77cd0] fix(api): defer exclusive config initialization past issuer qualification
+ 9 files changed, 561 insertions(+)
+ create mode 100644 compat/exactread-xdg/LICENSE.upstream
+ create mode 100644 compat/exactread-xdg/README.md
+ create mode 100644 compat/exactread-xdg/manifest.json
+ create mode 100644 compat/exactread-xdg/paths_unix.go.txt
+ create mode 100644 compat/exactread-xdg/prepare.py
+ create mode 100644 compat/exactread-xdg/test_prepare.py
+ create mode 100644 compat/exactread-xdg/xdg.go.txt
