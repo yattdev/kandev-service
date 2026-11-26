@@ -1,0 +1,60 @@
+{
+  "focused_top_level_cases": 9,
+  "identity_field_subcases": 15,
+  "result": "PASS_CONDITIONAL_PRIVATE_CHARACTERIZATION",
+  "production_route_qualified": false,
+  "original_acquisition_qualified": false,
+  "crypto_dependency": {
+    "distribution": "cryptography",
+    "version": "41.0.7",
+    "new_dependency_fetch": false
+  },
+  "test_source_sha256": "bba739056aa38d4836d1a264f7dda7db1770f6be345a7b2573c1fa5e2cd2505d",
+  "native_binary_invocations": 0,
+  "preexec_observations": [
+    {
+      "case": "child-loader",
+      "native_execs": 0,
+      "private_canary_opens": 0,
+      "parent_constructor_effect": false,
+      "network_calls": 0,
+      "total_execs": 1,
+      "trace_sha256": [
+        "aa053f45879d866b2949c94e81683c8d7047dd04f0f90471a9b358417c0f8cf8"
+      ]
+    },
+    {
+      "case": "parent-loader",
+      "native_execs": 0,
+      "private_canary_opens": 1,
+      "parent_constructor_effect": true,
+      "network_calls": 0,
+      "total_execs": 1,
+      "trace_sha256": [
+        "2bedcf664b386fced88310a4ab1527724a4c3bb8893b93aa04f443f4ff25b181"
+      ]
+    },
+    {
+      "case": "wrong-build",
+      "native_execs": 0,
+      "private_canary_opens": 0,
+      "parent_constructor_effect": false,
+      "network_calls": 0,
+      "total_execs": 1,
+      "trace_sha256": [
+        "a4bc14ac79cce69263577115042e46902daf5f18410fc7383d07d4d060ab89de"
+      ]
+    }
+  ],
+  "issuer_fixture_limits": [
+    "Ephemeral private test anchors; no original authority or installed key.",
+    "SO_PEERCRED client/server share the fixture process; no original execution lineage or SCM-forwarded producer.",
+    "Fixed fixture nonce, in-memory used set, deterministic fixture clock and revocation input; not a durable production registry.",
+    "Signed scope/birth/build/endpoint values are synthetic, not independently acquired facts."
+  ],
+  "preexec_fixture_limits": [
+    "Conditional Python supervisor is unqualified: path hash to exec path race; incomplete LD_/GLIBC_ environment rule.",
+    "No positive candidate exec tested, no original-launch environment assertion.",
+    "Parent loader reads synthetic canary before supervisor code; an outside-task trusted preexec boundary remains required."
+  ]
+}

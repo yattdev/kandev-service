@@ -1,0 +1,44 @@
+{
+  "architecture": {
+    "reviewer": "/root/binding_producer_70dc",
+    "scope": "Distinct independent read-only launch/guard/acquisition and proposal security review; no fixture rerun or target operation",
+    "verdict": "PASS_UNAPPLIED_PROPOSAL_ONLY",
+    "required_refinements_applied": [
+      "ChildBirth and canonical root/cwd context bound to held child/workingdir state",
+      "Exact original auth environment/filesystem/account-source view, unknown custody STOP",
+      "Whole invocation HTTP budget includes acquisition/revalidation/preexec/finalizers"
+    ],
+    "reviewed_hashes": {
+      "README.md": "e8f5bcb51ef799a510a2b7998949e3e2ebe3353c7d82797c6e8f9df0fce40f15",
+      "source-change-map.json": "00e64418a89c56080bed5dcf15f8005c81aae48ac80ea1cb0990860677fc17af",
+      "proposed-interface.diff.txt": "9bc03c63705c74ef9c214e9efd0d5ee7e4753648345ff49db2ce1a0cd0326aa6",
+      "future-contract.json": "70ee4b70d887dba0d4b1a042ba54811f9ed645c8402a96adb6a81d4da417b0bd"
+    },
+    "reviewed_future_contract_prior_state": "Review was pending-state wording only; final state records completed proposal review without changing qualifications.",
+    "final_primary_source_distinction_review": {
+      "README_sha256": "f1a1f506edfa8b6b3fa0ae132dd5b0ed564cdfff7faf5f2401e3694ea59e7e78",
+      "verdict": "CONFIRMED_PROPOSAL_ONLY_PASS",
+      "meaning": "Retained b3, distinct primary cfd6 and actual unqueried runtime are not conflated."
+    }
+  },
+  "fixture_review": {
+    "reviewer": "/root/review_e880",
+    "scope": "Independent source/security review, no execution or target access",
+    "prior_review": "Conditional characterization only; no weakened oracle",
+    "final_test_sha256": "bba739056aa38d4836d1a264f7dda7db1770f6be345a7b2573c1fa5e2cd2505d",
+    "limits": [
+      "Ephemeral test anchors and synthetic facts, same-process real Unix peers",
+      "Fixed nonce/in-memory replay/fixture revocation are not production controls",
+      "Python supervisor has path-race/incomplete-env limitations; only declared negative oracles",
+      "No positive native/original-recipient launch"
+    ],
+    "verdict": "PASS_PRIVATE_CONDITIONAL_CHARACTERIZATION_ONLY",
+    "reviewed_hashes": {
+      "README.md": "e8f5bcb51ef799a510a2b7998949e3e2ebe3353c7d82797c6e8f9df0fce40f15",
+      "tests.json": "035e414e8beb2d73ea933f359231cc506ae11f3597f297d4748a3f2ad951ac00"
+    },
+    "final_future_contract_sha256": "e124d9733b5a965ec53b1422f06917693511a5cc03167b2f7c0c4d9f61c3a21c",
+    "final_state_confirmation": "Reviewer confirmed reviewed/unapplied state; original acquisition remains unqualified, LOCAL/READ not admitted."
+  },
+  "original_acquisition_or_issuer_isolation_or_production_integration_or_installation_or_acceptance_qualified": false
+}

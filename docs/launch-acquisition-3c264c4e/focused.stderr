@@ -1,0 +1,14 @@
+test_conditional_private_anchor_and_real_peer_positive (__main__.PrivateAcquisition.test_conditional_private_anchor_and_real_peer_positive) ... ok
+test_each_signed_identity_mismatch_is_closed (__main__.PrivateAcquisition.test_each_signed_identity_mismatch_is_closed) ... ok
+test_nonce_lifetime_revocation_and_duplicate_before_effect (__main__.PrivateAcquisition.test_nonce_lifetime_revocation_and_duplicate_before_effect) ... ok
+test_same_uid_counterfeit_reflection_has_no_signature_authority (__main__.PrivateAcquisition.test_same_uid_counterfeit_reflection_has_no_signature_authority) ... ok
+test_signature_tamper_and_body_anchor_substitution_are_closed (__main__.PrivateAcquisition.test_signature_tamper_and_body_anchor_substitution_are_closed) ... ok
+test_wrong_forward_peer_has_no_reply_or_effect (__main__.PrivateAcquisition.test_wrong_forward_peer_has_no_reply_or_effect) ... ok
+test_child_loader_environment_denied_before_native_elf (__main__.PrivatePreexec.test_child_loader_environment_denied_before_native_elf) ... ok
+test_loader_can_run_before_a_dynamic_supervisor_checks_child (__main__.PrivatePreexec.test_loader_can_run_before_a_dynamic_supervisor_checks_child) ... ok
+test_wrong_build_denied_before_native_elf (__main__.PrivatePreexec.test_wrong_build_denied_before_native_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.514s
+
+OK

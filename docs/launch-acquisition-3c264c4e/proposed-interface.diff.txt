@@ -1,0 +1,62 @@
+diff --git a/apps/backend/internal/common/nativeadmission/contract.go b/apps/backend/internal/common/nativeadmission/contract.go
+new file mode 100644
+--- /dev/null
++++ b/apps/backend/internal/common/nativeadmission/contract.go
+@@ -0,0 +1,57 @@
++// DESIGN PROPOSAL ONLY. NOT APPLIED, REGISTERED, BUILT OR AN AUTHORITY GRANT.
++// These formats are inputs to reviewed launch admission, never proof by themselves.
++package nativeadmission
++
++// Implemented only after separately dispositioned issuer and preexec custody.
++// Ordinary launchwrapper.Spec v1 and normal glab argv paths stay unchanged.
++type Scope struct {
++ Workspace, Task, Session, EffectiveProfile string
++ Execution, Incarnation, ProviderBirth, ControllerBirth, ChildBirth string
++ OriginalContextDigest [32]byte // server-owned canonical root/cwd + held child binding
++ AuthViewID string // opaque custody of original auth env/filesystem view, never credentials
++ RuntimeEpoch, Generation uint64
++ LifetimeID string
++}
++
++type FixedPlan struct {
++ // Only literal kandev-exact-read local OR kandev-exact-read read.
++ Phase string
++ NativeImageDigest, InterpreterClosureDigest, EnvironmentPolicyDigest [32]byte
++ // Original resolver account/source semantics remain native; never a token field.
++}
++
++type IssuerTranscript struct {
++ // Signature domain must be Kandev.FixedNativeLaunch.v2, closed canonical encoding.
++ Scope Scope
++ Plan FixedPlan
++ OriginalAdmittedChildID, EndpointBinding string
++ Challenge [32]byte
++ OperationID string
++ Issued, Expires uint64
++ // Key selection is independently provisioned policy, never payload-selected trust.
++ Signature [64]byte
++}
++
++// No exported constructor from request/body/env identifiers. A trusted control-
++// plane admission must obtain original peer and current server-owned facts,
++// reserve one fixed child/phase, pin its image and loader state before fork,
++// and hold admission/revocation responsibility through terminal outcome.
++// Prepared records must remain uncertainty-safe across crash/restart; no resend.
++type admittedChild struct {
++ scope Scope
++ plan FixedPlan
++ // Opaque trusted launcher registration, held executable FD and control lifetime.
++}
++
++// IMPLEMENTATION GATES (no stub returning approved booleans):
++// 1. lifecycle native_caller_binding_linux.go: reuse authenticated peer + canonical
++//    original facts, then create a new protected fixed-child admission record.
++// 2. controller process path: execute that child directly under trusted preexec
++//    custody; no task shell, caller env/argv override, auth token transfer or PATH.
++// 3. bridge v2: after real admitted-child verification, sign a fresh endpoint-
++//    bound transcript using separately provisioned isolated issuer authority.
++// 4. native currentBinding: before config verify independently pinned authority,
++//    closed transcript, freshness and current admission; never enable unsigned v1.
++// 5. startup/guard: acquire that immutable verifier/preexec policy BEFORE any
++//    untrusted ELF/interpreter/constructor. Current old Review lacks a qualified
++//    acquisition route; enabling these fields cannot retrofit that missing fact.

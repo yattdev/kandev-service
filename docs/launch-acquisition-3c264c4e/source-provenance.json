@@ -1,0 +1,45 @@
+{
+  "deployment_parent": "4ca2f85bc9b51ef5e90a7bcb3668349181a000b6",
+  "platform_primary_HEAD": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "producer_HEAD": "b3a94e800d62bf3a4cda42873315b985010b16cf",
+  "canonical_base": "Previously remotely verified upstream/main da5492db9ae2e24188a3cc4583cb721c5ce322b8; no new worktree/fetch or remote-freshness claim",
+  "source_files": {
+    "apps/backend/internal/agent/runtime/agentctl/launcher/launcher_pipe_unix.go": {
+      "sha256": "c4d03ce13543a586bbdd1819e51bddf20ff4eee489b603bd1ce1094cec229c97",
+      "state": "Unchanged retained b3a94e source"
+    },
+    "apps/backend/cmd/agentctl/main.go": {
+      "sha256": "38e2947f5f160f2158e723b148c2fb4e2fee96d24981d6091b4882fe7622e649",
+      "state": "Unchanged retained b3a94e source"
+    },
+    "apps/backend/internal/agentctl/server/process/manager.go": {
+      "sha256": "41719ba3c620a9fe1c8db16af404f1bf495c8324afc64ba1f92b9552dfc9d2a9",
+      "state": "Unchanged retained b3a94e source"
+    },
+    "apps/backend/internal/common/launchwrapper/spec.go": {
+      "sha256": "0fc5b6d443786c13450a821d3b2dd71896081aa77e303f3180f69211a6f9f59c",
+      "state": "Unchanged retained b3a94e source"
+    },
+    "apps/backend/internal/common/nativebinding/peer_linux.go": {
+      "sha256": "fee08b0cdaf3a6ee3f7fee27f4a5a02e01a20ec595d6d735bec0386f18699d59",
+      "state": "Unchanged retained b3a94e source"
+    },
+    "apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux.go": {
+      "sha256": "76ada1e7992fd0e6e8aa6a21fcad68aa22197cf95c45b03832722c2e32ac11b4",
+      "state": "Unchanged retained b3a94e source"
+    },
+    "apps/backend/internal/agent/runtime/agentctl/launcher/launcher.go": {
+      "sha256": "73840b4d970fd14517495eb55ac98a715c326524e595754f272add15fa3b7722",
+      "state": "Retained b3a94e source"
+    }
+  },
+  "guard_source_sha256": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+  "installed_bytes_refreshed": false,
+  "production_source_changed": false,
+  "primary_source_recheck": {
+    "apps/backend/internal/agentctl/server/process/manager.go": "d9f0fd977b56bec12af1145d0030e1db2d25d7359ea9cc20a4b601c2efe2df77",
+    "apps/backend/internal/agent/runtime/agentctl/launcher/launcher.go": "499f33ddaa899583a898ec0d7070028cf29a8880b40ec3fecb171cc315142423"
+  },
+  "primary_common_launchwrapper_spec_present": false,
+  "primary_source_interpretation": "Primary cfd6 is a different tree, not the b3 candidate. It also uses ordinary provider exec with AgentEnv and no issuer ExtraFiles. No actual installed/runtime contract inferred."
+}

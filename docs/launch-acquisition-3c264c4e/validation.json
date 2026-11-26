@@ -1,0 +1,15 @@
+{
+  "test_source_sha256": "bba739056aa38d4836d1a264f7dda7db1770f6be345a7b2573c1fa5e2cd2505d",
+  "focused_fresh_cases": 9,
+  "signed_identity_view_mismatch_subcases": 15,
+  "focused_exit": 0,
+  "native_CLI_core_controller_builds": 0,
+  "native_candidate_executions": 0,
+  "synthetic_C_constructor_builds_only": true,
+  "new_issuer_key_or_anchor_provisioning": "None; only ephemeral private test keys, discarded",
+  "original_recipient_or_provider_or_config_or_keyring_or_environment_or_namespace_queries": 0,
+  "production_registration_or_api_exposure": 0,
+  "independent_reviews": "Distinct architecture/acquisition and fixture/pre-main source reviews; no independent fixture rerun",
+  "prior_70dc_test_evidence": "Preserved by byte/source checks; not represented as freshly run",
+  "manifest_scope": "This directory and linked exact committed fixture only; no production changes."
+}

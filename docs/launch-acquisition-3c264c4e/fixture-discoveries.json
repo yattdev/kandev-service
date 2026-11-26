@@ -1,0 +1,10 @@
+{
+  "initial_attempt": {
+    "exit": 1,
+    "six_issuer_tests_passed": true,
+    "three_loader_cases_failed": "Generated diagnostic Python string contained an unescaped newline; source syntax error, no accepted preexec results."
+  },
+  "correction": "Raw generated-source literal plus compile-before-trace check; no oracle weakened.",
+  "final": "Nine focused cases pass. Syscall accounting counts all %network calls; each traced case requires exactly one supervisor exec and zero candidate execs.",
+  "private_libraries_compiled": "Only a synthetic constructor fixture; no CLI/core/controller build."
+}

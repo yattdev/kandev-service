@@ -1,0 +1,31 @@
+{
+  "state": "PROPOSED_NOT_APPLIED_NOT_REGISTERED",
+  "selected_architecture": "Independent issuer verification anchor plus trusted controller-owned fixed-native preexec admission, available only after separately dispositioned launch/trust changes",
+  "changes": [
+    {
+      "component": "apps/backend/internal/common/nativeadmission (new)",
+      "effect": "Closed fixed local/read plans, opaque admitted child lease, versioned signed challenge response and executable/loader/environment policy digests. Parsing fields never grants authority."
+    },
+    {
+      "component": "apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux.go and native_binding_bridge_linux.go",
+      "effect": "Reuse existing authenticated original-peer and server-owned BindNativeCaller facts; add admitted-child registry and separately provisioned issuer signature. Existing unsigned v1 stays unqualified. No source-key/HMAC borrowing. Protected scope includes admitted-child kernel birth and canonical root/cwd binding digest; acquire/revalidate only through non-HTTP cached/held paths."
+    },
+    {
+      "component": "apps/backend/internal/agentctl/server/process (new fixed-native admission path)",
+      "effect": "Trusted launcher receives only closed fixed-mode request over existing authenticated controller control; revalidates exact original scope, registers exact child/incarnation before execution; direct fd-bound exec without a task shell and bounded external watchdog. No generic argv/URL/extra env. Exact original Review auth environment/filesystem/account-source view must remain held under opaque AuthViewID; unknown preservation stops, no controller-default environment or token copy."
+    },
+    {
+      "component": "scripts/kandev-agent-guard and controller launch bootstrap",
+      "effect": "Provide original launch-owned trusted preexec custody and immutable expected verifier/issuer policy to native child. This is NEW acquisition contract; current ordinary Review guard exec cannot supply it. Existing profile Specv1 and normal commands unchanged."
+    },
+    {
+      "component": "native internal/nativeexact currentBinding",
+      "effect": "Keep denial until independently provisioned expected anchor authenticates fresh scope/endpoint/admitted-child transcript before config; no envelope-provided trust root, flags/env/body/FD-number selector or sameUID shortcut."
+    }
+  ],
+  "premises_requiring_separate_disposition": [
+    "New narrowly scoped issuer/verifier provisioning is a trust change, not existing task HMAC authority. No key generation/distribution in this request except private non-authoritative tests.",
+    "Trusted fixed-native child preexec custody is a launch change. No supported original-recipient acquisition is shown in the current source, and retained-controller support is UNKNOWN.",
+    "If enabling it requires controller/actor replacement or original launch/bootstrap change, original-recipient/birth preservation cannot be assumed; a preserving alternative needs separate architectural disposition."
+  ]
+}

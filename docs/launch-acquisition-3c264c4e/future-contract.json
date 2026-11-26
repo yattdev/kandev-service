@@ -1,0 +1,29 @@
+{
+  "request": "3c264c4e-4711-45ca-9a87-5eaceeee0108",
+  "state": "PROPOSAL_REVIEWED_UNAPPLIED; ORIGINAL_ACQUISITION_NOT_QUALIFIED; NOT_INSTALLED",
+  "owner_command": null,
+  "LOCAL_READ": "NOT_ADMITTED",
+  "account_source_presence": "UNKNOWN",
+  "original_recipient_acquisition": "Not demonstrated under existing contracts. Actual retained-controller support/inputs not probed.",
+  "selected_alternative": "New independently provisioned issuer/verifier authority plus trusted controller-owned fixed-native preexec admission. Unapplied design, not a new grant.",
+  "premises_for_separate_disposition": [
+    "Issuer/verifier provisioning and isolation against sameUID/task/mount/shared-engine/ptrace access",
+    "Trusted fixed-native child preexec custody originating outside the task-controlled loader/environment",
+    "Original launch/birth preservation if a controller or guard admission change is required; no safe retrofit established"
+  ],
+  "owner": "Kandev launch/guard maintainer, then native-command/client maintainer",
+  "before_any_future_install": [
+    "Actual original-recipient acquisition integration qualified",
+    "Whole preexec/issuer/admission/journal/revocation/replay path independently reviewed",
+    "Full core/controller/guard/native all-hotfix build and preserving activation/rollback provenance",
+    "Separate Root exact operation binding"
+  ],
+  "conditional_later_acceptance": [
+    "One original-owner LOCAL with0HTTP; missing/ambiguous/refresh-required stops",
+    "Only later separate fixed HTTPS GET using original AuthSource and existing10s/16KiB/64KiB/noquery/body/redirect/retry/pagination budget"
+  ],
+  "no_generic_metadata_or_compaction_reapproval_requested": true,
+  "whole_invocation_HTTP": "LOCAL0; READ<=1 fixed provider GET including all issuer/admission/canonical/preexec/finalizer work. Non-HTTP acquisition only; internal HTTP/WS upgrades cannot be excluded.",
+  "original_auth_view": "Exact original Review auth environment/filesystem/account-source view must be held and preserved, not only precedence. Unknown custody or controller-default inputs => STOP.",
+  "protected_scope": "Include admitted-child kernel birth and server-derived canonical root/cwd context digest, checked against held child/workingdir state."
+}

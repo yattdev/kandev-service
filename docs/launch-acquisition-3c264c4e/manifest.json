@@ -1,0 +1,54 @@
+{
+  "README.md": {
+    "bytes": 15672,
+    "sha256": "f1a1f506edfa8b6b3fa0ae132dd5b0ed564cdfff7faf5f2401e3694ea59e7e78"
+  },
+  "fixture-discoveries.json": {
+    "bytes": 604,
+    "sha256": "c77b9f00156355badca9fbacc5eb047d6aa58f203c60c988e6af8763d2488eb2"
+  },
+  "focused.stderr": {
+    "bytes": 1399,
+    "sha256": "5d3bf73c309a61ad8a8773f69b3572182fd9c85db64a5913a396733cd50ddce1"
+  },
+  "focused.stdout": {
+    "bytes": 1367,
+    "sha256": "7663c70992cb9998aa8b318f8156d1dbdaa3754192582ac6cd8ea2c3dc9a27b6"
+  },
+  "future-contract.json": {
+    "bytes": 2273,
+    "sha256": "e124d9733b5a965ec53b1422f06917693511a5cc03167b2f7c0c4d9f61c3a21c"
+  },
+  "independent-review.json": {
+    "bytes": 2760,
+    "sha256": "cdf229d3bf04b5fd4aa3a7a8e61fbd6df96d70e4e4d764a8d384a9565018db1c"
+  },
+  "loader-observations.json": {
+    "bytes": 1615,
+    "sha256": "fe42a9733fe4de69b37d8f36558ba27d4af90d4e3b40075482782d0c28c0a0e3"
+  },
+  "preservation.json": {
+    "bytes": 1692,
+    "sha256": "828d129c7645f125f5faf3ad23ea2c6f97f86e4f3e81cc686363a7babbda8730"
+  },
+  "proposed-interface.diff.txt": {
+    "bytes": 3162,
+    "sha256": "9bc03c63705c74ef9c214e9efd0d5ee7e4753648345ff49db2ce1a0cd0326aa6"
+  },
+  "source-change-map.json": {
+    "bytes": 3069,
+    "sha256": "00e64418a89c56080bed5dcf15f8005c81aae48ac80ea1cb0990860677fc17af"
+  },
+  "source-provenance.json": {
+    "bytes": 2589,
+    "sha256": "50191e5de456d29b7d2cbc937c5c4932f6d88b1d7b16946d9bad2682bc41a946"
+  },
+  "tests.json": {
+    "bytes": 2215,
+    "sha256": "035e414e8beb2d73ea933f359231cc506ae11f3597f297d4748a3f2ad951ac00"
+  },
+  "validation.json": {
+    "bytes": 884,
+    "sha256": "86c397f8ee248934dad819d79bdfd3f5e040637f9f6d34fb69bd3b7d0ba12b98"
+  }
+}
