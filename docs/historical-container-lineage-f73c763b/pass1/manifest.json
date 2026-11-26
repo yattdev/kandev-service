@@ -1,0 +1,26 @@
+{
+  "README.md": {
+    "bytes": 10331,
+    "sha256": "8e5e351aea25520d1f206398a4bfc22a9e43a4362bcdada4753b3335b5f4de96"
+  },
+  "future-contract.json": {
+    "bytes": 1585,
+    "sha256": "04accd6911b40caa62d06a6d164fe4a59788a596643d48a186141b5054fb2797"
+  },
+  "independent-review.json": {
+    "bytes": 2317,
+    "sha256": "8d19230d09676e3692200b71e6c5b0f16b698cc0ec6c5e6b1a7776f9fd409bfb"
+  },
+  "preservation.json": {
+    "bytes": 1060,
+    "sha256": "032390e20922dffcffcf4b3d26f3705cc914432fd26325abbb59d6c8a82ee745"
+  },
+  "source-coverage.json": {
+    "bytes": 3375,
+    "sha256": "d495ff4caf0b74f31ef66f88f7e15b5e3596f5f2acc20e58df9c9d684529a304"
+  },
+  "validation.json": {
+    "bytes": 1075,
+    "sha256": "318f7d1e2174fdda7cfb85ca36197cc30f369ea12627580d71fa6a3d22b11502"
+  }
+}

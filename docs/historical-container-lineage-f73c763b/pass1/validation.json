@@ -1,0 +1,19 @@
+{
+  "request": "f73c763b-6a94-4af5-b0ea-891a40c0ecaa",
+  "escalation": "pass1",
+  "checks": {
+    "parent_evidence_manifest": "13/13 byte counts and SHA256 pins verified",
+    "current_local_source_and_control_pins": "10/10 matched",
+    "evidence_json": "parsed successfully",
+    "deployment_branch": "main",
+    "preexisting_index": "empty before requested evidence staging",
+    "source_implementation_or_protected_record_changes": false,
+    "new_actual_audit_reads": 0,
+    "new_private_test_or_build_runs": 0,
+    "prior_135_controls_14_characterizations_required_origin_RED": "retained unchanged; historical results, not rerun or reclassified",
+    "four_historical_ID_lineage": "UNKNOWN, unchanged parent snapshot",
+    "requested_registered_clone_selection": "source-compatible narrowing only; not physical peer cwd, native provenance or live permission",
+    "acceptance_argv": null
+  },
+  "verification_scope": "Local source/evidence hash and JSON validation only; independent reviewers assess semantics/security without data re-read. No test execution claim."
+}

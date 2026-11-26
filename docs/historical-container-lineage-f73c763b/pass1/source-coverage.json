@@ -1,0 +1,54 @@
+{
+  "deployment_parent": "fad2aad9a5da9b8f71431153fd2cbcaeed2e21fb",
+  "deployment_branch": "main",
+  "platform_primary_HEAD": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "source_sha256": {
+    "scripts/kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96",
+    "scripts/kandev-agent-docker-broker": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+    "scripts/kandev-agent-docker-operations.py": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+    "scripts/kandev-task-preview-broker.py": "f6122491786359b4b6f6e6abb9eb3c1931d4243f3bf574881d2b1e1db0c22124",
+    "docker-host-path-wrapper.sh": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "docs/historical-container-lineage-f73c763b/audit-collector.py.txt": "48f283ce034dd4a0d17bf5f2047ca47576fa9d1939f64218de0662ce913f86c2"
+  },
+  "sources": {
+    "compose_audit": {
+      "source_path": "/data/logs/agent-compose-audit.jsonl",
+      "existing_audit": "Already completed ONEdeclareddefault stablefile snapshot; not reread",
+      "fields": "root/cwd/project/auditdecision/result, noTaskUUID/nativecontainerID",
+      "outcome": "All4UNKNOWN, no global absence"
+    },
+    "worker_native_ledger": {
+      "source_path": "/data/test-workers/<jobUUID>.json",
+      "genuine_writer": "Runner.create1694 captures exact64hex native create return, stores containers[role].id; Ledger.save1480 writes supervisor-instance/jobUUID metadata",
+      "identity": "Protected launch-derived worker owner includes task/workspace/session/incarnation/execution; root path is conditional, not a guaranteed Compose clone binding",
+      "contract": "Dedicated kandev-tw role/helper/VM with worker policy/source/argv hashes, no ordinaryComposeproject/rawmodel/service assignment",
+      "selector_gap": "FourcontainerIDs do not supply exactjobUUID mapping. No supplied protected sourceindex or recordkey. Ledger.jobs enumerates crossjob records.",
+      "mutation_risk": "Ledger constructor mkdir/maycreateinstance; Runner/service lifecycle can save/prune/recover. None invoked.",
+      "actual_record_read": false,
+      "outcome": "OUT_OF_CONTRACT_SOURCE_SCHEMA; per-IDUNKNOWN, no nonworker/absence claim"
+    },
+    "preview_store": {
+      "source_path": "/run/kandev-task-preview/manifest.json",
+      "scope": "Private grant/ticket contract; explicit N391 read exclusion, not general historical assignment",
+      "actual_record_read": false
+    },
+    "models_and_claims": {
+      "scope": "Protected current root/cwd/project model relation, not historical nativeID or TaskUUID producer",
+      "actual_record_read": false
+    },
+    "images_networks_other_records": {
+      "scope": "Different resourceclass, no transfer to ordinarycontainer assignment",
+      "actual_record_read": false
+    },
+    "standard_transport": {
+      "scope": "Byte forwarding without request/response logging; not a durable nativecompletion writer",
+      "actual_record_read": false
+    },
+    "task_DB_owner_captures_engine_events": {
+      "scope": "Explicitly excluded; no broadsearch or queries",
+      "actual_record_read": false
+    }
+  },
+  "no_new_host_data_audit_or_ledger_or_db_or_ticket_or_actor_or_Engine_read": true,
+  "canonical_base": "Prior retained verifiedupstream provenance; no newworktree/fetch, no upstream-only classification"
+}

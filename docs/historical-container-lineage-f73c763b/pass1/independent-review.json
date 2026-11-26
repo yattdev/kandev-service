@@ -1,0 +1,37 @@
+{
+  "request": "f73c763b-6a94-4af5-b0ea-891a40c0ecaa",
+  "reviewed_sha256": {
+    "README.md": "8e5e351aea25520d1f206398a4bfc22a9e43a4362bcdada4753b3335b5f4de96",
+    "source-coverage.json": "d495ff4caf0b74f31ef66f88f7e15b5e3596f5f2acc20e58df9c9d684529a304",
+    "preservation.json": "032390e20922dffcffcf4b3d26f3705cc914432fd26325abbb59d6c8a82ee745",
+    "future-contract.json": "04accd6911b40caa62d06a6d164fe4a59788a596643d48a186141b5054fb2797"
+  },
+  "reviews": [
+    {
+      "reviewer": "/root/binding_producer_70dc",
+      "role": "independent semantic and assignment-contract review",
+      "verdict": "PASS_SCOPED_EVIDENCE_ONLY",
+      "blocking_findings": [],
+      "findings": [
+        "Worker native creation response and protected task owner are genuine for the worker resource class.",
+        "No exact job selector or ordinary Compose model/project/service assignment lineage is established.",
+        "Requested registered tuple semantics do not establish physical cwd, original task identity, native origin or current permission.",
+        "All four results remain UNKNOWN; the separately dispositioned current-custody alternative is not historical backfill."
+      ]
+    },
+    {
+      "reviewer": "/root/review_e880",
+      "role": "independent security and integration-boundary review",
+      "verdict": "PASS_SCOPED_EVIDENCE_ONLY",
+      "blocking_findings": [],
+      "findings": [
+        "No ledger enumeration, mutating constructor or exact-key inference is justified by the supplied IDs.",
+        "Historical root/taskUUID/full-ID selectors remain unchanged; no absence or nonworker inference follows.",
+        "Caller-selection qualification remains separate from historical lineage and whole-route qualification.",
+        "No production reader, new assignment, installation or acceptance is approved."
+      ]
+    }
+  ],
+  "execution_scope": "Both reviewers read only the four pinned local evidence files in this final review and referenced their earlier public-source review. Neither repeated the actual audit, read protected data, ran tests/builds, edited files or accessed a target.",
+  "approval_limit": "Source/evidence security and semantic qualification only; no general reader, protected provenance writer, live grant, current owner acceptance or installation qualification."
+}

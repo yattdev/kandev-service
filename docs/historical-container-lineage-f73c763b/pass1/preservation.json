@@ -1,0 +1,16 @@
+{
+  "original_audit_record_sha256": "ae31d6545692c2c8aacef033430b170064b5a2999e24a8b5a57014fc03bad416",
+  "original_scope_collector_sha256": "48f283ce034dd4a0d17bf5f2047ca47576fa9d1939f64218de0662ce913f86c2",
+  "original_finite_audit_not_rerun": true,
+  "original_per_ID_results": "All4UNKNOWN carried forward, not refreshed",
+  "parent_evidence_manifest_verified": true,
+  "source_only_scope_disposition_unchanged": true,
+  "prior_135_controls_and_14_characterizations_requiredRED": "Unchanged source/evidence, not rerun/promoted",
+  "test_container_provenance_sha256": "22b71e0597123dfa45e5aea29e7f2c362a0678d74e57b692456a805bf8234e91",
+  "other_source_hashes": {
+    "scripts/kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+    "tests/test-launch-acquisition-contract.py": "0707d7b40300ef4778207f3b710c8544c2869154cf8cca3e3df7237b45ac4e41",
+    "tests/test-native-issuer-startup.py": "05b08ea754b6da4c308329870aa81b6dd4691ef22f0986146ad6975e258c217e"
+  },
+  "new_tests_builds_producers_readers_or_installation": 0
+}

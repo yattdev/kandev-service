@@ -1,0 +1,16 @@
+{
+  "request": "f73c763b-6a94-4af5-b0ea-891a40c0ecaa",
+  "state": "ALL4_HISTORICAL_LINEAGE_UNKNOWN; REQUESTED_SCOPE_SOURCE_QUALIFIED; GENERAL_READER_NOT_QUALIFIED; NOT_INSTALLED",
+  "acceptance_argv": null,
+  "original4branch": "STOPPED; NOT_ADMITTED",
+  "actual_new_record_reads": 0,
+  "original_actual_audit": "Retained one stable snapshot/result; not rerun or broadened",
+  "source_coverage_new_finding": "Worker ledger genuinely captures native IDs/task owner for worker roles; not ordinary Compose model/project/service assignment. No exact job UUID/index supplied, no scan/read.",
+  "scope_selector": "Retain original exact root+taskUUID+fullIDs; root authority not historical task mapping, no root-only relaxation",
+  "requested_clone_semantics": "Compatible narrowing under existing rootHMAC + exact protected registeredtuple/allowlist; no physicalcwd guarantee, UUID/currentcaller/nativeorigin proof or live grant",
+  "next_input_owner": "Deployment Docker-broker creation/identity maintainer",
+  "next_input": "Existing independently qualified exact native completion/authorized-assignment record with correct original subject and ordinary Compose tuple; otherwise separately disposition changed current-custody assignment premise, no backfill",
+  "worker_exact_key": "If independently provided and separately admitted, could support only own worker-record proof subject to custody; not automatic ordinary Compose clearance",
+  "new_source_producer_reader_registration_assignment_or_installation": false,
+  "global_absence_or_nonworker_or_currentownership_inferred": false
+}
