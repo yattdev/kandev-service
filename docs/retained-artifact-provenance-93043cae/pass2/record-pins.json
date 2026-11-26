@@ -1,0 +1,34 @@
+{
+  "scripts/kandev-safe-deploy": {
+    "bytes": 9904,
+    "sha256": "8445b9cb4c333299dfa4c75a760a13089b5ebf4759f2e9ddf00bfdd35f61d41f"
+  },
+  "scripts/kandev-build-release": {
+    "bytes": 455,
+    "sha256": "02345e3d45afe32120d3816eed4cb85fb7a8e52ce72cade7aa3ee7872fd522e8"
+  },
+  "tests/test-release-binaries.sh": {
+    "bytes": 1335,
+    "sha256": "82587a615556c601e6a0a6aa8bfbabc4fda042a1deb4711c0f708e6c053c7d2e"
+  },
+  "Dockerfile.local": {
+    "bytes": 22440,
+    "sha256": "43ad541922b841f322cb886a398a226962ce92a6a5d388c1e72b2514ee85fda4"
+  },
+  "docker-compose.override.yml": {
+    "bytes": 8678,
+    "sha256": "7a868b65c43def471197e65a49c55df24964ffd4ec84b016dc414ada0045a354"
+  },
+  ".dockerignore": {
+    "bytes": 15,
+    "sha256": "d8e8066735285f98fffb632715522b26ba428d74794aa99a513e3600160e2a3f"
+  },
+  "docs/installation-claim-ea8931e5/current-pins.json": {
+    "bytes": 2033,
+    "sha256": "1208eaa4ed366bf5d0b73f81e352cb5cf7dd07f659ba36fd412a0512db9ab55e"
+  },
+  "docs/test-worker-combined-evidence/installation.json": {
+    "bytes": 8153,
+    "sha256": "3a9fca469a508930fbb3a7159ff7fb26ce7b610d7b7117214e7b7fa78dd7f0b1"
+  }
+}

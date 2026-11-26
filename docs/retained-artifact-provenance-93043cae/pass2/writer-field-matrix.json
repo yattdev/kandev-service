@@ -1,0 +1,41 @@
+{
+  "safe_deploy": {
+    "source": "scripts/kandev-safe-deploy",
+    "records": [
+      "captured rollback image ID",
+      "candidate/active/accepted image IDs",
+      "HTTP readiness outcome",
+      "guard match and runtime-preflight outcome"
+    ],
+    "not_recorded_by_deploy_log": [
+      "core/controller artifact pair hashes",
+      "complete source/tree/patch/toolchain/dependency/asset build manifest",
+      "immutable build execution identity",
+      "original execution registration coverage"
+    ],
+    "log": "Default log is mixed with preflight and backend output; it was not opened in this pass. No log path or actual override was probed."
+  },
+  "build_release": {
+    "source": "scripts/kandev-build-release",
+    "records": "Passes selected image ID as BASE_IMAGE_ID argument/label association",
+    "not_a_build_receipt": true
+  },
+  "release_binary_test": {
+    "source": "tests/test-release-binaries.sh",
+    "source_policy": "Compares3hashes to selected upstream image and backend version, then prints success version",
+    "run_here": false,
+    "durable_immutable_pair_build_manifest_produced_by_script": false
+  },
+  "dockerfile": {
+    "sources": [
+      "Dockerfile.local",
+      "docker-compose.override.yml",
+      ".dockerignore"
+    ],
+    "source_policy": "Mutable latest FROM with base-id cache/label input; retired overlays excluded. Build source alone is not actual execution attestation."
+  },
+  "worker_installation": {
+    "record": "docs/test-worker-combined-evidence/installation.json",
+    "qualification": "Scoped worker/Python module installation record; not complete original deployment actor registration history. No worker grant or lease was read from a live service."
+  }
+}

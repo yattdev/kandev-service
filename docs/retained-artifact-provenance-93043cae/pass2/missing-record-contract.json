@@ -1,0 +1,32 @@
+{
+  "kind": "REQUIREMENTS_ONLY_NOT_ATTESTATION",
+  "record1": {
+    "owner": "Kandev release/build-artifact maintainer with deployment artifact custody",
+    "required": [
+      "exact backend6d234280/native933d38c1 hashes",
+      "accepted immutable output image and actual build execution identity, with descriptor types kept distinct",
+      "full source commit/tree/all patches plus localpluginsdk/dependencies and embedded assets",
+      "exact trusted compiler/toolchain inputs/tags/flags",
+      "independently authoritative custody/verification of record, not a newly written self-assertion"
+    ],
+    "helper": "Account for98d7dba4 only if required by claimed execution/build path"
+  },
+  "record2": {
+    "owner": "Kandev orchestrator/lifecycle maintainer",
+    "required": [
+      "original execution/incarnation/generation/birth to matching pair/protocol admission binding",
+      "complete gap-aware registration coverage before first relevant foreground/background/detached admission and afterward",
+      "all relevant admission paths and preserving reversible lease with revalidation/revocation/release",
+      "actual retained incarnation not inferred from current file path, date, empty snapshot or endpoint presence"
+    ]
+  },
+  "availability": "UNKNOWN outside inspected public static records",
+  "cannot_substitute": [
+    "deployment health/image labels",
+    "worker installer commit or scoped worker leases",
+    "embedded linker strings/buildIDs/dependency sums alone",
+    "later observer or post-hoc file match",
+    "payload/body boolean or fabricated historical approval"
+  ],
+  "new_approval_or_certificate_issued": false
+}

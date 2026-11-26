@@ -1,0 +1,16 @@
+{
+  "record": "docs/test-worker-combined-evidence/installation.json",
+  "installer_source_commit": "83ee6abf791faeb8d3cd1bd09780fd05ab55342e",
+  "backend_artifact_sha256": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+  "historical_before_image_field": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+  "historical_after_image_field": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+  "before_after_image_fields_equal": true,
+  "separate_public_file_observation_pair": {
+    "backend": "6d234280b9f0b757e6a2f12ab7d1708ba79cb3440faed9f0e28a1e6db855bf8b",
+    "agentctl": "933d38c1551698c7bd761710d91d00dd2c30f2adaf992858a771609435aa0917"
+  },
+  "semantics": "Historical record co-reporting only. Installer source is Python worker revision, not core build source. Does not certify native pair in accepted image, full build run/source, retained incarnation or original-admission coverage.",
+  "accepted_image_build_attestation": false,
+  "original_admission_coverage_attestation": false,
+  "historical_process_descriptor_owner_policy_payloads_in_this_evidence": false
+}

@@ -1,0 +1,18 @@
+{
+  "request": "93043cae-695e-403b-b2da-cd5079392665",
+  "outcome": "C_MISSING_IMMUTABLE_BUILD_AND_ORIGINAL_ADMISSION_RECORDS",
+  "retained_capability": "UNKNOWN",
+  "proven_compatible": false,
+  "proven_incompatible_or_endpoint_absent": false,
+  "live_command": null,
+  "activation_recipe": null,
+  "next_static_input": "Independently authoritative exact pair/output build record from release/build-artifact maintainer; original-admission binding/coverage record from orchestrator/lifecycle maintainer. New historical image co-report does not certify either.",
+  "later_gates": [
+    "Matching-source/protocol and actual historical-coverage independent review",
+    "Completed-result Store/journal and all normal/startup/native/already-admitted fences",
+    "All-hotfix preserving build/activation/rollback provenance and review",
+    "Separate Root exact future operation binding"
+  ],
+  "already_completed_compaction": "Preserve supplied168595B result. Linkage/fullsettlement UNKNOWN. Never repeat payload to obtain a receipt.",
+  "scope": "No new source writer, artifact execution, fetch/build, target probe or installation."
+}

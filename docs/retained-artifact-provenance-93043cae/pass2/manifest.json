@@ -1,0 +1,38 @@
+{
+  "README.md": {
+    "bytes": 9523,
+    "sha256": "115d208064392fedcf9a2d4fe64a15e5c8a446635d76588211b9a464840436ad"
+  },
+  "future-qualification.json": {
+    "bytes": 1132,
+    "sha256": "d042137adf15ea50f79322ac37b60d9335fa0c8cc97862afe47c198810cb02d2"
+  },
+  "historical-image-association.json": {
+    "bytes": 1143,
+    "sha256": "c83ff3719d177436883cddcd8de0c5ae773dcb89bc55ccee25e121b2ec067d94"
+  },
+  "independent-review.json": {
+    "bytes": 1217,
+    "sha256": "7c19f0631d9a7f65a758f2ca1b4a5a9aa84000eb4861bdba598103ef4efa90d7"
+  },
+  "missing-record-contract.json": {
+    "bytes": 1656,
+    "sha256": "d2ab6dd225e2349a00d134a1dc002be125c006bf96a4d4a06382ebbcdd74af4d"
+  },
+  "preservation.json": {
+    "bytes": 1357,
+    "sha256": "d3da349d84140135749ef4140ed6ddbc9e3ca3ea18b6ae7e45fed6e91fe3ca1a"
+  },
+  "record-pins.json": {
+    "bytes": 1147,
+    "sha256": "15d51ff44f522d467dd32a0c86d3eefc64aeaf474f2cbfe911c5f06446da9491"
+  },
+  "validation.json": {
+    "bytes": 812,
+    "sha256": "4c783bb14d7e81062f2e4552f9a400ff1e44e4bced3ce8566b3490f08410c73e"
+  },
+  "writer-field-matrix.json": {
+    "bytes": 1722,
+    "sha256": "ac6a64c23ff656586c63473c5cbbc7851f4eae03f304515e7d5463b6e249a4b3"
+  }
+}
