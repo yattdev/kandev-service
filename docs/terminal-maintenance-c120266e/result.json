@@ -1,0 +1,42 @@
+{
+  "request_id": "c120266e-5f09-424f-bde0-0257e5c3c672",
+  "historical_incident": "45c4aa61-ca64-4469-be35-2f081b54918e",
+  "historical_result_unchanged": "BLOCKED",
+  "status": "BLOCKED",
+  "scope": "new source implementation and qualification, no live activation",
+  "source_commit": "8b1ce5bf7c1ca2e57c8e4298e75060f83eb4f7ff",
+  "canonical_base": "f675a554a5b984cdb6d141c6e9f6a91e50d33694",
+  "canonical_remote": "https://github.com/kdlbs/kandev.git",
+  "canonical_fetch_and_ls_remote_verified": true,
+  "implemented": [
+    "strict source-only request/auth/proof engine",
+    "exact original binding and short custody fence requirements",
+    "canonical full-settlement and actual reservation receipt qualification",
+    "stable operation CAS ownership; duplicate/concurrent/unknown phases never resend",
+    "closed nonsecret error codes; journal/audit/rollback integration contract"
+  ],
+  "not_implemented_or_qualified": [
+    "production original-controller complete background custody lease",
+    "production atomic domain/queue journal adapter with normal admission fence",
+    "actual authenticated maintainer route wiring and independent semantic integration review",
+    "preserving installation/handover for unchanged original process identities"
+  ],
+  "new_engine_tests": 28,
+  "named_tests_including_subcases": 59,
+  "race_detector": "pass",
+  "go_vet": "pass",
+  "existing_orchestrator_focused_test": "pass",
+  "normal_hooks": "pass; both active, no bypass",
+  "adapters_in_tests": "synthetic only; no real transaction integration claim",
+  "current_background_or_detached_work_absence_proven": false,
+  "source_candidate_is_recovery": false,
+  "installed": false,
+  "target_operations": 0,
+  "actual_owner_acceptance": false,
+  "source_product_changes": false,
+  "backend_broker_module_replacement": false,
+  "task_session_queue_runtime_mutations": 0,
+  "external_publication_attempts": 0,
+  "existing_owner": "Kandev orchestrator/lifecycle maintainer",
+  "finite_next_action": "Review the frozen source/contract, establish genuine controller custody and atomic-domain adapters and a preserving exposure plan; Root then separately binds one exact original-entry operation and verifies canonical full settlement, linked compaction receipt and complete current plan under200000 bytes."
+}

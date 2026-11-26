@@ -1,0 +1,10 @@
+{
+  "commit": "8b1ce5bf7c1ca2e57c8e4298e75060f83eb4f7ff",
+  "canonical_base": "f675a554a5b984cdb6d141c6e9f6a91e50d33694",
+  "branch": "support/terminal-reconcile-c120266e",
+  "worktree": "/home/ayattara/Code/kandev-source/.support-worktrees/terminal-reconcile-c120266e",
+  "patch_sha256": "a8ee157e93c9e7a7b56e6683fb1767132e25a4454ba925a30864038d3fe08776",
+  "existing_canonical_files_modified": false,
+  "installed": false,
+  "independent_semantic_review": "pending; normal source hooks passed"
+}

@@ -1,0 +1,18 @@
+{
+  "README.md": "0a63d51dfbbde681607fcfb4f5e861ad2704f264c008cc02e88f331cb24e5f5a",
+  "activation-contract.md": "3fdf0ce5b93225d9de0f2bcc24790891d8ed5e3ddfe0785a2e1f7ca3733baf91",
+  "backend-integration-check.txt": "b59cd73275b4d42ebb11b890c9146266e0a5bc970677015ac8ddbba558a10013",
+  "cas-red.txt": "e05ac6d35658222eed635cf66111cd5e5c729690adde8c6b15fff9cee536cf5b",
+  "engine-tests.txt": "e2c1f2be09673a0c6d8fb1050f8c8547b57d4556ebb699b2a17fa30d45ae127d",
+  "final-vet.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "future-request-template.json": "a8311669c086755458a9629a50128c27c21d42bf15a1443e0dd1e4ab555ba8c4",
+  "hook-receipt.json": "e7ef8e026617f16d40a82e804884c63b6b4a267652b571cfa58b9dc255b69650",
+  "installed-provenance.json": "66545af210fdd937000fb8f19764b6aa4c76c4a98ca5f738ea33b799a5829120",
+  "red.txt": "2aaa19fcbce877ee5815da1a2bed403f056f9591de19ccf5d5b2f53e7de5889f",
+  "result.json": "0adf5df710a1386b140cd9473c48c96bb2bd96acdc506e566edad6c62c383675",
+  "source-candidate.patch": "a8ee157e93c9e7a7b56e6683fb1767132e25a4454ba925a30864038d3fe08776",
+  "source-commit-hooks-2.txt": "e1397932ed7bcdf3e37770986c9f913a1988af00c210f9c5532ac7d73f481e57",
+  "source-commit.json": "26a55f9df9afe298cc7c8021eaf175c4175818b3f63865b51251fdc02865357e",
+  "source-file-hashes.json": "b8fb202316be4e74a88894f2e64ba7e7a837e2f773bb565a4102379a756ccc9f",
+  "spec.md": "81fb1d40243c388abd87a0badd078cdbb08c15ddd35b8218fa6c1707bf158cf1"
+}

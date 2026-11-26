@@ -1,0 +1,4 @@
+# github.com/kandev/kandev/internal/orchestrator/terminalmaintenance [github.com/kandev/kandev/internal/orchestrator/terminalmaintenance.test]
+internal/orchestrator/terminalmaintenance/engine_test.go:4:22: (&Engine{}).Run undefined (type *Engine has no field or method Run)
+FAIL	github.com/kandev/kandev/internal/orchestrator/terminalmaintenance [build failed]
+FAIL

@@ -1,0 +1,120 @@
+=== RUN   TestMissingAdaptersNeverCreateAuthority
+--- PASS: TestMissingAdaptersNeverCreateAuthority (0.00s)
+=== RUN   TestExactOperationAcceptsOneOriginalEntry
+--- PASS: TestExactOperationAcceptsOneOriginalEntry (0.00s)
+=== RUN   TestAuthenticatedRoleAndCallerAreRequired
+--- PASS: TestAuthenticatedRoleAndCallerAreRequired (0.01s)
+=== RUN   TestStrictSchemaRejectsAuthorityAndDuplicateKeys
+--- PASS: TestStrictSchemaRejectsAuthorityAndDuplicateKeys (0.00s)
+=== RUN   TestEveryBindingFieldIsFenced
+=== RUN   TestEveryBindingFieldIsFenced/CallerTaskID
+=== RUN   TestEveryBindingFieldIsFenced/CallerSessionID
+=== RUN   TestEveryBindingFieldIsFenced/WorkspaceID
+=== RUN   TestEveryBindingFieldIsFenced/TaskID
+=== RUN   TestEveryBindingFieldIsFenced/SessionID
+=== RUN   TestEveryBindingFieldIsFenced/ProfileID
+=== RUN   TestEveryBindingFieldIsFenced/ExecutionID
+=== RUN   TestEveryBindingFieldIsFenced/IncarnationID
+=== RUN   TestEveryBindingFieldIsFenced/HarnessGeneration
+=== RUN   TestEveryBindingFieldIsFenced/PromptGeneration
+=== RUN   TestEveryBindingFieldIsFenced/StreamID
+=== RUN   TestEveryBindingFieldIsFenced/SubmissionID
+=== RUN   TestEveryBindingFieldIsFenced/TerminalTurnID
+=== RUN   TestEveryBindingFieldIsFenced/TerminalSequence
+=== RUN   TestEveryBindingFieldIsFenced/WakeupTurnID
+=== RUN   TestEveryBindingFieldIsFenced/QueueEntryID
+=== RUN   TestEveryBindingFieldIsFenced/QueuePosition
+=== RUN   TestEveryBindingFieldIsFenced/QueuePayloadSHA256
+=== RUN   TestEveryBindingFieldIsFenced/RootIdentitySHA256
+=== RUN   TestEveryBindingFieldIsFenced/ControllerBirthSHA256
+=== RUN   TestEveryBindingFieldIsFenced/AgentBirthSHA256
+=== RUN   TestEveryBindingFieldIsFenced/PolicyRevisionSHA256
+--- PASS: TestEveryBindingFieldIsFenced (0.02s)
+    --- PASS: TestEveryBindingFieldIsFenced/CallerTaskID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/CallerSessionID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/WorkspaceID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/TaskID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/SessionID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/ProfileID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/ExecutionID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/IncarnationID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/HarnessGeneration (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/PromptGeneration (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/StreamID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/SubmissionID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/TerminalTurnID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/TerminalSequence (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/WakeupTurnID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/QueueEntryID (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/QueuePosition (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/QueuePayloadSHA256 (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/RootIdentitySHA256 (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/ControllerBirthSHA256 (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/AgentBirthSHA256 (0.00s)
+    --- PASS: TestEveryBindingFieldIsFenced/PolicyRevisionSHA256 (0.00s)
+=== RUN   TestEveryRuntimeProofIsRequired
+=== RUN   TestEveryRuntimeProofIsRequired/NativeCompleted
+=== RUN   TestEveryRuntimeProofIsRequired/NativeAcknowledged
+=== RUN   TestEveryRuntimeProofIsRequired/ForegroundIdle
+=== RUN   TestEveryRuntimeProofIsRequired/NoAcceptedSuccessor
+=== RUN   TestEveryRuntimeProofIsRequired/OrphanWakeupProven
+=== RUN   TestEveryRuntimeProofIsRequired/NoCancelResetRoute
+=== RUN   TestEveryRuntimeProofIsRequired/OriginalBirthVerified
+=== RUN   TestEveryRuntimeProofIsRequired/BackgroundCoverageComplete
+=== RUN   TestEveryRuntimeProofIsRequired/UnregisteredWorkAbsent
+--- PASS: TestEveryRuntimeProofIsRequired (0.01s)
+    --- PASS: TestEveryRuntimeProofIsRequired/NativeCompleted (0.00s)
+    --- PASS: TestEveryRuntimeProofIsRequired/NativeAcknowledged (0.00s)
+    --- PASS: TestEveryRuntimeProofIsRequired/ForegroundIdle (0.00s)
+    --- PASS: TestEveryRuntimeProofIsRequired/NoAcceptedSuccessor (0.00s)
+    --- PASS: TestEveryRuntimeProofIsRequired/OrphanWakeupProven (0.00s)
+    --- PASS: TestEveryRuntimeProofIsRequired/NoCancelResetRoute (0.00s)
+    --- PASS: TestEveryRuntimeProofIsRequired/OriginalBirthVerified (0.00s)
+    --- PASS: TestEveryRuntimeProofIsRequired/BackgroundCoverageComplete (0.00s)
+    --- PASS: TestEveryRuntimeProofIsRequired/UnregisteredWorkAbsent (0.00s)
+=== RUN   TestTerminalAckAndProjectionMustBeExact
+--- PASS: TestTerminalAckAndProjectionMustBeExact (0.01s)
+=== RUN   TestQueuePresenceWithoutAdmissionNeverCommits
+--- PASS: TestQueuePresenceWithoutAdmissionNeverCommits (0.00s)
+=== RUN   TestStaleOrUnknownSnapshotNeverCommits
+--- PASS: TestStaleOrUnknownSnapshotNeverCommits (0.00s)
+=== RUN   TestUnknownBackgroundCoverageNeverMeansEmpty
+--- PASS: TestUnknownBackgroundCoverageNeverMeansEmpty (0.01s)
+=== RUN   TestVerifiedLiveDetachedRegistrationsAreRetained
+--- PASS: TestVerifiedLiveDetachedRegistrationsAreRetained (0.00s)
+=== RUN   TestUnqualifiedCanonicalOrReservationReceiptNeverDispatches
+--- PASS: TestUnqualifiedCanonicalOrReservationReceiptNeverDispatches (0.01s)
+=== RUN   TestCommitCrashBeforePublicationLeavesNoReceipt
+--- PASS: TestCommitCrashBeforePublicationLeavesNoReceipt (0.00s)
+=== RUN   TestCommitCrashAfterPublicationDoesNotReplay
+--- PASS: TestCommitCrashAfterPublicationDoesNotReplay (0.00s)
+=== RUN   TestChangedLeaseAfterCommitNeverDispatches
+--- PASS: TestChangedLeaseAfterCommitNeverDispatches (0.00s)
+=== RUN   TestExpiredLeaseDuringDispatchClaimNeverDispatches
+--- PASS: TestExpiredLeaseDuringDispatchClaimNeverDispatches (0.00s)
+=== RUN   TestDispatchClaimCrashOrMismatchNeverDispatches
+--- PASS: TestDispatchClaimCrashOrMismatchNeverDispatches (0.00s)
+=== RUN   TestDeliveryUnknownNeverRetries
+--- PASS: TestDeliveryUnknownNeverRetries (0.00s)
+=== RUN   TestDeliveryIdentityMustMatchOriginalClaim
+--- PASS: TestDeliveryIdentityMustMatchOriginalClaim (0.01s)
+=== RUN   TestAcceptanceWriteCrashDoesNotResend
+--- PASS: TestAcceptanceWriteCrashDoesNotResend (0.00s)
+=== RUN   TestRepeatedOperationIsLookupOnly
+--- PASS: TestRepeatedOperationIsLookupOnly (0.00s)
+=== RUN   TestOperationIDCannotChangeBinding
+--- PASS: TestOperationIDCannotChangeBinding (0.00s)
+=== RUN   TestDependencyExceptionsNeverLeak
+--- PASS: TestDependencyExceptionsNeverLeak (0.00s)
+=== RUN   TestCancelledOperationDoesNotBegin
+--- PASS: TestCancelledOperationDoesNotBegin (0.00s)
+=== RUN   TestCommitCASRecognizesReplayDespiteStaleLookup
+--- PASS: TestCommitCASRecognizesReplayDespiteStaleLookup (0.00s)
+=== RUN   TestUnverifiedRegistrationNeverBecomesSettled
+--- PASS: TestUnverifiedRegistrationNeverBecomesSettled (0.00s)
+=== RUN   TestRuntimeRevisionAndRegistryCannotChangeDuringLease
+--- PASS: TestRuntimeRevisionAndRegistryCannotChangeDuringLease (0.01s)
+=== RUN   TestConcurrentSameOperationHasOneDelivery
+--- PASS: TestConcurrentSameOperationHasOneDelivery (0.00s)
+PASS
+ok  	github.com/kandev/kandev/internal/orchestrator/terminalmaintenance	1.138s

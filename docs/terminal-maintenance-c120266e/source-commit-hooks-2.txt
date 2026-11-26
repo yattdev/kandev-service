@@ -1,0 +1,35 @@
+Harness file lint........................................................Passed
+Documentation catalog validation.........................................Passed
+Architecture lint and compatibility expiry...............................Passed
+Specification structure and size lint....................................Passed
+gofmt (backend)..........................................................Passed
+Go lint (changed packages)...............................................Passed
+Prettier format (web/cli/packages)...................(no files to check)Skipped
+Web lint (changed files only)........................(no files to check)Skipped
+i18n guard (new code only)...........................(no files to check)Skipped
+E2E sleep guard (new code only)......................(no files to check)Skipped
+Public copy em-dash guard................................................Passed
+Validate commit message (Conventional Commits)...........................Passed
+Harness file lint........................................................Passed
+Documentation catalog validation.....................(no files to check)Skipped
+Architecture lint and compatibility expiry...............................Passed
+Specification structure and size lint................(no files to check)Skipped
+gofmt (backend)......................................(no files to check)Skipped
+Go lint (changed packages)...........................(no files to check)Skipped
+Prettier format (web/cli/packages)...................(no files to check)Skipped
+Web lint (changed files only)........................(no files to check)Skipped
+i18n guard (new code only)...........................(no files to check)Skipped
+E2E sleep guard (new code only)......................(no files to check)Skipped
+Public copy em-dash guard................................................Passed
+[support/terminal-reconcile-c120266e 8b1ce5bf7c] feat: add fail-closed exact terminal maintenance core
+ 10 files changed, 1105 insertions(+)
+ create mode 100644 apps/backend/internal/orchestrator/terminalmaintenance/contract.go
+ create mode 100644 apps/backend/internal/orchestrator/terminalmaintenance/engine.go
+ create mode 100644 apps/backend/internal/orchestrator/terminalmaintenance/engine_test.go
+ create mode 100644 apps/backend/internal/orchestrator/terminalmaintenance/fixture_test.go
+ create mode 100644 apps/backend/internal/orchestrator/terminalmaintenance/qualification.go
+ create mode 100644 docs/plans/terminal-wakeup-maintenance/activation-contract.md
+ create mode 100644 docs/plans/terminal-wakeup-maintenance/plan.md
+ create mode 100644 docs/plans/terminal-wakeup-maintenance/task-01-engine.md
+ create mode 100644 docs/plans/terminal-wakeup-maintenance/task-02-exposure.md
+ create mode 100644 docs/specs/terminal-wakeup-maintenance/spec.md

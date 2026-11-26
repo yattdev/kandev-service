@@ -1,0 +1,5 @@
+--- FAIL: TestCommitCASRecognizesReplayDespiteStaleLookup (0.00s)
+    engine_test.go:260: replay corrupted acceptance: {Code:CANONICAL_COMMIT_UNQUALIFIED Receipt:<nil>}
+FAIL
+FAIL	github.com/kandev/kandev/internal/orchestrator/terminalmaintenance	0.003s
+FAIL
