@@ -1,0 +1,29 @@
+{
+  "architecture": {
+    "reviewer": "/root/binding_producer_70dc",
+    "verdict": "PASS_SOURCE_AUDIT_AND_CHARACTERIZATION_ONLY",
+    "reviewed_README_sha256": "44caeba074a91ea3e6aa691774401092476722837d46227fbfd49da54203ba42",
+    "findings": [
+      "No overlooked existing inheritedFD/sealedmemfd/PEERSEC acquisition contract found",
+      "Legitimate authenticated original FD handoff valid in principle, not all architectures require new signing",
+      "Shared service profile and ptrace clause are not actual label/exploit evidence",
+      "Parent proposal new trust/preexec/AuthView/birth premises remain unqualified"
+    ],
+    "execution_or_target_query": false
+  },
+  "fixture": {
+    "reviewer": "/root/review_e880",
+    "verdict": "PASS_PRIVATE_KERNEL_CHARACTERIZATION_ONLY",
+    "reviewed_source_sha256": "0707d7b40300ef4778207f3b710c8544c2869154cf8cca3e3df7237b45ac4e41",
+    "reviewed_README_sha256": "44caeba074a91ea3e6aa691774401092476722837d46227fbfd49da54203ba42",
+    "findings": [
+      "Four fresh cases distinct from prior nine retained by exact byte reconstruction",
+      "Same-process SO_PEERCRED, memfd seals/hash and SCM object continuity not original issuer authority",
+      "Received descriptors adopted for teardown before validation assertions",
+      "No deployed consumer or original FD tested/bypassed"
+    ],
+    "cleanup_refinement": "Applied before final four-case rerun; no oracle weakened",
+    "execution_or_target_query": false
+  },
+  "original_recipient_acquisition_preexec_or_production_integration_installation_acceptance_qualified": false
+}

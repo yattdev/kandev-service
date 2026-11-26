@@ -1,0 +1,9 @@
+test_counterfeit_public_capsule_is_genuinely_sealed (__main__.PrivateSealedCapsule.test_counterfeit_public_capsule_is_genuinely_sealed) ... ok
+test_distinct_sealed_objects_have_identical_public_capsule_bytes (__main__.PrivateSealedCapsule.test_distinct_sealed_objects_have_identical_public_capsule_bytes) ... ok
+test_scm_rights_and_same_uid_preserve_object_not_producer_authority (__main__.PrivateSealedCapsule.test_scm_rights_and_same_uid_preserve_object_not_producer_authority) ... ok
+test_unsealed_capsule_fails_even_the_weak_data_predicate (__main__.PrivateSealedCapsule.test_unsealed_capsule_fails_even_the_weak_data_predicate) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

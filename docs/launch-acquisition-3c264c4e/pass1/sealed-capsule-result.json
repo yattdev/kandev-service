@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "-I",
+    "tests/test-launch-acquisition-contract.py",
+    "PrivateSealedCapsule"
+  ],
+  "exit": 0,
+  "new_cases": 4,
+  "source_sha256": "0707d7b40300ef4778207f3b710c8544c2869154cf8cca3e3df7237b45ac4e41",
+  "prior_fixture_after_removing_new_class_and_imports_sha256": "bba739056aa38d4836d1a264f7dda7db1770f6be345a7b2573c1fa5e2cd2505d",
+  "prior_nine_cases_and_fifteen_oracles_preserved_not_rerun": true,
+  "scope": "Private sealed memfd and SCM_RIGHTS characterization only; same-process peers, no original issuer or recipient",
+  "native_build_or_exec": 0,
+  "new_issuer_key_generation": 0,
+  "original_acquisition_qualified": false
+}

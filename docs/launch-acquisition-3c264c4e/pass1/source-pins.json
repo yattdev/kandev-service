@@ -1,0 +1,22 @@
+{
+  "producer_HEAD": "b3a94e800d62bf3a4cda42873315b985010b16cf",
+  "platform_primary_HEAD": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "deployment_parent": "b7a0eadbb2a75b9b99210c10a9ef4d12bd0eea5c",
+  "retained_source_sha256": {
+    "apps/backend/internal/agent/runtime/agentctl/launcher/launcher_pipe_unix.go": "c4d03ce13543a586bbdd1819e51bddf20ff4eee489b603bd1ce1094cec229c97",
+    "apps/backend/internal/agent/runtime/agentctl/launcher/launcher.go": "73840b4d970fd14517495eb55ac98a715c326524e595754f272add15fa3b7722",
+    "apps/backend/internal/agentctl/server/process/manager.go": "41719ba3c620a9fe1c8db16af404f1bf495c8324afc64ba1f92b9552dfc9d2a9",
+    "apps/backend/internal/common/launchwrapper/spec.go": "0fc5b6d443786c13450a821d3b2dd71896081aa77e303f3180f69211a6f9f59c",
+    "apps/backend/internal/common/nativebinding/peer_linux.go": "fee08b0cdaf3a6ee3f7fee27f4a5a02e01a20ec595d6d735bec0386f18699d59"
+  },
+  "deployment_policy_sha256": {
+    "scripts/kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+    "apparmor/kandev-codex": "cc80b1277f68f48f5030206b3c74a8a2b0c700aea2aa6d285d9eb2dfea5d7c93",
+    "docker-compose.override.yml": "7a868b65c43def471197e65a49c55df24964ffd4ec84b016dc414ada0045a354"
+  },
+  "new_fixture_sha256": "0707d7b40300ef4778207f3b710c8544c2869154cf8cca3e3df7237b45ac4e41",
+  "prior_fixture_reconstructed_sha256": "bba739056aa38d4836d1a264f7dda7db1770f6be345a7b2573c1fa5e2cd2505d",
+  "no_new_worktree_or_fetch": true,
+  "canonical_base": "Prior remotely verified upstream/main da5492db for b3; no new remote-current assertion",
+  "no_installed_or_runtime_query": true
+}

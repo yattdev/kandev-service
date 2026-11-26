@@ -1,0 +1,16 @@
+{
+  "new_selected_cases": 4,
+  "fresh_result_exit": 0,
+  "skips": 0,
+  "prior_nine_cases_and_fifteen_oracles": "Byte-preserved after removing new class/imports, NOT rerun",
+  "new_source_sha256": "0707d7b40300ef4778207f3b710c8544c2869154cf8cca3e3df7237b45ac4e41",
+  "zero_context_patch_reconstructs_exact_source_from_parent": true,
+  "parent_evidence_native9_and_producer14_manifests_verified": true,
+  "new_native_or_core_builds": 0,
+  "new_constructor_or_loader_suite_runs": 0,
+  "new_native_binary_invocations": 0,
+  "new_issuer_key_generation_or_distribution": 0,
+  "target_or_original_recipient_or_provider_queries": 0,
+  "installed_or_production_policy_changes": 0,
+  "reviews": "Distinct independent source/security reviews; no reviewer test execution"
+}

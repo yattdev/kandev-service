@@ -1,0 +1,27 @@
+{
+  "inherited_connected_FD": {
+    "valid_if": "Trusted original launch authentically delivers and retains the endpoint; not just a caller-selected descriptor number",
+    "existing_scope": "FD3 is controller liveness, absent survivalmode; provider path has no native issuer ExtraFiles; ordinaryguard exec branch does not create retained acquisition parent",
+    "current_Review_acquisition": "NOT_QUALIFIED"
+  },
+  "sealed_memfd": {
+    "establishes": "Frozen data aftersealing and kernel file-object identity on SCM transfer",
+    "does_not_establish": "Authorized original producer/admission; counterfeit can create and seal identical publicbytes",
+    "private_kernel_cases": 4,
+    "production_route_added": false
+  },
+  "SO_PEERSEC": {
+    "source": "Shared kandev-codex service profile, no inspected distinct issuer role transition",
+    "matching_label": "Policyclass, not unique originalserver",
+    "actual_label_or_LSM_state_queried": false
+  },
+  "issuer_key_isolation": {
+    "source_clause": "ptrace(trace,read) peer=kandev-codex",
+    "conclusion": "Existing shared profile alone does not prove issuer-secret memory isolation. Other kernel/namespace protections and actual ptrace feasibility remain UNKNOWN; no exploit claim or query."
+  },
+  "executable_pin": {
+    "establishes": "Code identity only if the expected digest is trusted and same held immutable object executed",
+    "does_not_establish": "Originalserver origin or interpreter/library/preload/pre-main custody"
+  },
+  "proposal_disposition": "Selected parent proposal remains new issuer/verifier provisioning plus trusted fixed-native preexec admission and exact original AuthView; no compatible existing acquisition found. Newpolicy/trust/launch changes require separate disposition, not an implicit existing grant."
+}

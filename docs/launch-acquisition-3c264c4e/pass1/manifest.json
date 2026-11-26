@@ -1,0 +1,46 @@
+{
+  "README.md": {
+    "bytes": 10203,
+    "sha256": "44caeba074a91ea3e6aa691774401092476722837d46227fbfd49da54203ba42"
+  },
+  "existing-path-disposition.json": {
+    "bytes": 1801,
+    "sha256": "1a19976e31a4d241c4da442754f6a4cf388573497b069bbdd836a26aa647c522"
+  },
+  "future-contract.json": {
+    "bytes": 1639,
+    "sha256": "5470c7027425de21407135e3f956a9a6b4953666ffcae568ff1bcb147080fb4a"
+  },
+  "independent-review.json": {
+    "bytes": 1590,
+    "sha256": "30c93507f28b44126da4e559b45aa6aedb6e716fb363bb1d29047b3c7c620eb1"
+  },
+  "preservation.json": {
+    "bytes": 1489,
+    "sha256": "ae293642efffb193bc350fe4ebc09d1e71ef7671e48b14e3fdced5527686fb7a"
+  },
+  "sealed-capsule-result.json": {
+    "bytes": 672,
+    "sha256": "151cd498d799a6516ed66c962d26deeda44b7141e691699db1d3205698f5ac12"
+  },
+  "sealed-capsule.stderr": {
+    "bytes": 738,
+    "sha256": "ddaafe29b62dc26e7483e12a402dc478fd89f54432af8691ee3a5f868635c239"
+  },
+  "sealed-capsule.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source-delta.patch": {
+    "bytes": 4580,
+    "sha256": "5342640391b99b570305951b9accfbe232063b04d55d10c76eb1e99074d745ac"
+  },
+  "source-pins.json": {
+    "bytes": 1645,
+    "sha256": "7ff2bfb6a5580aa723d1a1bf771ba8057d51d7ab2c1b54823ea1a84e12870700"
+  },
+  "validation.json": {
+    "bytes": 762,
+    "sha256": "31a0d4024fda2707a69c171d8631b5f9e13d8258c08df6bc20efb0b779dcf0a7"
+  }
+}

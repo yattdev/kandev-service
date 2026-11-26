@@ -1,0 +1,20 @@
+{
+  "request": "3c264c4e-4711-45ca-9a87-5eaceeee0108",
+  "state": "SOURCE_ALTERNATIVE_AUDIT_AND_PRIVATE_PROOF_ONLY; ORIGINAL_ACQUISITION_NOT_QUALIFIED; NOT_INSTALLED",
+  "LOCAL_READ": "NOT_ADMITTED",
+  "owner_command": null,
+  "account_source_presence": "UNKNOWN",
+  "current_recipient_actual_inputs": "UNKNOWN; no target probe",
+  "new_evidence": "Four private real-kernel memfd/SCM_RIGHTS cases. Data/object integrity is not producer authority.",
+  "selected_parent_proposal": "Unchanged unapplied issuer/verifier provisioning plus trusted fixed-native preexec admission, exact original AuthView and protected child/context/lifetime binding.",
+  "next_owner": "Kandev launch/guard maintainer, then native-command/client maintainer",
+  "reserved_disposition": [
+    "Authentic original-recipient acquisition and issuer/verifier isolation",
+    "Trusted native-child pre-exec custody and exact original auth environment/filesystem/account view",
+    "Original launch/birth premise if a preserving extension is not available"
+  ],
+  "other_authenticated_handoff_architecture": "Possible in principle with genuine original trusted delivery; no existing qualified route found, no new signing authority imposed as universal requirement.",
+  "whole_invocation_HTTP": "LOCAL0 / READ<=1 fixed provider GET including acquisition/canonical/preexec/finalizers; no excluded internal HTTP/WS upgrades",
+  "later_acceptance": "Only after complete source/integration/issuer-isolation/durable-journal/preexec review, all-hotfix preserving installation and separate Root binding; no command now.",
+  "no_new_metadata_objective_approval_requested": true
+}

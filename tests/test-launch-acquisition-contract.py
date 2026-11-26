@@ -2,7 +2,10 @@
 """N390 PRIVATE proposal tests. Supplied test anchors are NOT original launch trust.
 No production route, provider auth, original-recipient access or trust grant.
 """
+import array
 import base64
+import errno
+import fcntl
 import hashlib
 import json
 import os
@@ -147,6 +150,82 @@ class PrivateAcquisition(unittest.TestCase):
     def test_wrong_forward_peer_has_no_reply_or_effect(self):
         self.assertFalse(self.verify(self.exchange(expected_client=os.getpid()+100000)))
         self.assertEqual(self.config_touches,0)
+
+
+class PrivateSealedCapsule(unittest.TestCase):
+    """Counterexample ONLY: data seals and same-UID transport are not origin."""
+    def setUp(self):
+        self.fds=[]
+        self.public_body=canonical({'launch':'fixture-original-launch','scope':'fixture-public-scope',
+                                    'nonce':'fixture-reflected-nonce','phase':'local'})
+        self.mask=(fcntl.F_SEAL_SEAL|fcntl.F_SEAL_SHRINK|fcntl.F_SEAL_GROW|fcntl.F_SEAL_WRITE)
+
+    def tearDown(self):
+        for fd in self.fds:os.close(fd)
+
+    def capsule(self, *, sealed=True):
+        # This deliberately counterfeit producer has no original issuer input.
+        fd=os.memfd_create('n390-private-counterfeit',os.MFD_CLOEXEC|os.MFD_ALLOW_SEALING)
+        self.fds.append(fd)
+        self.assertEqual(os.write(fd,self.public_body),len(self.public_body))
+        if sealed:fcntl.fcntl(fd,fcntl.F_ADD_SEALS,self.mask)
+        return fd
+
+    def unsafe_public_fact_recognizer(self, fd):
+        # A diagnostic intentionally inadequate predicate, NOT production auth.
+        return (fcntl.fcntl(fd,fcntl.F_GET_SEALS)&self.mask)==self.mask and (
+            os.pread(fd,8193,0)==self.public_body)
+
+    def denied_write(self, fd):
+        with self.assertRaises(OSError) as caught:os.pwrite(fd,b'X',0)
+        self.assertEqual(caught.exception.errno,errno.EPERM)
+
+    def test_counterfeit_public_capsule_is_genuinely_sealed(self):
+        fd=self.capsule()
+        self.denied_write(fd)
+        self.assertTrue(self.unsafe_public_fact_recognizer(fd))
+        # Passing this weak predicate did not change the unqualified issuer gate.
+        self.assertEqual(os.pread(fd,len(self.public_body),0),self.public_body)
+
+    def test_scm_rights_and_same_uid_preserve_object_not_producer_authority(self):
+        fd=self.capsule()
+        left,right=socket.socketpair(socket.AF_UNIX,socket.SOCK_STREAM)
+        with left,right:
+            left.settimeout(2);right.settimeout(2)
+            rights=array.array('i',[fd])
+            left.sendmsg([b'F'],[(socket.SOL_SOCKET,socket.SCM_RIGHTS,rights)])
+            body,anc,flags,_=right.recvmsg(1,socket.CMSG_SPACE(rights.itemsize),socket.MSG_CMSG_CLOEXEC)
+            received=[]
+            for level,kind,data in anc:
+                if (level,kind)==(socket.SOL_SOCKET,socket.SCM_RIGHTS):
+                    values=array.array('i')
+                    values.frombytes(data[:len(data)//values.itemsize*values.itemsize])
+                    self.fds.extend(values);received.extend(values)
+            # Adopt kernel-delivered rights before any validation can fail.
+            self.assertEqual(body,b'F');self.assertFalse(flags&socket.MSG_CTRUNC)
+            self.assertTrue(all((level,kind)==(socket.SOL_SOCKET,socket.SCM_RIGHTS)
+                                for level,kind,_ in anc))
+            self.assertEqual(len(received),1)
+            got=received[0]
+            self.assertTrue(fcntl.fcntl(got,fcntl.F_GETFD)&fcntl.FD_CLOEXEC)
+            peer=struct.unpack('3i',right.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
+            self.assertEqual(peer,(os.getpid(),os.getuid(),os.getgid()))
+            self.assertEqual((os.fstat(fd).st_dev,os.fstat(fd).st_ino),
+                             (os.fstat(got).st_dev,os.fstat(got).st_ino))
+            self.denied_write(got)
+            self.assertTrue(self.unsafe_public_fact_recognizer(got))
+
+    def test_distinct_sealed_objects_have_identical_public_capsule_bytes(self):
+        first=self.capsule();second=self.capsule()
+        self.assertNotEqual(os.fstat(first).st_ino,os.fstat(second).st_ino)
+        self.assertTrue(self.unsafe_public_fact_recognizer(first))
+        self.assertTrue(self.unsafe_public_fact_recognizer(second))
+        self.assertEqual(hashlib.sha256(os.pread(first,8193,0)).digest(),
+                         hashlib.sha256(os.pread(second,8193,0)).digest())
+
+    def test_unsealed_capsule_fails_even_the_weak_data_predicate(self):
+        fd=self.capsule(sealed=False)
+        self.assertFalse(self.unsafe_public_fact_recognizer(fd))
 
 
 def owned(argv, *, env, cwd, timeout=15, input_data=None):

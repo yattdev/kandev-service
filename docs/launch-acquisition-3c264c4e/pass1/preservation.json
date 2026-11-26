@@ -1,0 +1,22 @@
+{
+  "parent_evidence_manifest_verified": true,
+  "nine_native_files_manifest_sha256": "4cb838b0833bda07ecc31bbac2d5c571bed1c2482a83a01c18d78760dcf1ec95",
+  "nine_native_files_unchanged": true,
+  "producer14file_manifest_sha256": "dffe6e97836583d9f1af2daf03d332361b195090c6ede49025653a0e179c701b",
+  "producer14files_unchanged": true,
+  "native_binary_sha256": "7a40ed9cdb147125a4653539188d063090bb6c05bf776d91e2d8e719d0497a41",
+  "native_binary_executed_or_built": false,
+  "prior_fixture_reconstructed_sha256": "bba739056aa38d4836d1a264f7dda7db1770f6be345a7b2573c1fa5e2cd2505d",
+  "new_fixture_sha256": "0707d7b40300ef4778207f3b710c8544c2869154cf8cca3e3df7237b45ac4e41",
+  "prior_nine_cases_and_15oracles_not_rerun": true,
+  "source_production_changes": false,
+  "other_source_sha256": {
+    "scripts/kandev-agent-docker-operations.py": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+    "scripts/kandev-agent-docker-broker": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+    "scripts/kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+    "tests/test-container-provenance.py": "22b71e0597123dfa45e5aea29e7f2c362a0678d74e57b692456a805bf8234e91",
+    "tests/test-native-issuer-startup.py": "05b08ea754b6da4c308329870aa81b6dd4691ef22f0986146ad6975e258c217e"
+  },
+  "N389_final_evidence_head": "b7a0eadbb2a75b9b99210c10a9ef4d12bd0eea5c",
+  "fresh_installed_or_actor_or_environment_or_namespace_query": false
+}
