@@ -1,0 +1,44 @@
+diff --git a/tests/test-container-provenance.py b/tests/test-container-provenance.py
+index 32cf83f..4a0317d 100644
+--- a/tests/test-container-provenance.py
++++ b/tests/test-container-provenance.py
+@@ -314,0 +315,39 @@ class ProvenanceTests(legacy.CapacityTests):
++    def test_root_hmac_and_requested_clone_do_not_measure_kernel_cwd(self):
++        # The official client supplies its actual cwd; a same-root protocol
++        # peer can instead claim another registered cwd. This is a scope
++        # characterization, not a claim that root-authorized assignment is
++        # forbidden or that an ID's ownership follows creator cwd alone.
++        official = subprocess.run(['/usr/local/bin/docker', 'kandev', 'n387-unsafe-fixture-only',
++                                   legacy.PROJECT, legacy.OWN], cwd=self.sibling, env=dict(self.env),
++                                  capture_output=True, text=True, timeout=15)
++        self.deny(official)
++        self.assertEqual(self.counts(), (0, 0))
++        program = '''import json,os,socket,sys
++p=json.load(sys.stdin)
++assert os.path.realpath(os.getcwd())==p['actual_cwd']
++with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as s:
++ s.settimeout(5);s.connect(p['socket'])
++ s.sendall(json.dumps(p['request']).encode()+b'\\n'+bytes(4))
++ s.shutdown(socket.SHUT_WR)
++ chunks=[];total=0
++ while True:
++  data=s.recv(min(4096,65537-total))
++  if not data:break
++  total+=len(data);assert total<=65536;chunks.append(data)
++ sys.stdout.buffer.write(b''.join(chunks))
++'''
++        payload = {'actual_cwd': str(self.sibling), 'socket': str(self.base / 'broker.sock'),
++                   'request': {'task_root': str(self.root), 'cwd': str(self.clone),
++                               'token': self.env['KANDEV_AGENT_DOCKER_TOKEN'],
++                               'args': ['kandev', 'n387-unsafe-fixture-only', legacy.PROJECT, legacy.OWN]}}
++        raw = subprocess.run(['/usr/bin/python3', '-I', '-c', program], cwd=self.sibling,
++                             env={'PATH': '/usr/bin:/bin'}, input=json.dumps(payload),
++                             capture_output=True, text=True, timeout=10)
++        self.assertEqual(raw.returncode, 0, raw.stderr)
++        envelope = json.loads(raw.stdout)
++        self.assertEqual(envelope['returncode'], 0, envelope['stderr'])
++        data = json.loads(envelope['stdout'])
++        self.assertEqual((data['Id'], data['ComposeProject']), (legacy.OWN, legacy.PROJECT))
++        self.assertEqual(self.counts(), (1, 1))
++        self.assertEqual(self.protected_bytes(), self.before)
++

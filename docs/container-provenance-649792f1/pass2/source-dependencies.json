@@ -1,0 +1,70 @@
+{
+  "scripts/kandev-agent-docker-operations.py": {
+    "bytes": 115994,
+    "sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8"
+  },
+  "scripts/kandev-agent-docker-broker": {
+    "bytes": 143440,
+    "sha256": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8"
+  },
+  "tests/test-container-provenance.py": {
+    "bytes": 22509,
+    "sha256": "22b71e0597123dfa45e5aea29e7f2c362a0678d74e57b692456a805bf8234e91"
+  },
+  "tests/run-container-provenance-fixture.py": {
+    "bytes": 6129,
+    "sha256": "cd7ce4f9a2036809ff7d36e6bfd3f14e660f4d53ae6e5bfb23c3ea2096cd1d35"
+  },
+  "tests/test-clone-container-metadata.py": {
+    "bytes": 17522,
+    "sha256": "31bfe46c28ecb64868c0e264613d53743dd9bc249452ae93fe62798527faa2f4"
+  },
+  "tests/test-attested-container-metadata.py": {
+    "bytes": 12875,
+    "sha256": "d65163b9bff9687747dbd4bb8681675fba64edf3a7b9705526f0dc87bb690a31"
+  },
+  "tests/test-task-image-inspect.py": {
+    "bytes": 18944,
+    "sha256": "9cc57b8a90bbb4540e0cb08b3c67aac4db190a4dd051598736d3a62b96e62ac3"
+  },
+  "tests/test-image-optional-workdir.py": {
+    "bytes": 11046,
+    "sha256": "b8281fbc68dc616b60ce5f25be6e01a8b16d18aeaa90bcb7a5114d846e67facd"
+  },
+  "tests/test-compose-build-capture.py": {
+    "bytes": 23164,
+    "sha256": "5082a728bdd37bd1fdfa963cf0d9578d3a6ff7e4ea740037511b61e6416c2532"
+  },
+  "tests/test-fresh-build-bootstrap.py": {
+    "bytes": 15806,
+    "sha256": "c6735c5772d70db63a1a237d363e9d3f51db1dee49a149d3b280c0f12515731d"
+  },
+  "tests/test-build-history.py": {
+    "bytes": 22594,
+    "sha256": "6e7c7f25aa79eeeb6cbf17793d2150cfd78d209220bedc11b50c42e72d3fd7ba"
+  },
+  "tests/test-task-lifecycle.py": {
+    "bytes": 18678,
+    "sha256": "8939b9d6596a924802beca202c04e741f7efcdb2f9ec7853106d45dc01c03254"
+  },
+  "tests/test-volume-preservation.py": {
+    "bytes": 25865,
+    "sha256": "518e8994ebecf66ee9520b31ccf50bb9a854fa61a9fea9ed1a3187896c04b833"
+  },
+  "scripts/kandev-task-preview-issue": {
+    "bytes": 6443,
+    "sha256": "3da5991007e0c20d4a5a85623149b53d5141e71899c35d03489a222abc6575ba"
+  },
+  "scripts/kandev-test-worker.py": {
+    "bytes": 145338,
+    "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+  },
+  "tests/fixtures/task-preview-issue-template.json": {
+    "bytes": 1300,
+    "sha256": "01ab0c9183db3c37d23a5ee39da4b025add099a2e07986ab35967aa0fe2016a2"
+  },
+  "docs/container-capacity-e642c159/pass2/fixture.py": {
+    "bytes": 19421,
+    "sha256": "24e80f334ed1905a131b0734468b19a6a260bce414d7a438bff82ed99e4f450d"
+  }
+}

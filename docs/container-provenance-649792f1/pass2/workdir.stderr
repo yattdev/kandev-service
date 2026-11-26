@@ -1,0 +1,12 @@
+test_changed_tag_and_missing_exact_output_fail_closed (__main__.OptionalWorkdirTests.test_changed_tag_and_missing_exact_output_fail_closed) ... ok
+test_empty_null_and_explicit_string_workdirs (__main__.OptionalWorkdirTests.test_empty_null_and_explicit_string_workdirs) ... ok
+test_formats_and_caller_boundary_preserved (__main__.OptionalWorkdirTests.test_formats_and_caller_boundary_preserved) ... ok
+test_invalid_workdir_types_are_not_coerced (__main__.OptionalWorkdirTests.test_invalid_workdir_types_are_not_coerced) ... ok
+test_omitted_workdir_tag_and_exact_id_are_curated (__main__.OptionalWorkdirTests.test_omitted_workdir_tag_and_exact_id_are_curated) ... ok
+test_receipt_retains_omitted_workdir_metadata_after_runtime_model (__main__.OptionalWorkdirTests.test_receipt_retains_omitted_workdir_metadata_after_runtime_model) ... ok
+test_reference_only_unknown_foreign_and_sibling_cannot_use_projection (__main__.OptionalWorkdirTests.test_reference_only_unknown_foreign_and_sibling_cannot_use_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.489s
+
+OK

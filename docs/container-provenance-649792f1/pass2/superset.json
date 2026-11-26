@@ -1,0 +1,17 @@
+{
+  "source_operations_sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+  "removing_prior_added_metadata_block_and_dispatch_reconstructs_installed": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "production_source_changes_this_pass": false,
+  "preserved_controls": [
+    "1daf optional WorkingDir",
+    "0297/806 capture",
+    "dc838 image tag curation",
+    "native output history",
+    "lifecycle",
+    "protected volume",
+    "selected worker",
+    "legacy root authority"
+  ],
+  "source_broker_sha256": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+  "source_broker_state": "Separate uninstalled N385 bridge; unchanged. Fixtures use installed9514."
+}

@@ -1,0 +1,28 @@
+{
+  "preserved": {
+    "cases": {
+      "legacy": 15,
+      "subset": 12,
+      "image": 28,
+      "workdir": 7,
+      "capture": 24,
+      "history": 3,
+      "lifecycle": 22,
+      "volume": 24
+    },
+    "total": 135,
+    "failures": 0,
+    "skips": 0
+  },
+  "provenance": {
+    "cases": 15,
+    "characterization_passes": 14,
+    "required_origin_denial_oracle_RED": 1,
+    "unittest_expected_failures": 1,
+    "general_route_qualified": false
+  },
+  "live_engine_or_owner_operations": 0,
+  "production_installs": 0,
+  "execution": "Primary execution; independent review is source/security review, not independent rerun.",
+  "fixture_stdout_labels": "Legacy fixture booleans installed/candidate refer to staged private source modes, never host installation."
+}

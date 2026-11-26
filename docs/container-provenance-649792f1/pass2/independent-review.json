@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root/review_e880",
+  "scope": "Independent source/security/hash review, no test execution or target operation",
+  "test_sha256": "22b71e0597123dfa45e5aea29e7f2c362a0678d74e57b692456a805bf8234e91",
+  "verdict": "APPROVED_AS_CHARACTERIZATION_ONLY",
+  "findings": [
+    "Official client uses actual cwd; private same-root raw frame can declare another admitted cwd.",
+    "Root HMAC and requested protected tuple do not measure caller kernel cwd.",
+    "Authenticated assignment need not follow creator cwd; the test correctly avoids that inference.",
+    "Input/output/time bounded; protected synthetic files unchanged; no production dispatch added.",
+    "Final contract explicitly retains authoritative current-clone selection or maintained root-authorized requested-scope assignment semantics as a separate qualification prerequisite."
+  ],
+  "general_route_qualified": false,
+  "installation_approved": false,
+  "historical_ID_assignment_proven": false,
+  "final_document_review": {
+    "verdict": "APPROVED_EVIDENCE_AND_CHARACTERIZATION_ONLY",
+    "remaining_required_corrections": 0,
+    "README_sha256": "3bda9711acc20b5aba839e18a9ab809b4658bee78572649b7d90fbc40cac11e3",
+    "future_contract_sha256": "6b7fd87bd7897aeaddf28d72830f44a373b909cbc1acb12c25e0071739b6d180",
+    "scope_binding_separate_from_historical_ID_lineage": true
+  }
+}

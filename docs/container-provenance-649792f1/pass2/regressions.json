@@ -1,0 +1,26 @@
+{
+  "legacy": {
+    "exit": 0
+  },
+  "subset": {
+    "exit": 0
+  },
+  "image": {
+    "exit": 0
+  },
+  "workdir": {
+    "exit": 0
+  },
+  "capture": {
+    "exit": 0
+  },
+  "history": {
+    "exit": 0
+  },
+  "lifecycle": {
+    "exit": 0
+  },
+  "volume": {
+    "exit": 0
+  }
+}
