@@ -1,0 +1,30 @@
+{
+  "reviewed_platform_commit": "b3a94e800d62bf3a4cda42873315b985010b16cf",
+  "source_only": true,
+  "source_files": {
+    "apps/backend/internal/agent/runtime/agentctl/launcher/launcher_pipe_unix.go": "c4d03ce13543a586bbdd1819e51bddf20ff4eee489b603bd1ce1094cec229c97",
+    "apps/backend/cmd/agentctl/main.go": "38e2947f5f160f2158e723b148c2fb4e2fee96d24981d6091b4882fe7622e649",
+    "apps/backend/internal/agentctl/server/process/manager.go": "41719ba3c620a9fe1c8db16af404f1bf495c8324afc64ba1f92b9552dfc9d2a9",
+    "apps/backend/internal/common/launchwrapper/spec.go": "0fc5b6d443786c13450a821d3b2dd71896081aa77e303f3180f69211a6f9f59c",
+    "apps/backend/internal/common/nativebinding/peer_linux.go": "fee08b0cdaf3a6ee3f7fee27f4a5a02e01a20ec595d6d735bec0386f18699d59",
+    "apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux.go": "76ada1e7992fd0e6e8aa6a21fcad68aa22197cf95c45b03832722c2e32ac11b4"
+  },
+  "guard_source_sha256": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+  "server_side_producer_is_not_consumer_issuer_authentication": true,
+  "missing_inputs": [
+    "Authenticated expected original-server/launch identity available before native configuration",
+    "Binding to exact original task/session/workspace/effective profile and execution generation/birth/lifetime",
+    "Maintained bootstrap and original-recipient acquisition without actor replacement or new trust grant",
+    "Trusted pre-exec executable/loader environment before application startup"
+  ],
+  "existing_contract_exclusions": [
+    "Task-known root HMAC/public IDs/nonce do not authenticate issuer",
+    "Same-UID live kernel socket peer has no independently trusted expected issuer selector",
+    "FD3 parent liveness is not native response authentication",
+    "Provider TLS is not local-launcher authentication",
+    "Other scoped signing keys cannot be borrowed"
+  ],
+  "no_existing_supported_channel_found": true,
+  "no_target_runtime_claim": true,
+  "not_a_human_metadata_approval_request": true
+}

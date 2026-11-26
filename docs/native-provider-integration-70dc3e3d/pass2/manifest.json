@@ -1,0 +1,98 @@
+{
+  "docs/native-provider-integration-70dc3e3d/pass2/README.md": {
+    "bytes": 12401,
+    "sha256": "0001f52de03ef412e0956ab7a142b84718cca93347670a9178ee1039fafee1a3"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/build.json": {
+    "bytes": 1211,
+    "sha256": "ba17d6092bf64968f03375bce8f551864c7c8f1049ec91dd2571ee4969b3f65d"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/checks.json": {
+    "bytes": 2346,
+    "sha256": "3523d63ee87ef47b948557cd475e28cfffdda2093fb5f24356b646df9a42550a"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/comments.txt": {
+    "bytes": 28,
+    "sha256": "c4ee48eadb9be41b03a22d6f16cf584ab73956e6b873461a5489af883f8ef661"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/final-checks.json": {
+    "bytes": 2011,
+    "sha256": "94a7752e4872a63b029d1b9d2e6d5717650b149b9a0aa6c6e25bc4b2d5c8a8c9"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/final-checks.py": {
+    "bytes": 2589,
+    "sha256": "15772fbe1af86d797a099da1e5c37bc0647b767aaf37a92a577df9b603d92e58"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/future-contract.json": {
+    "bytes": 1791,
+    "sha256": "53468528b522152386b5532f80f784e2eb17a8ae35232df59de7ce7885d52a20"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/independent-review.json": {
+    "bytes": 2085,
+    "sha256": "6de77c4a31875bbfb790608aa3fc9b35af30c64f13c6a36c3ab9efa2e0f984f1"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/issuer-contract.json": {
+    "bytes": 2029,
+    "sha256": "743f66bb3338094421c196323e018b4ef0b3392cdc7669cfbe055326850deedb"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/loader-counterexample.final.json": {
+    "bytes": 9942,
+    "sha256": "1e7d31ea53260925501511e1757805888da562a2c9691da6f945bad36c424c61"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/native-race.txt": {
+    "bytes": 220642,
+    "sha256": "aa0ea04dc5f2a07ff0ec9bd08e30a8659aad62df5c123bce647d68a00d510dc1"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/native-source-delta.patch": {
+    "bytes": 4487,
+    "sha256": "eaaed138b22c40542c51e808d371230f7e35a4df2952d3b576c57d97a2366cc9"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/native-vet.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/normal-native-config.txt": {
+    "bytes": 46658,
+    "sha256": "eb0f148bc594f488f9faefdf7eef943c0c11a5707b99630be320d82e9b41e2f0"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/original-modules.txt": {
+    "bytes": 21,
+    "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/prepare-tests.txt": {
+    "bytes": 105,
+    "sha256": "9b7cb5f0435813f5586491d3e47c9a78c9131d7681c21b835e3dd083efbb5156"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/preservation.json": {
+    "bytes": 616,
+    "sha256": "3cdf7bc70293cec0837742167c4a1d64816e88895181f4434e936ea1fd0ed8fb"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/prior-native-functions.txt": {
+    "bytes": 21446,
+    "sha256": "82531f1bf3d728fe31b6a8a1bc7f721756d2fd2227864438fa4f48abef9edf79"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/prior-transport-edge.txt": {
+    "bytes": 66042,
+    "sha256": "448b296c739676b971f0b73fb9ebcaa258d6721fd062c4b417ed710121fa63af"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/run-checks.py": {
+    "bytes": 2047,
+    "sha256": "75a1dac8dbde9ee559981e1e2455ecdea3f1b025a5b419e343d87b4b2bc3a780"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/sandbox-attempts.json": {
+    "bytes": 661,
+    "sha256": "75eceebaab0d7d07cce0c6634283ffd1f41b572718a297bb4e4ac765d2b2e6a1"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/test-counts.json": {
+    "bytes": 399,
+    "sha256": "75ed75fb484eb352defc10796024a9358595fea23b086765682332bc37f5b303"
+  },
+  "docs/native-provider-integration-70dc3e3d/pass2/xdg-normal-race.txt": {
+    "bytes": 22148,
+    "sha256": "ed36e00363d59c8d80a14359576a4390da05b661dcee2aed8fc9246b015bf84b"
+  },
+  "tests/test-native-issuer-startup.py": {
+    "bytes": 5497,
+    "sha256": "05b08ea754b6da4c308329870aa81b6dd4691ef22f0986146ad6975e258c217e"
+  }
+}

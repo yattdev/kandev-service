@@ -1,0 +1,120 @@
+{"Time":"2026-11-26T11:54:38.202143219Z","Action":"start","Package":"fixture/api"}
+{"Time":"2026-11-26T11:54:38.202219898Z","Action":"start","Package":"fixture/config"}
+{"Time":"2026-11-26T11:54:38.202233138Z","Action":"output","Package":"fixture/config","Output":"?   \tfixture/config\t[no test files]\n"}
+{"Time":"2026-11-26T11:54:38.202252838Z","Action":"skip","Package":"fixture/config","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.202260598Z","Action":"start","Package":"fixture/dbg"}
+{"Time":"2026-11-26T11:54:38.202264668Z","Action":"output","Package":"fixture/dbg","Output":"?   \tfixture/dbg\t[no test files]\n"}
+{"Time":"2026-11-26T11:54:38.202268278Z","Action":"skip","Package":"fixture/dbg","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.202273898Z","Action":"start","Package":"fixture/gitlab"}
+{"Time":"2026-11-26T11:54:38.202277548Z","Action":"output","Package":"fixture/gitlab","Output":"?   \tfixture/gitlab\t[no test files]\n"}
+{"Time":"2026-11-26T11:54:38.202280898Z","Action":"skip","Package":"fixture/gitlab","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.202285748Z","Action":"start","Package":"fixture/glinstance"}
+{"Time":"2026-11-26T11:54:38.202289128Z","Action":"output","Package":"fixture/glinstance","Output":"?   \tfixture/glinstance\t[no test files]\n"}
+{"Time":"2026-11-26T11:54:38.202293088Z","Action":"skip","Package":"fixture/glinstance","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.202299808Z","Action":"start","Package":"fixture/oauth2"}
+{"Time":"2026-11-26T11:54:38.202304137Z","Action":"output","Package":"fixture/oauth2","Output":"?   \tfixture/oauth2\t[no test files]\n"}
+{"Time":"2026-11-26T11:54:38.202307647Z","Action":"skip","Package":"fixture/oauth2","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.211784518Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection"}
+{"Time":"2026-11-26T11:54:38.211803838Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection","Output":"=== RUN   TestPinnedResolverSelection\n"}
+{"Time":"2026-11-26T11:54:38.211850758Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection/envPATOverridesStoredOAuth"}
+{"Time":"2026-11-26T11:54:38.211855648Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/envPATOverridesStoredOAuth","Output":"=== RUN   TestPinnedResolverSelection/envPATOverridesStoredOAuth\n"}
+{"Time":"2026-11-26T11:54:38.211975517Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/envPATOverridesStoredOAuth","Output":"--- PASS: TestPinnedResolverSelection/envPATOverridesStoredOAuth (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.211985117Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection/envPATOverridesStoredOAuth","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.212021797Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth"}
+{"Time":"2026-11-26T11:54:38.212025606Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth","Output":"=== RUN   TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth\n"}
+{"Time":"2026-11-26T11:54:38.212096006Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth","Output":"--- PASS: TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.212111716Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection/accessEnvPATOverridesStoredOAuth","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.212128696Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection/explicitEnvOAuthPreserved"}
+{"Time":"2026-11-26T11:54:38.212132026Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/explicitEnvOAuthPreserved","Output":"=== RUN   TestPinnedResolverSelection/explicitEnvOAuthPreserved\n"}
+{"Time":"2026-11-26T11:54:38.212195655Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/explicitEnvOAuthPreserved","Output":"--- PASS: TestPinnedResolverSelection/explicitEnvOAuthPreserved (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.212212585Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection/explicitEnvOAuthPreserved","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.212232045Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection/storedPATPreferredToCIJob"}
+{"Time":"2026-11-26T11:54:38.212235345Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/storedPATPreferredToCIJob","Output":"=== RUN   TestPinnedResolverSelection/storedPATPreferredToCIJob\n"}
+{"Time":"2026-11-26T11:54:38.212317674Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/storedPATPreferredToCIJob","Output":"--- PASS: TestPinnedResolverSelection/storedPATPreferredToCIJob (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.212328194Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection/storedPATPreferredToCIJob","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.212349244Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection/keyringPAT"}
+{"Time":"2026-11-26T11:54:38.212353364Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/keyringPAT","Output":"=== RUN   TestPinnedResolverSelection/keyringPAT\n"}
+{"Time":"2026-11-26T11:54:38.212416863Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/keyringPAT","Output":"--- PASS: TestPinnedResolverSelection/keyringPAT (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.212440263Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection/keyringPAT","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.212533082Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection/storedOAuthAccessOnly"}
+{"Time":"2026-11-26T11:54:38.212542022Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/storedOAuthAccessOnly","Output":"=== RUN   TestPinnedResolverSelection/storedOAuthAccessOnly\n"}
+{"Time":"2026-11-26T11:54:38.212642701Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/storedOAuthAccessOnly","Output":"--- PASS: TestPinnedResolverSelection/storedOAuthAccessOnly (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.212662241Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection/storedOAuthAccessOnly","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.212684201Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection/CIJobOnly"}
+{"Time":"2026-11-26T11:54:38.212687731Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/CIJobOnly","Output":"=== RUN   TestPinnedResolverSelection/CIJobOnly\n"}
+{"Time":"2026-11-26T11:54:38.212749921Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/CIJobOnly","Output":"--- PASS: TestPinnedResolverSelection/CIJobOnly (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.2127716Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection/CIJobOnly","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.21280683Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverSelection/missingSourcePublicFallback"}
+{"Time":"2026-11-26T11:54:38.21281436Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/missingSourcePublicFallback","Output":"=== RUN   TestPinnedResolverSelection/missingSourcePublicFallback\n"}
+{"Time":"2026-11-26T11:54:38.212877269Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection/missingSourcePublicFallback","Output":"--- PASS: TestPinnedResolverSelection/missingSourcePublicFallback (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.212893859Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection/missingSourcePublicFallback","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.212918889Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverSelection","Output":"--- PASS: TestPinnedResolverSelection (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.212934739Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverSelection","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.212953059Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback"}
+{"Time":"2026-11-26T11:54:38.212956169Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback\n"}
+{"Time":"2026-11-26T11:54:38.212989209Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/token"}
+{"Time":"2026-11-26T11:54:38.212992228Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/token","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback/token\n"}
+{"Time":"2026-11-26T11:54:38.213058878Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/token","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback/token (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.213106558Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/token","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.213122497Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/job_token"}
+{"Time":"2026-11-26T11:54:38.213125697Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/job_token","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback/job_token\n"}
+{"Time":"2026-11-26T11:54:38.213194557Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/job_token","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback/job_token (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.213209647Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/job_token","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.213224217Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/proxy"}
+{"Time":"2026-11-26T11:54:38.213228466Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/proxy","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback/proxy\n"}
+{"Time":"2026-11-26T11:54:38.213273346Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/proxy","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback/proxy (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.213287886Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/proxy","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.213313896Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/headers"}
+{"Time":"2026-11-26T11:54:38.213317536Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/headers","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback/headers\n"}
+{"Time":"2026-11-26T11:54:38.213393095Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/headers","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback/headers (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.213444115Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/headers","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.213533794Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback"}
+{"Time":"2026-11-26T11:54:38.213545854Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback\n"}
+{"Time":"2026-11-26T11:54:38.213638853Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.213649543Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/keyringMissingDoesNotFallback","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.213673073Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback"}
+{"Time":"2026-11-26T11:54:38.213676763Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback\n"}
+{"Time":"2026-11-26T11:54:38.213745832Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.213755762Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/OAuthMissingAllDoesNotFallback","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.213784942Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError"}
+{"Time":"2026-11-26T11:54:38.213787922Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError\n"}
+{"Time":"2026-11-26T11:54:38.213879831Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.213893871Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/refreshReadErrorWithAccessTokenLogsRawError","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.213911031Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader"}
+{"Time":"2026-11-26T11:54:38.213914011Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader","Output":"=== RUN   TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader\n"}
+{"Time":"2026-11-26T11:54:38.21402251Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.21405424Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback/refreshSourceConstructedBeforeAnyHeader","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214082589Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback","Output":"--- PASS: TestPinnedResolverErrorsAndOAuthFallback (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.214102129Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverErrorsAndOAuthFallback","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214112289Z","Action":"run","Package":"fixture/api","Test":"TestPinnedResolverIsNotAPresenceOperation"}
+{"Time":"2026-11-26T11:54:38.214116629Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverIsNotAPresenceOperation","Output":"=== RUN   TestPinnedResolverIsNotAPresenceOperation\n"}
+{"Time":"2026-11-26T11:54:38.214240798Z","Action":"output","Package":"fixture/api","Test":"TestPinnedResolverIsNotAPresenceOperation","Output":"--- PASS: TestPinnedResolverIsNotAPresenceOperation (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.214248898Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedResolverIsNotAPresenceOperation","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214276138Z","Action":"run","Package":"fixture/api","Test":"TestPinnedPublicFallbackBuildsRequestWithoutAuth"}
+{"Time":"2026-11-26T11:54:38.214281328Z","Action":"output","Package":"fixture/api","Test":"TestPinnedPublicFallbackBuildsRequestWithoutAuth","Output":"=== RUN   TestPinnedPublicFallbackBuildsRequestWithoutAuth\n"}
+{"Time":"2026-11-26T11:54:38.214341837Z","Action":"output","Package":"fixture/api","Test":"TestPinnedPublicFallbackBuildsRequestWithoutAuth","Output":"--- PASS: TestPinnedPublicFallbackBuildsRequestWithoutAuth (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.214349707Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedPublicFallbackBuildsRequestWithoutAuth","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214360197Z","Action":"run","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption"}
+{"Time":"2026-11-26T11:54:38.214362997Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption","Output":"=== RUN   TestPinnedStoredExpiryAndOriginalOption\n"}
+{"Time":"2026-11-26T11:54:38.214395007Z","Action":"run","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/config-file"}
+{"Time":"2026-11-26T11:54:38.214398297Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/config-file","Output":"=== RUN   TestPinnedStoredExpiryAndOriginalOption/config-file\n"}
+{"Time":"2026-11-26T11:54:38.214464036Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/config-file","Output":"--- PASS: TestPinnedStoredExpiryAndOriginalOption/config-file (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.214472786Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/config-file","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214488976Z","Action":"run","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/keyring"}
+{"Time":"2026-11-26T11:54:38.214494176Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/keyring","Output":"=== RUN   TestPinnedStoredExpiryAndOriginalOption/keyring\n"}
+{"Time":"2026-11-26T11:54:38.214547235Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/keyring","Output":"--- PASS: TestPinnedStoredExpiryAndOriginalOption/keyring (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.214555405Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/keyring","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214573645Z","Action":"run","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN"}
+{"Time":"2026-11-26T11:54:38.214580275Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN","Output":"=== RUN   TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN\n"}
+{"Time":"2026-11-26T11:54:38.214622345Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN","Output":"--- PASS: TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.214630275Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/GITLAB_TOKEN","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214651025Z","Action":"run","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround"}
+{"Time":"2026-11-26T11:54:38.214655935Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround","Output":"=== RUN   TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround\n"}
+{"Time":"2026-11-26T11:54:38.214714274Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround","Output":"--- PASS: TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.214725944Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption/WithoutEnvOptionNotAnApprovedOwnerWorkaround","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214748284Z","Action":"output","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption","Output":"--- PASS: TestPinnedStoredExpiryAndOriginalOption (0.00s)\n"}
+{"Time":"2026-11-26T11:54:38.214756424Z","Action":"pass","Package":"fixture/api","Test":"TestPinnedStoredExpiryAndOriginalOption","Elapsed":0}
+{"Time":"2026-11-26T11:54:38.214773644Z","Action":"output","Package":"fixture/api","Output":"PASS\n"}
+{"Time":"2026-11-26T11:54:39.216343934Z","Action":"output","Package":"fixture/api","Output":"ok  \tfixture/api\t1.014s\n"}
+{"Time":"2026-11-26T11:54:39.216367914Z","Action":"pass","Package":"fixture/api","Elapsed":1.014}
+{"source_sha256": "f26aa1eb8acb99c39c2edb4f1315b9423e80d3f91aaf09e003f327e6691d5d82", "function_sha256": {"NewClientFromConfig": "ec5c5bc238d966f5100833da930c640dcfc26c0cb1e0a4fa9d1b75b4a7ae673e", "NewHTTPRequest": "be99df3a0831fa8bd8a6145c48027082a6c213524bef1a88a7e54a8884da40ab", "storedOAuth2Expiry": "6d4f7781275a6bd5cb79ed8255b094304d8a34253dd32424b2d2e7e52a05f4aa"}, "mode": "EXACT_NATIVE_FUNCTIONS_WITH_DEPENDENCY_DOUBLES", "real_auth_resolver_dependencies_qualified": false, "real_owner_or_provider_operations": 0}

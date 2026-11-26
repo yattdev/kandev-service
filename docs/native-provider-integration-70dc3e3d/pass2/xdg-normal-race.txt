@@ -1,0 +1,126 @@
+{"Time":"2026-11-26T11:53:42.009710081Z","Action":"start","Package":"github.com/adrg/xdg"}
+{"Time":"2026-11-26T11:53:42.012362218Z","Action":"start","Package":"github.com/adrg/xdg/internal/pathutil"}
+{"Time":"2026-11-26T11:53:42.019523909Z","Action":"run","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs"}
+{"Time":"2026-11-26T11:53:42.019571349Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"=== RUN   TestDefaultBaseDirs\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.019591529Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:39: Home: /tmp/kandev-70dc3e3d/pass2/test-home\n"}
+{"Time":"2026-11-26T11:53:42.019744097Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_DATA_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.local/share\n"}
+{"Time":"2026-11-26T11:53:42.019770257Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_DATA_DIRS: [/usr/local/share /usr/share]\n"}
+{"Time":"2026-11-26T11:53:42.019798427Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_CONFIG_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.config\n"}
+{"Time":"2026-11-26T11:53:42.019806667Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_CONFIG_DIRS: [/etc/xdg]\n"}
+{"Time":"2026-11-26T11:53:42.019830567Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_STATE_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.local/state\n"}
+{"Time":"2026-11-26T11:53:42.019840647Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_CACHE_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.cache\n"}
+{"Time":"2026-11-26T11:53:42.019859096Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_RUNTIME_DIR: /run/user/1000\n"}
+{"Time":"2026-11-26T11:53:42.019876576Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_BIN_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.local/bin\n"}
+{"Time":"2026-11-26T11:53:42.019900936Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_APPLICATION_DIRS: [/tmp/kandev-70dc3e3d/pass2/test-home/.local/share/applications /usr/local/share/applications /usr/share/applications]\n"}
+{"Time":"2026-11-26T11:53:42.019930856Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"    xdg_test.go:58: XDG_FONT_DIRS: [/tmp/kandev-70dc3e3d/pass2/test-home/.local/share/fonts /tmp/kandev-70dc3e3d/pass2/test-home/.fonts /usr/local/share/fonts /usr/share/fonts]\n"}
+{"Time":"2026-11-26T11:53:42.020087015Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Output":"--- PASS: TestDefaultBaseDirs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.020093464Z","Action":"pass","Package":"github.com/adrg/xdg","Test":"TestDefaultBaseDirs","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.020107984Z","Action":"run","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs"}
+{"Time":"2026-11-26T11:53:42.020111794Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"=== RUN   TestCustomBaseDirs\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.020181354Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:39: Home: /tmp/kandev-70dc3e3d/pass2/test-home\n"}
+{"Time":"2026-11-26T11:53:42.020356832Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:58: XDG_DATA_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.local/data\n"}
+{"Time":"2026-11-26T11:53:42.020379102Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:58: XDG_DATA_DIRS: [/tmp/kandev-70dc3e3d/pass2/test-home/.local/data /usr/share]\n"}
+{"Time":"2026-11-26T11:53:42.020398532Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:58: XDG_CONFIG_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.local/config\n"}
+{"Time":"2026-11-26T11:53:42.020417932Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:58: XDG_CONFIG_DIRS: [/tmp/kandev-70dc3e3d/pass2/test-home/.local/config /etc/xdg]\n"}
+{"Time":"2026-11-26T11:53:42.020443462Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:58: XDG_STATE_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.local/var\n"}
+{"Time":"2026-11-26T11:53:42.020469911Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:58: XDG_CACHE_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/.local/cache\n"}
+{"Time":"2026-11-26T11:53:42.020488271Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:58: XDG_RUNTIME_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/runtime\n"}
+{"Time":"2026-11-26T11:53:42.020508831Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"    xdg_test.go:58: XDG_BIN_HOME: /tmp/kandev-70dc3e3d/pass2/test-home/bin\n"}
+{"Time":"2026-11-26T11:53:42.02064893Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Output":"--- PASS: TestCustomBaseDirs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.02065708Z","Action":"pass","Package":"github.com/adrg/xdg","Test":"TestCustomBaseDirs","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.02067181Z","Action":"run","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs"}
+{"Time":"2026-11-26T11:53:42.02067511Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"=== RUN   TestDefaultUserDirs\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.020745159Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:39: Home: /tmp/kandev-70dc3e3d/pass2/test-home\n"}
+{"Time":"2026-11-26T11:53:42.020878128Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:58: XDG_DESKTOP_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/Desktop\n"}
+{"Time":"2026-11-26T11:53:42.020897488Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:58: XDG_DOWNLOAD_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/Downloads\n"}
+{"Time":"2026-11-26T11:53:42.020912778Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:58: XDG_DOCUMENTS_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/Documents\n"}
+{"Time":"2026-11-26T11:53:42.020931397Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:58: XDG_MUSIC_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/Music\n"}
+{"Time":"2026-11-26T11:53:42.020947177Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:58: XDG_PICTURES_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/Pictures\n"}
+{"Time":"2026-11-26T11:53:42.020965597Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:58: XDG_VIDEOS_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/Videos\n"}
+{"Time":"2026-11-26T11:53:42.020981127Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:58: XDG_TEMPLATES_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/Templates\n"}
+{"Time":"2026-11-26T11:53:42.020998097Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"    xdg_test.go:58: XDG_PUBLICSHARE_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/Public\n"}
+{"Time":"2026-11-26T11:53:42.021159686Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Output":"--- PASS: TestDefaultUserDirs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.021168115Z","Action":"pass","Package":"github.com/adrg/xdg","Test":"TestDefaultUserDirs","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.021177085Z","Action":"run","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs"}
+{"Time":"2026-11-26T11:53:42.021180235Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"=== RUN   TestCustomUserDirs\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.021241255Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:39: Home: /tmp/kandev-70dc3e3d/pass2/test-home\n"}
+{"Time":"2026-11-26T11:53:42.021407433Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:58: XDG_DESKTOP_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/Desktop\n"}
+{"Time":"2026-11-26T11:53:42.021419503Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:58: XDG_DOWNLOAD_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/Downloads\n"}
+{"Time":"2026-11-26T11:53:42.021430093Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:58: XDG_DOCUMENTS_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/Documents\n"}
+{"Time":"2026-11-26T11:53:42.021464903Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:58: XDG_MUSIC_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/Music\n"}
+{"Time":"2026-11-26T11:53:42.021497813Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:58: XDG_PICTURES_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/Pictures\n"}
+{"Time":"2026-11-26T11:53:42.021513793Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:58: XDG_VIDEOS_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/Videos\n"}
+{"Time":"2026-11-26T11:53:42.021529252Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:58: XDG_TEMPLATES_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/Templates\n"}
+{"Time":"2026-11-26T11:53:42.021548532Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"    xdg_test.go:58: XDG_PUBLICSHARE_DIR: /tmp/kandev-70dc3e3d/pass2/test-home/.local/Public\n"}
+{"Time":"2026-11-26T11:53:42.021689781Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Output":"--- PASS: TestCustomUserDirs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.021695731Z","Action":"pass","Package":"github.com/adrg/xdg","Test":"TestCustomUserDirs","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.021715921Z","Action":"run","Package":"github.com/adrg/xdg","Test":"TestHomeNotSet"}
+{"Time":"2026-11-26T11:53:42.021719941Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestHomeNotSet","Output":"=== RUN   TestHomeNotSet\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.021944099Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestHomeNotSet","Output":"--- PASS: TestHomeNotSet (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.021954059Z","Action":"pass","Package":"github.com/adrg/xdg","Test":"TestHomeNotSet","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.021971469Z","Action":"run","Package":"github.com/adrg/xdg","Test":"TestBaseDirFuncs"}
+{"Time":"2026-11-26T11:53:42.021974879Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestBaseDirFuncs","Output":"=== RUN   TestBaseDirFuncs\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.022725963Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestExists"}
+{"Time":"2026-11-26T11:53:42.022748183Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestExists","Output":"=== RUN   TestExists\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.022945171Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestExists","Output":"--- PASS: TestExists (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.022961351Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestExists","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.022969581Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestCreate"}
+{"Time":"2026-11-26T11:53:42.022972481Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestCreate","Output":"=== RUN   TestCreate\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023246138Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestCreate","Output":"--- PASS: TestCreate (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023251778Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestCreate","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.023267128Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestSearch"}
+{"Time":"2026-11-26T11:53:42.023270378Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestSearch","Output":"=== RUN   TestSearch\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023627925Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestSearch","Output":"--- PASS: TestSearch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023636465Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestSearch","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.023645345Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestEnvPath"}
+{"Time":"2026-11-26T11:53:42.023648575Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestEnvPath","Output":"=== RUN   TestEnvPath\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023717545Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestEnvPath","Output":"--- PASS: TestEnvPath (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023726294Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestEnvPath","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.023736854Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestEnvPathList"}
+{"Time":"2026-11-26T11:53:42.023740084Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestEnvPathList","Output":"=== RUN   TestEnvPathList\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023809264Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestEnvPathList","Output":"--- PASS: TestEnvPathList (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023816274Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestEnvPathList","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.023824274Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestUserHomeDir"}
+{"Time":"2026-11-26T11:53:42.023827014Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestUserHomeDir","Output":"=== RUN   TestUserHomeDir\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023871073Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestUserHomeDir","Output":"--- PASS: TestUserHomeDir (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023879683Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestUserHomeDir","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.023895163Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestExpandHome"}
+{"Time":"2026-11-26T11:53:42.023898533Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestExpandHome","Output":"=== RUN   TestExpandHome\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023957153Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestExpandHome","Output":"--- PASS: TestExpandHome (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.023965482Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestExpandHome","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.023980282Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestUnique"}
+{"Time":"2026-11-26T11:53:42.023983582Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestUnique","Output":"=== RUN   TestUnique\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.024045822Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestUnique","Output":"--- PASS: TestUnique (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.024051672Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestUnique","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.024066432Z","Action":"run","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestFirst"}
+{"Time":"2026-11-26T11:53:42.024069672Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestFirst","Output":"=== RUN   TestFirst\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.024154431Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestFirst","Output":"--- PASS: TestFirst (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.024159761Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Test":"TestFirst","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.024179321Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.024596747Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestBaseDirFuncs","Output":"--- PASS: TestBaseDirFuncs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.024612787Z","Action":"pass","Package":"github.com/adrg/xdg","Test":"TestBaseDirFuncs","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.024618007Z","Action":"run","Package":"github.com/adrg/xdg","Test":"TestInvalidPaths"}
+{"Time":"2026-11-26T11:53:42.024620707Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestInvalidPaths","Output":"=== RUN   TestInvalidPaths\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.024809345Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestInvalidPaths","Output":"--- PASS: TestInvalidPaths (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.024814695Z","Action":"pass","Package":"github.com/adrg/xdg","Test":"TestInvalidPaths","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.024832545Z","Action":"run","Package":"github.com/adrg/xdg","Test":"TestNonExistentRuntimeDir"}
+{"Time":"2026-11-26T11:53:42.024835925Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestNonExistentRuntimeDir","Output":"=== RUN   TestNonExistentRuntimeDir\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.025208112Z","Action":"output","Package":"github.com/adrg/xdg","Test":"TestNonExistentRuntimeDir","Output":"--- PASS: TestNonExistentRuntimeDir (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:42.025217102Z","Action":"pass","Package":"github.com/adrg/xdg","Test":"TestNonExistentRuntimeDir","Elapsed":0}
+{"Time":"2026-11-26T11:53:42.025227572Z","Action":"output","Package":"github.com/adrg/xdg","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:43.026370921Z","Action":"output","Package":"github.com/adrg/xdg/internal/pathutil","Output":"ok  \tgithub.com/adrg/xdg/internal/pathutil\t1.014s\n"}
+{"Time":"2026-11-26T11:53:43.026399261Z","Action":"pass","Package":"github.com/adrg/xdg/internal/pathutil","Elapsed":1.014}
+{"Time":"2026-11-26T11:53:43.027641141Z","Action":"output","Package":"github.com/adrg/xdg","Output":"ok  \tgithub.com/adrg/xdg\t1.018s\n"}
+{"Time":"2026-11-26T11:53:43.027652771Z","Action":"pass","Package":"github.com/adrg/xdg","Elapsed":1.018}
+{"Time":"2026-11-26T11:53:43.314016109Z","Action":"start","Package":"github.com/adrg/xdg/internal/userdirs"}
+{"Time":"2026-11-26T11:53:43.324915729Z","Action":"run","Package":"github.com/adrg/xdg/internal/userdirs","Test":"TestParseConfigFile"}
+{"Time":"2026-11-26T11:53:43.324947489Z","Action":"output","Package":"github.com/adrg/xdg/internal/userdirs","Test":"TestParseConfigFile","Output":"=== RUN   TestParseConfigFile\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:43.325185727Z","Action":"output","Package":"github.com/adrg/xdg/internal/userdirs","Test":"TestParseConfigFile","Output":"--- PASS: TestParseConfigFile (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:43.325208296Z","Action":"pass","Package":"github.com/adrg/xdg/internal/userdirs","Test":"TestParseConfigFile","Elapsed":0}
+{"Time":"2026-11-26T11:53:43.325219886Z","Action":"run","Package":"github.com/adrg/xdg/internal/userdirs","Test":"TestParseConfig"}
+{"Time":"2026-11-26T11:53:43.325222806Z","Action":"output","Package":"github.com/adrg/xdg/internal/userdirs","Test":"TestParseConfig","Output":"=== RUN   TestParseConfig\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:43.325471924Z","Action":"output","Package":"github.com/adrg/xdg/internal/userdirs","Test":"TestParseConfig","Output":"--- PASS: TestParseConfig (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:43.325483964Z","Action":"pass","Package":"github.com/adrg/xdg/internal/userdirs","Test":"TestParseConfig","Elapsed":0}
+{"Time":"2026-11-26T11:53:43.325498774Z","Action":"output","Package":"github.com/adrg/xdg/internal/userdirs","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-11-26T11:53:44.327804673Z","Action":"output","Package":"github.com/adrg/xdg/internal/userdirs","Output":"ok  \tgithub.com/adrg/xdg/internal/userdirs\t1.014s\n"}
+{"Time":"2026-11-26T11:53:44.327829622Z","Action":"pass","Package":"github.com/adrg/xdg/internal/userdirs","Elapsed":1.014}

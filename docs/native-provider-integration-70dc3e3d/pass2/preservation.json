@@ -1,0 +1,11 @@
+{
+  "nine_file_pass1_manifest_identical": true,
+  "pass1_manifest_sha256": "5050d34999b63de7932bf907cd1d822290803169a683fa6e31c35b9af46b12fd",
+  "source_binding_sha256": "d96cf3f8799d218368e20ab86f3f4e0b2c596010fa825b1a20993fafbf592841",
+  "kernel_test_sha256": "dd7f38b932b3a633675c2607fcf7aa59d7ab7f4d67b0849c7783456400b1fdc3",
+  "current_source_operations_sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+  "operations_delta": false,
+  "broker_wrapper_guard_client_or_service_changed": false,
+  "historical_installed_glab_hash_not_refreshed": true,
+  "N387_and_N384_untouched": true
+}

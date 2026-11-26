@@ -1,0 +1,70 @@
+[
+  {
+    "name": "comments",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "run",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "./scripts/comment-overlap",
+      "-max-findings",
+      "0",
+      "internal/nativeexact/issuer_kernel_linux_test.go"
+    ],
+    "exit": 0,
+    "bytes": 28,
+    "sha256": "c4ee48eadb9be41b03a22d6f16cf584ab73956e6b873461a5489af883f8ef661"
+  },
+  {
+    "name": "normal-native-config",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "test",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(Test_(parseConfig|Get_configReadSequence|ParseConfigFilePermissions|SearchConfigFile|ConfigFile|ConfigDir|checkForDuplicateConfigs)|TestHasSafeSharedPerms|TestParseConfigFile_Permissions)",
+      "./internal/config"
+    ],
+    "exit": 0,
+    "bytes": 46658,
+    "sha256": "eb0f148bc594f488f9faefdf7eef943c0c11a5707b99630be320d82e9b41e2f0"
+  },
+  {
+    "name": "prepare-tests",
+    "argv": [
+      "/usr/bin/python3",
+      "compat/exactread-xdg/test_prepare.py"
+    ],
+    "exit": 0,
+    "bytes": 105,
+    "sha256": "9b7cb5f0435813f5586491d3e47c9a78c9131d7681c21b835e3dd083efbb5156"
+  },
+  {
+    "name": "prior-native-functions",
+    "argv": [
+      "/usr/bin/python3",
+      "docs/provider-exact-read-87746b5f/pass2/run-native-resolver-fixture.py",
+      "/tmp/kandev-70dc3e3d/baseline-source/internal/api/client.go"
+    ],
+    "exit": 0,
+    "bytes": 21446,
+    "sha256": "82531f1bf3d728fe31b6a8a1bc7f721756d2fd2227864438fa4f48abef9edf79"
+  },
+  {
+    "name": "prior-transport-edge",
+    "argv": [
+      "/usr/bin/python3",
+      "docs/provider-exact-read-87746b5f/pass1/run-candidate-edge-tests.py"
+    ],
+    "exit": 0,
+    "bytes": 66042,
+    "sha256": "448b296c739676b971f0b73fb9ebcaa258d6721fd062c4b417ed710121fa63af"
+  }
+]

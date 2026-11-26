@@ -1,0 +1,34 @@
+{
+  "primary_executed_tests": true,
+  "independent_reviewers_executed_tests": false,
+  "reviewers": [
+    {
+      "agent": "/root/binding_producer_70dc",
+      "scope": "Existing maintained launcher/guard/server-origin alternatives; HMAC, peer/birth/SCM_RIGHTS, livenessFD, launchwrapperSpec, provider launch and other signing contracts",
+      "finding": "No existing supported consumer-verifiable original-launch issuer input found. A transport implementation may reuse authority, but must qualify authentic bootstrap and unchanged recipient acquisition.",
+      "authority": "Source/security review only; no target process/descriptor/environment/config/credential reads or activation."
+    },
+    {
+      "agent": "/root/review_e880",
+      "scope": "Native main/XDG selector, conditional and production binding graph, kernel test, dynamic loader, final synthetic startup helper and owned-process cleanup",
+      "reviewed_hashes": {
+        "native_kernel_test": "dd7f38b932b3a633675c2607fcf7aa59d7ab7f4d67b0849c7783456400b1fdc3",
+        "startup_fixture": "05b08ea754b6da4c308329870aa81b6dd4691ef22f0986146ad6975e258c217e",
+        "production_binding": "d96cf3f8799d218368e20ab86f3f4e0b2c596010fa825b1a20993fafbf592841"
+      },
+      "findings": "No issuer gate bypass in literal-first-arg mode. Conditional decoder/kernel UID are not authentication. Declared clean fixtures do not certify arbitrary loader environments. Owned process-group timeout refinement applied.",
+      "verdict": "NO_BLOCKING_SOURCE_ARTIFACT_FINDINGS; NO_COMPLETE_MODE_OR_OWNER_APPROVAL"
+    }
+  ],
+  "installation_approval": false,
+  "new_security_grant": false,
+  "documentation_review": {
+    "reviewer": "/root/review_e880",
+    "reviewed_readme_sha256": "b0a6d19e96d0a1afbd079622704f8fa4e1e55f035f08e0a3c0ce8194fde84de8",
+    "verdict": "PASS; primary/reviewer distinction and no authority/install/owner claims preserved",
+    "optional_precision_applied_after_review": [
+      "nonce correlation is not server-enforced anti-replay",
+      "original-owner/ambient environment wording"
+    ]
+  }
+}

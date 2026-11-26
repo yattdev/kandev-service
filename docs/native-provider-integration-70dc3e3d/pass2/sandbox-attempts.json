@@ -1,0 +1,11 @@
+{
+  "kernel_listener_sandbox_exit": 1,
+  "kernel_listener_sandbox_reason": "setsockopt: operation not permitted",
+  "kernel_listener_stdout_sha256": "8ea1fbfcdcd78437502b14623fb61e9796e985aefe95427a3c865b10bc9679eb",
+  "successful_reviewed_host_rerun": "native-race.txt",
+  "startup_sandbox_exit": 1,
+  "startup_sandbox_reason": "strace produced empty trace; expected process result assertion failed; not represented as native policy failure",
+  "startup_sandbox_stderr_sha256": "a5867a719e43fed2465c269e28ea2622ad27a59e90963c41d21afb671787d8a5",
+  "startup_successful_host_rerun": "loader-counterexample.final.json",
+  "no_assertion_or_policy_relaxed": true
+}

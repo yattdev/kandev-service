@@ -1,0 +1,90 @@
+[
+  {
+    "name": "original-modules",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "mod",
+      "verify"
+    ],
+    "exit": 0,
+    "bytes": 21,
+    "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+  },
+  {
+    "name": "native-race",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "test",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestExact|TestAuthentication|TestNewClientFromConfig|TestParseConfig|TestLocalConfig|TestBinding|TestExclusive|TestIssuer|TestConditional|TestUnambiguous)",
+      "./internal/api",
+      "./internal/config",
+      "./internal/nativeexact",
+      "./internal/jsonstrict"
+    ],
+    "exit": 0,
+    "bytes": 220642,
+    "sha256": "aa0ea04dc5f2a07ff0ec9bd08e30a8659aad62df5c123bce647d68a00d510dc1"
+  },
+  {
+    "name": "xdg-normal-race",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "test",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "github.com/adrg/xdg/..."
+    ],
+    "exit": 0,
+    "bytes": 22148,
+    "sha256": "ed36e00363d59c8d80a14359576a4390da05b661dcee2aed8fc9246b015bf84b"
+  },
+  {
+    "name": "native-build",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "build",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "-trimpath",
+      "-buildvcs=false",
+      "-o",
+      "/tmp/kandev-70dc3e3d/bin/glab-reproduced-pass2",
+      "./cmd/glab"
+    ],
+    "exit": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "native-vet",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "vet",
+      "-modfile",
+      "/tmp/kandev-70dc3e3d/pass1/native-build-input-v2/candidate.mod",
+      "-mod=readonly",
+      "./internal/api",
+      "./internal/config",
+      "./internal/nativeexact",
+      "./internal/jsonstrict",
+      "./cmd/glab"
+    ],
+    "exit": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

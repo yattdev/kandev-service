@@ -1,0 +1,295 @@
+{
+  "scope": "PRIVATE CONSTRUCTOR/BUILT-BINARY COUNTEREXAMPLE ONLY; no ambient or target environment/config/credential reads",
+  "binary_sha256": "7a40ed9cdb147125a4653539188d063090bb6c05bf776d91e2d8e719d0497a41",
+  "source_sha256": "3e992562d455679a600880f61991d2f41f1b219fb260de577d3b913776084f55",
+  "fixture_library_sha256": "c407374b2bbf8ba73ceed54f3dae0283963654ecf4502290b2ab08aeb1168bef",
+  "compiler_sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+  "results": [
+    {
+      "phase": "local",
+      "private_preload_fixture": false,
+      "exit": 78,
+      "stdout_bytes": 0,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "private_canary_opens_before_denial": 0,
+      "constructor_read_before_go": false,
+      "traces": [
+        {
+          "bytes": 3524,
+          "sha256": "4f9f842f4d379d5aebf457ae274fdfaa74ea9bedd3d50d9d6654a6c83b1e1a2f"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 240,
+          "sha256": "1a2a797465fb01f97288220ef1710f795ef99ec2e6f9202226a1b1e2c64e4e80"
+        },
+        {
+          "bytes": 240,
+          "sha256": "1a2a797465fb01f97288220ef1710f795ef99ec2e6f9202226a1b1e2c64e4e80"
+        },
+        {
+          "bytes": 160,
+          "sha256": "afb85799ef33e37dc5b7e8df79642dceceaf5fc12ca13db04892edb759a68c14"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 240,
+          "sha256": "1a2a797465fb01f97288220ef1710f795ef99ec2e6f9202226a1b1e2c64e4e80"
+        },
+        {
+          "bytes": 80,
+          "sha256": "8ee76aa4132e5ae7879c160630e9dddc8ba0d1ddcd54a4a52f18e231c7559852"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 165,
+          "sha256": "3697dc1758f897ea917c49248e9aa45d113fba948491f8c8e76a9e23c90df076"
+        },
+        {
+          "bytes": 245,
+          "sha256": "cb9f45a7b595da161c1d71f8b5af24d6becfa7d813a8d0b2c6684a93d5fe3882"
+        },
+        {
+          "bytes": 160,
+          "sha256": "afb85799ef33e37dc5b7e8df79642dceceaf5fc12ca13db04892edb759a68c14"
+        },
+        {
+          "bytes": 240,
+          "sha256": "1a2a797465fb01f97288220ef1710f795ef99ec2e6f9202226a1b1e2c64e4e80"
+        },
+        {
+          "bytes": 320,
+          "sha256": "d68f88d70c33d639d448c043594a5ac9379b85f5de6331a81456f0199f4f7c8b"
+        },
+        {
+          "bytes": 80,
+          "sha256": "8ee76aa4132e5ae7879c160630e9dddc8ba0d1ddcd54a4a52f18e231c7559852"
+        }
+      ]
+    },
+    {
+      "phase": "read",
+      "private_preload_fixture": false,
+      "exit": 78,
+      "stdout_bytes": 0,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "private_canary_opens_before_denial": 0,
+      "constructor_read_before_go": false,
+      "traces": [
+        {
+          "bytes": 3844,
+          "sha256": "57ba0e15e7ec85f79d0dd3e2d66c55ffa0ed2dffe444889476e2da7eb43dfd58"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 160,
+          "sha256": "b0ab573e00c093bf78ccb0273d93d8588a9e4c1e9b980e171ebb247065c054c7"
+        },
+        {
+          "bytes": 160,
+          "sha256": "b0ab573e00c093bf78ccb0273d93d8588a9e4c1e9b980e171ebb247065c054c7"
+        },
+        {
+          "bytes": 400,
+          "sha256": "63949d2a08ecb0a574728693d542e68d4316c265b7f4d65039e65ca13a291e99"
+        },
+        {
+          "bytes": 240,
+          "sha256": "a50ecbad843377ca0f65f66517c7f25f324dc25c901d4ed5b0ae397a0a19e85a"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 320,
+          "sha256": "08989c6f73d291ac67a082f43b788177a97717fb41e81ad4717e7d3cdebb1690"
+        },
+        {
+          "bytes": 240,
+          "sha256": "a50ecbad843377ca0f65f66517c7f25f324dc25c901d4ed5b0ae397a0a19e85a"
+        },
+        {
+          "bytes": 565,
+          "sha256": "59f5b5e05dcf956524b3a4e8a4f96d3e9c184abdfb7068e7b6dc9c62a589fd61"
+        },
+        {
+          "bytes": 165,
+          "sha256": "0829b102c40c2300ae213261a73109ce38507b05b43b0b0e4936ad1d82395880"
+        },
+        {
+          "bytes": 160,
+          "sha256": "b0ab573e00c093bf78ccb0273d93d8588a9e4c1e9b980e171ebb247065c054c7"
+        },
+        {
+          "bytes": 240,
+          "sha256": "a50ecbad843377ca0f65f66517c7f25f324dc25c901d4ed5b0ae397a0a19e85a"
+        },
+        {
+          "bytes": 80,
+          "sha256": "cfdbafe87f12a14c42773be85438079bc49387e29a44321c2d183b25f49ff438"
+        }
+      ]
+    },
+    {
+      "phase": "local",
+      "private_preload_fixture": true,
+      "exit": 78,
+      "stdout_bytes": 0,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "private_canary_opens_before_denial": 1,
+      "constructor_read_before_go": true,
+      "traces": [
+        {
+          "bytes": 4023,
+          "sha256": "1b81bb4b76215f67e81901da3230b1f7b5ce2c90c76aed519cf379b91de49c5c"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 240,
+          "sha256": "af8166fdab44ffb6e3376fdc57e419a705e4a0e22c73222145e307bc4a0e02ae"
+        },
+        {
+          "bytes": 400,
+          "sha256": "4169705a19dfe9d65ffd08a046948a95fbf70f9b76916cf8c3a0e88f14250c18"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 160,
+          "sha256": "0268c25ffbf5bf835db4da28b66466c0be7c1cb8e4251c6e084aa5f6cfd872d0"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 400,
+          "sha256": "4169705a19dfe9d65ffd08a046948a95fbf70f9b76916cf8c3a0e88f14250c18"
+        },
+        {
+          "bytes": 645,
+          "sha256": "df9e7c315471917a36ba405c54b43df9c0ae8cd653c1f6591df4dfd008199c27"
+        },
+        {
+          "bytes": 245,
+          "sha256": "0d3ec21439b23668c621a4283c42597fa7bce12685b9b77f5300cf9ee76c5409"
+        },
+        {
+          "bytes": 160,
+          "sha256": "0268c25ffbf5bf835db4da28b66466c0be7c1cb8e4251c6e084aa5f6cfd872d0"
+        },
+        {
+          "bytes": 80,
+          "sha256": "f3ac32c5e0bd268f6cf9831ae6117a9c69e23bc9d8e639d6f385fccbd7cba627"
+        },
+        {
+          "bytes": 240,
+          "sha256": "af8166fdab44ffb6e3376fdc57e419a705e4a0e22c73222145e307bc4a0e02ae"
+        },
+        {
+          "bytes": 80,
+          "sha256": "f3ac32c5e0bd268f6cf9831ae6117a9c69e23bc9d8e639d6f385fccbd7cba627"
+        }
+      ]
+    },
+    {
+      "phase": "read",
+      "private_preload_fixture": true,
+      "exit": 78,
+      "stdout_bytes": 0,
+      "stderr_sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd",
+      "network_syscalls": 0,
+      "private_canary_opens_before_denial": 1,
+      "constructor_read_before_go": true,
+      "traces": [
+        {
+          "bytes": 4183,
+          "sha256": "6bfa0e527e8bc5003aa42291d318666ccf9882782d897c0452323357cc1e4ebb"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 80,
+          "sha256": "10bc52053aca124201ef8b05de9cb5134ff015e280a05808488a56d067383242"
+        },
+        {
+          "bytes": 160,
+          "sha256": "8b2b7659ba3facaaa490714b22245c2445d7167090df382b78c247676abf5fc6"
+        },
+        {
+          "bytes": 240,
+          "sha256": "0d2019de9882dad5560965d4c6840c181750159a3a8643dc173463a8c3546378"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 240,
+          "sha256": "0d2019de9882dad5560965d4c6840c181750159a3a8643dc173463a8c3546378"
+        },
+        {
+          "bytes": 80,
+          "sha256": "10bc52053aca124201ef8b05de9cb5134ff015e280a05808488a56d067383242"
+        },
+        {
+          "bytes": 565,
+          "sha256": "adc6dd34609a92ea29d67a932338ed5475cd8c74d0d1d64fd38d17e80ba924ca"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 240,
+          "sha256": "0d2019de9882dad5560965d4c6840c181750159a3a8643dc173463a8c3546378"
+        },
+        {
+          "bytes": 240,
+          "sha256": "0d2019de9882dad5560965d4c6840c181750159a3a8643dc173463a8c3546378"
+        },
+        {
+          "bytes": 80,
+          "sha256": "10bc52053aca124201ef8b05de9cb5134ff015e280a05808488a56d067383242"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "whole_invocation_unqualified": true,
+  "conclusion": "Application pre-main deferral does not authenticate issuer or constrain native dynamic-loader constructors. A trusted pre-exec launch/environment contract remains required; no installed policy changes made."
+}

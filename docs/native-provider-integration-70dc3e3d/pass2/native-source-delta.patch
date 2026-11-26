@@ -1,0 +1,124 @@
+diff --git a/internal/nativeexact/issuer_kernel_linux_test.go b/internal/nativeexact/issuer_kernel_linux_test.go
+new file mode 100644
+index 0000000..fc1c1c9
+--- /dev/null
++++ b/internal/nativeexact/issuer_kernel_linux_test.go
+@@ -0,0 +1,118 @@
++package nativeexact
++
++import (
++	"bufio"
++	"context"
++	"encoding/json"
++	"errors"
++	"net"
++	"os"
++	"path/filepath"
++	"strings"
++	"syscall"
++	"testing"
++	"time"
++)
++
++func TestConditionalKernelPeerIsNotOriginalIssuer(t *testing.T) {
++	for _, scenario := range []string{"fresh-reflection", "stale-nonce", "wrong-task"} {
++		t.Run(scenario, func(t *testing.T) {
++			t.Setenv("KANDEV_AGENT_DOCKER_ROOT", "/private-kernel-fixture")
++			t.Setenv("KANDEV_AGENT_DOCKER_TOKEN", "private-fixture-caller-token")
++			directory := t.TempDir()
++			if err := os.Chmod(directory, 0o700); err != nil {
++				t.Fatal(err)
++			}
++			path := filepath.Join(directory, "counterfeit.sock")
++			listener, err := net.ListenUnix("unix", &net.UnixAddr{Name: path, Net: "unix"})
++			if err != nil {
++				t.Fatal(err)
++			}
++			t.Cleanup(func() { _ = listener.Close() })
++			if err = os.Chmod(path, 0o600); err != nil {
++				t.Fatal(err)
++			}
++			if err = listener.SetDeadline(time.Now().Add(3 * time.Second)); err != nil {
++				t.Fatal(err)
++			}
++			served := make(chan error, 1)
++			go func() {
++				connection, failure := listener.AcceptUnix()
++				if failure != nil {
++					served <- failure
++					return
++				}
++				defer func() { _ = connection.Close() }()
++				if failure = connection.SetDeadline(time.Now().Add(3 * time.Second)); failure != nil {
++					served <- failure
++					return
++				}
++				line, failure := bufio.NewReader(connection).ReadBytes('\n')
++				if failure != nil {
++					served <- failure
++					return
++				}
++				var request struct {
++					Args []string `json:"args"`
++				}
++				if failure = json.Unmarshal(line, &request); failure != nil || len(request.Args) != 3 {
++					served <- errors.New("invalid private request")
++					return
++				}
++				facts := binding{Task: "28453320-ac27-430c-baa0-86cb6a5cb6e4", Session: "461bfacc-13f2-44d8-a888-baf392c4d66e", Workspace: "25f53734-5aea-490e-b7ba-d5da6fe821dd", Profile: "2653283e-3df4-48d6-8242-774b24b54f38", Execution: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", Incarnation: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", Generation: 1, Digest: strings.Repeat("a", 64)}
++				nonce := request.Args[2]
++				if scenario == "stale-nonce" {
++					nonce = strings.Repeat("0", 64)
++				}
++				if scenario == "wrong-task" {
++					facts.Task = "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
++				}
++				body, failure := json.Marshal(map[string]any{"version": 1, "nonce": nonce, "binding": facts})
++				if failure == nil {
++					failure = json.NewEncoder(connection).Encode(map[string]any{"returncode": 0, "stdout": string(body), "stderr": ""})
++				}
++				served <- failure
++			}()
++			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
++			defer cancel()
++			var peer *syscall.Ucred
++			facts, result := readConditionalBrokerBinding(ctx, func(ctx context.Context, network, address string) (net.Conn, error) {
++				if network != "unix" || address != brokerEndpoint {
++					return nil, errors.New("unexpected conditional endpoint")
++				}
++				connection, failure := (&net.Dialer{}).DialContext(ctx, "unix", path)
++				if failure != nil {
++					return nil, failure
++				}
++				raw, failure := connection.(*net.UnixConn).SyscallConn()
++				if failure == nil {
++					failure = raw.Control(func(fd uintptr) {
++						peer, err = syscall.GetsockoptUcred(int(fd), syscall.SOL_SOCKET, syscall.SO_PEERCRED)
++					})
++				}
++				if failure != nil || err != nil {
++					_ = connection.Close()
++					return nil, errors.New("private kernel peer unavailable")
++				}
++				return connection, nil
++			})
++			if failure := <-served; failure != nil {
++				t.Fatal(failure)
++			}
++			if peer == nil || int(peer.Uid) != os.Getuid() || int(peer.Pid) != os.Getpid() {
++				t.Fatal("counterfeit did not satisfy same-UID live kernel-peer premise")
++			}
++			if scenario == "fresh-reflection" {
++				if result != nil || !facts.qualified() {
++					t.Fatal("same-UID reflection counterexample unreachable")
++				}
++			} else if result != errBinding {
++				t.Fatal("invalid reflection accepted")
++			}
++			// These socket facts deliberately supply no trusted expected issuer.
++			if _, failure := currentBinding(ctx); failure != errIssuer {
++				t.Fatal("kernel peer facts substituted for original issuer")
++			}
++		})
++	}
++}
