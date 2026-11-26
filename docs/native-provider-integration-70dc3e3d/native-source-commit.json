@@ -1,0 +1,11 @@
+{
+  "commit": "abb89a86b506f0690fcebe8db30ff7e1e1d8f78d",
+  "base": "9b430a11f95ec78d87f19be071d1c381d8803630",
+  "manifest_sha256": "ea7917c228d1ea327dce30cc6d1db0c92caa0710901f74f3d1ea8f29570dc407",
+  "worktree_clean": true,
+  "normal_git_commit_exit": 0,
+  "active_repo_hooks": [],
+  "optional_lefthook": "not installed; no hooks bypassed",
+  "whole_mode": "UNQUALIFIED; production issuer gate closed",
+  "installed": false
+}

@@ -1,0 +1,2 @@
+all modules verified
+{"binary": "/tmp/kandev-70dc3e3d/bin/glab-reproduced", "bytes": 77120035, "sha256": "e61586bfcee0567ff30b2cd8d3eb22dcdf6a1dab1bb79b7b1b0c3c1d4dde014a"}

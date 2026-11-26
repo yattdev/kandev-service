@@ -1,0 +1,21 @@
+{
+  "cmd/glab/main.go": "ece348aa4b450fed4c51c9324172bb73ca50780f680f6500bbd702ea61ab5b3c",
+  "internal/api/client.go": "97f21e0f0cab85da0ad8b2fd877548022a36b8ff78fb42f6409811d41dbb73f6",
+  "internal/api/exact_local.go": "314b0fc7329ebf691823dfcc3c63706889a1c873a7c3d74b8b9d1b3f7b87b022",
+  "internal/api/exact_local_test.go": "02c9f9303929d05c02c72a1c5c0525be0db3d01474d2c8a935d2e24907f6549b",
+  "internal/api/exact_native_read.go": "26de11fca9f763ed5c1592d07de25ff3d17893774f692efb5c90ab0b7a6cf10f",
+  "internal/api/exact_native_read_test.go": "a7b4878e7440f7ae0ae210b32d6bd48706ee540fbf1ff26ee443fa499b3203a6",
+  "internal/config/authentication_file.go": "6c3b62395ee1584305f44751b349c755c9dbf208abb3da4c156c795ac35a0b32",
+  "internal/config/authentication_file_linux.go": "fe46c4e61fbe9f9fb1817b7947097ce554458943a2e68fc8930032fa6fa697a8",
+  "internal/config/authentication_file_linux_test.go": "ab1fcff6f9fb72c22eef122fef5889e6272d98fd66d1e8c2beabd3a2821cb923",
+  "internal/config/authentication_file_other.go": "e59772543a5597dc2d1ca1ba54a6f7ca29b417a5a14b7f132c76e3de11f305da",
+  "internal/config/authentication_presence.go": "e7b5e4beae23808dc1bdb22a57e649db1f8e2fa3605822947f7b8d93611366d6",
+  "internal/config/authentication_presence_test.go": "2ea87fb11cc6b1bbc863933ea63fcbbadd539975f4e22213025fa95dc0406c86",
+  "internal/config/local_config.go": "41d44e2dc3cf74fe2193fb2f8decdc6a52f2fa8d901bebd4b53ae2e5099994db",
+  "internal/jsonstrict/unambiguous.go": "9ce11fd9b0f582113d1714bba9ad42a79fdd2f8e21446226065d6017d2647827",
+  "internal/jsonstrict/unambiguous_test.go": "f5b49fd23cbd8ee3d0d7302957672b3ff4635785d64ae76a5c02e90b47b7f26f",
+  "internal/nativeexact/binding.go": "d96cf3f8799d218368e20ab86f3f4e0b2c596010fa825b1a20993fafbf592841",
+  "internal/nativeexact/entry.go": "24e77ee28140a607fb96d67b5f9713304dd2c3c4363eaf6b4c1a2999e86b7ccf",
+  "internal/nativeexact/entry_test.go": "da1eefae527a2ccdce5a9e379295453e1b4f548d1005576ca1cd5e3460bac3fc",
+  "internal/nativeexact/process.go": "958e55eeae099adff0ce032b091559ce78ad0412e2a19020cd3728c25b8cee27"
+}

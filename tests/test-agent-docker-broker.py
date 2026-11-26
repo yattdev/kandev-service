@@ -68,7 +68,7 @@ def test_real_unix_handler_transport() -> None:
                 args, kwargs = handle.call_args
                 assert args[:2] == (request, key)
                 assert isinstance(args[2], broker.FramedInput)
-                assert kwargs == {"peer_pid": os.getpid()}
+                assert kwargs == {"peer_pid": os.getpid(), "peer_socket": connection}
             else:
                 assert actual["returncode"] == 78 and not actual["stdout"]
     print("PASS: real Unix broker transport uses the kernel peer PID and rejects malformed JSON")

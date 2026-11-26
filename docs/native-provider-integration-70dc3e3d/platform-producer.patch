@@ -1,0 +1,1474 @@
+diff --git a/apps/backend/internal/agent/runtime/agentctl/availability.go b/apps/backend/internal/agent/runtime/agentctl/availability.go
+index ccce1b24ac..bfbbf910d8 100644
+--- a/apps/backend/internal/agent/runtime/agentctl/availability.go
++++ b/apps/backend/internal/agent/runtime/agentctl/availability.go
+@@ -78,0 +79,2 @@ type runtimeBinding struct {
++	nativeBindingMu sync.Mutex
++	nativeBindings  map[string]*nativeBindingRevision
+diff --git a/apps/backend/internal/agent/runtime/agentctl/client.go b/apps/backend/internal/agent/runtime/agentctl/client.go
+index cfc1ae4373..247af6a290 100644
+--- a/apps/backend/internal/agent/runtime/agentctl/client.go
++++ b/apps/backend/internal/agent/runtime/agentctl/client.go
+@@ -103 +103,3 @@ type Client struct {
+-	deliveryStatus *DeliveryStatus
++	deliveryStatus            *DeliveryStatus
++	nativeBindingLocal        *nativeBindingRevision
++	deliveryStatusNativeEpoch uint64
+@@ -809,0 +812,3 @@ func (c *Client) configureAgent(ctx context.Context, command string, agentArgs [
++	finishNativeBindingMutation := c.beginNativeBindingMutation()
++	nativeBindingMutationSucceeded := false
++	defer func() { finishNativeBindingMutation(nativeBindingMutationSucceeded) }()
+@@ -869,0 +875 @@ func (c *Client) configureAgent(ctx context.Context, command string, agentArgs [
++	nativeBindingMutationSucceeded = true
+@@ -1051,0 +1058,3 @@ func (c *Client) start(ctx context.Context, preparation *types.ManagedRuntimePre
++	finishNativeBindingMutation := c.beginNativeBindingMutation()
++	nativeBindingMutationSucceeded := false
++	defer func() { finishNativeBindingMutation(nativeBindingMutationSucceeded) }()
+@@ -1117,0 +1127 @@ func (c *Client) start(ctx context.Context, preparation *types.ManagedRuntimePre
++	nativeBindingMutationSucceeded = true
+@@ -1122,0 +1133,3 @@ func (c *Client) Stop(ctx context.Context) error {
++	finishNativeBindingMutation := c.beginNativeBindingMutation()
++	nativeBindingMutationSucceeded := false
++	defer func() { finishNativeBindingMutation(nativeBindingMutationSucceeded) }()
+@@ -1165,0 +1179 @@ func (c *Client) Stop(ctx context.Context) error {
++	nativeBindingMutationSucceeded = true
+diff --git a/apps/backend/internal/agent/runtime/agentctl/client_delivery.go b/apps/backend/internal/agent/runtime/agentctl/client_delivery.go
+index 6290687085..7b0ee672b8 100644
+--- a/apps/backend/internal/agent/runtime/agentctl/client_delivery.go
++++ b/apps/backend/internal/agent/runtime/agentctl/client_delivery.go
+@@ -64,0 +65,4 @@ func (c *Client) setDeliveryStatus(status *DeliveryStatus) {
++	c.setDeliveryStatusAtNativeEpoch(status, c.nativeBindingEpochSnapshot())
++}
++
++func (c *Client) setDeliveryStatusAtNativeEpoch(status *DeliveryStatus, epoch uint64) {
+@@ -66,0 +71 @@ func (c *Client) setDeliveryStatus(status *DeliveryStatus) {
++	c.deliveryStatusNativeEpoch = epoch
+@@ -127,0 +133,4 @@ func (c *Client) DeliveryRecoveryDescriptor() (*DeliveryStatus, bool) {
++	return c.deliveryRecoveryDescriptorLocked()
++}
++
++func (c *Client) deliveryRecoveryDescriptorLocked() (*DeliveryStatus, bool) {
+@@ -174,0 +184 @@ func (c *Client) GetDeliveryStatus(ctx context.Context, streamID string) (*Deliv
++	nativeEpoch := c.nativeBindingEpochSnapshot()
+@@ -183 +193 @@ func (c *Client) GetDeliveryStatus(ctx context.Context, streamID string) (*Deliv
+-	c.setDeliveryStatus(&result)
++	c.setDeliveryStatusAtNativeEpoch(&result, nativeEpoch)
+diff --git a/apps/backend/internal/agent/runtime/agentctl/native_binding_cache.go b/apps/backend/internal/agent/runtime/agentctl/native_binding_cache.go
+new file mode 100644
+index 0000000000..00d2267090
+--- /dev/null
++++ b/apps/backend/internal/agent/runtime/agentctl/native_binding_cache.go
+@@ -0,0 +1,88 @@
++package client
++
++import "sync"
++
++const nativeBindingScopeLimit = 2048
++
++type nativeBindingRevision struct {
++	mu               sync.Mutex
++	epoch, mutations uint64
++	uncertain        bool
++}
++
++// NativeCallerRecoveryDescriptor retains the legacy descriptor getter's deep
++// copy semantics, but rejects discovery crossing any provider process mutation.
++// It never refreshes HTTP or proves actor authority without lifecycle checks.
++func (c *Client) NativeCallerRecoveryDescriptor() (*DeliveryStatus, bool) {
++	state := c.nativeBindingState()
++	if state == nil {
++		return nil, false
++	}
++	state.mu.Lock()
++	defer state.mu.Unlock()
++	c.mu.RLock()
++	defer c.mu.RUnlock()
++	if c.closed || state.uncertain || state.mutations != 0 || c.deliveryStatusNativeEpoch != state.epoch {
++		return nil, false
++	}
++	return c.deliveryRecoveryDescriptorLocked()
++}
++
++func (c *Client) nativeBindingState() *nativeBindingRevision {
++	if c.runtimeGuard != nil && c.runtimeGuard.binding != nil {
++		binding := c.runtimeGuard.binding
++		binding.nativeBindingMu.Lock()
++		defer binding.nativeBindingMu.Unlock()
++		if state := binding.nativeBindings[c.baseURL]; state != nil {
++			return state
++		}
++		if len(binding.nativeBindings) >= nativeBindingScopeLimit {
++			return nil
++		}
++		if binding.nativeBindings == nil {
++			binding.nativeBindings = make(map[string]*nativeBindingRevision)
++		}
++		state := &nativeBindingRevision{}
++		binding.nativeBindings[c.baseURL] = state
++		return state
++	}
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	if c.nativeBindingLocal == nil {
++		c.nativeBindingLocal = &nativeBindingRevision{}
++	}
++	return c.nativeBindingLocal
++}
++
++func (c *Client) nativeBindingEpochSnapshot() uint64 {
++	state := c.nativeBindingState()
++	if state == nil {
++		return 0
++	}
++	state.mu.Lock()
++	defer state.mu.Unlock()
++	return state.epoch
++}
++
++func (c *Client) beginNativeBindingMutation() func(bool) {
++	state := c.nativeBindingState()
++	if state == nil {
++		return func(bool) {}
++	}
++	state.mu.Lock()
++	state.epoch++
++	state.mutations++
++	state.mu.Unlock()
++	var once sync.Once
++	return func(confirmed bool) {
++		once.Do(func() {
++			state.mu.Lock()
++			state.epoch++
++			state.mutations--
++			if !confirmed {
++				state.uncertain = true
++			}
++			state.mu.Unlock()
++		})
++	}
++}
+diff --git a/apps/backend/internal/agent/runtime/agentctl/native_binding_cache_test.go b/apps/backend/internal/agent/runtime/agentctl/native_binding_cache_test.go
+new file mode 100644
+index 0000000000..22a38b3064
+--- /dev/null
++++ b/apps/backend/internal/agent/runtime/agentctl/native_binding_cache_test.go
+@@ -0,0 +1,179 @@
++package client
++
++import (
++	"context"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"sync"
++	"testing"
++
++	"github.com/kandev/kandev/internal/common/processidentity"
++	"github.com/stretchr/testify/require"
++)
++
++func nativeCacheStatus() DeliveryStatus {
++	return DeliveryStatus{SessionID: "private-session", IncarnationID: "private-incarnation", HarnessGeneration: 2, ProcessManagerID: "private-manager", AgentProcess: &processidentity.Identity{PID: 42, GroupID: 42, SessionID: 42, BirthToken: "private-fixture-birth"}}
++}
++
++func TestNativeBindingCacheInvalidatesRealProcessMutations(t *testing.T) {
++	for _, operation := range []string{"configure", "start", "stop"} {
++		t.Run(operation, func(t *testing.T) {
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				if r.URL.Path == "/api/v1/agent/delivery" {
++					_ = json.NewEncoder(w).Encode(nativeCacheStatus())
++					return
++				}
++				_, _ = w.Write([]byte(`{"success":true,"process_generation":2}`))
++			}))
++			t.Cleanup(server.Close)
++			host, port := splitTestServerHostPort(t, server)
++			client := NewClient(host, port, newTestLogger())
++			t.Cleanup(client.Close)
++			_, err := client.GetDeliveryStatus(t.Context(), "")
++			require.NoError(t, err)
++			_, available := client.NativeCallerRecoveryDescriptor()
++			require.True(t, available)
++			switch operation {
++			case "configure":
++				err = client.ConfigureAgent(t.Context(), "private-fixture", nil, nil, "", nil)
++			case "start":
++				_, err = client.Start(t.Context())
++			case "stop":
++				err = client.Stop(t.Context())
++			}
++			require.NoError(t, err)
++			_, available = client.NativeCallerRecoveryDescriptor()
++			require.False(t, available)
++			_, legacyAvailable := client.DeliveryRecoveryDescriptor()
++			require.True(t, legacyAvailable)
++			_, err = client.GetDeliveryStatus(t.Context(), "")
++			require.NoError(t, err)
++			_, available = client.NativeCallerRecoveryDescriptor()
++			require.True(t, available)
++		})
++	}
++}
++
++func TestNativeBindingCacheRejectsDiscoveryDuringMutation(t *testing.T) {
++	entered := make(chan struct{})
++	release := make(chan struct{})
++	var once sync.Once
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.URL.Path == "/api/v1/agent/delivery" {
++			_ = json.NewEncoder(w).Encode(nativeCacheStatus())
++			return
++		}
++		close(entered)
++		<-release
++		_, _ = w.Write([]byte(`{"success":true}`))
++	}))
++	t.Cleanup(server.Close)
++	t.Cleanup(func() { once.Do(func() { close(release) }) })
++	host, port := splitTestServerHostPort(t, server)
++	client := NewClient(host, port, newTestLogger())
++	t.Cleanup(client.Close)
++	done := make(chan error, 1)
++	go func() { done <- client.Stop(context.Background()) }()
++	<-entered
++	_, err := client.GetDeliveryStatus(t.Context(), "")
++	require.NoError(t, err)
++	_, available := client.NativeCallerRecoveryDescriptor()
++	require.False(t, available)
++	once.Do(func() { close(release) })
++	require.NoError(t, <-done)
++	_, available = client.NativeCallerRecoveryDescriptor()
++	require.False(t, available)
++}
++
++func TestNativeBindingCacheRejectsLatePreMutationResponse(t *testing.T) {
++	entered := make(chan struct{})
++	release := make(chan struct{})
++	var once sync.Once
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.URL.Path == "/api/v1/agent/delivery" {
++			close(entered)
++			<-release
++			_ = json.NewEncoder(w).Encode(nativeCacheStatus())
++			return
++		}
++		_, _ = w.Write([]byte(`{"success":true}`))
++	}))
++	t.Cleanup(server.Close)
++	t.Cleanup(func() { once.Do(func() { close(release) }) })
++	host, port := splitTestServerHostPort(t, server)
++	client := NewClient(host, port, newTestLogger())
++	t.Cleanup(client.Close)
++	done := make(chan error, 1)
++	go func() { _, err := client.GetDeliveryStatus(context.Background(), ""); done <- err }()
++	<-entered
++	require.NoError(t, client.Stop(t.Context()))
++	once.Do(func() { close(release) })
++	require.NoError(t, <-done)
++	_, available := client.NativeCallerRecoveryDescriptor()
++	require.False(t, available)
++	_, legacyAvailable := client.DeliveryRecoveryDescriptor()
++	require.True(t, legacyAvailable)
++}
++
++func nativeBindingSharedClients(t *testing.T, failedMutation bool) (*Client, *Client, func() *Client) {
++	t.Helper()
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.URL.Path == "/api/v1/agent/delivery" {
++			_ = json.NewEncoder(w).Encode(nativeCacheStatus())
++			return
++		}
++		if failedMutation {
++			w.WriteHeader(http.StatusGatewayTimeout)
++			_, _ = w.Write([]byte("private uncertain mutation"))
++			return
++		}
++		_, _ = w.Write([]byte(`{"success":true}`))
++	}))
++	t.Cleanup(server.Close)
++	host, port := splitTestServerHostPort(t, server)
++	owner := NewRuntimeOwner(nil, newTestLogger(), "private-cache-owner")
++	t.Cleanup(owner.Stop)
++	candidate, err := owner.PrepareBinding()
++	require.NoError(t, err)
++	require.NoError(t, candidate.Configure(host, port, "private-controller-token", 0, nil))
++	require.NoError(t, candidate.Commit())
++	lease, err := owner.Acquire(t.Context())
++	require.NoError(t, err)
++	t.Cleanup(lease.Close)
++	newClient := func() *Client {
++		client := lease.NewBoundInstanceClient(port, newTestLogger(), WithExecutionID("private-execution"))
++		t.Cleanup(client.Close)
++		return client
++	}
++	return newClient(), newClient(), newClient
++}
++
++func TestNativeBindingCacheRejectsOtherClientMutation(t *testing.T) {
++	reader, mutator, _ := nativeBindingSharedClients(t, false)
++	_, err := reader.GetDeliveryStatus(t.Context(), "")
++	require.NoError(t, err)
++	_, available := reader.NativeCallerRecoveryDescriptor()
++	require.True(t, available)
++	require.NoError(t, mutator.Stop(t.Context()))
++	_, available = reader.NativeCallerRecoveryDescriptor()
++	require.False(t, available)
++	_, err = reader.GetDeliveryStatus(t.Context(), "")
++	require.NoError(t, err)
++	_, available = reader.NativeCallerRecoveryDescriptor()
++	require.True(t, available)
++}
++
++func TestNativeBindingCacheFailureSurvivesClientReplacement(t *testing.T) {
++	reader, mutator, newClient := nativeBindingSharedClients(t, true)
++	_, err := reader.GetDeliveryStatus(t.Context(), "")
++	require.NoError(t, err)
++	require.Error(t, mutator.Stop(t.Context()))
++	replacement := newClient()
++	_, err = replacement.GetDeliveryStatus(t.Context(), "")
++	require.NoError(t, err)
++	_, available := replacement.NativeCallerRecoveryDescriptor()
++	require.False(t, available)
++	_, legacyAvailable := replacement.DeliveryRecoveryDescriptor()
++	require.True(t, legacyAvailable)
++}
+diff --git a/apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux.go b/apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux.go
+new file mode 100644
+index 0000000000..0e3fa57deb
+--- /dev/null
++++ b/apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux.go
+@@ -0,0 +1,232 @@
++//go:build linux
++
++package lifecycle
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"errors"
++	"io"
++	"net"
++	"os"
++	"sync"
++	"time"
++
++	"github.com/kandev/kandev/internal/common/nativebinding"
++	"golang.org/x/sys/unix"
++)
++
++// NativeBindingBridgePath is private to the trusted broker/backend boundary.
++const NativeBindingBridgePath = "/run/kandev-agent-docker/native-context.sock"
++const nativeBindingMaxRequest = 8192
++const nativeBindingMaxResponse = 4096
++
++type nativeBindingRequest struct {
++	Version  int    `json:"version"`
++	Nonce    string `json:"nonce"`
++	TaskRoot string `json:"task_root"`
++	CWD      string `json:"cwd"`
++	Token    string `json:"token"`
++}
++
++type nativeBindingReply struct {
++	Version int                  `json:"version"`
++	Nonce   string               `json:"nonce"`
++	Binding *NativeCallerBinding `json:"binding,omitempty"`
++	Error   string               `json:"error,omitempty"`
++}
++
++// NativeBindingBridge owns the existing root-authentication key, not provider
++// credentials. Source preparation does not register or start an endpoint.
++type NativeBindingBridge struct {
++	manager *Manager
++	key     []byte
++}
++
++// NewNativeBindingBridge prepares a handler with the existing root key. It
++// neither publishes a socket nor changes launch policy or provider permission.
++func NewNativeBindingBridge(manager *Manager, existingRootKey []byte) (*NativeBindingBridge, error) {
++	if manager == nil || len(existingRootKey) < 32 {
++		return nil, nativebinding.ErrUnqualified
++	}
++	return &NativeBindingBridge{manager: manager, key: append([]byte(nil), existingRootKey...)}, nil
++}
++
++// Serve is owned by the backend lifecycle context. Listener construction and
++// private fixed-path publication remain an explicit bootstrap responsibility.
++func (b *NativeBindingBridge) Serve(ctx context.Context, listener *net.UnixListener) error {
++	if b == nil || listener == nil {
++		return nativebinding.ErrUnqualified
++	}
++	stop := context.AfterFunc(ctx, func() { _ = listener.Close() })
++	defer stop()
++	defer func() { _ = listener.Close() }()
++	var handlers sync.WaitGroup
++	defer handlers.Wait()
++	slots := make(chan struct{}, 8)
++	for {
++		conn, err := listener.AcceptUnix()
++		if err != nil {
++			if ctx.Err() != nil {
++				return ctx.Err()
++			}
++			if errors.Is(err, net.ErrClosed) {
++				return nil
++			}
++			return nativebinding.ErrUnqualified
++		}
++		select {
++		case slots <- struct{}{}:
++			handlers.Add(1)
++			go func() { defer handlers.Done(); defer func() { <-slots }(); b.Handle(ctx, conn) }()
++		default:
++			_ = conn.Close()
++		}
++	}
++}
++
++// Handle consumes one bounded EOF-framed request and exactly one SCM_RIGHTS
++// original connected client FD. The forwarding broker must half-close writes.
++// It never accepts a body PID or returns dependency errors or credentials.
++func (b *NativeBindingBridge) Handle(ctx context.Context, conn *net.UnixConn) {
++	defer func() { _ = conn.Close() }()
++	_ = conn.SetDeadline(time.Now().Add(3 * time.Second))
++	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
++	defer cancel()
++	reply := nativeBindingReply{Version: 1, Error: "BINDING_UNAVAILABLE"}
++	if b == nil || !nativeBridgeSenderAllowed(conn) {
++		writeNativeBindingReply(conn, reply)
++		return
++	}
++	request, file, err := readNativeBindingRequest(conn)
++	if file != nil {
++		defer func() { _ = file.Close() }()
++	}
++	if err != nil {
++		writeNativeBindingReply(conn, reply)
++		return
++	}
++	reply.Nonce = request.Nonce
++	peer, err := nativebinding.Authenticate(file, b.key, request.TaskRoot, request.Token, request.Nonce)
++	if err != nil {
++		writeNativeBindingReply(conn, reply)
++		return
++	}
++	defer peer.Close()
++	if !peer.MatchesCWD(request.CWD) {
++		writeNativeBindingReply(conn, reply)
++		return
++	}
++	binding, err := b.manager.BindNativeCaller(ctx, peer)
++	if err == nil && ctx.Err() == nil && peer.Check() == nil {
++		reply.Binding = binding
++		reply.Error = ""
++	}
++	writeNativeBindingReply(conn, reply)
++}
++
++func nativeBridgeSenderAllowed(conn *net.UnixConn) bool {
++	raw, err := conn.SyscallConn()
++	if err != nil {
++		return false
++	}
++	allowed := false
++	if raw.Control(func(fd uintptr) {
++		credentials, err := unix.GetsockoptUcred(int(fd), unix.SOL_SOCKET, unix.SO_PEERCRED)
++		allowed = err == nil && (credentials.Uid == uint32(os.Getuid()) || credentials.Uid == 0)
++	}) != nil {
++		return false
++	}
++	return allowed
++}
++
++func readNativeBindingRequest(conn *net.UnixConn) (nativeBindingRequest, *os.File, error) {
++	var request nativeBindingRequest
++	body := make([]byte, nativeBindingMaxRequest+1)
++	oob := make([]byte, unix.CmsgSpace(4))
++	n, oobn, flags, _, err := conn.ReadMsgUnix(body, oob)
++	if err != nil {
++		return request, nil, nativebinding.ErrUnqualified
++	}
++	file, err := nativeOriginalPeerFile(oob[:oobn])
++	if err != nil {
++		return request, nil, err
++	}
++	if flags&(unix.MSG_TRUNC|unix.MSG_CTRUNC) != 0 {
++		return request, file, nativebinding.ErrUnqualified
++	}
++	rest, err := io.ReadAll(io.LimitReader(conn, int64(len(body)-n)))
++	if err != nil || n+len(rest) > nativeBindingMaxRequest {
++		return request, file, nativebinding.ErrUnqualified
++	}
++	body = body[:n]
++	body = append(body, rest...)
++	decoder := json.NewDecoder(bytes.NewReader(body))
++	decoder.DisallowUnknownFields()
++	if !nativeRequestKeysUnique(body) || decoder.Decode(&request) != nil || decoder.Decode(new(any)) != io.EOF || request.Version != 1 {
++		return request, file, nativebinding.ErrUnqualified
++	}
++	return request, file, nil
++}
++
++func nativeOriginalPeerFile(oob []byte) (*os.File, error) {
++	messages, err := unix.ParseSocketControlMessage(oob)
++	if err != nil {
++		return nil, nativebinding.ErrUnqualified
++	}
++	var files []int
++	for _, message := range messages {
++		rights, parseErr := unix.ParseUnixRights(&message)
++		if parseErr != nil {
++			for _, fd := range files {
++				_ = unix.Close(fd)
++			}
++			return nil, nativebinding.ErrUnqualified
++		}
++		files = append(files, rights...)
++	}
++	if len(files) != 1 {
++		for _, fd := range files {
++			_ = unix.Close(fd)
++		}
++		return nil, nativebinding.ErrUnqualified
++	}
++	unix.CloseOnExec(files[0])
++	return os.NewFile(uintptr(files[0]), "original-native-peer"), nil
++}
++
++func nativeRequestKeysUnique(body []byte) bool {
++	decoder := json.NewDecoder(bytes.NewReader(body))
++	start, err := decoder.Token()
++	if err != nil || start != json.Delim('{') {
++		return false
++	}
++	seen := map[string]bool{}
++	for decoder.More() {
++		key, err := decoder.Token()
++		if err != nil {
++			return false
++		}
++		name, ok := key.(string)
++		if !ok || seen[name] {
++			return false
++		}
++		seen[name] = true
++		var value json.RawMessage
++		if decoder.Decode(&value) != nil {
++			return false
++		}
++	}
++	end, err := decoder.Token()
++	return err == nil && end == json.Delim('}') && len(seen) == 5 && decoder.Decode(new(any)) == io.EOF
++}
++
++func writeNativeBindingReply(writer io.Writer, reply nativeBindingReply) {
++	body, err := json.Marshal(reply)
++	if err != nil || len(body) > nativeBindingMaxResponse {
++		body, _ = json.Marshal(nativeBindingReply{Version: 1, Error: "BINDING_UNAVAILABLE"})
++	}
++	body = append(body, '\n')
++	_, _ = writer.Write(body)
++}
+diff --git a/apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux_test.go b/apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux_test.go
+new file mode 100644
+index 0000000000..ec96c885fb
+--- /dev/null
++++ b/apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux_test.go
+@@ -0,0 +1,147 @@
++//go:build linux
++
++package lifecycle
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"net"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++	"golang.org/x/sys/unix"
++)
++
++func nativeBridgeSocketPair(t *testing.T) (*net.UnixConn, *net.UnixConn) {
++	t.Helper()
++	fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_STREAM|unix.SOCK_CLOEXEC, 0)
++	require.NoError(t, err)
++	connections := make([]*net.UnixConn, 0, 2)
++	for _, fd := range fds {
++		file := os.NewFile(uintptr(fd), "private-native-bridge")
++		conn, err := net.FileConn(file)
++		_ = file.Close()
++		require.NoError(t, err)
++		unixConn, ok := conn.(*net.UnixConn)
++		require.True(t, ok)
++		t.Cleanup(func() { _ = unixConn.Close() })
++		connections = append(connections, unixConn)
++	}
++	return connections[0], connections[1]
++}
++
++func runNativeBridge(t *testing.T, f *nativeCallerFixture, body []byte, files ...int) nativeBindingReply {
++	t.Helper()
++	bridge, err := NewNativeBindingBridge(f.manager, f.key)
++	require.NoError(t, err)
++	server, client := nativeBridgeSocketPair(t)
++	done := make(chan struct{})
++	go func() { defer close(done); bridge.Handle(t.Context(), server) }()
++	var control []byte
++	if len(files) != 0 {
++		control = unix.UnixRights(files...)
++	}
++	n, _, err := client.WriteMsgUnix(body, control, nil)
++	require.NoError(t, err)
++	require.Equal(t, len(body), n)
++	require.NoError(t, client.CloseWrite())
++	require.NoError(t, client.SetReadDeadline(time.Now().Add(5*time.Second)))
++	var reply nativeBindingReply
++	require.NoError(t, json.NewDecoder(client).Decode(&reply))
++	select {
++	case <-done:
++	case <-time.After(5 * time.Second):
++		t.Fatal("private bridge handler did not finish")
++	}
++	return reply
++}
++
++func nativeBridgeBody(t *testing.T, f *nativeCallerFixture) []byte {
++	t.Helper()
++	body, err := json.Marshal(nativeBindingRequest{Version: 1, Nonce: f.nonce, TaskRoot: f.root, CWD: f.root, Token: f.token})
++	require.NoError(t, err)
++	return body
++}
++
++func TestNativeBindingBridgeOriginalSCMPeerAndZeroHTTP(t *testing.T) {
++	f := newNativeCallerFixture(t)
++	reply := runNativeBridge(t, f, nativeBridgeBody(t, f), int(f.file.Fd()))
++	require.Empty(t, reply.Error)
++	require.NotNil(t, reply.Binding)
++	require.Equal(t, f.nonce, reply.Nonce)
++	require.Equal(t, "effective-review", reply.Binding.Profile)
++	f.nonce = strings.Repeat("b", 64)
++	second := runNativeBridge(t, f, nativeBridgeBody(t, f), int(f.file.Fd()))
++	require.Empty(t, second.Error)
++	require.NotNil(t, second.Binding)
++	require.NotEqual(t, reply.Nonce, second.Nonce)
++	require.Equal(t, reply.Binding.BindingDigest, second.Binding.BindingDigest)
++	require.Zero(t, f.httpCalls.Load())
++}
++
++func TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame(t *testing.T) {
++	for _, mode := range []string{"no_fd", "two_fds", "wrong_token", "wrong_cwd", "unknown_field", "duplicate_field", "version", "oversize"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newNativeCallerFixture(t)
++			body := nativeBridgeBody(t, f)
++			fds := []int{int(f.file.Fd())}
++			switch mode {
++			case "no_fd":
++				fds = nil
++			case "two_fds":
++				fds = append(fds, int(f.file.Fd()))
++			case "wrong_token":
++				body = []byte(`{"version":1,"nonce":"` + f.nonce + `","task_root":"` + f.root + `","cwd":"` + f.root + `","token":"wrong"}`)
++			case "wrong_cwd":
++				body = []byte(`{"version":1,"nonce":"` + f.nonce + `","task_root":"` + f.root + `","cwd":"` + f.root + `/wrong","token":"` + f.token + `"}`)
++			case "unknown_field":
++				body = append(body[:len(body)-1], []byte(`,"pid":1}`)...)
++			case "duplicate_field":
++				body = append(body[:len(body)-1], []byte(`,"version":1}`)...)
++			case "version":
++				body = []byte(`{"version":2,"nonce":"` + f.nonce + `","task_root":"` + f.root + `","cwd":"` + f.root + `","token":"` + f.token + `"}`)
++			case "oversize":
++				body = make([]byte, nativeBindingMaxRequest+1)
++			}
++			reply := runNativeBridge(t, f, body, fds...)
++			require.Nil(t, reply.Binding)
++			require.Equal(t, "BINDING_UNAVAILABLE", reply.Error)
++			require.Zero(t, f.httpCalls.Load())
++		})
++	}
++}
++
++func TestNativeBindingBridgeServeOwnsCancellation(t *testing.T) {
++	listener, err := net.ListenUnix("unix", &net.UnixAddr{Name: filepath.Join(t.TempDir(), "b.sock"), Net: "unix"})
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = listener.Close() })
++	bridge, err := NewNativeBindingBridge(&Manager{}, []byte(strings.Repeat("k", 32)))
++	require.NoError(t, err)
++	ctx, cancel := context.WithCancel(t.Context())
++	t.Cleanup(cancel)
++	done := make(chan error, 1)
++	go func() { done <- bridge.Serve(ctx, listener) }()
++	cancel()
++	select {
++	case err := <-done:
++		require.ErrorIs(t, err, context.Canceled)
++	case <-time.After(5 * time.Second):
++		t.Fatal("private binding listener did not stop")
++	}
++}
++
++func TestNativeBindingBridgeResponseBoundIsClosed(t *testing.T) {
++	var output bytes.Buffer
++	writeNativeBindingReply(&output, nativeBindingReply{Version: 1, Nonce: strings.Repeat("a", 64), Binding: &NativeCallerBinding{Profile: strings.Repeat("private-fixture-canary", nativeBindingMaxResponse)}})
++	require.Less(t, output.Len(), nativeBindingMaxResponse)
++	var reply nativeBindingReply
++	require.NoError(t, json.Unmarshal(output.Bytes(), &reply))
++	require.Nil(t, reply.Binding)
++	require.Equal(t, "BINDING_UNAVAILABLE", reply.Error)
++	require.NotContains(t, output.String(), "private-fixture-canary")
++}
+diff --git a/apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux.go b/apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux.go
+new file mode 100644
+index 0000000000..eb5355ec67
+--- /dev/null
++++ b/apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux.go
+@@ -0,0 +1,161 @@
++//go:build linux
++
++package lifecycle
++
++import (
++	"context"
++	"crypto/sha256"
++	"encoding/hex"
++	"encoding/json"
++	"path/filepath"
++
++	agentctl "github.com/kandev/kandev/internal/agent/runtime/agentctl"
++	"github.com/kandev/kandev/internal/agentruntime"
++	"github.com/kandev/kandev/internal/common/nativebinding"
++	"github.com/kandev/kandev/internal/common/processidentity"
++	"github.com/kandev/kandev/internal/task/models"
++)
++
++type nativeCallerInventory interface {
++	ReadNativeCallerContext(context.Context, string) (*models.NativeCallerContext, error)
++}
++
++// NativeCallerBinding contains own-context facts, never a provider permission
++// grant. The bridge returns it only on the same original peer connection.
++type NativeCallerBinding struct {
++	Task          string `json:"task"`
++	Session       string `json:"session"`
++	Workspace     string `json:"workspace"`
++	Profile       string `json:"profile"`
++	Execution     string `json:"execution"`
++	Incarnation   string `json:"incarnation"`
++	Generation    uint64 `json:"generation"`
++	BindingDigest string `json:"digest"`
++}
++
++// BindNativeCaller performs no HTTP, launch, recovery or credential lookup. It
++// requires an existing authenticated descriptor whose captured provider birth
++// still owns the original peer, and current canonical generation/profile rows.
++func (m *Manager) BindNativeCaller(ctx context.Context, peer *nativebinding.Peer) (*NativeCallerBinding, error) {
++	if ctx.Err() != nil || peer.Check() != nil || m.runtimeOwner == nil || m.executionStore == nil {
++		return nil, nativebinding.ErrUnqualified
++	}
++	reader, ok := m.runningWriter.(nativeCallerInventory)
++	if !ok {
++		return nil, nativebinding.ErrUnqualified
++	}
++	execution := m.nativeCallerExecution(peer.Root())
++	if execution == nil {
++		return nil, nativebinding.ErrUnqualified
++	}
++	releaseReset, err := execution.acquireContextResetOperation(ctx)
++	if err != nil {
++		return nil, nativebinding.ErrUnqualified
++	}
++	defer releaseReset()
++	lease, err := m.runtimeOwner.Acquire(ctx)
++	if err != nil {
++		return nil, nativebinding.ErrUnqualified
++	}
++	defer lease.Close()
++	client, release := execution.AcquireAgentCtlClient()
++	defer release()
++	if !nativeCallerRuntimeMatches(execution, client, lease) {
++		return nil, nativebinding.ErrUnqualified
++	}
++	return m.bindNativeCached(ctx, peer, reader, execution, client, lease)
++}
++
++func nativeCallerRuntimeMatches(execution *AgentExecution, client *agentctl.Client, lease *agentctl.RuntimeLease) bool {
++	return client != nil && lease.Epoch() != 0 && client.RuntimeEpoch() == lease.Epoch() && execution.runtimeEpoch == lease.Epoch() && client.RuntimeCurrent() && client.RuntimeProcessIdentity() == lease.ProcessIdentity()
++}
++
++func (m *Manager) bindNativeCached(ctx context.Context, peer *nativebinding.Peer, reader nativeCallerInventory, execution *AgentExecution, client *agentctl.Client, lease *agentctl.RuntimeLease) (*NativeCallerBinding, error) {
++	controllerState, err := processidentity.Inspect(lease.ProcessIdentity())
++	if err != nil || controllerState != processidentity.StateAlive {
++		return nil, nativebinding.ErrUnqualified
++	}
++	descriptor, present := client.NativeCallerRecoveryDescriptor()
++	if !present || !nativeCallerDescriptorMatches(execution, client, descriptor) || !peer.HasProviderAncestor(*descriptor.AgentProcess) {
++		return nil, nativebinding.ErrUnqualified
++	}
++	before, err := nativeCallerCanonical(ctx, reader, execution, descriptor, peer.Root())
++	if err != nil {
++		return nil, nativebinding.ErrUnqualified
++	}
++	after, err := nativeCallerCanonical(ctx, reader, execution, descriptor, peer.Root())
++	if err != nil || before != after || !m.nativeCallerCurrent(execution, lease, peer, descriptor) {
++		return nil, nativebinding.ErrUnqualified
++	}
++	latest, present := client.NativeCallerRecoveryDescriptor()
++	if !present || !nativeCallerDescriptorEqual(descriptor, latest) {
++		return nil, nativebinding.ErrUnqualified
++	}
++	encoded, err := json.Marshal(struct {
++		Binding      NativeCallerBinding
++		Root         string
++		Agent        processidentity.Identity
++		RuntimeEpoch uint64
++	}{before, peer.Root(), *descriptor.AgentProcess, lease.Epoch()})
++	if err != nil {
++		return nil, nativebinding.ErrUnqualified
++	}
++	digest := sha256.Sum256(encoded)
++	before.BindingDigest = hex.EncodeToString(digest[:])
++	return &before, nil
++}
++
++func (m *Manager) nativeCallerCurrent(execution *AgentExecution, lease *agentctl.RuntimeLease, peer *nativebinding.Peer, descriptor *agentctl.DeliveryStatus) bool {
++	current, present := m.executionStore.Get(execution.ID)
++	return present && current == execution && lease.CheckCurrent() == nil && peer.HasProviderAncestor(*descriptor.AgentProcess)
++}
++
++func (m *Manager) nativeCallerExecution(root string) *AgentExecution {
++	var found *AgentExecution
++	for _, execution := range m.executionStore.List() {
++		if execution.WorkspacePath != root || filepath.Clean(execution.WorkspacePath) != root {
++			continue
++		}
++		if found != nil {
++			return nil
++		}
++		found = execution
++	}
++	return found
++}
++
++func nativeCallerDescriptorMatches(execution *AgentExecution, client *agentctl.Client, descriptor *agentctl.DeliveryStatus) bool {
++	return descriptor != nil && descriptor.AgentProcess != nil && descriptor.AgentProcess.Validate() == nil &&
++		descriptor.ProcessManagerID != "" && descriptor.SessionID == execution.SessionID &&
++		descriptor.IncarnationID != "" && descriptor.HarnessGeneration != 0 && descriptor.StreamID != "" && client.InstanceID() == execution.ID
++}
++
++func nativeCallerDescriptorEqual(a, b *agentctl.DeliveryStatus) bool {
++	return a != nil && b != nil && a.AgentProcess != nil && b.AgentProcess != nil &&
++		a.ProcessManagerID == b.ProcessManagerID && a.SessionID == b.SessionID &&
++		a.IncarnationID == b.IncarnationID && a.HarnessGeneration == b.HarnessGeneration && a.StreamID == b.StreamID && *a.AgentProcess == *b.AgentProcess
++}
++
++func nativeCallerCanonical(ctx context.Context, reader nativeCallerInventory, execution *AgentExecution, descriptor *agentctl.DeliveryStatus, root string) (NativeCallerBinding, error) {
++	var binding NativeCallerBinding
++	record, err := reader.ReadNativeCallerContext(ctx, execution.SessionID)
++	if err != nil || !nativeCanonicalIdentityMatches(record, execution, descriptor, root) || !nativeCanonicalOwnerMatches(record, execution) {
++		return binding, nativebinding.ErrUnqualified
++	}
++	return NativeCallerBinding{Task: record.TaskID, Session: record.SessionID, Workspace: record.WorkspaceID, Profile: record.ExecutionProfileID, Execution: record.ExecutionID, Incarnation: record.IncarnationID, Generation: uint64(record.Generation)}, nil
++}
++
++func nativeCanonicalIdentityMatches(record *models.NativeCallerContext, e *AgentExecution, d *agentctl.DeliveryStatus, root string) bool {
++	return record != nil && record.TaskID == e.TaskID && record.SessionID == e.SessionID && record.WorkspaceID != "" && record.WorkspaceID == e.WorkspaceID && record.ExecutionID == e.ID && record.IncarnationID == d.IncarnationID && record.Root == root && record.Generation > 0 && uint64(record.Generation) == d.HarnessGeneration
++}
++
++func nativeCanonicalOwnerMatches(record *models.NativeCallerContext, e *AgentExecution) bool {
++	return record.Runtime == agentruntime.RuntimeStandalone && record.ExecutionProfileID != "" && record.ExecutionProfileID == e.AgentProfileID && (record.SessionExecutionProfileID == "" || record.SessionExecutionProfileID == record.ExecutionProfileID) && nativeRunningActive(record.RunningStatus) && nativeSessionActive(record.SessionState)
++}
++
++func nativeRunningActive(status string) bool {
++	return status == models.ExecutorRunningStatusRunning || status == models.ExecutorRunningStatusReady
++}
++func nativeSessionActive(state models.TaskSessionState) bool {
++	return state == models.TaskSessionStateRunning || state == models.TaskSessionStateWaitingForInput
++}
+diff --git a/apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux_test.go b/apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux_test.go
+new file mode 100644
+index 0000000000..de12ebeebe
+--- /dev/null
++++ b/apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux_test.go
+@@ -0,0 +1,170 @@
++//go:build linux
++
++package lifecycle
++
++import (
++	"context"
++	"crypto/hmac"
++	"crypto/sha256"
++	"encoding/hex"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"net/url"
++	"os"
++	"strconv"
++	"strings"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	agentctl "github.com/kandev/kandev/internal/agent/runtime/agentctl"
++	"github.com/kandev/kandev/internal/agentruntime"
++	"github.com/kandev/kandev/internal/common/nativebinding"
++	"github.com/kandev/kandev/internal/common/processidentity"
++	"github.com/kandev/kandev/internal/task/models"
++	tasksqlite "github.com/kandev/kandev/internal/task/repository/sqlite"
++	"github.com/stretchr/testify/require"
++	"golang.org/x/sys/unix"
++)
++
++type nativeCallerFixture struct {
++	manager            *Manager
++	execution          *AgentExecution
++	repo               *tasksqlite.Repository
++	peer               *nativebinding.Peer
++	file               *os.File
++	key                []byte
++	root, token, nonce string
++	httpCalls          *atomic.Int32
++	owner              *agentctl.RuntimeOwner
++}
++
++func newNativeCallerFixture(t *testing.T) *nativeCallerFixture {
++	t.Helper()
++	root := t.TempDir()
++	t.Chdir(root)
++	identity, err := processidentity.Capture(os.Getpid())
++	require.NoError(t, err)
++	descriptor := agentctl.DeliveryStatus{SessionID: "session", IncarnationID: "incarnation", HarnessGeneration: 2, StreamID: "incarnation:g2", ProcessManagerID: "private-manager", AgentProcess: &identity}
++	calls := &atomic.Int32{}
++	owner, client, epoch := nativeCallerRuntime(t, descriptor, identity, calls)
++	repo, workspace := nativeCallerDatabase(t, root)
++	execution := &AgentExecution{ID: "execution", SessionID: "session", TaskID: "task", WorkspaceID: workspace, WorkspacePath: root, AgentProfileID: "effective-review", runtimeEpoch: epoch, agentctl: client}
++	manager := &Manager{executionStore: NewExecutionStore(), runtimeOwner: owner, runningWriter: repo, logger: newTestLogger()}
++	require.NoError(t, manager.executionStore.Add(execution))
++	file, key, token, nonce := nativeCallerSocket(t, root)
++	peer, err := nativebinding.Authenticate(file, key, root, token, nonce)
++	require.NoError(t, err)
++	t.Cleanup(peer.Close)
++	return &nativeCallerFixture{manager, execution, repo, peer, file, key, root, token, nonce, calls, owner}
++}
++
++func nativeCallerRuntime(t *testing.T, descriptor agentctl.DeliveryStatus, identity processidentity.Identity, calls *atomic.Int32) (*agentctl.RuntimeOwner, *agentctl.Client, uint64) {
++	t.Helper()
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		calls.Add(1)
++		if r.URL.Path != "/api/v1/agent/delivery" || r.Header.Get("X-Instance-ID") != "execution" || r.Header.Get("Authorization") != "Bearer private-controller-fixture" {
++			w.WriteHeader(http.StatusForbidden)
++			return
++		}
++		_ = json.NewEncoder(w).Encode(descriptor)
++	}))
++	t.Cleanup(server.Close)
++	endpoint, err := url.Parse(server.URL)
++	require.NoError(t, err)
++	port, err := strconv.Atoi(endpoint.Port())
++	require.NoError(t, err)
++	owner := agentctl.NewRuntimeOwner(nil, newTestLogger(), "private-boot")
++	t.Cleanup(owner.Stop)
++	candidate, err := owner.PrepareBinding()
++	require.NoError(t, err)
++	require.NoError(t, candidate.SetProcessIdentity(identity))
++	require.NoError(t, candidate.Configure(endpoint.Hostname(), port, "private-controller-fixture", os.Getpid(), nil))
++	require.NoError(t, candidate.Commit())
++	lease, err := owner.Acquire(t.Context())
++	require.NoError(t, err)
++	defer lease.Close()
++	client := lease.NewBoundInstanceClient(port, newTestLogger(), agentctl.WithExecutionID("execution"))
++	t.Cleanup(client.Close)
++	_, err = client.GetDeliveryStatus(t.Context(), "")
++	require.NoError(t, err)
++	calls.Store(0)
++	return owner, client, lease.Epoch()
++}
++
++func nativeCallerDatabase(t *testing.T, root string) (*tasksqlite.Repository, string) {
++	t.Helper()
++	repo := newDurableStreamSQLiteRepository(t)
++	require.NoError(t, repo.CreateWorkspace(t.Context(), &models.Workspace{ID: "workspace", Name: "Private native context"}))
++	require.NoError(t, repo.CreateTask(t.Context(), &models.Task{ID: "task", WorkspaceID: "workspace", Title: "Private native context"}))
++	task, err := repo.GetTask(t.Context(), "task")
++	require.NoError(t, err)
++	require.NotEmpty(t, task.WorkspaceID)
++	require.NoError(t, repo.CreateTaskSession(t.Context(), &models.TaskSession{ID: "session", TaskID: "task", QueueIncarnationID: "incarnation", AgentProfileID: "stable-default", ExecutionProfileID: "effective-review", State: models.TaskSessionStateRunning}))
++	require.NoError(t, repo.UpsertExecutorRunning(t.Context(), &models.ExecutorRunning{ID: "session", TaskID: "task", SessionID: "session", AgentExecutionID: "execution", ExecutionProfileID: "effective-review", Runtime: agentruntime.RuntimeStandalone, Status: models.ExecutorRunningStatusRunning, WorktreePath: root}))
++	committed, err := repo.CommitHarnessSessionGeneration(t.Context(), &models.HarnessSessionGeneration{SessionID: "session", IncarnationID: "incarnation", Generation: 2, NativeSessionID: "native-private", CreationReason: "initial", CreatedAt: time.Now().UTC(), CommittedAt: time.Now().UTC()}, 0)
++	require.NoError(t, err)
++	require.True(t, committed)
++	return repo, task.WorkspaceID
++}
++
++func nativeCallerSocket(t *testing.T, root string) (*os.File, []byte, string, string) {
++	t.Helper()
++	fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_STREAM|unix.SOCK_CLOEXEC, 0)
++	require.NoError(t, err)
++	file := os.NewFile(uintptr(fds[0]), "private-original-peer")
++	t.Cleanup(func() { _ = file.Close(); _ = unix.Close(fds[1]) })
++	key := []byte(strings.Repeat("k", 32))
++	mac := hmac.New(sha256.New, key)
++	_, _ = mac.Write([]byte(root))
++	token := hex.EncodeToString(mac.Sum(nil))
++	nonce := strings.Repeat("a", 64)
++	return file, key, token, nonce
++}
++
++func TestNativeCallerRealSQLiteCachedProofUsesZeroHTTP(t *testing.T) {
++	f := newNativeCallerFixture(t)
++	binding, err := f.manager.BindNativeCaller(t.Context(), f.peer)
++	require.NoError(t, err)
++	require.Equal(t, "task", binding.Task)
++	require.Equal(t, "session", binding.Session)
++	require.Equal(t, "effective-review", binding.Profile)
++	require.Equal(t, uint64(2), binding.Generation)
++	require.Len(t, binding.BindingDigest, 64)
++	require.Zero(t, f.httpCalls.Load())
++}
++
++func TestNativeCallerRejectsChangedAuthoritativeIdentity(t *testing.T) {
++	for _, mode := range []string{"profile", "root", "execution", "runtime", "generation", "ambiguous", "reset", "retired"} {
++		t.Run(mode, func(t *testing.T) {
++			f := newNativeCallerFixture(t)
++			row, err := f.repo.GetExecutorRunningBySessionID(t.Context(), "session")
++			require.NoError(t, err)
++			switch mode {
++			case "profile":
++				row.ExecutionProfileID = "wrong"
++			case "root":
++				row.WorktreePath += "/wrong"
++			case "execution":
++				row.AgentExecutionID = "replacement"
++			case "runtime":
++				row.Runtime = agentruntime.RuntimeSSH
++			case "generation":
++				_, err = f.repo.CommitHarnessSessionGeneration(t.Context(), &models.HarnessSessionGeneration{SessionID: "session", IncarnationID: "incarnation", Generation: 3, NativeSessionID: "replacement", CreationReason: "reset", CreatedAt: time.Now().UTC(), CommittedAt: time.Now().UTC()}, 2)
++				require.NoError(t, err)
++			case "ambiguous":
++				require.NoError(t, f.manager.executionStore.Add(&AgentExecution{ID: "second", SessionID: "second-session", WorkspacePath: f.root}))
++			case "reset":
++				f.execution.contextResetFenced = true
++			case "retired":
++				f.owner.MarkUnavailable()
++			}
++			require.NoError(t, f.repo.UpsertExecutorRunning(t.Context(), row))
++			binding, err := f.manager.BindNativeCaller(context.Background(), f.peer)
++			require.Nil(t, binding)
++			require.ErrorIs(t, err, nativebinding.ErrUnqualified)
++			require.Zero(t, f.httpCalls.Load())
++		})
++	}
++}
+diff --git a/apps/backend/internal/common/nativebinding/doc.go b/apps/backend/internal/common/nativebinding/doc.go
+new file mode 100644
+index 0000000000..7b106ec164
+--- /dev/null
++++ b/apps/backend/internal/common/nativebinding/doc.go
+@@ -0,0 +1,3 @@
++// Package nativebinding binds original connected Unix peers to existing task
++// scope and kernel birth identity without issuing a provider permission grant.
++package nativebinding
+diff --git a/apps/backend/internal/common/nativebinding/peer_linux.go b/apps/backend/internal/common/nativebinding/peer_linux.go
+new file mode 100644
+index 0000000000..c2ceeaaed8
+--- /dev/null
++++ b/apps/backend/internal/common/nativebinding/peer_linux.go
+@@ -0,0 +1,199 @@
++//go:build linux
++
++package nativebinding
++
++import (
++	"crypto/hmac"
++	"crypto/sha256"
++	"encoding/hex"
++	"errors"
++	"fmt"
++	"os"
++	"path/filepath"
++	"strconv"
++	"strings"
++	"sync"
++
++	"github.com/kandev/kandev/internal/common/processidentity"
++	"golang.org/x/sys/unix"
++)
++
++// ErrUnqualified intentionally carries no dependency or scope details.
++var ErrUnqualified = errors.New("native caller binding unavailable")
++
++const peerPIDFDOption = 0x4d
++
++// Peer can be constructed only from the original connected Unix socket. The
++// root token authenticates scope; kernel credentials and birth bind the actor.
++type Peer struct {
++	mu            sync.Mutex
++	socket, pidfd int
++	owned         bool
++	identity      processidentity.Identity
++	root, nonce   string
++}
++
++// Authenticate validates existing root authentication before reading kernel
++// ownership evidence from the original connected socket.
++func Authenticate(file *os.File, key []byte, root, token, nonce string) (*Peer, error) {
++	if file == nil || len(key) < 32 || len(nonce) != 64 {
++		return nil, ErrUnqualified
++	}
++	decoded, err := hex.DecodeString(nonce)
++	if err != nil || hex.EncodeToString(decoded) != nonce {
++		return nil, ErrUnqualified
++	}
++	if !filepath.IsAbs(root) || filepath.Clean(root) != root {
++		return nil, ErrUnqualified
++	}
++	mac := hmac.New(sha256.New, key)
++	_, _ = mac.Write([]byte(root))
++	want := hex.EncodeToString(mac.Sum(nil))
++	if !hmac.Equal([]byte(token), []byte(want)) {
++		return nil, ErrUnqualified
++	}
++	resolved, err := filepath.EvalSymlinks(root)
++	if err != nil || resolved != root {
++		return nil, ErrUnqualified
++	}
++	return capture(file, resolved, nonce)
++}
++
++func capture(file *os.File, root, nonce string) (*Peer, error) {
++	fd, err := unix.FcntlInt(file.Fd(), unix.F_DUPFD_CLOEXEC, 0)
++	if err != nil {
++		return nil, ErrUnqualified
++	}
++	peer := &Peer{socket: fd, pidfd: -1, owned: true, root: root, nonce: nonce}
++	credentials, err := unix.GetsockoptUcred(fd, unix.SOL_SOCKET, unix.SO_PEERCRED)
++	if err == nil {
++		peer.pidfd, err = unix.GetsockoptInt(fd, unix.SOL_SOCKET, peerPIDFDOption)
++	}
++	if err == nil {
++		unix.CloseOnExec(peer.pidfd)
++		peer.identity, err = processidentity.Capture(int(credentials.Pid))
++	}
++	if err == nil {
++		err = peer.Check()
++	}
++	if err != nil {
++		peer.Close()
++		return nil, ErrUnqualified
++	}
++	return peer, nil
++}
++
++// Root returns the authenticated canonical task scope.
++func (p *Peer) Root() string { return p.root }
++
++// Nonce returns the request correlation value, not a bearer capability.
++func (p *Peer) Nonce() string { return p.nonce }
++
++// MatchesCWD compares a claimed directory with the original peer's kernel CWD.
++func (p *Peer) MatchesCWD(cwd string) bool {
++	if p.Check() != nil {
++		return false
++	}
++	actual, err := os.Readlink(fmt.Sprintf("/proc/%d/cwd", p.identity.PID))
++	return err == nil && filepath.IsAbs(cwd) && actual == filepath.Clean(cwd)
++}
++
++// Check rejects exited, reused, closed or out-of-scope original peers.
++func (p *Peer) Check() error {
++	if p == nil {
++		return ErrUnqualified
++	}
++	p.mu.Lock()
++	defer p.mu.Unlock()
++	if !p.owned || p.socket < 0 || p.pidfd < 0 {
++		return ErrUnqualified
++	}
++	fds := []unix.PollFd{{Fd: int32(p.pidfd), Events: unix.POLLIN}}
++	if _, err := unix.Poll(fds, 0); err != nil || fds[0].Revents != 0 {
++		return ErrUnqualified
++	}
++	credentials, err := unix.GetsockoptUcred(p.socket, unix.SOL_SOCKET, unix.SO_PEERCRED)
++	if err != nil || int(credentials.Pid) != p.identity.PID {
++		return ErrUnqualified
++	}
++	state, err := processidentity.Inspect(p.identity)
++	if err != nil || state != processidentity.StateAlive {
++		return ErrUnqualified
++	}
++	cwd, err := os.Readlink(fmt.Sprintf("/proc/%d/cwd", p.identity.PID))
++	if err != nil {
++		return ErrUnqualified
++	}
++	rel, err := filepath.Rel(p.root, cwd)
++	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
++		return ErrUnqualified
++	}
++	return nil
++}
++
++// HasProviderAncestor requires a live captured provider birth, never the shared
++// controller PID or an environment/body supplied process identity.
++func (p *Peer) HasProviderAncestor(provider processidentity.Identity) bool {
++	if p.Check() != nil || provider.Validate() != nil {
++		return false
++	}
++	pid := p.identity.PID
++	for depth := 0; depth < 64 && pid > 1; depth++ {
++		identity, parent, err := nativeAncestor(pid)
++		if err != nil {
++			return false
++		}
++		if identity.PID == provider.PID {
++			state, err := processidentity.Inspect(provider)
++			return identity == provider && err == nil && state == processidentity.StateAlive && p.Check() == nil
++		}
++		pid = parent
++	}
++	return false
++}
++
++func nativeAncestor(pid int) (processidentity.Identity, int, error) {
++	before, err := processidentity.Capture(pid)
++	if err != nil {
++		return before, 0, ErrUnqualified
++	}
++	data, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", pid))
++	if err != nil {
++		return before, 0, ErrUnqualified
++	}
++	end := strings.LastIndexByte(string(data), ')')
++	if end < 0 {
++		return before, 0, ErrUnqualified
++	}
++	fields := strings.Fields(string(data[end+1:]))
++	if len(fields) < 2 {
++		return before, 0, ErrUnqualified
++	}
++	parent, err := strconv.Atoi(fields[1])
++	after, afterErr := processidentity.Capture(pid)
++	if err != nil || afterErr != nil || before != after || parent == pid {
++		return before, 0, ErrUnqualified
++	}
++	return before, parent, nil
++}
++
++// Close releases only the descriptors owned by this proof.
++func (p *Peer) Close() {
++	if p == nil {
++		return
++	}
++	p.mu.Lock()
++	defer p.mu.Unlock()
++	if !p.owned {
++		return
++	}
++	p.owned = false
++	if p.socket >= 0 {
++		_ = unix.Close(p.socket)
++		p.socket = -1
++	}
++	if p.pidfd >= 0 {
++		_ = unix.Close(p.pidfd)
++		p.pidfd = -1
++	}
++}
+diff --git a/apps/backend/internal/common/nativebinding/peer_linux_test.go b/apps/backend/internal/common/nativebinding/peer_linux_test.go
+new file mode 100644
+index 0000000000..20768ff05f
+--- /dev/null
++++ b/apps/backend/internal/common/nativebinding/peer_linux_test.go
+@@ -0,0 +1,128 @@
++//go:build linux
++
++package nativebinding
++
++import (
++	"crypto/hmac"
++	"crypto/sha256"
++	"encoding/hex"
++	"io"
++	"net"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/kandev/kandev/internal/common/processidentity"
++	"github.com/stretchr/testify/require"
++	"golang.org/x/sys/unix"
++)
++
++func peerFixture(t *testing.T) (*os.File, []byte, string, string) {
++	t.Helper()
++	root := t.TempDir()
++	t.Chdir(root)
++	fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_STREAM|unix.SOCK_CLOEXEC, 0)
++	require.NoError(t, err)
++	file := os.NewFile(uintptr(fds[0]), "private-peer-fixture")
++	t.Cleanup(func() { _ = file.Close(); _ = unix.Close(fds[1]) })
++	key := []byte(strings.Repeat("k", 32))
++	mac := hmac.New(sha256.New, key)
++	_, _ = mac.Write([]byte(root))
++	return file, key, root, hex.EncodeToString(mac.Sum(nil))
++}
++
++func TestNativePeerKernelBindingAndClose(t *testing.T) {
++	file, key, root, token := peerFixture(t)
++	peer, err := Authenticate(file, key, root, token, strings.Repeat("a", 64))
++	require.NoError(t, err)
++	t.Cleanup(peer.Close)
++	require.Equal(t, root, peer.Root())
++	require.NoError(t, peer.Check())
++	provider, err := processidentity.Capture(os.Getpid())
++	require.NoError(t, err)
++	require.True(t, peer.HasProviderAncestor(provider))
++	provider.BirthToken += "reused"
++	require.False(t, peer.HasProviderAncestor(provider))
++	peer.Close()
++	require.ErrorIs(t, peer.Check(), ErrUnqualified)
++	peer.Close()
++}
++
++func TestNativePeerRejectsUntrustedScopeBeforeProcessProof(t *testing.T) {
++	for _, mode := range []string{"token", "key", "nonce", "root", "file"} {
++		t.Run(mode, func(t *testing.T) {
++			file, key, root, token := peerFixture(t)
++			nonce := strings.Repeat("a", 64)
++			switch mode {
++			case "token":
++				token = strings.Repeat("0", 64)
++			case "key":
++				key = []byte("short")
++			case "nonce":
++				nonce = "not-a-nonce"
++			case "root":
++				root += "/missing"
++			case "file":
++				file = nil
++			}
++			peer, err := Authenticate(file, key, root, token, nonce)
++			require.Nil(t, peer)
++			require.ErrorIs(t, err, ErrUnqualified)
++		})
++	}
++}
++
++func TestNativePeerCapturesProviderAncestorAndExit(t *testing.T) {
++	root := t.TempDir()
++	socket := filepath.Join(root, "p.sock")
++	listener, err := net.ListenUnix("unix", &net.UnixAddr{Name: socket, Net: "unix"})
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = listener.Close() })
++	require.NoError(t, listener.SetDeadline(time.Now().Add(5*time.Second)))
++	command := exec.Command(os.Args[0], "-test.run=^TestNativePeerChildFixture$")
++	command.Dir = root
++	command.Env = []string{"NATIVE_PEER_FIXTURE=1", "NATIVE_PEER_SOCKET=" + socket, "HOME=" + root}
++	require.NoError(t, command.Start())
++	waited := false
++	t.Cleanup(func() {
++		if !waited {
++			_ = command.Process.Kill()
++			_ = command.Wait()
++		}
++	})
++	conn, err := listener.AcceptUnix()
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = conn.Close() })
++	file, err := conn.File()
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = file.Close() })
++	key := []byte(strings.Repeat("k", 32))
++	mac := hmac.New(sha256.New, key)
++	_, _ = mac.Write([]byte(root))
++	peer, err := Authenticate(file, key, root, hex.EncodeToString(mac.Sum(nil)), strings.Repeat("a", 64))
++	require.NoError(t, err)
++	t.Cleanup(peer.Close)
++	provider, err := processidentity.Capture(os.Getpid())
++	require.NoError(t, err)
++	require.True(t, peer.HasProviderAncestor(provider))
++	_, err = conn.Write([]byte{0})
++	require.NoError(t, err)
++	require.NoError(t, command.Wait())
++	waited = true
++	require.ErrorIs(t, peer.Check(), ErrUnqualified)
++}
++
++func TestNativePeerChildFixture(t *testing.T) {
++	if os.Getenv("NATIVE_PEER_FIXTURE") != "1" {
++		t.Skip("private child fixture only")
++	}
++	conn, err := net.DialUnix("unix", nil, &net.UnixAddr{Name: os.Getenv("NATIVE_PEER_SOCKET"), Net: "unix"})
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = conn.Close() })
++	require.NoError(t, conn.SetReadDeadline(time.Now().Add(5*time.Second)))
++	_, err = io.ReadFull(conn, make([]byte, 1))
++	require.NoError(t, err)
++}
+diff --git a/apps/backend/internal/task/models/native_caller_context.go b/apps/backend/internal/task/models/native_caller_context.go
+new file mode 100644
+index 0000000000..8a11d77f55
+--- /dev/null
++++ b/apps/backend/internal/task/models/native_caller_context.go
+@@ -0,0 +1,15 @@
++package models
++
++import "github.com/kandev/kandev/internal/agentruntime"
++
++// NativeCallerContext is a closed storage projection, not a credential,
++// permission grant, provider configuration or a task/session payload.
++type NativeCallerContext struct {
++	TaskID, SessionID, WorkspaceID, ExecutionID                  string
++	ExecutionProfileID, SessionExecutionProfileID, IncarnationID string
++	Root                                                         string `json:"-"`
++	Runtime                                                      agentruntime.Runtime
++	RunningStatus                                                string
++	SessionState                                                 TaskSessionState
++	Generation                                                   int64
++}
+diff --git a/apps/backend/internal/task/repository/sqlite/native_caller_context.go b/apps/backend/internal/task/repository/sqlite/native_caller_context.go
+new file mode 100644
+index 0000000000..67b23bef61
+--- /dev/null
++++ b/apps/backend/internal/task/repository/sqlite/native_caller_context.go
+@@ -0,0 +1,31 @@
++package sqlite
++
++import (
++	"context"
++
++	"github.com/kandev/kandev/internal/task/models"
++)
++
++// ReadNativeCallerContext reads only identity/generation scalars for the
++// lifecycle-selected session. Configuration and message payloads are omitted.
++func (r *Repository) ReadNativeCallerContext(ctx context.Context, sessionID string) (*models.NativeCallerContext, error) {
++	var result models.NativeCallerContext
++	err := r.ro.QueryRowxContext(ctx, r.ro.Rebind(`
++		SELECT t.id,s.id,t.workspace_id,er.agent_execution_id,
++		       er.execution_profile_id,s.execution_profile_id,s.queue_incarnation_id,
++		       er.worktree_path,er.runtime,er.status,s.state,g.generation
++		FROM task_sessions s
++		JOIN tasks t ON t.id=s.task_id
++		JOIN executors_running er ON er.session_id=s.id AND er.task_id=t.id
++		JOIN harness_session_generations g ON g.session_id=s.id AND g.incarnation_id=s.queue_incarnation_id
++		WHERE s.id=? AND t.archived_at IS NULL
++		  AND g.generation=(SELECT MAX(h.generation) FROM harness_session_generations h
++		                    WHERE h.session_id=s.id AND h.incarnation_id=s.queue_incarnation_id)`), sessionID).Scan(
++		&result.TaskID, &result.SessionID, &result.WorkspaceID, &result.ExecutionID,
++		&result.ExecutionProfileID, &result.SessionExecutionProfileID, &result.IncarnationID,
++		&result.Root, &result.Runtime, &result.RunningStatus, &result.SessionState, &result.Generation)
++	if err != nil {
++		return nil, err
++	}
++	return &result, nil
++}

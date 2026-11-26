@@ -1,0 +1,20 @@
+{
+  "account_source_presence": "UNKNOWN",
+  "binary_sha256": "e61586bfcee0567ff30b2cd8d3eb22dcdf6a1dab1bb79b7b1b0c3c1d4dde014a",
+  "build_reproduced_locally": true,
+  "complete_native_route": "UNQUALIFIED",
+  "installed": false,
+  "missing_capability": "Native-consumer authentication of original launch/server namespace without new authority or caller substitution; backend bootstrap also remains unregistered",
+  "native_commit": "abb89a86b506f0690fcebe8db30ff7e1e1d8f78d",
+  "no_installed_change": true,
+  "no_live_provider": true,
+  "no_publication": true,
+  "no_target_access": true,
+  "owner_acceptance": "NOT_ADMITTED",
+  "platform_commit": "b3a94e800d62bf3a4cda42873315b985010b16cf",
+  "remaining_owner": "Kandev authenticated launch/guard maintainer",
+  "request": "70dc3e3d-d51a-47c0-a69c-a90723494dac",
+  "smallest_next_action": "Disposition a supported existing issuer/admission channel or separately scope that trust boundary. Re-review whole route before any separately Root-bound preserving installation. No owner probe or renewed objective approval requested.",
+  "source_components": "QUALIFIED",
+  "status": "BLOCKED"
+}

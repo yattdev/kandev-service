@@ -1,0 +1,18 @@
+[support/native-exact-read-70dc3e3d abb89a8] feat(api): prepare fail-closed native exact-read components
+ 19 files changed, 1658 insertions(+), 7 deletions(-)
+ create mode 100644 internal/api/exact_local.go
+ create mode 100644 internal/api/exact_local_test.go
+ create mode 100644 internal/api/exact_native_read.go
+ create mode 100644 internal/api/exact_native_read_test.go
+ create mode 100644 internal/config/authentication_file.go
+ create mode 100644 internal/config/authentication_file_linux.go
+ create mode 100644 internal/config/authentication_file_linux_test.go
+ create mode 100644 internal/config/authentication_file_other.go
+ create mode 100644 internal/config/authentication_presence.go
+ create mode 100644 internal/config/authentication_presence_test.go
+ create mode 100644 internal/jsonstrict/unambiguous.go
+ create mode 100644 internal/jsonstrict/unambiguous_test.go
+ create mode 100644 internal/nativeexact/binding.go
+ create mode 100644 internal/nativeexact/entry.go
+ create mode 100644 internal/nativeexact/entry_test.go
+ create mode 100644 internal/nativeexact/process.go

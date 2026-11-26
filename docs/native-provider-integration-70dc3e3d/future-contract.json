@@ -1,0 +1,44 @@
+{
+  "installation_recipe": "withheld as unqualified; no compatibility activation flag exists",
+  "live_acceptance": "not performed; synthetic positive components are not owner acceptance",
+  "local_phase_after_prerequisites": {
+    "http_budget": 0,
+    "once": true,
+    "report": "closed source/account presence categories only; no usernames/paths/tokens/headers/errors",
+    "unknown_or_missing_or_ambiguous_or_refresh": "STOP"
+  },
+  "missing_dependency": {
+    "boundary": "Native consumer cannot authenticate original server/namespace from fixed socket path, caller-known root token, nonce and public IDs. Existing kernel-peer producer authenticates requester, not issuer to consumer.",
+    "owner": "Kandev authenticated launch/guard maintainer",
+    "smallest_next_action": "Disposition an existing supported original-launch server-authenticity/admission channel, or separately scope the missing trust boundary; do not enable conditional reader or fabricate signed grant."
+  },
+  "other_prerequisites": [
+    "qualified actual bootstrap/listener/key wiring; currently unregistered",
+    "repeat independent full-stack review and whole-binary LOCAL0/READ<=1 tests after a genuinely authenticated issuer path",
+    "review exact preserving binary/core integration with deployed-hotfix source attestation and rollback before separate Root install binding"
+  ],
+  "owner_source_account_presence": "UNKNOWN",
+  "read_phase_later_separate_binding": {
+    "body": false,
+    "body_bytes": 65536,
+    "deadline_seconds": 10,
+    "header_bytes": 16384,
+    "http_budget": 1,
+    "method": "GET",
+    "once": true,
+    "pagination": false,
+    "query": false,
+    "redirect": false,
+    "response": "status and exact branch name/commit id only; non200 status only; no error body or account inference",
+    "retry": false,
+    "url": "https://gitlab.savoirfairelinux.com/api/v4/projects/1635/repository/branches/dev"
+  },
+  "same_original_recipient": {
+    "profile": "2653283e-3df4-48d6-8242-774b24b54f38",
+    "session": "461bfacc-13f2-44d8-a888-baf392c4d66e",
+    "status": "supplied historical scope only; not refreshed or a grant",
+    "task": "28453320-ac27-430c-baa0-86cb6a5cb6e4",
+    "workspace": "25f53734-5aea-490e-b7ba-d5da6fe821dd"
+  },
+  "state": "NOT_ADMITTED; NOT_INSTALLED; NO_EXECUTABLE_OWNER_COMMAND_QUALIFIED"
+}

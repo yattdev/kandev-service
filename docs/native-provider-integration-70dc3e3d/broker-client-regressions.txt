@@ -1,0 +1,1 @@
+PASS: guarded Docker client drains nonblocking terminal output

@@ -1,0 +1,9 @@
+internal/api/client.go:602	0.67	// If the error is a typed response
+		-> errResponse := &gitlab.ErrorResponse{}
+internal/config/local_config.go:23	0.67	// `git rev-parse --git-dir` since git v1.2.2
+		-> return revParseDir("--git-dir", preferRelative)
+cmd/glab/main.go:165	0.60	// Override the default terminal width of tableprinter
+		-> tableprinter.SetTerminalWidth(cmdFactory.IO().TerminalWidth())
+# 3 findings across 19 files
+comment-overlap: 3 findings exceed the allowed 0; these comments restate the code they sit next to
+exit status 1

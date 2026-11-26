@@ -1,0 +1,33 @@
+[
+  {
+    "name": "broker-source-regressions",
+    "argv": [
+      "/usr/bin/python3",
+      "tests/test-agent-docker-broker.py"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "broker-client-regressions",
+    "argv": [
+      "/usr/bin/python3",
+      "tests/test-agent-docker-client.py"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "broker-binding-protocol-final",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_native_provider_binding.py",
+      "-v"
+    ],
+    "exit": 0
+  }
+]

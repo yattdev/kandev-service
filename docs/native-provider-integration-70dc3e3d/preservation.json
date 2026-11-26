@@ -1,0 +1,15 @@
+{
+  "current_source_operations_sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8",
+  "deployment_base": "e5e2034ac73dd29d28fe20021152c926801e704e",
+  "e880_1daf_0297_d6e9_capture_lifecycle_history_volume": "preserved by leaving their source/installed modules and claims/receipts/resources untouched; no stale module swap",
+  "installed_changes": false,
+  "installed_core_pair_source_attestation": "not established; no replacement proposed",
+  "installed_operations_historical_report_pin": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "installed_pins_are_not_fresh_readback": true,
+  "operations_guard_wrapper_client_edited_by_this_request": false,
+  "owner_config_credentials_read": false,
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "rollback": "No live rollback required. Source commits can be reverted independently; no installed binary/module or live state was changed.",
+  "target_queries": false,
+  "unrelated_dirty_files": "preserved; only four explicit deployment paths and this evidence directory staged"
+}

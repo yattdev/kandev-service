@@ -1,0 +1,92 @@
+[
+  {
+    "name": "native-complete-tests",
+    "cwd": "/home/ayattara/Code/kandev-source/.support-worktrees/glab-exact-read-70dc3e3d",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "test",
+      "-trimpath",
+      "-race",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestExact|TestAuthentication|TestNewClientFromConfig|TestParseConfig|TestLocalConfig|TestBinding|TestExclusive|TestIssuer|TestConditional|TestUnambiguous)",
+      "./internal/api",
+      "./internal/config",
+      "./internal/nativeexact",
+      "./internal/jsonstrict"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "native-complete-build",
+    "cwd": "/home/ayattara/Code/kandev-source/.support-worktrees/glab-exact-read-70dc3e3d",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "build",
+      "-trimpath",
+      "-buildvcs=false",
+      "-o",
+      "/tmp/kandev-70dc3e3d/bin/glab-candidate",
+      "./cmd/glab"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "native-complete-vet",
+    "cwd": "/home/ayattara/Code/kandev-source/.support-worktrees/glab-exact-read-70dc3e3d",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "vet",
+      "./internal/api",
+      "./internal/config",
+      "./internal/nativeexact",
+      "./internal/jsonstrict",
+      "./cmd/glab"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "native-comments-baseline",
+    "cwd": "/tmp/kandev-70dc3e3d/baseline-source",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "run",
+      "./scripts/comment-overlap",
+      "-max-findings",
+      "0",
+      "internal/api/client.go",
+      "internal/config/local_config.go",
+      "cmd/glab/main.go"
+    ],
+    "exit": 1
+  },
+  {
+    "name": "native-comments-newfiles",
+    "cwd": "/home/ayattara/Code/kandev-source/.support-worktrees/glab-exact-read-70dc3e3d",
+    "argv": [
+      "/tmp/kandev-70dc3e3d/sdk/go/bin/go",
+      "run",
+      "./scripts/comment-overlap",
+      "-max-findings",
+      "0",
+      "internal/api/exact_local.go",
+      "internal/api/exact_local_test.go",
+      "internal/api/exact_native_read.go",
+      "internal/api/exact_native_read_test.go",
+      "internal/config/authentication_file.go",
+      "internal/config/authentication_file_linux.go",
+      "internal/config/authentication_file_linux_test.go",
+      "internal/config/authentication_file_other.go",
+      "internal/config/authentication_presence.go",
+      "internal/config/authentication_presence_test.go",
+      "internal/jsonstrict/unambiguous.go",
+      "internal/jsonstrict/unambiguous_test.go",
+      "internal/nativeexact/binding.go",
+      "internal/nativeexact/entry.go",
+      "internal/nativeexact/entry_test.go",
+      "internal/nativeexact/process.go"
+    ],
+    "exit": 0
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "scripts/kandev-agent-docker-broker": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+  "scripts/kandev-native-provider-binding.py": "adbeffe88e6c8aa54ab7ae172918b9e75f14a2aec4696f157f03d68558a6c1ec",
+  "tests/test-agent-docker-broker.py": "99134c3f8c0f4e94d3417a65d3485e0817e4c4d4090a4cefd55d94eb1f35bbe0",
+  "tests/test_native_provider_binding.py": "39e7076483d9dac39de612119a31fe574fa00fa7a56b75e50da2c4c54b2aea2d"
+}

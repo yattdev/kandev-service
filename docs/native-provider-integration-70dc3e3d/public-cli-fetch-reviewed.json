@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/ayattara/Code/kandev-source/.support-worktrees/glab-exact-read-70dc3e3d",
+      "-c",
+      "credential.helper=",
+      "-c",
+      "http.extraHeader=",
+      "fetch",
+      "--depth=1",
+      "origin",
+      "9b430a11f95ec78d87f19be071d1c381d8803630"
+    ],
+    "exit": 0,
+    "output": "From https://github.com/gitlabhq/cli\n * branch            9b430a11f95ec78d87f19be071d1c381d8803630 -> FETCH_HEAD\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/ayattara/Code/kandev-source/.support-worktrees/glab-exact-read-70dc3e3d",
+      "checkout",
+      "--detach",
+      "FETCH_HEAD"
+    ],
+    "exit": 0,
+    "output": "HEAD is now at 9b430a1 Merge branch 'cli-autoflow-codeowners' into 'main'\n"
+  }
+]

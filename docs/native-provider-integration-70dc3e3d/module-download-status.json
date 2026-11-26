@@ -1,0 +1,13 @@
+{
+  "exit": 0,
+  "source_pins": {
+    "go.mod": "3322cf283cea7d5b4966e00385eeac29b57ab7749444bda77166eccb88c18584",
+    "go.sum": "e76e4eea94be69a86a588efa04dbc105911eeb7ac4e98f087eed1be22bbd1ad6"
+  },
+  "unchanged": true,
+  "proxy": "https://proxy.golang.org",
+  "checksum_db": "sum.golang.org",
+  "auth_inputs": "none; sanitized environment; no direct VCS fallback",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "public_requests_only": true
+}

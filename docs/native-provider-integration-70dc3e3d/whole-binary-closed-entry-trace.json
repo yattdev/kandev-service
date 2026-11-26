@@ -1,0 +1,261 @@
+{
+  "scope": "PRIVATE_WHOLE_BINARY_CLOSED_ENTRY_TRACE_NOT_OWNER_ACCEPTANCE",
+  "binary": "/tmp/kandev-70dc3e3d/bin/glab-candidate",
+  "binary_fingerprint": {
+    "bytes": 77120035,
+    "sha256": "e61586bfcee0567ff30b2cd8d3eb22dcdf6a1dab1bb79b7b1b0c3c1d4dde014a"
+  },
+  "private_directory": "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80",
+  "sanitized_child_environment": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-home",
+    "XDG_CONFIG_HOME": "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-xdg",
+    "XDG_CACHE_HOME": "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-cache",
+    "XDG_DATA_HOME": "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-data",
+    "XDG_STATE_HOME": "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-state",
+    "XDG_RUNTIME_DIR": "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-runtime",
+    "GLAB_CONFIG_DIR": "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-glab",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC"
+  },
+  "trace_payloads": "none: no read/write/execve tracing; network arguments raw",
+  "source_characterization": "Pinned github.com/adrg/xdg@v0.5.3 init calls Reload, initDirs, initUserDirs and opens user-dirs.dirs before native main. That is nonsecret XDG metadata; it must not be mislabeled as glab/auth configuration.",
+  "phases": [
+    {
+      "phase": "local",
+      "argv": [
+        "/usr/bin/strace",
+        "-ff",
+        "-qq",
+        "-ttt",
+        "-s",
+        "4096",
+        "-e",
+        "trace=openat,openat2,%network",
+        "-e",
+        "raw=%network",
+        "-o",
+        "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/local-syscalls",
+        "/tmp/kandev-70dc3e3d/bin/glab-candidate",
+        "kandev-exact-read",
+        "local"
+      ],
+      "exit": 78,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 23,
+        "sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd"
+      },
+      "network_syscalls": 0,
+      "network_syscall_names": {},
+      "glab_auth_config_open_attempts": 0,
+      "xdg_nonsecret_user_dirs_open_attempts": 1,
+      "xdg_nonsecret_user_dirs_trace": [
+        "1795689013.068342 openat(AT_FDCWD, \"/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-xdg/user-dirs.dirs\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "trace_files": [
+        {
+          "name": "local-syscalls.89403",
+          "bytes": 3351,
+          "sha256": "952d434a5c1e07325d65a54ab26f3652cd78427b0b8bcf2c208ca4ccc64df476"
+        },
+        {
+          "name": "local-syscalls.89407",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "local-syscalls.89408",
+          "bytes": 96,
+          "sha256": "b6a88d701f3c5adf7f82ddbfa7973d78f6c1ede90f7db74452c39ea50b1722cd"
+        },
+        {
+          "name": "local-syscalls.89409",
+          "bytes": 480,
+          "sha256": "6c2b91b9b25639d528ba43508103b4f6d3a17754babc0a489bebeb1d3eec5e14"
+        },
+        {
+          "name": "local-syscalls.89410",
+          "bytes": 384,
+          "sha256": "8a750d6614cfce560e880d2ccf8599f99c61afc91bd0a1904a7bb97527e0bb74"
+        },
+        {
+          "name": "local-syscalls.89411",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "local-syscalls.89415",
+          "bytes": 576,
+          "sha256": "d5c8ac2da73e1dc28a56d8d80f375d4f9e0abfc0502662b72e423bf857627396"
+        },
+        {
+          "name": "local-syscalls.89416",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "local-syscalls.89417",
+          "bytes": 576,
+          "sha256": "18058ce214163a2c36e3d7552953d537948a0d4ff219208533defba6a4f1a7e2"
+        },
+        {
+          "name": "local-syscalls.89418",
+          "bytes": 189,
+          "sha256": "7911e605617d42bc12fe4fc7becbb019987e1921e6b97e9ea04f7dbf115281c5"
+        },
+        {
+          "name": "local-syscalls.89419",
+          "bytes": 192,
+          "sha256": "894636937937028740ce3109738cba72a84cdf0ca4a4e04425aaff84edd8dbb7"
+        },
+        {
+          "name": "local-syscalls.89420",
+          "bytes": 192,
+          "sha256": "3f2843c184b5bdeb35bcf68464c0ef87c2c86f3d53a547472d4bee8dfaa4d3f8"
+        },
+        {
+          "name": "local-syscalls.89421",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "local-syscalls.89422",
+          "bytes": 288,
+          "sha256": "043eda2238f79a1e62f9b627bf6b05417faf058903e5b67d217842eb50f14005"
+        },
+        {
+          "name": "local-syscalls.89423",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "closed_before_auth_config_observation": true
+    },
+    {
+      "phase": "read",
+      "argv": [
+        "/usr/bin/strace",
+        "-ff",
+        "-qq",
+        "-ttt",
+        "-s",
+        "4096",
+        "-e",
+        "trace=openat,openat2,%network",
+        "-e",
+        "raw=%network",
+        "-o",
+        "/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/read-syscalls",
+        "/tmp/kandev-70dc3e3d/bin/glab-candidate",
+        "kandev-exact-read",
+        "read"
+      ],
+      "exit": 78,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 23,
+        "sha256": "860101f06d655585152632a14d069dc5bfa9c0e7786ceb0b2be628b001ff8dcd"
+      },
+      "network_syscalls": 0,
+      "network_syscall_names": {},
+      "glab_auth_config_open_attempts": 0,
+      "xdg_nonsecret_user_dirs_open_attempts": 1,
+      "xdg_nonsecret_user_dirs_trace": [
+        "1795689013.119393 openat(AT_FDCWD, \"/tmp/kandev-70dc3e3d/startup-trace-jpm7dk80/fixture-xdg/user-dirs.dirs\", O_RDONLY|O_CLOEXEC) = 3"
+      ],
+      "trace_files": [
+        {
+          "name": "read-syscalls.89430",
+          "bytes": 3351,
+          "sha256": "152347aa679a91a66ae96abb6819b7ecfe18024ba84d9323f9b90d90dc5925a8"
+        },
+        {
+          "name": "read-syscalls.89431",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "read-syscalls.89432",
+          "bytes": 96,
+          "sha256": "85c26cf09c3c845239186d29b89afb1ef7485b2699f4e9c4286f2ce404b45f85"
+        },
+        {
+          "name": "read-syscalls.89433",
+          "bytes": 192,
+          "sha256": "be25a92daa4114d2179e244f97808cbd5cd1746b87b31d960ce20b0ee70f1932"
+        },
+        {
+          "name": "read-syscalls.89434",
+          "bytes": 288,
+          "sha256": "cf824b603ea28645e5e3492a06f181a6842017a2a8dbabf1a62b8e44a0707c34"
+        },
+        {
+          "name": "read-syscalls.89435",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "read-syscalls.89440",
+          "bytes": 288,
+          "sha256": "a74cb4e4009d967149111f0bfd8bec862eea057c647e5e96417a036f60cc804a"
+        },
+        {
+          "name": "read-syscalls.89441",
+          "bytes": 480,
+          "sha256": "23d56a6292b7eafc5f5fe8cdf135d6b3dd53616d0f07e750b45b109d0e6bdad2"
+        },
+        {
+          "name": "read-syscalls.89442",
+          "bytes": 288,
+          "sha256": "fb7195fc2290304af096cf9abf72b9971c83fae2913e0a4793a8e48834875363"
+        },
+        {
+          "name": "read-syscalls.89443",
+          "bytes": 477,
+          "sha256": "0682ebeb6481d49c0e3119c6ecd3ac7a48003a88e54911e346cab05c55b43cf0"
+        },
+        {
+          "name": "read-syscalls.89444",
+          "bytes": 96,
+          "sha256": "7982c7a3023099988afd6e58b080bb9ef77d600239f2d332ff09b1c9947361cc"
+        },
+        {
+          "name": "read-syscalls.89445",
+          "bytes": 384,
+          "sha256": "97610470f00eed9fbda84e58269bea9d04b79b8027870e6327be256151676e92"
+        },
+        {
+          "name": "read-syscalls.89446",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "read-syscalls.89447",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "read-syscalls.89448",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "closed_before_auth_config_observation": true
+    }
+  ],
+  "all_closed_before_auth_configuration": true,
+  "whole_invocation_auth_route_qualified": false
+}

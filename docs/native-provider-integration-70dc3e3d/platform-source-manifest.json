@@ -1,0 +1,16 @@
+{
+  "apps/backend/internal/agent/runtime/agentctl/availability.go": "3cc9763b0b053d21a369626c5b34d6d552653ff666c0f3ab7937763d86bce7b9",
+  "apps/backend/internal/agent/runtime/agentctl/client.go": "a8dce3701188fecc1b4bd6c52b9ee03d1dd50b07fcc207639204a00e4feff7a0",
+  "apps/backend/internal/agent/runtime/agentctl/client_delivery.go": "11422dd65239b1da1e0a7ccbf4bb7b309020f2c39821f425b514edc71586abd8",
+  "apps/backend/internal/agent/runtime/agentctl/native_binding_cache.go": "696340c67a5108d5615e97630815f54ce89f1d42c24ca7aab4a12c914e122e02",
+  "apps/backend/internal/agent/runtime/agentctl/native_binding_cache_test.go": "accea4e5d4c61cfc06c93848057ef603b1f0ee983ac2693ce9a41a276b83de02",
+  "apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux.go": "76ada1e7992fd0e6e8aa6a21fcad68aa22197cf95c45b03832722c2e32ac11b4",
+  "apps/backend/internal/agent/runtime/lifecycle/native_binding_bridge_linux_test.go": "6a2d1df2465a2e0cfff5b89e8070bd1e39bdf48fdc26bd04b4501dc0071d073a",
+  "apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux.go": "f3f6b55658eb7a19a7b752cbe7f9f2fcb625520a9a44749bdf20ab3208e63180",
+  "apps/backend/internal/agent/runtime/lifecycle/native_caller_binding_linux_test.go": "fac80c65c0a073f22847e028ba12737f98cf55ba862d68ea9e9c709a4466a5c3",
+  "apps/backend/internal/common/nativebinding/doc.go": "5688bc3546e2ff2bfac2bb8631ff0c6562e50e953879cec3c21851fb158726bc",
+  "apps/backend/internal/common/nativebinding/peer_linux.go": "fee08b0cdaf3a6ee3f7fee27f4a5a02e01a20ec595d6d735bec0386f18699d59",
+  "apps/backend/internal/common/nativebinding/peer_linux_test.go": "2032ed4e87ec8f347915a5d6c7a7ea1c4cee4bc6e23d1e97a585d64ddffb6f2a",
+  "apps/backend/internal/task/models/native_caller_context.go": "af4e90b1c120c8d8d23fb439f6ae9144392ad1ad1f428d84a2757e6c975012b3",
+  "apps/backend/internal/task/repository/sqlite/native_caller_context.go": "bc45c54f7dd87cc4be071d31a1c0733754204eb0847675d5ac1e4761ef0b89d2"
+}

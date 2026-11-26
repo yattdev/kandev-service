@@ -1,0 +1,214 @@
+{
+  "LICENSE.glab-upstream": {
+    "bytes": 1107,
+    "sha256": "98654bbe32fd0b66042368a5fad4a796696a785ad67386fe9b23c1c7c2d6b12e"
+  },
+  "README.md": {
+    "bytes": 12316,
+    "sha256": "b94b9cfee525301ec18e35a920df8e7ea0d95b31e8b6d50ea4886b690aaf109d"
+  },
+  "binary-build-info.json": {
+    "bytes": 14550,
+    "sha256": "55745ddefc4240e1ec06805659ea1fcb6f893a2364f3dd2a29fc95c4a5ecf19b"
+  },
+  "broker-binding-protocol-final.txt": {
+    "bytes": 736,
+    "sha256": "5e968129600259565152966c4d5714b0cc97159f463f19b6dca405a5f5c1bf48"
+  },
+  "broker-client-regressions.txt": {
+    "bytes": 63,
+    "sha256": "34f46bac8a272f8a2b4336e80f35d87df0b2d9427ac21926ab90576a3056c6ea"
+  },
+  "broker-source-checks.json": {
+    "bytes": 563,
+    "sha256": "50a46ae83ceb55455640768495214b1d3b37f84d07f6d0bc02fbb6bf70c5bad5"
+  },
+  "broker-source-regressions.txt": {
+    "bytes": 348,
+    "sha256": "0dc9ac19d02a92b1ae1a343f469531c36740b0b76ae54681093db4c70544b754"
+  },
+  "build.json": {
+    "bytes": 1690,
+    "sha256": "37c5c1b9e229e3ea6c5d4992d04989e5d48ea5b248c24c5471f620c6163c5e3f"
+  },
+  "cli-source-manifest.json": {
+    "bytes": 2070,
+    "sha256": "ab23d885e273ec2e14b8bb03769d3855dc5713a32200f9e701565f1cb8295291"
+  },
+  "dependency-manifest.json": {
+    "bytes": 70875,
+    "sha256": "60e7a0f9cf762f2a5a95aada3fe8435da7ed515dd70ea350d2c2bb0643707a0e"
+  },
+  "deployment-bridge.patch": {
+    "bytes": 9597,
+    "sha256": "daddff5e0e02020a269ed09b17b471f2ec1a40b5ba0cd7cb86166a910e0cae4d"
+  },
+  "deployment-source-manifest.json": {
+    "bytes": 444,
+    "sha256": "98fb9c3ffa80287ac05a7d7548fd4af7eae063ceeb0459a553e0b9e8e9abada1"
+  },
+  "evidence-verification.json": {
+    "bytes": 259,
+    "sha256": "46c6693cc607c397b2270ac5825e3deb99ee4eb0e777a5bb5c6a45ceda2ac45d"
+  },
+  "future-contract.json": {
+    "bytes": 2329,
+    "sha256": "d70b6f0e3f410a6cb6c30a5fe81252dc50625dab4402862fdecf4b21180433a0"
+  },
+  "go.mod.pinned.txt": {
+    "bytes": 7537,
+    "sha256": "3322cf283cea7d5b4966e00385eeac29b57ab7749444bda77166eccb88c18584"
+  },
+  "go.sum.pinned.txt": {
+    "bytes": 41179,
+    "sha256": "e76e4eea94be69a86a588efa04dbc105911eeb7ac4e98f087eed1be22bbd1ad6"
+  },
+  "independent-review.json": {
+    "bytes": 1895,
+    "sha256": "6ffacbb32274ee344b771447c7e78037340bc5947d3e9776151f006bd9f40132"
+  },
+  "kandev-source-base.json": {
+    "bytes": 217,
+    "sha256": "c7b1d5069502f8acca78df56ee76864f3872dfe6a421acfc4b69d0e7e6a982ce"
+  },
+  "module-download-status.json": {
+    "bytes": 489,
+    "sha256": "3ca054bd96143a84ca4dea8b51da424140762dbc88d6681ab01ccddeb942c744"
+  },
+  "native-cli.patch": {
+    "bytes": 65451,
+    "sha256": "655adef9ce1f36e8c6078d64af14a273974d7de82176c4a7f1217bb321ac47a1"
+  },
+  "native-comments-baseline.txt": {
+    "bytes": 541,
+    "sha256": "8c8ba4379dd2a5919dc5168176a9494f7c5d092bd03b73967f6d893fae4ddd42"
+  },
+  "native-comments-newfiles.txt": {
+    "bytes": 29,
+    "sha256": "4ce6d65049a59f45b09020f3349094fef96e61aa9c8de22d0f13f20c78ac7c05"
+  },
+  "native-comments.txt": {
+    "bytes": 542,
+    "sha256": "f0f3395f7227678448015a5747152baec83b046977c3a6519f9c15e028f1f593"
+  },
+  "native-complete-build.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native-complete-checks.json": {
+    "bytes": 2723,
+    "sha256": "89ce9ff14b35ee5730aa19641bfb18e6e7cf945a0472e6b96db2c58abe1adccf"
+  },
+  "native-complete-tests.txt": {
+    "bytes": 221339,
+    "sha256": "bd5f3b5aa5346b7f260545aa0338b0bba31be4753fa3fc51d251202c60584d43"
+  },
+  "native-complete-vet.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native-source-commit.json": {
+    "bytes": 429,
+    "sha256": "361c62eddf98d3a547fd6371dfebb3e806eaf9587128500ada8deede59bf2259"
+  },
+  "native-source-commit.txt": {
+    "bytes": 1087,
+    "sha256": "922abf4d738e4d7017187f94fb3b0e96f3e538bce2008149c19d18f34d9fa51b"
+  },
+  "platform-bridge-after-lint.txt": {
+    "bytes": 1951,
+    "sha256": "65108b88ea2d0295b75c86f3e776af2652ad37ec0695fbfb801e2b3a24562f70"
+  },
+  "platform-producer-final.txt": {
+    "bytes": 6200,
+    "sha256": "adba1234e24ef09902e539ed098f7e6fbacd97a1e1605725fd43900e5fcdfba7"
+  },
+  "platform-producer.patch": {
+    "bytes": 56314,
+    "sha256": "a477dddeb26d13ddf3ddfb31a670fa0b90f314cc7260114a10a5c6237ba2d020"
+  },
+  "platform-source-commit-hooks-first-lint-failure.txt": {
+    "bytes": 1134,
+    "sha256": "84f268b3ebf766069c66b5826ecf18cd3c4028659314b5bd5b81403878f27681"
+  },
+  "platform-source-commit-hooks.txt": {
+    "bytes": 2978,
+    "sha256": "a360303f09749eee33a3371cfce43391734d807b39b852170e4657aceabb005f"
+  },
+  "platform-source-commit.json": {
+    "bytes": 1397,
+    "sha256": "3166afd0fb9b72f52fe8737088598c85a84baea408111ed8406684b820d2de77"
+  },
+  "platform-source-manifest.json": {
+    "bytes": 1964,
+    "sha256": "dffe6e97836583d9f1af2daf03d332361b195090c6ede49025653a0e179c701b"
+  },
+  "platform-sqlguard.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "platform-vet.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "preservation.json": {
+    "bytes": 1093,
+    "sha256": "8d6da3fa9662d0ec6bca1230e9f8d500f075910d8db6047fe9e07d1b400e2701"
+  },
+  "prior-edge-check.json": {
+    "bytes": 131,
+    "sha256": "32acb847b17c01ba2c105b03e17769b5a5059a747a7945b359bea28d8ae182cc"
+  },
+  "prior-native-functions.txt": {
+    "bytes": 22031,
+    "sha256": "8de9d41147c7f1bd69a63bb2d78883b8c639b4a38a6303d316415ee4845b060d"
+  },
+  "prior-transport-edge.txt": {
+    "bytes": 67533,
+    "sha256": "49e4f1eb7929de3aa792ab392884526e2ed58a518fbd8e6351cd372cc08fcc06"
+  },
+  "prior99-checks.json": {
+    "bytes": 459,
+    "sha256": "9b8fddf86bb21c2f3cabc4b8a487a780dac919aa5795b6a40342e0cde6a1c391"
+  },
+  "public-cli-fetch-reviewed.json": {
+    "bytes": 774,
+    "sha256": "06c8663eb3352a6dd49dc80141b9bf312319501dd744fe3e6a9ed91b70f3fff8"
+  },
+  "reproduce-native-build.json": {
+    "bytes": 426,
+    "sha256": "a6260c08c9ffc86db5786e7947428c5ae6381081fda3dd336cb7eeb79f903a52"
+  },
+  "reproduce-native-build.py": {
+    "bytes": 2487,
+    "sha256": "471a960b749e0ff9134ef46a80c7c9bb51f857f3ee0ff4bea32b13ab9cba6401"
+  },
+  "reproduce-native-build.txt": {
+    "bytes": 173,
+    "sha256": "8635983f2e8cc59e55eb4d2e79749306aa37a4f66adec757d82de7b35c9f7b5c"
+  },
+  "result.json": {
+    "bytes": 1138,
+    "sha256": "dcd49ebc012976aca6c3ea8f111ff9f5e3286dab6ef20fe1af8406c44c6ac075"
+  },
+  "sdk-provenance.json": {
+    "bytes": 417,
+    "sha256": "adb37ee60fac1c452fabdf59e782a220ca9305e46a57e111c258875a1386b816"
+  },
+  "test-observations.json": {
+    "bytes": 46975,
+    "sha256": "8f599ed525aeae088b3edb0e28ccf4428be3e7b4874a4954fb98e71bde2402d3"
+  },
+  "trace-native-startup.py": {
+    "bytes": 7236,
+    "sha256": "17f173e8a7fc81b6b565d694321424e45494bafec85bd5546d8bb3eb7d1b3d84"
+  },
+  "verify.txt": {
+    "bytes": 21,
+    "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+  },
+  "whole-binary-closed-entry-trace.json": {
+    "bytes": 9124,
+    "sha256": "4a610e25bb4b4890cdbd520dbb1d1466064f776eab1be2c606f746e5125d323d"
+  }
+}

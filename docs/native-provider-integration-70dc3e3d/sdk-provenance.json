@@ -1,0 +1,11 @@
+{
+  "official_metadata": "https://go.dev/dl/?mode=json",
+  "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+  "final_url": "https://dl.google.com/go/go1.27.4.linux-amd64.tar.gz",
+  "version": "go1.27.4",
+  "filename": "go1.27.4.linux-amd64.tar.gz",
+  "size": 70680823,
+  "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+  "owner_credentials_used": false,
+  "isolated_only": true
+}

@@ -1,0 +1,8 @@
+{
+  "all_source_patch_reverse_checks": "PASS with --unidiff-zero; no source mutation",
+  "staged_whitespace": "PASS",
+  "scoped_staging_only": true,
+  "native_worktree_clean": true,
+  "platform_worktree_clean": true,
+  "evidence_file_hashes_verified": true
+}

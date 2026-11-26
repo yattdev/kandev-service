@@ -1,0 +1,9 @@
+test_broker_authentication_precedes_binding_dispatch (test_native_provider_binding.NativeBindingTests.test_broker_authentication_precedes_binding_dispatch) ... ok
+test_missing_peer_and_unavailable_bridge_are_closed (test_native_provider_binding.NativeBindingTests.test_missing_peer_and_unavailable_bridge_are_closed) ... ok
+test_original_connected_fd_forwarded_without_pid_body (test_native_provider_binding.NativeBindingTests.test_original_connected_fd_forwarded_without_pid_body) ... ok
+test_unknown_fields_and_duplicate_keys_denied (test_native_provider_binding.NativeBindingTests.test_unknown_fields_and_duplicate_keys_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.043s
+
+OK

@@ -1,0 +1,45 @@
+{
+  "binary": {
+    "bytes": 77120035,
+    "installed": false,
+    "path": "/tmp/kandev-70dc3e3d/bin/glab-candidate",
+    "sha256": "e61586bfcee0567ff30b2cd8d3eb22dcdf6a1dab1bb79b7b1b0c3c1d4dde014a",
+    "version": "DEV source candidate, not installed v1.130.0 release"
+  },
+  "flags": [
+    "build",
+    "-trimpath",
+    "-buildvcs=false",
+    "-o",
+    "/tmp/kandev-70dc3e3d/bin/glab-candidate",
+    "./cmd/glab"
+  ],
+  "go_mod_unchanged": true,
+  "go_sum_unchanged": true,
+  "module_count": 158,
+  "module_fetch_policy": "pinned public proxy.golang.org and sum.golang.org only; no direct VCS fallback or owner auth",
+  "module_manifest": "dependency-manifest.json",
+  "native_source_commit": "abb89a86b506f0690fcebe8db30ff7e1e1d8f78d",
+  "offline_after_public_fetch": true,
+  "reproducibility_limit": "exact source, SDK, locked sums, flags and dependency hashes recorded; no independent second-machine build claim",
+  "reproduction": "reproduce-native-build.py",
+  "same_machine_second_offline_build": {
+    "binary_sha256": "e61586bfcee0567ff30b2cd8d3eb22dcdf6a1dab1bb79b7b1b0c3c1d4dde014a",
+    "exit": 0,
+    "fresh_build_cache": true,
+    "independent_machine": false,
+    "matches": true
+  },
+  "sdk": {
+    "filename": "go1.27.4.linux-amd64.tar.gz",
+    "final_url": "https://dl.google.com/go/go1.27.4.linux-amd64.tar.gz",
+    "isolated_only": true,
+    "official_metadata": "https://go.dev/dl/?mode=json",
+    "owner_credentials_used": false,
+    "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+    "size": 70680823,
+    "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+    "version": "go1.27.4"
+  },
+  "sdk_or_path_installed_change": false
+}

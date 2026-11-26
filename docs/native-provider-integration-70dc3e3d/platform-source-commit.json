@@ -1,0 +1,40 @@
+{
+  "base": "da5492db9ae2e24188a3cc4583cb721c5ce322b8",
+  "commit": "b3a94e800d62bf3a4cda42873315b985010b16cf",
+  "reviewed_files": 14,
+  "manifest_sha256": "0268ba64b267cdbf95eff7881f884f1fedc80ec1c894d6bcc9b30ee3dedff572",
+  "state": "SOURCE_COMPONENT_QUALIFIED; UNREGISTERED; NOT_INSTALLED; WHOLE_MODE_UNQUALIFIED",
+  "tests": {
+    "top_level_pass": 16,
+    "named_pass": 40,
+    "helper_skips": 1
+  },
+  "logs": {
+    "platform-producer-final.txt": {
+      "bytes": 6200,
+      "sha256": "adba1234e24ef09902e539ed098f7e6fbacd97a1e1605725fd43900e5fcdfba7"
+    },
+    "platform-vet.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform-sqlguard.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform-bridge-after-lint.txt": {
+      "bytes": 1951,
+      "sha256": "65108b88ea2d0295b75c86f3e776af2652ad37ec0695fbfb801e2b3a24562f70"
+    },
+    "platform-source-commit-hooks.txt": {
+      "bytes": 2978,
+      "sha256": "a360303f09749eee33a3371cfce43391734d807b39b852170e4657aceabb005f"
+    },
+    "platform-source-commit-hooks-first-lint-failure.txt": {
+      "bytes": 1134,
+      "sha256": "84f268b3ebf766069c66b5826ecf18cd3c4028659314b5bd5b81403878f27681"
+    }
+  },
+  "worktree_clean": true,
+  "temporary_node_modules_symlink_removed": true
+}

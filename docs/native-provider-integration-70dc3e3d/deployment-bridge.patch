@@ -1,0 +1,200 @@
+diff --git a/scripts/kandev-agent-docker-broker b/scripts/kandev-agent-docker-broker
+index 56a3b06..8226aea 100644
+--- a/scripts/kandev-agent-docker-broker
++++ b/scripts/kandev-agent-docker-broker
+@@ -2857,0 +2858 @@ def handle_request(
++    peer_socket: socket.socket | None = None,
+@@ -2877,0 +2879,4 @@ def handle_request(
++    if args[:2] == ["kandev", "native-provider-binding"]:
++        binding = runpy.run_path(str(Path(__file__).with_name("kandev-native-provider-binding.py")))
++        return binding["handle"](peer_socket, task_root, cwd, token, args[2:])
++
+@@ -3016,0 +3022 @@ class BrokerHandler(socketserver.StreamRequestHandler):
++                    peer_socket=self.connection,
+diff --git a/tests/test-agent-docker-broker.py b/tests/test-agent-docker-broker.py
+index f97be3d..3713e4d 100644
+--- a/tests/test-agent-docker-broker.py
++++ b/tests/test-agent-docker-broker.py
+@@ -71 +71 @@ def test_real_unix_handler_transport() -> None:
+-                assert kwargs == {"peer_pid": os.getpid()}
++                assert kwargs == {"peer_pid": os.getpid(), "peer_socket": connection}
+diff --git a/scripts/kandev-native-provider-binding.py b/scripts/kandev-native-provider-binding.py
+new file mode 100644
+index 0000000..7d0b1ce
+--- /dev/null
++++ b/scripts/kandev-native-provider-binding.py
+@@ -0,0 +1,76 @@
++#!/usr/bin/python3
++"""Forward an authenticated own-context request with its original connected FD.
++
++This is identity evidence only. It grants no provider access and never forwards
++provider credentials. Source candidate: no listener or installation is started.
++"""
++
++from __future__ import annotations
++
++import array
++import json
++import re
++import socket
++
++BRIDGE_SOCKET = "/run/kandev-agent-docker/native-context.sock"
++LIMIT = 8192
++HEX64 = re.compile(r"^[0-9a-f]{64}$")
++UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
++
++
++def closed_object(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError("duplicate field")
++        result[key] = value
++    return result
++
++
++def qualified_reply(response, nonce):
++    if not isinstance(response, dict) or set(response) != {"version", "nonce", "binding"}:
++        return False
++    if type(response["version"]) is not int or response["version"] != 1 or response["nonce"] != nonce:
++        return False
++    binding = response["binding"]
++    fields = {"task", "session", "workspace", "profile", "execution", "incarnation", "generation", "digest"}
++    if not isinstance(binding, dict) or set(binding) != fields:
++        return False
++    if any(not isinstance(binding[key], str) or not UUID.fullmatch(binding[key]) for key in fields - {"generation", "digest"}):
++        return False
++    return (type(binding["generation"]) is int and binding["generation"] > 0
++            and isinstance(binding["digest"], str) and HEX64.fullmatch(binding["digest"]) is not None)
++
++
++def handle(peer_socket, task_root, cwd, token, args, *, bridge_socket=BRIDGE_SOCKET):
++    denied = {"returncode": 78, "stdout": "", "stderr": "CALLER_BINDING_UNAVAILABLE\n"}
++    if not isinstance(peer_socket, socket.socket) or len(args) != 1 or not HEX64.fullmatch(args[0]):
++        return denied
++    nonce = args[0]
++    request = {"version": 1, "nonce": nonce, "task_root": str(task_root), "cwd": str(cwd), "token": token}
++    data = json.dumps(request, separators=(",", ":")).encode() + b"\n"
++    if len(data) > LIMIT:
++        return denied
++    try:
++        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
++            connection.settimeout(2)
++            connection.connect(bridge_socket)
++            descriptors = array.array("i", [peer_socket.fileno()])
++            sent = connection.sendmsg([data], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, descriptors)])
++            if sent != len(data):
++                return denied
++            connection.shutdown(socket.SHUT_WR)
++            result = bytearray()
++            while not result.endswith(b"\n"):
++                chunk = connection.recv(min(1024, LIMIT + 1 - len(result)))
++                if not chunk:
++                    return denied
++                result.extend(chunk)
++                if len(result) > LIMIT:
++                    return denied
++            response = json.loads(result, object_pairs_hook=closed_object)
++            if not qualified_reply(response, nonce):
++                return denied
++            return {"returncode": 0, "stdout": json.dumps(response, separators=(",", ":")) + "\n", "stderr": ""}
++    except (OSError, ValueError, TypeError, OverflowError):
++        return denied
+diff --git a/tests/test_native_provider_binding.py b/tests/test_native_provider_binding.py
+new file mode 100644
+index 0000000..2da34ba
+--- /dev/null
++++ b/tests/test_native_provider_binding.py
+@@ -0,0 +1,92 @@
++"""Private protocol fixtures, not lifecycle provenance or owner acceptance."""
++
++import array
++import json
++import os
++from pathlib import Path
++import runpy
++import socket
++import struct
++import tempfile
++import threading
++import unittest
++from unittest import mock
++
++MODULE = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/kandev-native-provider-binding.py"))
++
++
++class NativeBindingTests(unittest.TestCase):
++    def test_broker_authentication_precedes_binding_dispatch(self):
++        broker = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/kandev-agent-docker-broker"))
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory).resolve()
++            key = b"private-source-fixture-key"
++            request = {"task_root": str(root), "cwd": str(root), "token": "wrong", "args": ["kandev", "native-provider-binding", "a" * 64]}
++            with mock.patch.object(broker["runpy"], "run_path") as helper:
++                with self.assertRaises(broker["BrokerError"]):
++                    broker["handle_request"](request, key)
++                helper.assert_not_called()
++            request["token"] = broker["expected_token"](key, root)
++            # Claimed PID does not replace the required original connected FD.
++            response = broker["handle_request"](request, key, peer_pid=123456789)
++            self.assertEqual(response["returncode"], 78)
++            self.assertEqual(response["stdout"], "")
++
++    def test_original_connected_fd_forwarded_without_pid_body(self):
++        with tempfile.TemporaryDirectory() as directory:
++            address = str(Path(directory) / "private.sock")
++            listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
++            listener.bind(address)
++            listener.listen()
++            original, client = socket.socketpair()
++            observed = {}
++
++            def backend():
++                with listener.accept()[0] as connection:
++                    data, ancillary, flags, _ = connection.recvmsg(8192, socket.CMSG_SPACE(4))
++                    while not connection.recv(1024) == b"":
++                        pass
++                    request = json.loads(data)
++                    observed["keys"] = set(request)
++                    descriptors = array.array("i")
++                    descriptors.frombytes(ancillary[0][2])
++                    with socket.socket(fileno=descriptors[0]) as forwarded:
++                        observed["pid"] = struct.unpack("3i", forwarded.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))[0]
++                    binding = {name: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" for name in ["task", "session", "workspace", "profile", "execution", "incarnation"]}
++                    binding.update(generation=1, digest="a" * 64)
++                    connection.sendall(json.dumps({"version": 1, "nonce": request["nonce"], "binding": binding}).encode() + b"\n")
++
++            thread = threading.Thread(target=backend)
++            thread.start()
++            try:
++                result = MODULE["handle"](original, "/private-fixture", "/private-fixture", "synthetic-token", ["a" * 64], bridge_socket=address)
++                self.assertEqual(result["returncode"], 0)
++                thread.join(timeout=3)
++                self.assertFalse(thread.is_alive())
++                self.assertEqual(observed["pid"], os.getpid())
++                self.assertEqual(observed["keys"], {"version", "nonce", "task_root", "cwd", "token"})
++                self.assertNotIn("synthetic-token", result["stdout"])
++            finally:
++                original.close()
++                client.close()
++                listener.close()
++
++    def test_missing_peer_and_unavailable_bridge_are_closed(self):
++        self.assertEqual(MODULE["handle"](None, "/fixture", "/fixture", "private-canary", ["a" * 64])["returncode"], 78)
++        original, peer = socket.socketpair()
++        try:
++            result = MODULE["handle"](original, "/fixture", "/fixture", "private-canary", ["a" * 64], bridge_socket="/nonexistent-private-fixture/socket")
++            self.assertEqual(result["stdout"], "")
++            self.assertEqual(result["stderr"], "CALLER_BINDING_UNAVAILABLE\n")
++        finally:
++            original.close()
++            peer.close()
++
++    def test_unknown_fields_and_duplicate_keys_denied(self):
++        self.assertFalse(MODULE["qualified_reply"]({"version": 1, "nonce": "a" * 64, "binding": {}, "Env": "private-canary"}, "a" * 64))
++        with self.assertRaises(ValueError):
++            json.loads('{"version":1,"version":1}', object_pairs_hook=MODULE["closed_object"])
++
++
++if __name__ == "__main__":
++    unittest.main()

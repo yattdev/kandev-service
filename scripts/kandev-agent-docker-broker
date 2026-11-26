@@ -2855,6 +2855,7 @@ def handle_git(
 def handle_request(
     request: dict[str, Any], key: bytes, stdin_stream: FramedInput | None = None,
     peer_pid: int | None = None,
+    peer_socket: socket.socket | None = None,
 ) -> dict[str, Any]:
     task_root_raw = request.get("task_root")
     cwd_raw = request.get("cwd")
@@ -2874,6 +2875,10 @@ def handle_request(
         raise BrokerError("working directory is outside this agent task")
     if not hmac.compare_digest(token, expected_token(key, task_root)):
         raise BrokerError("invalid task-scoped Docker token")
+
+    if args[:2] == ["kandev", "native-provider-binding"]:
+        binding = runpy.run_path(str(Path(__file__).with_name("kandev-native-provider-binding.py")))
+        return binding["handle"](peer_socket, task_root, cwd, token, args[2:])
 
     if args[:2] == ['kandev', 'testcontainers']:
         if TEST_WORKERS is None:
@@ -3014,6 +3019,7 @@ class BrokerHandler(socketserver.StreamRequestHandler):
                 response = handle_request(
                     request, self.server.broker_key, FramedInput(self.rfile),
                     peer_pid=struct.unpack('3i', self.connection.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))[0],
+                    peer_socket=self.connection,
                 )  # type: ignore[attr-defined]
             except ComposeAuditError as exc:
                 response = {

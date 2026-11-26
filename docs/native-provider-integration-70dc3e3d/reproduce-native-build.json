@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "docs/native-provider-integration-70dc3e3d/reproduce-native-build.py",
+    "--source",
+    "/home/ayattara/Code/kandev-source/.support-worktrees/glab-exact-read-70dc3e3d",
+    "--sdk",
+    "/tmp/kandev-70dc3e3d/sdk/go",
+    "--modules",
+    "/tmp/kandev-70dc3e3d/modules",
+    "--output",
+    "/tmp/kandev-70dc3e3d/bin/glab-reproduced"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 19.514
+}

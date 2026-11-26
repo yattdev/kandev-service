@@ -1,0 +1,89 @@
+=== RUN   TestNativePeerKernelBindingAndClose
+--- PASS: TestNativePeerKernelBindingAndClose (0.00s)
+=== RUN   TestNativePeerRejectsUntrustedScopeBeforeProcessProof
+=== RUN   TestNativePeerRejectsUntrustedScopeBeforeProcessProof/token
+=== RUN   TestNativePeerRejectsUntrustedScopeBeforeProcessProof/key
+=== RUN   TestNativePeerRejectsUntrustedScopeBeforeProcessProof/nonce
+=== RUN   TestNativePeerRejectsUntrustedScopeBeforeProcessProof/root
+=== RUN   TestNativePeerRejectsUntrustedScopeBeforeProcessProof/file
+--- PASS: TestNativePeerRejectsUntrustedScopeBeforeProcessProof (0.00s)
+    --- PASS: TestNativePeerRejectsUntrustedScopeBeforeProcessProof/token (0.00s)
+    --- PASS: TestNativePeerRejectsUntrustedScopeBeforeProcessProof/key (0.00s)
+    --- PASS: TestNativePeerRejectsUntrustedScopeBeforeProcessProof/nonce (0.00s)
+    --- PASS: TestNativePeerRejectsUntrustedScopeBeforeProcessProof/root (0.00s)
+    --- PASS: TestNativePeerRejectsUntrustedScopeBeforeProcessProof/file (0.00s)
+=== RUN   TestNativePeerCapturesProviderAncestorAndExit
+--- PASS: TestNativePeerCapturesProviderAncestorAndExit (1.01s)
+=== RUN   TestNativePeerChildFixture
+    peer_linux_test.go:120: private child fixture only
+--- SKIP: TestNativePeerChildFixture (0.00s)
+PASS
+ok  	github.com/kandev/kandev/internal/common/nativebinding	2.031s
+=== RUN   TestNativeBindingBridgeOriginalSCMPeerAndZeroHTTP
+--- PASS: TestNativeBindingBridgeOriginalSCMPeerAndZeroHTTP (0.20s)
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/no_fd
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/two_fds
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/wrong_token
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/wrong_cwd
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/unknown_field
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/duplicate_field
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/version
+=== RUN   TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/oversize
+--- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame (1.33s)
+    --- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/no_fd (0.17s)
+    --- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/two_fds (0.17s)
+    --- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/wrong_token (0.17s)
+    --- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/wrong_cwd (0.17s)
+    --- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/unknown_field (0.17s)
+    --- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/duplicate_field (0.16s)
+    --- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/version (0.16s)
+    --- PASS: TestNativeBindingBridgeRejectsMissingMultipleOrForgedFrame/oversize (0.16s)
+=== RUN   TestNativeBindingBridgeServeOwnsCancellation
+--- PASS: TestNativeBindingBridgeServeOwnsCancellation (0.00s)
+=== RUN   TestNativeBindingBridgeResponseBoundIsClosed
+--- PASS: TestNativeBindingBridgeResponseBoundIsClosed (0.00s)
+=== RUN   TestNativeCallerRealSQLiteCachedProofUsesZeroHTTP
+--- PASS: TestNativeCallerRealSQLiteCachedProofUsesZeroHTTP (0.17s)
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity/profile
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity/root
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity/execution
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity/runtime
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity/generation
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity/ambiguous
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity/reset
+=== RUN   TestNativeCallerRejectsChangedAuthoritativeIdentity/retired
+--- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity (1.52s)
+    --- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity/profile (0.18s)
+    --- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity/root (0.20s)
+    --- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity/execution (0.20s)
+    --- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity/runtime (0.19s)
+    --- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity/generation (0.19s)
+    --- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity/ambiguous (0.19s)
+    --- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity/reset (0.18s)
+    --- PASS: TestNativeCallerRejectsChangedAuthoritativeIdentity/retired (0.20s)
+PASS
+ok  	github.com/kandev/kandev/internal/agent/runtime/lifecycle	4.364s
+=== RUN   TestDeliveryDescriptorOwnsAgentProcessIdentity
+--- PASS: TestDeliveryDescriptorOwnsAgentProcessIdentity (0.00s)
+=== RUN   TestDeliveryClientStatusCachesAdoptionDescriptor
+--- PASS: TestDeliveryClientStatusCachesAdoptionDescriptor (0.00s)
+=== RUN   TestNativeBindingCacheInvalidatesRealProcessMutations
+=== RUN   TestNativeBindingCacheInvalidatesRealProcessMutations/configure
+=== RUN   TestNativeBindingCacheInvalidatesRealProcessMutations/start
+=== RUN   TestNativeBindingCacheInvalidatesRealProcessMutations/stop
+--- PASS: TestNativeBindingCacheInvalidatesRealProcessMutations (0.01s)
+    --- PASS: TestNativeBindingCacheInvalidatesRealProcessMutations/configure (0.00s)
+    --- PASS: TestNativeBindingCacheInvalidatesRealProcessMutations/start (0.00s)
+    --- PASS: TestNativeBindingCacheInvalidatesRealProcessMutations/stop (0.00s)
+=== RUN   TestNativeBindingCacheRejectsDiscoveryDuringMutation
+--- PASS: TestNativeBindingCacheRejectsDiscoveryDuringMutation (0.00s)
+=== RUN   TestNativeBindingCacheRejectsLatePreMutationResponse
+--- PASS: TestNativeBindingCacheRejectsLatePreMutationResponse (0.00s)
+=== RUN   TestNativeBindingCacheRejectsOtherClientMutation
+--- PASS: TestNativeBindingCacheRejectsOtherClientMutation (0.00s)
+=== RUN   TestNativeBindingCacheFailureSurvivesClientReplacement
+--- PASS: TestNativeBindingCacheFailureSurvivesClientReplacement (0.00s)
+PASS
+ok  	github.com/kandev/kandev/internal/agent/runtime/agentctl	1.072s

@@ -1,0 +1,35 @@
+{
+  "cli_commit": "abb89a86b506f0690fcebe8db30ff7e1e1d8f78d",
+  "cli_manifest_sha256": "ea7917c228d1ea327dce30cc6d1db0c92caa0710901f74f3d1ea8f29570dc407",
+  "corrected_findings": [
+    "cross-client/lifecycle cache mutation and uncertainty fencing",
+    "native git executable replacement race",
+    "duplicate/case-alias response projection ambiguity"
+  ],
+  "coverage": [
+    "exclusive startup and conditional real auth dependencies",
+    "original-FD forwarding and broker authentication ordering",
+    "closed SQL projection and zero-HTTP cached Manager identity producer",
+    "generation/cross-client runtime-cache mutation fences",
+    "normal command nil-default behavior",
+    "TLS and secret/error redaction paths"
+  ],
+  "deployment_reviewed_hashes": {
+    "scripts/kandev-agent-docker-broker": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8",
+    "scripts/kandev-native-provider-binding.py": "adbeffe88e6c8aa54ab7ae172918b9e75f14a2aec4696f157f03d68558a6c1ec",
+    "tests/test-agent-docker-broker.py": "99134c3f8c0f4e94d3417a65d3485e0817e4c4d4090a4cefd55d94eb1f35bbe0",
+    "tests/test_native_provider_binding.py": "39e7076483d9dac39de612119a31fe574fa00fa7a56b75e50da2c4c54b2aea2d"
+  },
+  "method": "Distinct read-only source semantics and hash verification; not independent test execution",
+  "no_target_access": true,
+  "platform_commit": "b3a94e800d62bf3a4cda42873315b985010b16cf",
+  "platform_manifest_sha256": "0268ba64b267cdbf95eff7881f884f1fedc80ec1c894d6bcc9b30ee3dedff572",
+  "reviewer": "/root/review_e880",
+  "unqualified": [
+    "client-verifiable original server/namespace issuer",
+    "production bootstrap registration",
+    "positive whole-invocation authenticated binding",
+    "all pre-main configuration untouched (XDG user-dirs.dirs exists)"
+  ],
+  "verdict": "SOURCE COMPONENTS ONLY: no remaining blocking findings; WHOLE_MODE_NOT_APPROVED"
+}
