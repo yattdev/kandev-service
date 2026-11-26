@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import hashlib
+import contextlib
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -11,6 +13,7 @@ import select
 import socket
 import stat
 import struct
+import tempfile
 from typing import Any
 import uuid
 
@@ -704,7 +707,7 @@ def successful_build_images(broker, task_root: Path, cwd: Path) -> dict[str, dic
     return result
 
 
-def record_successful_build_output(
+def _record_successful_build_output_unlocked(
     broker, task_root: Path, cwd: Path, project: str, service: str, image: str,
 ) -> None:
     """Called only after a real build returns zero, never by model registration."""
@@ -750,6 +753,323 @@ def record_successful_build_output(
             os.close(directory_fd)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def capture_directory(broker, root, cwd):
+    owner = hashlib.sha256(str(root).encode()).hexdigest()
+    clone = hashlib.sha256(str(cwd).encode()).hexdigest()
+    directory = broker.MODEL_DIR / owner / 'successful-builds' / clone
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    return directory
+
+
+@contextlib.contextmanager
+def build_receipt_lock(broker, root, cwd, image):
+    directory = capture_directory(broker, root, cwd)
+    path = directory / ('.lock-' + hashlib.sha256(image.encode()).hexdigest())
+    fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022 or info.st_nlink != 1:
+            raise broker.BrokerError('BUILD_CAPTURE_UNAVAILABLE: invalid receipt lock')
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise broker.BrokerError('BUILD_CAPTURE_BUSY: another output operation holds this tag; do not retry automatically') from None
+        yield directory
+    finally:
+        os.close(fd)
+
+
+def record_successful_build_output(broker, task_root, cwd, project, service, image):
+    # Serialize the existing standalone writer with the stricter Compose writer.
+    with build_receipt_lock(broker, task_root, cwd, image):
+        _record_successful_build_output_unlocked(broker, task_root, cwd, project, service, image)
+
+
+def capture_json_bytes(value):
+    return (json.dumps(value, sort_keys=True, separators=(',', ':')) + '\n').encode()
+
+
+def capture_read(broker, path, limit=131072, absent=False):
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except FileNotFoundError:
+        if absent:
+            return None
+        raise
+    with os.fdopen(fd, 'rb') as stream:
+        before = os.fstat(stream.fileno())
+        stamp = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+        if not stat.S_ISREG(before.st_mode) or before.st_uid != os.getuid() or before.st_mode & 0o022 or before.st_nlink != 1:
+            raise broker.BrokerError('BUILD_CAPTURE_UNAVAILABLE: invalid private record custody')
+        value = stream.read(limit + 1)
+        if len(value) > limit or stamp(before) != stamp(os.fstat(stream.fileno())) or stamp(before) != stamp(path.stat(follow_symlinks=False)):
+            raise broker.BrokerError('BUILD_CAPTURE_UNAVAILABLE: unstable or oversized private record')
+        return value
+
+
+def capture_write(broker, path, value, expected):
+    # All receipt writers use the same tag lock. CAS also detects an external
+    # change; it never replaces an unexpected receipt or pending operation.
+    if capture_read(broker, path, absent=True) != expected:
+        raise broker.BrokerError('BUILD_CAPTURE_CONFLICT: private record changed; stop before retry')
+    fd, temporary = tempfile.mkstemp(prefix='.capture-', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(capture_json_bytes(value)); stream.flush(); os.fsync(stream.fileno())
+        if capture_read(broker, path, absent=True) != expected:
+            raise broker.BrokerError('BUILD_CAPTURE_CONFLICT: private record changed; stop before retry')
+        if expected is None:
+            # Atomic create-if-absent, including a writer that does not take
+            # our lock. Never overwrite an existing historical receipt.
+            os.link(temporary, path, follow_symlinks=False)
+            Path(temporary).unlink()
+        else:
+            os.replace(temporary, path)
+        fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
+class ComposeBuildCapture:
+    """Selected Compose build through a fixed native Bake executor, same scope."""
+    USAGE = ('docker kandev compose-build <operation-UUID> compose --project-name <own-alias> '
+             '--project-directory <cwd> -f <own-model> [-f <own-overlay>] build [--pull=false] <service>\n'
+             'One local selected service and a fresh output tag. No automatic build replay.\n')
+    FLAGS = {'--pull', '--pull=true', '--pull=false', '--no-cache', '--no-cache=true', '--no-cache=false'}
+    NATIVE_TOOLS = {
+        '/usr/libexec/docker/cli-plugins/docker-compose': 'af426722a8af5de812fcee30cc1c39f0639f5f723cbadefb25e5d4db054064cf',
+        '/usr/libexec/docker/cli-plugins/docker-buildx': 'c928ca76b5f4417029086635d8aa34145e6df2c4ab4b2727c6564c51bca47bd0',
+    }
+
+    def __init__(self, operation):
+        self.op, self.b = operation, operation.b
+
+    def error(self, detail):
+        raise self.b.BrokerError('BUILD_CAPTURE_UNQUALIFIED: ' + detail)
+
+    def check_native(self):
+        if self.b.COMPOSE_PLUGIN != '/usr/libexec/docker/cli-plugins/docker-compose':
+            self.error('native Compose selection differs from reviewed source')
+        for name, digest in self.NATIVE_TOOLS.items():
+            fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(fd, 'rb') as stream:
+                info = os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022 or info.st_nlink != 1:
+                    self.error('native tool custody differs from reviewed source')
+                if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
+                    self.error('native tool differs from reviewed source')
+
+    def compile_bake(self, config, service, model):
+        def literal(value):
+            if isinstance(value, str):
+                return '${' not in value and '%{' not in value
+            if isinstance(value, dict):
+                return all(literal(k) and literal(v) for k, v in value.items())
+            if isinstance(value, list):
+                return all(literal(v) for v in value)
+            return True
+        # Bake JSON is HCL JSON. A Compose literal must never become an HCL
+        # interpolation/function with client-filesystem or environment access.
+        if not literal(config):
+            self.error('template expressions are not supported in captured builds')
+        if set(config) != {'group', 'target'} or config['group'] != {'default': {'targets': [service]}} or set(config['target']) != {service}:
+            self.error('native Compose did not select exactly one build target')
+        target = config['target'][service]
+        allowed = {'context', 'dockerfile', 'args', 'labels', 'tags', 'target', 'platforms',
+                   'pull', 'no-cache', 'network', 'shm-size', 'ulimits', 'output', 'attest'}
+        build = model['services'][service]['build']
+        if not isinstance(build, dict) or not isinstance(target, dict) or set(target) - allowed:
+            self.error('unsupported native build configuration')
+        if (target.get('tags') != [model['services'][service]['image']]
+                or target.get('context') != build['context']
+                or target.get('dockerfile') != build.get('dockerfile', 'Dockerfile')
+                or target.get('output') != ['type=docker']):
+            self.error('native build configuration changed its scoped inputs or output')
+        if any(not isinstance(k, str) or not isinstance(v, str) for k, v in target.get('args', {}).items()):
+            self.error('build arguments must be explicit strings')
+        # No arbitrary Bake fields, inherited targets, output paths, exporters,
+        # secrets, SSH, entitlements, contexts or registry push can pass here.
+        return config
+
+    def native_proof(self, path, service, image):
+        payload = capture_read(self.b, path)
+        metadata = json.loads(payload)
+        if not isinstance(metadata, dict) or set(metadata) - {'buildx.build.warnings'} != {service} or not isinstance(metadata[service], dict):
+            self.error('native completion metadata does not match the selected service')
+        result = metadata[service]
+        if set(result) - {'buildx.build.ref', 'buildx.build.provenance', 'buildx.build.warnings',
+                          'containerimage.digest', 'containerimage.config.digest', 'containerimage.descriptor', 'image.name'}:
+            self.error('unsupported native completion metadata fields')
+        if 'image.name' in result and result['image.name'] not in (image, 'docker.io/library/' + image):
+            self.error('native completion metadata names another output tag')
+        ref = result.get('buildx.build.ref')
+        output = result.get('containerimage.digest')
+        config = result.get('containerimage.config.digest')
+        descriptor = result.get('containerimage.descriptor')
+        digest = lambda value: isinstance(value, str) and re.fullmatch(r'sha256:[0-9a-f]{64}', value)
+        media = {'application/vnd.oci.image.index.v1+json', 'application/vnd.oci.image.manifest.v1+json',
+                 'application/vnd.docker.distribution.manifest.list.v2+json', 'application/vnd.docker.distribution.manifest.v2+json'}
+        if (not isinstance(ref, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[a-z0-9]{8,128}', ref)
+                or not digest(output) or not digest(config) or not isinstance(descriptor, dict)
+                or descriptor.get('digest') != output or descriptor.get('mediaType') not in media
+                or type(descriptor.get('size')) is not int or descriptor['size'] <= 0):
+            self.error('native completion metadata lacks exact typed output descriptors')
+        index = descriptor['mediaType'] in {'application/vnd.oci.image.index.v1+json', 'application/vnd.docker.distribution.manifest.list.v2+json'}
+        return {'native_ref': ref, 'output_digest': output, 'output_media_type': descriptor['mediaType'],
+                'config_digest': config, 'platform_manifest_digest': None if index else output,
+                'output_index_digest': output if index else None,
+                'native_image_name': result.get('image.name'),
+                'native_metadata_sha256': hashlib.sha256(payload).hexdigest()}
+
+    def image_id(self, image, cwd, proof):
+        code, output, _ = self.b.run_command([self.b.DOCKER_BIN, 'image', 'inspect', '--format', '{{json .Id}}', image], cwd, timeout=30)
+        identity = json.loads(output) if code == 0 else None
+        if identity == proof['output_digest']:
+            return identity, 'output-descriptor'
+        if identity == proof['config_digest']:
+            return identity, 'config-descriptor'
+        self.error('local engine ID does not match the native completed output')
+
+    def handle(self, args):
+        if args == ['kandev', 'compose-build', '--help']:
+            return {'returncode': 0, 'stdout': self.USAGE, 'stderr': ''}
+        try:
+            return self.capture(args)
+        except (OSError, ValueError, KeyError, TypeError):
+            self.error('invalid capture input or unavailable private state')
+
+    def capture(self, args):
+        if len(args) < 5 or args[3] != 'compose':
+            self.error('usage: docker kandev compose-build <operation-UUID> compose <globals> build <flags> <service>')
+        operation_id = str(uuid.UUID(args[2]))
+        if operation_id != args[2]:
+            self.error('operation ID must be a canonical UUID')
+        self.check_native()
+        root, cwd = self.op.root, self.op.cwd
+        globals_, command, command_args = self.b.split_compose_args(args[3:], cwd, root)
+        globals_, environment = self.b.compose_project_options(globals_, {})
+        selected = [arg for arg in command_args if arg not in self.FLAGS]
+        if command != 'build' or '--dry-run' in globals_ or len(selected) != 1 or selected[0].startswith('-'):
+            self.error('one explicit service with pull/no-cache flags only is required')
+        if 'COMPOSE_PROJECT_NAME' not in environment:
+            self.error('provide the unchanged project alias explicitly with --project-name')
+        directory = self.b.compose_project_directory(cwd, root, globals_)
+        if directory != cwd:
+            self.error('invoke from the exact unchanged project directory')
+        project = self.b.scoped_project_name(root, environment, directory)
+        environment = {**environment, 'COMPOSE_PROJECT_NAME': project}
+        model = self.b.validate_model(self.b.compose_config(cwd, project, globals_, environment),
+                                     cwd, root, self.b.translate_to_host(root), project)
+        service = selected[0]
+        if service not in model['services'] or not isinstance(model['services'][service].get('build'), dict):
+            self.error('selected service must have an explicit local build object')
+        build = model['services'][service]['build']
+        if not Path(build['context']).is_absolute() or any(key.startswith('x-') for key in build):
+            self.error('a local context without build extensions is required')
+        host_directory = self.b.translate_to_host(directory)
+        if not self.b.is_within(Path(build['context']), host_directory):
+            self.error('build context must remain inside this project directory')
+        self.b.require_isolated_recreate(model, command, command_args)
+        image = model['services'][service]['image']
+        self.b.claim_project(root, directory, project)
+        model_digest = hashlib.sha256(capture_json_bytes(model)).hexdigest()
+        binding = {'task_root': str(root), 'cwd': str(directory), 'project': project, 'service': service,
+                   'image': image, 'operation_id': operation_id, 'model_sha256': model_digest,
+                   'arguments_sha256': hashlib.sha256(capture_json_bytes(args[3:])).hexdigest()}
+        with contextlib.ExitStack() as locks:
+            history = locks.enter_context(build_receipt_lock(self.b, root, directory, 'compose-capture-operations'))
+            attempts = history / 'attempts'; attempts.mkdir(mode=0o700, exist_ok=True)
+            ledger = attempts / (operation_id + '.json')
+            receipt = history / (hashlib.sha256(image.encode()).hexdigest() + '.json')
+            existing = capture_read(self.b, ledger, absent=True)
+            if existing is not None:
+                prior = json.loads(existing)
+                if prior.get('binding') != binding:
+                    self.error('operation ID is already bound to different inputs')
+                current = capture_read(self.b, receipt, absent=True)
+                if prior.get('state') != 'succeeded' or current is None or hashlib.sha256(current).hexdigest() != prior.get('receipt_sha256'):
+                    self.error('operation is pending, failed, unknown or superseded; no build replay')
+                self.b.load_scoped_model(root, directory, project)
+                self.b.audit_compose(root, directory, project, project, 'compose-build capture', 'allow',
+                                     'replay-read:' + prior['receipt_sha256'], audit_id=operation_id, command_class='task-operation')
+                return {'returncode': 0, 'stdout': json.dumps({'operation_id': operation_id, 'existing': True,
+                        'receipt_sha256': prior['receipt_sha256'], 'image': image}) + '\n', 'stderr': '', 'project': project}
+            if len(list(attempts.glob('*.json'))) >= 128:
+                self.error('capture attempt history exceeds limit')
+            locks.enter_context(build_receipt_lock(self.b, root, directory, image))
+            before = capture_read(self.b, receipt, absent=True)
+            if before is not None:
+                successful_build_images(self.b, root, directory)
+                self.error('output tag already has a receipt; a separately bound fresh tag is required')
+            state = {'binding': binding, 'state': 'running'}
+            self.b.audit_compose(root, directory, project, project, 'compose-build capture', 'allow', 'preflight', audit_id=operation_id, command_class='task-operation')
+            capture_write(self.b, ledger, state, None)
+            state_bytes = capture_json_bytes(state)
+            native_succeeded = False
+            try:
+                with tempfile.TemporaryDirectory(prefix='compose-capture-', dir='/run/kandev-agent-docker') as temporary:
+                    work = Path(temporary); normalized = work / 'compose.json'; bake = work / 'bake.json'; metadata = work / 'metadata.json'
+                    normalized.write_bytes(capture_json_bytes(model)); normalized.chmod(0o600)
+                    argv = self.b.compose_replay_command(project, normalized, globals_, 'build', ['--print', *command_args])
+                    code, output, error = self.b.run_command([self.b.COMPOSE_PLUGIN, *argv[2:]], cwd, timeout=30, environment_overrides=environment)
+                    if code != 0:
+                        self.error('native Compose could not compile the scoped build')
+                    config = self.compile_bake(json.loads(output), service, model)
+                    bake.write_bytes(capture_json_bytes(config)); bake.chmod(0o600)
+                    metadata.touch(mode=0o600)
+                    self.b.save_scoped_model(root, directory, project, model)
+                    code, output, error = self.b.run_command(['/usr/libexec/docker/cli-plugins/docker-buildx', 'bake', '--file', str(bake),
+                        '--metadata-file', str(metadata), '--load', service], host_directory, timeout=self.b.COMMAND_TIMEOUT,
+                        environment_overrides=environment)
+                    if code != 0:
+                        state.update(state='failed-or-unsettled', returncode=code)
+                        capture_write(self.b, ledger, state, state_bytes)
+                        self.b.audit_compose(root, directory, project, project, 'compose-build capture', 'allow', 'error', audit_id=operation_id, command_class='task-operation')
+                        return {'returncode': code, 'stdout': output, 'stderr': error + '\nBUILD_CAPTURE_NOT_RECORDED: no automatic replay\n', 'project': project}
+                    native_succeeded = True
+                    proof = self.native_proof(metadata, service, image)
+                    identity, role = self.image_id(image, cwd, proof)
+                    self.b.load_scoped_model(root, directory, project)
+                    again, _ = self.image_id(image, cwd, proof)
+                    if again != identity:
+                        self.error('local output changed before receipt commit')
+                    record = {'version': 1, 'kind': 'successful-build-output', 'task_root': str(root), 'cwd': str(directory),
+                              'project': project, 'service': service, 'image': image, 'image_id': identity,
+                              'observed_at': self.b.datetime.now(self.b.timezone.utc).isoformat(),
+                              'operation_id': operation_id, 'model_sha256': model_digest, 'engine_id_role': role, **proof}
+                    if len(capture_json_bytes(record)) > 8192:
+                        self.error('completion receipt exceeds limit')
+                    if before is None and len(list(history.glob('*.json'))) >= 64:
+                        self.error('successful output history exceeds limit')
+                    digest = hashlib.sha256(capture_json_bytes(record)).hexdigest()
+                    self.b.audit_compose(root, directory, project, project, 'compose-build capture', 'allow', 'receipt-ready:' + digest,
+                                         audit_id=operation_id, command_class='task-operation')
+                    capture_write(self.b, receipt, record, before)
+                    self.b.audit_compose(root, directory, project, project, 'compose-build capture', 'allow', 'ok:' + digest,
+                                         audit_id=operation_id, command_class='task-operation')
+                    state.update(state='succeeded', receipt_sha256=digest)
+                    capture_write(self.b, ledger, state, state_bytes)
+                    return {'returncode': 0, 'stdout': output + '\n' + json.dumps({'operation_id': operation_id,
+                            'existing': False, 'image': image, 'image_id': identity, 'receipt_sha256': digest}) + '\n',
+                            'stderr': error, 'project': project}
+            except (self.b.BrokerError, OSError, ValueError, KeyError, TypeError):
+                state.update(state='completed-unqualified' if native_succeeded else 'unsettled')
+                # Preserve an already written ledger on an audit/commit failure.
+                current = capture_read(self.b, ledger, absent=True)
+                if current == state_bytes:
+                    capture_write(self.b, ledger, state, state_bytes)
+                try:
+                    self.b.audit_compose(root, directory, project, project, 'compose-build capture', 'allow', state['state'],
+                                         audit_id=operation_id, command_class='task-operation')
+                except (self.b.BrokerError, OSError):
+                    pass
+                return {'returncode': 78, 'stdout': '', 'stderr': 'BUILD_CAPTURE_UNQUALIFIED: preserve this operation; stop before retry\n', 'project': project}
 
 
 class Operations:
@@ -1039,6 +1359,8 @@ class Operations:
 
     def handle(self, args):
         resource_type = None
+        if args[:2] == ['kandev', 'compose-build']:
+            return ComposeBuildCapture(self).handle(args)
         if args[:2] == ['kandev', 'volume']:
             return VolumePreservation(self).handle(args)
         if len(args) == 2 and args[1] == "--help" and args[0] in {"build", "run", "ps", "images", "inspect", "logs", "exec", "start", "stop", "restart", "rm", "pull", "version"}:
@@ -1050,7 +1372,7 @@ class Operations:
         if args[:1] == ["run"]:
             return self.run(args[1:])
         if args in ([], ["--help"], ["help"]):
-            return {"returncode": 0, "stdout": "Task Docker: compose, build, buildx build, run, ps, images, inspect, logs, exec, start, stop, restart, rm, pull, version, scout. Resources are scoped automatically.\nCoordinator metadata: docker kandev task-lifecycle <task-UUID>.\n", "stderr": ""}
+            return {"returncode": 0, "stdout": "Task Docker: compose, build, buildx build, run, ps, images, inspect, logs, exec, start, stop, restart, rm, pull, version, scout. Resources are scoped automatically.\nSelected Compose completion capture: docker kandev compose-build --help\nCoordinator metadata: docker kandev task-lifecycle <task-UUID>.\n", "stderr": ""}
         if args[:1] == ["version"] or args == ["--version"]:
             return self.execute(args)
         if args[0] in {"container", "image"}:
