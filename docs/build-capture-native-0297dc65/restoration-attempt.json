@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "stdout": "{\"request_id\": \"0297dc65-6bf3-4211-a716-d5c86e2979eb\", \"receipt_sha256\": \"c0698ee031d10e574929c291120eb64873ec1c9692c298ac22a745c18a55302d\", \"proof_sha256\": \"50efc63acd4ac1dc06c6156f777478a738002aa2e847c8a32e08846a1dd8f66b\", \"claim_sha256\": \"40c4f7078f736061e6965e44b13d03146ca49c0e98de0160657962f8bb14b7e6\", \"saved_model_sha256\": \"7bb09ccdbd3c22ffc08edd0dd674caa2ae7d24d8eaec5ee7a15b557c4ea10fd0\", \"image\": \"kd_8355_connector346_php-test:dev375-b07-access\", \"expected_image_id\": \"sha256:82fe4dbc1c65fb8bd275d5563e5f5679cc73a19d512789c508834d0506bc09db\", \"engine_id_observed\": true, \"engine_commands\": 0, \"owner_commands\": 0, \"applied\": true, \"claim_and_model_unchanged\": true, \"original_failed_ledger_preserved\": true}\n",
+  "stderr": ""
+}

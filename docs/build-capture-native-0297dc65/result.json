@@ -1,0 +1,69 @@
+{
+  "request_id": "0297dc65-6bf3-4211-a716-d5c86e2979eb",
+  "status": "RESOLVED",
+  "scope": "installed native attested-index capture correction plus independently proven C375 receipt-only recovery",
+  "source_deployment_commit": "6df19f9d0eac3b76f9cce477ff02b97f15bfcf9f",
+  "source_platform_changes": false,
+  "prior_module_sha256": "1f075423e4c89e32caa359e2b27e12086aad4d0adc1f5e4eafe54052a1e7608a",
+  "installed_module_sha256": "64ec96fa6dc312dd3c4b41b2d3902303c75da7fa70fe2e5a572f451a534e594a",
+  "unchanged_dependencies": {
+    "kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f"
+  },
+  "native_ref": "default/default/hxc4zzarmdhg6wosxz7umhwvo",
+  "native_terminal_success": true,
+  "native_completed_at": "2026-11-26T03:30:18.396302054Z",
+  "actual_engine_id": "sha256:82fe4dbc1c65fb8bd275d5563e5f5679cc73a19d512789c508834d0506bc09db",
+  "recovered_receipt_sha256": "c0698ee031d10e574929c291120eb64873ec1c9692c298ac22a745c18a55302d",
+  "original_operation_ledger_sha256": "44538940eafaa3ee48e35b26446c9d9123845fce2e14bbbb02f4f896b4bdf021",
+  "original_failed_acceptance_preserved": true,
+  "original_native_metadata_bytes_retained": false,
+  "historical_exact_exception_retained": false,
+  "source_characterized_rejection": "mandatory config digest rejects valid native attested-index omission",
+  "diagnosis_limit": "original transient metadata/exception were deleted; source-contract reconstruction is labeled synthetic, not recovered bytes",
+  "validation": {
+    "installed_capture": 24,
+    "installed_reader": 3,
+    "installed_image": 18,
+    "installed_lifecycle": 22,
+    "installed_volume": 24,
+    "private_migration": 20,
+    "total_installed_private": 111,
+    "skips": 0,
+    "engine_in_tests": "mocked only",
+    "real_native_history_and_linked_descriptors": true,
+    "real_exact_output_engine_id_read": true,
+    "actual_owner_adapter_build_after_repair": false,
+    "actual_owner_acceptance": false
+  },
+  "installation": {
+    "route": "existing per-request operations loader",
+    "restart": false,
+    "new_binary": false,
+    "broker_wrapper_client_guard_replacement": false
+  },
+  "recovery": {
+    "protected_receipts_added": 1,
+    "failed_ledger_and_audit_unchanged": true,
+    "existing_tag_lock": true,
+    "atomic_create_if_absent": true,
+    "claim_model_bytes_and_three_capture_input_hashes_unchanged": true
+  },
+  "support_operations": {
+    "owner_builds": 0,
+    "owner_messages": 0,
+    "owner_commands": 0,
+    "source_product_reads": 0,
+    "real_runtime_or_database_actions": 0,
+    "real_scoped_engine_id_queries": 1
+  },
+  "next_action": "Root separately binds one original-owner curated typed-ID metadata inspection of the already-proven C375 output; no UUID90810c00 replay, no new build/tag/runtime/test operation.",
+  "rollback": {
+    "command": "python3 docs/build-capture-native-0297dc65/rollback-module.py --apply",
+    "restore_sha256": "1f075423e4c89e32caa359e2b27e12086aad4d0adc1f5e4eafe54052a1e7608a",
+    "executed": false,
+    "needed": false
+  }
+}
