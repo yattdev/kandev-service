@@ -1,0 +1,52 @@
+{
+  "addendum": {
+    "bytes": 3605,
+    "path": "docs/php-task-route-3d181649.pass1.md",
+    "sha256": "1214f32968d28452ebe4fb187dc66a44122262f28a8153a6c9e42e20b7fb8f96"
+  },
+  "base_commit": "de4a0c7de889664487ce8a7dae67af60e9da11d3",
+  "escalation_pass": 1,
+  "full_job": "NOT_YET_QUALIFIED",
+  "image_pulls": 0,
+  "image_runs": 0,
+  "legacy_worker_required": false,
+  "limitation": "Only local canonical php:8.4* and mariadb:* references; no task/custom/untagged image census or workload eligibility claim.",
+  "new_actor_or_installation": false,
+  "observed_utc": "2026-11-27T04:49:27.639046+00:00",
+  "original_qa_acceptance": "NOT_RUN",
+  "previous_doc_sha256": "95370a0808eff9b60d1d9b288a51bbaf2c9c823f7f1e3ab4c52896767b578077",
+  "previous_receipt_sha256": "41b4cf214d1d3603dbc12aadf344f465c8eb6d9c517dfbbd0695b8c6b2260c42",
+  "proves_selected_images_absent": false,
+  "queries": [
+    {
+      "exit": 0,
+      "filter": "php:8.4*",
+      "matches": [],
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "filter": "mariadb:*",
+      "matches": [
+        {
+          "digest": "sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab",
+          "id": "sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab",
+          "repository": "mariadb",
+          "size": "471MB",
+          "tag": "10.11"
+        }
+      ],
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 216,
+      "stdout_sha256": "e2634c3376dc0617bb59cebf654df064add1c3ac2f705d6a2b2d1799af9c2aa5"
+    }
+  ],
+  "read_only_support_scope": true,
+  "registry_queries": 0,
+  "request_id": "3d181649-f9c0-4aa6-b17b-90ebb39c3f6b",
+  "schema": "n495-local-official-image-candidates-v1"
+}
