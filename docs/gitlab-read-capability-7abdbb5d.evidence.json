@@ -1,0 +1,367 @@
+{
+  "acceptance": "BLOCKED; actual unchanged CI exposure/use not verified",
+  "cached_release": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+  "cached_release_installed_binding": "UNQUALIFIED; no fresh loaded-incarnation observation",
+  "cause": "Reported missing CI catalog entry; exact profile/provider/attachment/client cause UNKNOWN",
+  "checks": {
+    "git_blob_hash_verification": true,
+    "installed_client_tested": false,
+    "original_caller_acceptance": false,
+    "source_ranges_reviewed": true,
+    "source_tests_executed": false
+  },
+  "created_utc": "2026-11-27T04:02:14.122032+00:00",
+  "credential_reads": 0,
+  "deployment_base": "1d032c89f453ebb92e5b950f88e38b7b37d0b714",
+  "deployment_branch": "main",
+  "deployment_sources": [
+    {
+      "bytes": 22440,
+      "path": "Dockerfile.local",
+      "sha256": "43ad541922b841f322cb886a398a226962ce92a6a5d388c1e72b2514ee85fda4"
+    },
+    {
+      "bytes": 8678,
+      "path": "docker-compose.override.yml",
+      "sha256": "7a868b65c43def471197e65a49c55df24964ffd4ec84b016dc414ada0045a354"
+    },
+    {
+      "bytes": 55542,
+      "path": "CLAUDE.md",
+      "sha256": "cad9600fb17b7f9fd8f612a4629c723ab4db29fb858eba96704c79388913a5ee"
+    },
+    {
+      "bytes": 13313,
+      "path": "docs/retained-artifact-provenance-93043cae/README.md",
+      "sha256": "a2f239250c6a7d4ea77000508f818514fe231fbe2c252db9ae56b9412c83e31c"
+    },
+    {
+      "bytes": 1155,
+      "path": "docs/retained-artifact-provenance-93043cae/dependency-consistency.json",
+      "sha256": "3c99c2faaf28fbe99142bb7efcb938ceda0377f5aa9214b221e0459754146fa1"
+    }
+  ],
+  "doc": {
+    "bytes": 12013,
+    "path": "docs/gitlab-read-capability-7abdbb5d.md",
+    "sha256": "df88b6740b5857bc61e4202bd2952274c2f6328cde2fa1d7ad6597dda6f4cb49"
+  },
+  "immutable_source_evidence": [
+    {
+      "blob_sha1": "3ff764eb2cd7f3209e1e6fc2015ec6095e5dc585",
+      "bytes": 3541,
+      "excerpts": [
+        {
+          "first_line": 15,
+          "last_line": 69,
+          "text": "// Core membership is constrained by caller authority. Selecting another package\n// cannot change these predicates or replace Core's definitions.\nfunc (s *Server) registerCoreTools() {\n\tkanban := []mcpprofile.Surface{mcpprofile.SurfaceKanbanTask}\n\texternal := []mcpprofile.Surface{mcpprofile.SurfaceExternal}\n\tworkspace := []mcpprofile.Surface{mcpprofile.SurfaceConfiguration, mcpprofile.SurfaceExternal}\n\ttasks := []mcpprofile.Surface{mcpprofile.SurfaceKanbanTask, mcpprofile.SurfaceOfficeTask}\n\tdiscovery := []mcpprofile.Surface{mcpprofile.SurfaceKanbanTask, mcpprofile.SurfaceConfiguration, mcpprofile.SurfaceExternal}\n\ttransfer := []mcpprofile.Surface{mcpprofile.SurfaceConfiguration, mcpprofile.SurfaceExternal, mcpprofile.SurfaceOfficeTask}\n\tgroups := []coreToolGroup{\n\t\t{discovery, (*Server).registerCoreDiscoveryTools},\n\t\t{discovery, (*Server).registerCoreTaskTools},\n\t\t{workspace, (*Server).registerListRepositoriesTool},\n\t\t{workspace, (*Server).registerUpdateTaskStateTool},\n\t\t{transfer, (*Server).registerTaskTransferTool},\n\t\t{external, (*Server).registerCreateTaskTool},\n\t\t{external, (*Server).registerUpdateTaskTool},\n\t\t{external, (*Server).registerQuestionAnsweringTools},\n\t\t{external, (*Server).registerAgentPermissionTools},\n\t\t{[]mcpprofile.Surface{mcpprofile.SurfaceKanbanTask, mcpprofile.SurfaceExternal}, (*Server).registerTaskDependencyTools},\n\t\t{kanban, (*Server).registerTaskExecutionTools},\n\t\t{kanban, (*Server).registerCoreTaskCapabilities},\n\t\t{kanban, (*Server).registerReviewTools},\n\t\t{kanban, (*Server).registerAddBranchToTaskTool},\n\t\t{kanban, (*Server).registerAddWorkspaceSourcesTool},\n\t\t{kanban, (*Server).registerUpdateRepositoryBaseBranchTool},\n\t\t{tasks, (*Server).registerPlanTools},\n\t\t{tasks, (*Server).registerRelatedTasksTool},\n\t\t{tasks, (*Server).registerStepCompleteTool},\n\t\t{[]mcpprofile.Surface{mcpprofile.SurfaceOfficeTask}, (*Server).registerTaskDocumentTools},\n\t}\n\tfor _, group := range groups {\n\t\tif slices.Contains(group.surfaces, s.profile.Surface) {\n\t\t\tgroup.register(s)\n\t\t}\n\t}\n\ts.registerCoreQuestionTools()\n}\n\nfunc (s *Server) registerCoreQuestionTools() {\n\tif s.profile.HasCapability(mcpprofile.CapabilityUserQuestion) {\n\t\ts.registerInteractionTools()\n\t}\n}\n\nfunc (s *Server) registerCoreTaskCapabilities() {\n\tif mcpproviders.Contains(s.profile.Providers, mcpproviders.GitHub) || mcpproviders.Contains(s.profile.Providers, mcpproviders.GitLab) {\n\t\ts.registerTaskPRLinkTools()\n\t}\n\tif mcpproviders.Contains(s.profile.Providers, mcpproviders.GitHub) {\n\t\ts.registerPRAutomationTools()\n\t}\n\tif s.profile.HasCapability(mcpprofile.CapabilityParentQuestion) {\n\t\ts.registerParentQuestionTool()\n\t}"
+        }
+      ],
+      "path": "apps/backend/internal/mcp/server/core_registration.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "2b4049307205c098d43aad2104336d4038c5558b56719c70aaf2992c7ba0351f"
+    },
+    {
+      "blob_sha1": "9bf82b0b59e43e7158be38b093785376c57277c5",
+      "bytes": 122566,
+      "excerpts": [
+        {
+          "first_line": 345,
+          "last_line": 384,
+          "text": "func (s *Server) presentTransportToolNames(result *mcp.ListToolsResult) {\n\ts.presentPackageToolNames(s.mcpServer, result)\n}\n\nfunc (s *Server) presentPackageToolNames(registry *server.MCPServer, result *mcp.ListToolsResult) {\n\tif !s.namespacesMCPToolsByServer || result == nil {\n\t\treturn\n\t}\n\tregisteredTools := registry.ListTools()\n\tfor index := range result.Tools {\n\t\tname := result.Tools[index].Name\n\t\tif !strings.HasSuffix(name, mcpToolNameSuffix) {\n\t\t\tcontinue\n\t\t}\n\t\ttransportName := strings.TrimSuffix(name, mcpToolNameSuffix)\n\t\t// Keep plugin tools named \"name\" distinct from canonical tools named\n\t\t// \"name_kandev\" when both are present in the live registry.\n\t\tif _, collision := registeredTools[transportName]; collision {\n\t\t\tcontinue\n\t\t}\n\t\tresult.Tools[index].Name = transportName\n\t}\n}\n\nfunc (s *Server) restoreCanonicalToolName(request *mcp.CallToolRequest) {\n\ts.restorePackageToolName(s.mcpServer, request)\n}\n\nfunc (s *Server) restorePackageToolName(registry *server.MCPServer, request *mcp.CallToolRequest) {\n\tif !s.namespacesMCPToolsByServer || request == nil {\n\t\treturn\n\t}\n\tif registry.GetTool(request.Params.Name) != nil {\n\t\treturn\n\t}\n\tcanonicalName := request.Params.Name + mcpToolNameSuffix\n\tif registry.GetTool(canonicalName) != nil {\n\t\trequest.Params.Name = canonicalName\n\t}\n}"
+        },
+        {
+          "first_line": 882,
+          "last_line": 895,
+          "text": "// SetProviders replaces the provider capabilities advertised by task mode.\n// The MCP mode itself is preserved while the effective tool registry is rebuilt.\nfunc (s *Server) SetProviders(providerValues []string) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\n\tnormalizedProviders := mcpproviders.Normalize(providerValues)\n\tif sameProviderSet(s.mcpProviders, normalizedProviders) {\n\t\treturn\n\t}\n\ts.mcpProviders = normalizedProviders\n\ts.profile.Providers = normalizedProviders\n\ts.rebuildTools()\n}"
+        },
+        {
+          "first_line": 1550,
+          "last_line": 1571,
+          "text": "func (s *Server) registerTaskPRLinkTools() {\n\ts.mcpServer.AddTool(\n\t\tmcp.NewToolWithRawSchema(\"get_task_change_requests_kandev\",\n\t\t\t\"Get the current task's linked GitHub pull requests and GitLab merge requests, automation settings, and provider capabilities. The task is bound to the calling session and is not a tool argument.\",\n\t\t\tjson.RawMessage(`{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}`),\n\t\t),\n\t\ts.wrapHandler(\"get_task_change_requests_kandev\", s.getTaskChangeRequestsHandler()),\n\t)\n\ts.mcpServer.AddTool(\n\t\tmcp.NewToolWithRawSchema(\"manage_task_change_request_kandev\",\n\t\t\t\"Link, unlink, or replace a GitHub pull request or GitLab merge request for a task. Provide the operation, target task, provider, canonical repository identity, and positive change request number. Replacement requires the complete old identity and keeps both identities on the same provider.\",\n\t\t\ttaskChangeRequestToolSchema(),\n\t\t),\n\t\ts.wrapHandler(\"manage_task_change_request_kandev\", s.manageTaskChangeRequestHandler()),\n\t)\n\ts.mcpServer.AddTool(\n\t\tmcp.NewToolWithRawSchema(\"update_task_change_request_automation_kandev\",\n\t\t\t\"Update automation switches for one linked change request or for explicitly selected providers on the current task. Task prompts are provider-scoped and task-level; association targets cannot set a prompt. The task is bound to the calling session and is not a tool argument.\",\n\t\t\ttaskChangeRequestAutomationToolSchema(),\n\t\t),\n\t\ts.wrapHandler(\"update_task_change_request_automation_kandev\", s.updateTaskChangeRequestAutomationHandler()),\n\t)"
+        }
+      ],
+      "path": "apps/backend/internal/mcp/server/server.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "914a692a5a83b0799d3141f0b13cab7d9771a669ffa9c769ad3a1dce9b6e73b8"
+    },
+    {
+      "blob_sha1": "e9ffe6244f06adc381158a7e506a11f10456b41f",
+      "bytes": 62024,
+      "excerpts": [
+        {
+          "first_line": 402,
+          "last_line": 413,
+          "text": "func (s *Server) getTaskChangeRequestsHandler() server.ToolHandlerFunc {\n\treturn func(ctx context.Context, _ mcp.CallToolRequest) (*mcp.CallToolResult, error) {\n\t\tvar result map[string]interface{}\n\t\tif err := s.backend.RequestPayload(\n\t\t\tctx, ws.ActionMCPGetTaskChangeRequests, map[string]interface{}{\"task_id\": s.taskID}, &result,\n\t\t); err != nil {\n\t\t\treturn mcp.NewToolResultError(err.Error()), nil\n\t\t}\n\t\tdata, _ := json.MarshalIndent(result, \"\", \"  \")\n\t\treturn mcp.NewToolResultText(string(data)), nil\n\t}\n}"
+        }
+      ],
+      "path": "apps/backend/internal/mcp/server/handlers.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "01e949385a1ef08cdff8395f21ff32e368fdea5c1931965b3c6e3bf99ec98b49"
+    },
+    {
+      "blob_sha1": "0300367e718ea13fa674b1fc52cacd5f836adddd",
+      "bytes": 6346,
+      "excerpts": [
+        {
+          "first_line": 9,
+          "last_line": 21,
+          "text": "var builtinToolPackages = map[string]PackageID{\n\t\"answer_question_kandev\":                        PackageCore,\n\t\"list_pending_questions_kandev\":                 PackageCore,\n\t\"list_pending_agent_permissions_kandev\":         PackageCore,\n\t\"resolve_agent_permission_kandev\":               PackageCore,\n\t\"list_canvases_kandev\":                          PackageCore,\n\t\"list_workspaces_kandev\":                        PackageCore,\n\t\"list_agents_kandev\":                            PackageCore,\n\t\"get_task_change_requests_kandev\":               PackageCore,\n\t\"manage_task_change_request_kandev\":             PackageCore,\n\t\"update_task_change_request_automation_kandev\":  PackageCore,\n\t\"add_branch_to_task_kandev\":                     PackageCore,\n\t\"add_task_dependency_kandev\":                    PackageCore,"
+        }
+      ],
+      "path": "apps/backend/internal/mcp/profile/builtin_catalog.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "9c3eba52417d534114bb9717981ddc77c32b042b1815077d52e638fa4d1d7c99"
+    },
+    {
+      "blob_sha1": "a005094384ec842b5b2e4b49aed29c1a8150a57c",
+      "bytes": 5250,
+      "excerpts": [
+        {
+          "first_line": 23,
+          "last_line": 38,
+          "text": "// BuiltinManifest is the backend-owned package selection bound to an execution.\n// A nil manifest denotes a retained legacy, monolithic MCP catalog.\ntype BuiltinManifest struct {\n\tAutomationID            string               `json:\"automation_id,omitempty\"`\n\tAutomationRevision      int64                `json:\"automation_revision,omitempty\"`\n\tAutomationDefinitionIDs []string             `json:\"automation_definition_ids,omitempty\"`\n\tVersion                 int                  `json:\"version\"`\n\tCatalogVersion          int                  `json:\"catalog_version\"`\n\tWorkspaceID             string               `json:\"workspace_id\"`\n\tTaskID                  string               `json:\"task_id\"`\n\tSurface                 Surface              `json:\"surface\"`\n\tWorkspaceRevision       int64                `json:\"workspace_revision\"`\n\tTaskRevision            int64                `json:\"task_revision\"`\n\tPackages                []PackageID          `json:\"packages\"`\n\tOrigins                 map[PackageID]string `json:\"origins\"`\n}"
+        },
+        {
+          "first_line": 52,
+          "last_line": 76,
+          "text": "// Validate rejects incomplete or widened package authority.\nfunc (m *BuiltinManifest) Validate() error {\n\tif m == nil {\n\t\treturn nil\n\t}\n\tif err := m.validateIdentity(); err != nil {\n\t\treturn err\n\t}\n\tseen := make(map[PackageID]bool, len(m.Packages))\n\tfor _, id := range m.Packages {\n\t\tif seen[id] || !PackageEligible(id, m.Surface) {\n\t\t\treturn fmt.Errorf(\"invalid or duplicate built-in package %q\", id)\n\t\t}\n\t\tseen[id] = true\n\t\tif !m.validOrigin(id) {\n\t\t\treturn errors.New(\"built-in package origin is invalid\")\n\t\t}\n\t}\n\tif !seen[PackageCore] || len(m.Origins) != len(seen) {\n\t\treturn errors.New(\"built-in package manifest is incomplete\")\n\t}\n\tif m.Surface == SurfaceConfiguration && !seen[PackageConfiguration] {\n\t\treturn errors.New(\"configuration package is required\")\n\t}\n\treturn nil"
+        }
+      ],
+      "path": "apps/backend/internal/mcp/profile/builtin_packages.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "babc0ae09e59a94fd45d5ed528673fe6294e2a298099ce4c0d5bfe650653303f"
+    },
+    {
+      "blob_sha1": "1ba1acbc1c5cfac2b8e23b2c8f5b3dc4327c5dde",
+      "bytes": 3039,
+      "excerpts": [
+        {
+          "first_line": 13,
+          "last_line": 24,
+          "text": "const BuiltinBindingMetadataKey = \"kandev.builtin_mcp_binding\"\nconst BuiltinPackagesCapability = \"builtin-mcp-packages-v1\"\nconst AutomationMCPSelectionCapability = \"automation-mcp-selection-v1\"\n\ntype builtinBinding struct {\n\tProfile Context `json:\"profile\"`\n\tDigest  string  `json:\"digest\"`\n}\n\n// MarshalBuiltinBinding seals canonical runtime state for integrity checks.\n// Only the trusted launch builder may supply this metadata; the digest is not\n// an authentication credential."
+        }
+      ],
+      "path": "apps/backend/internal/mcp/profile/builtin_binding.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "b9fdc71cfa837cc75cf984b66ae6be9ff956a104ef89bd79e50b9a30127f61d7"
+    },
+    {
+      "blob_sha1": "52d04d2228480be487787dd1ba876a1bce6e48c0",
+      "bytes": 24889,
+      "excerpts": [
+        {
+          "first_line": 40,
+          "last_line": 60,
+          "text": "// TaskChangeRequestReadService reads the provider-neutral, task-bound change\n// request snapshot. The MCP handler supplies the task ID from its trusted\n// execution context rather than from a public tool argument.\ntype TaskChangeRequestReadService interface {\n\tGetTaskChangeRequests(context.Context, string) (TaskChangeRequestReadResponse, error)\n}\n\n// TaskChangeRequestReadResponse is the stable result envelope for the bound\n// change request read tool.\ntype TaskChangeRequestReadResponse struct {\n\tTaskID               string                                  `json:\"task_id\"`\n\tComplete             bool                                    `json:\"complete\"`\n\tChangeRequests       []TaskChangeRequest                     `json:\"change_requests\"`\n\tProviderSettings     []TaskChangeRequestProviderSettings     `json:\"provider_settings\"`\n\tProviderCapabilities []TaskChangeRequestProviderCapabilities `json:\"provider_capabilities\"`\n\tErrors               []TaskChangeRequestProviderError        `json:\"errors\"`\n}\n\n// TaskChangeRequest is one persisted provider association. ProviderState\n// preserves provider-specific state when State is normalized to the shared\n// open/closed/merged/unknown vocabulary."
+        },
+        {
+          "first_line": 227,
+          "last_line": 257,
+          "text": "func (h *Handlers) handleGetTaskChangeRequests(ctx context.Context, msg *ws.Message) (*ws.Message, error) {\n\ttaskID, errResp, err := parseBoundTaskChangeRequestReadPayload(msg)\n\tif errResp != nil || err != nil {\n\t\treturn errResp, err\n\t}\n\tif h.taskSvc == nil {\n\t\treturn ws.NewError(msg.ID, msg.Action, ws.ErrorCodeInternalError, \"task service is not available\", nil)\n\t}\n\tprincipal, ok := mcpscope.PrincipalFromContext(ctx)\n\tif !ok || strings.TrimSpace(principal.WorkspaceID) == \"\" {\n\t\treturn ws.NewError(msg.ID, msg.Action, ws.ErrorCodeForbidden, \"trusted MCP caller identity is required\", nil)\n\t}\n\tif taskID != principal.CallerTaskID {\n\t\treturn ws.NewError(msg.ID, msg.Action, ws.ErrorCodeForbidden, \"task is outside the current MCP caller scope\", nil)\n\t}\n\ttask, err := h.taskSvc.GetTask(ctx, principal.CallerTaskID)\n\tif err != nil || task == nil {\n\t\treturn ws.NewError(msg.ID, msg.Action, ws.ErrorCodeNotFound, \"task not found\", nil)\n\t}\n\tif task.WorkspaceID != principal.WorkspaceID {\n\t\treturn ws.NewError(msg.ID, msg.Action, ws.ErrorCodeForbidden, \"task is outside the current MCP caller scope\", nil)\n\t}\n\tif h.taskChangeRequestReader == nil {\n\t\treturn ws.NewError(msg.ID, msg.Action, ws.ErrorCodeInternalError, \"task change request read is not available\", nil)\n\t}\n\tresult, err := h.taskChangeRequestReader.GetTaskChangeRequests(ctx, taskID)\n\tif err != nil {\n\t\th.logger.Error(\"failed to read task change requests\", zap.String(\"task_id\", taskID), zap.Error(err))\n\t\treturn ws.NewError(msg.ID, msg.Action, ws.ErrorCodeInternalError, \"failed to read task change requests\", nil)\n\t}\n\treturn ws.NewResponse(msg.ID, msg.Action, result)"
+        }
+      ],
+      "path": "apps/backend/internal/mcp/handlers/task_change_request.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "d7162d94a700d6af56b7d4ede77e3f8c08102dfbe95088a379e0f82364534b7e"
+    },
+    {
+      "blob_sha1": "b2cc6153fb1e5bfce19c9ce348b05a5c0c1efd5e",
+      "bytes": 27673,
+      "excerpts": [
+        {
+          "first_line": 46,
+          "last_line": 50,
+          "text": "type gitlabTaskChangeRequestService interface {\n\tListTaskMRsByTask(context.Context, string) ([]*gitlab.TaskMR, error)\n\tGetTaskMRAutomationResponse(context.Context, string) (*gitlab.TaskMRAutomationResponse, error)\n\tGetStatusForWorkspace(context.Context, string) (*gitlab.Status, error)\n}"
+        },
+        {
+          "first_line": 483,
+          "last_line": 522,
+          "text": "func (a gitlabTaskChangeRequestAdapter) readGitLabTaskChangeRequests(\n\tctx context.Context, task *models.Task, result *taskChangeRequestProviderResult,\n) {\n\tmrs, err := a.service.ListTaskMRsByTask(ctx, task.ID)\n\tif err != nil {\n\t\tresult.Errors = append(result.Errors, err)\n\t\treturn\n\t}\n\tchanges, resolveErr := a.gitLabTaskChangeRequestsWithErrors(ctx, task, mrs)\n\tresult.ChangeRequests = changes\n\tif resolveErr != nil {\n\t\tresult.Errors = append(result.Errors, resolveErr)\n\t}\n}\n\nfunc (a gitlabTaskChangeRequestAdapter) readGitLabStatus(\n\tctx context.Context, task *models.Task, result *taskChangeRequestProviderResult,\n) {\n\tstatus, err := a.service.GetStatusForWorkspace(ctx, task.WorkspaceID)\n\tif err != nil {\n\t\tresult.Errors = append(result.Errors, err)\n\t\treturn\n\t}\n\tif status == nil {\n\t\treturn\n\t}\n\tif connectionErr := strings.TrimSpace(status.ConnectionError); connectionErr != \"\" {\n\t\tresult.Errors = append(result.Errors, errors.New(connectionErr))\n\t}\n\tresult.Configured = strings.TrimSpace(status.AuthMethod) != \"\" && strings.TrimSpace(status.AuthMethod) != \"none\"\n\tresult.Configured = result.Configured || status.TokenConfigured || strings.TrimSpace(status.Username) != \"\"\n\tresult.Available = status.Authenticated\n\tif !result.Configured {\n\t\treturn\n\t}\n\tresult.Status = mcphandlers.TaskChangeRequestProviderStatusAvailable\n\tif !result.Available {\n\t\tresult.Status = mcphandlers.TaskChangeRequestProviderStatusUnavailable\n\t\tresult.ReasonCode = \"credentials_unavailable\"\n\t}"
+        }
+      ],
+      "path": "apps/backend/internal/backendapp/task_change_request_read.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "deb0b0964c562e5b1da323c7ae55ba2b3bdd8e9446914f29f7ebf227628831b2"
+    },
+    {
+      "blob_sha1": "8c5a9c2dee574feb2f6683977e7a8d372fd856b9",
+      "bytes": 29052,
+      "excerpts": [
+        {
+          "first_line": 798,
+          "last_line": 806,
+          "text": "// ListTaskMRsByTask returns the MR(s) linked to a single task.\nfunc (s *Service) ListTaskMRsByTask(ctx context.Context, taskID string) ([]*TaskMR, error) {\n\ts.mu.RLock()\n\tstore := s.store\n\ts.mu.RUnlock()\n\tif store == nil {\n\t\treturn nil, nil\n\t}\n\treturn store.ListTaskMRsByTask(ctx, taskID)"
+        }
+      ],
+      "path": "apps/backend/internal/gitlab/service.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "1e73f4e3366dac56841bbe3dd416ad3887ee7fb9a5aa50f006147c87636d9b21"
+    },
+    {
+      "blob_sha1": "c1ce3b9bbd2aafd55907c617736642756eae1bd2",
+      "bytes": 25884,
+      "excerpts": [
+        {
+          "first_line": 574,
+          "last_line": 605,
+          "text": "// GetStatusForWorkspace probes and reports only the selected connection.\nfunc (s *Service) GetStatusForWorkspace(ctx context.Context, workspaceID string) (*Status, error) {\n\tcfg, err := s.GetConfigForWorkspace(ctx, workspaceID)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif cfg == nil {\n\t\treturn &Status{Host: DefaultHost, AuthMethod: AuthMethodNone, RequiredScopes: []string{\"api\", \"read_user\"}}, nil\n\t}\n\tstatus := &Status{\n\t\tUsername:        cfg.Username,\n\t\tAuthMethod:      cfg.AuthMethod,\n\t\tHost:            cfg.Host,\n\t\tTokenConfigured: cfg.HasSecret,\n\t\tRequiredScopes:  []string{\"api\", \"read_user\"},\n\t}\n\tclient, clientErr := s.ClientForWorkspace(ctx, workspaceID)\n\tif clientErr != nil {\n\t\tstatus.ConnectionError = connectionUnavailable\n\t\treturn status, nil\n\t}\n\tstatus.Authenticated, clientErr = client.IsAuthenticated(ctx)\n\tif clientErr != nil {\n\t\tstatus.ConnectionError = connectionUnavailable\n\t}\n\tif status.Authenticated {\n\t\tstatus.Username, _ = client.GetAuthenticatedUser(ctx)\n\t}\n\tif glab, ok := client.(*GLabClient); ok {\n\t\tstatus.GLabVersion = glab.Version()\n\t}\n\treturn status, nil"
+        },
+        {
+          "first_line": 633,
+          "last_line": 652,
+          "text": "// ErrWorkspaceClientRequired marks every failure path of clientForTaskStrict.\n// Unlike clientForTask, this helper never falls back to the ambient/legacy\n// Service.Client() singleton \u2014 that fallback resolved reviewer identity and\n// MR fetches against the wrong GitLab account twice during PR #2038's\n// review (commits c7116a228, 8a8d3f1e1), and TaskMR has no workspace column\n// of its own, making GitLab structurally more exposed to the same class of\n// bug than GitHub was. Every MR lifecycle-automation call site must resolve\n// its client through this helper, not clientForTask.\nvar ErrWorkspaceClientRequired = errors.New(\"gitlab: workspace-scoped client required\")\n\nfunc (s *Service) clientForTaskStrict(ctx context.Context, taskID string) (Client, error) {\n\ts.mu.RLock()\n\tstore := s.store\n\tsecretsUnavailable := s.workspaceSecrets == nil\n\ts.mu.RUnlock()\n\tif store == nil {\n\t\treturn nil, fmt.Errorf(\"%w: gitlab store not configured\", ErrWorkspaceClientRequired)\n\t}\n\tif secretsUnavailable {\n\t\treturn nil, fmt.Errorf(\"%w: workspace secret store not configured\", ErrWorkspaceClientRequired)"
+        }
+      ],
+      "path": "apps/backend/internal/gitlab/service_config.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "d10beaee37cd945c1701da7b6eea7e2411776b6c8baa84d8f22e586517032594"
+    },
+    {
+      "blob_sha1": "56f7936aea15dad6ce9212af3f792b90a9d88042",
+      "bytes": 706,
+      "excerpts": [
+        {
+          "first_line": 5,
+          "last_line": 18,
+          "text": "// deriveMCPProviders returns the normalized provider capability union for the\n// task's resolved repositories. It deliberately reads only the persisted\n// repository provider, never a filesystem remote, so launch behavior is stable\n// for local checkouts and provider-backed clones alike.\nfunc deriveMCPProviders(repositories []*repoInfo) []string {\n\tvalues := make([]string, 0, len(repositories))\n\tfor _, repository := range repositories {\n\t\tif repository == nil || repository.Repository == nil {\n\t\t\tcontinue\n\t\t}\n\t\tvalues = append(values, repository.Repository.Provider)\n\t}\n\treturn mcpproviders.Normalize(values)\n}"
+        }
+      ],
+      "path": "apps/backend/internal/orchestrator/executor/provider_propagation.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "338fb59dd2cb89ab3a3c2e9627a22b2b3e2a73aa4c354992f1e741ea9c1d5876"
+    },
+    {
+      "blob_sha1": "594f9afa1da3a0c3e50e613974a96fbcf08bb9fc",
+      "bytes": 2957,
+      "excerpts": [
+        {
+          "first_line": 38,
+          "last_line": 76,
+          "text": "// RefreshTaskMCPProviders derives the provider union from persisted task\n// repository entities and replaces it on every active session's live\n// agentctl. A session failure does not prevent other active sessions from\n// being attempted; callers receive the aggregate error for logging while the\n// committed source attachment remains authoritative.\nfunc (r *taskMCPProviderRefresher) RefreshTaskMCPProviders(ctx context.Context, taskID string) error {\n\tif r == nil || r.repo == nil {\n\t\treturn errors.New(\"task MCP provider refresher repository is unavailable\")\n\t}\n\tproviderValues, err := r.repo.ListTaskRepositoryProviders(ctx, taskID)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"list task repository providers: %w\", err)\n\t}\n\tproviders := mcpproviders.Normalize(providerValues)\n\n\tsessions, err := r.repo.ListTaskSessions(ctx, taskID)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"list task sessions: %w\", err)\n\t}\n\tvar refreshErr error\n\tfor _, session := range sessions {\n\t\tif !sessionEligibleForMCPRefresh(session) {\n\t\t\tcontinue\n\t\t}\n\t\tif r.lifecycle == nil {\n\t\t\trefreshErr = errors.Join(refreshErr, errors.New(\"lifecycle manager is unavailable\"))\n\t\t\tbreak\n\t\t}\n\t\tif err := r.lifecycle.SetMcpProvidersForSession(ctx, session.ID, providers); err != nil {\n\t\t\tif r.logger != nil {\n\t\t\t\tr.logger.Warn(\"live MCP provider refresh failed\",\n\t\t\t\t\tzap.String(\"task_id\", taskID),\n\t\t\t\t\tzap.String(\"session_id\", session.ID),\n\t\t\t\t\tzap.Error(err))\n\t\t\t}\n\t\t\trefreshErr = errors.Join(refreshErr, fmt.Errorf(\"refresh session %s: %w\", session.ID, err))\n\t\t}\n\t}\n\treturn refreshErr"
+        }
+      ],
+      "path": "apps/backend/internal/backendapp/provider_refresher.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "dfc0f85be0b8d8a1f22509e87a7ab7ade4d3e7e81f1e79d150b8ac9a8a05e2f5"
+    },
+    {
+      "blob_sha1": "1c1d245aa763e9b58511db9d747fd0dee9ad80e8",
+      "bytes": 144977,
+      "excerpts": [
+        {
+          "first_line": 3140,
+          "last_line": 3164,
+          "text": "// SetMcpProvidersForSession replaces the task-mode MCP provider capabilities\n// on the live execution attached to sessionID. The execution store is the\n// source of truth for active agentctl instances; an absent execution is a\n// successful no-op because the next launch or resume derives providers from\n// the persisted task repositories.\nfunc (m *Manager) SetMcpProvidersForSession(ctx context.Context, sessionID string, providers []string) error {\n\tif sessionID == \"\" {\n\t\treturn fmt.Errorf(\"session_id is required\")\n\t}\n\texecution, exists := m.GetExecutionBySessionID(sessionID)\n\tif !exists || execution == nil {\n\t\tm.logger.Debug(\"MCP provider refresh skipped: no execution for session\",\n\t\t\tzap.String(\"session_id\", sessionID))\n\t\treturn nil\n\t}\n\tclient, releaseClient := execution.AcquireAgentCtlClient()\n\tdefer releaseClient()\n\tif client == nil {\n\t\treturn fmt.Errorf(\"execution %q has no agentctl client\", execution.ID)\n\t}\n\tif err := m.updateBuiltinProfile(ctx, execution, builtinProviderUpdate(providers), func() error { return client.SetMcpProviders(ctx, providers) }); err != nil {\n\t\treturn fmt.Errorf(\"set MCP providers for session %s: %w\", sessionID, err)\n\t}\n\treturn nil\n}"
+        }
+      ],
+      "path": "apps/backend/internal/agent/runtime/lifecycle/manager_launch.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "ba961653dee5cb17cddec906b5fa9e823633924432e766d2fb92a31203559a8f"
+    },
+    {
+      "blob_sha1": "84b13a7590df219d0c082952b5aad864837758cb",
+      "bytes": 2219,
+      "excerpts": [
+        {
+          "first_line": 12,
+          "last_line": 50,
+          "text": "// updateBuiltinProfile serializes control updates with dispatch admission.\n// Persist an unavailable state before remote mutation so an interrupted update\n// cannot recover with broader stale authority. The package selection is frozen.\nfunc (m *Manager) updateBuiltinProfile(ctx context.Context, execution *AgentExecution, change func(*p.Context) error, apply func() error) error {\n\texecution.builtinMCPMu.Lock()\n\tdefer execution.builtinMCPMu.Unlock()\n\tvalue, bound := execution.metadataValue(p.BuiltinBindingMetadataKey)\n\tif !bound {\n\t\treturn apply()\n\t}\n\tprofile, err := p.ParseBuiltinBindingMetadata(value)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif err := change(profile); err != nil {\n\t\treturn err\n\t}\n\tencoded, err := p.MarshalBuiltinBinding(*profile)\n\tif err != nil {\n\t\treturn err\n\t}\n\tif encoded == value {\n\t\treturn apply()\n\t}\n\tpending := map[string]any{\"update_incomplete\": true}\n\texecution.setMetadataValue(p.BuiltinBindingMetadataKey, pending)\n\tif err := m.persistBuiltinMCPBinding(ctx, execution); err != nil {\n\t\texecution.setMetadataValue(p.BuiltinBindingMetadataKey, value)\n\t\treturn err\n\t}\n\tif err := apply(); err != nil {\n\t\treturn err\n\t}\n\texecution.setMetadataValue(p.BuiltinBindingMetadataKey, encoded)\n\tif err := m.persistBuiltinMCPBinding(ctx, execution); err != nil {\n\t\texecution.setMetadataValue(p.BuiltinBindingMetadataKey, pending)\n\t\treturn err\n\t}\n\treturn nil"
+        }
+      ],
+      "path": "apps/backend/internal/agent/runtime/lifecycle/builtin_mcp_update.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "c056765b2ad78c9800f21cf0d6bab8e75baf0bde57ff13cb449dbf7b2ff84ce0"
+    },
+    {
+      "blob_sha1": "02a3a2363eb9d54bc04f55243bd81a7181dd05ec",
+      "bytes": 2941,
+      "excerpts": [
+        {
+          "first_line": 25,
+          "last_line": 28,
+          "text": "func TestProjectMCPProvidersDeferUntilProcessRestart(t *testing.T) {\n\tfor _, agentName := range []string{\"cursor-acp\", \"pi-acp\"} {\n\t\tfor _, change := range []string{\"add\", \"remove\"} {\n\t\t\tt.Run(agentName+\"/\"+change, func(t *testing.T) {"
+        },
+        {
+          "first_line": 58,
+          "last_line": 64,
+          "text": "\t\t\t\tif err := manager.applyPendingSessionMCP(context.Background(), execution.SessionID); err != nil {\n\t\t\t\t\tt.Fatal(err)\n\t\t\t\t}\n\t\t\t\tstate, _ := repository.GetMCPSelectionState(context.Background(), execution.SessionID)\n\t\t\t\tdata, err := os.ReadFile(projectPath)\n\t\t\t\tif err != nil || string(data) != original || state.ApplyState != mcpconfig.SessionMCPApplyStateDeferredRestart || state.AppliedRevision != 1 || state.AttachmentAttemptID != \"before\" || resolver.called {\n\t\t\t\t\tt.Fatalf(\"project setup was prematurely accepted: %+v resolver=%v %v\", state, resolver.called, err)"
+        }
+      ],
+      "path": "apps/backend/internal/agent/runtime/lifecycle/mcp_project_reconnect_test.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "609ad48a431d2df12f867b5dd1057d7de3557712da882a589c2f37bcb4ad7454"
+    },
+    {
+      "blob_sha1": "ec9bb75abd0c06e65421e54e735af76086abddb7",
+      "bytes": 57155,
+      "excerpts": [
+        {
+          "first_line": 710,
+          "last_line": 750,
+          "text": "func TestServerModeTask_AbsentProvidersFailClosedForReviewAutomation(t *testing.T) {\n\tlog := newTestLogger(t)\n\tbackend := NewChannelBackendClient(log)\n\tdefer backend.Close()\n\n\ts := New(backend, \"test-session\", \"test-task\", 10005, log, \"\", false, ModeTask)\n\ttools := getRegisteredToolNames(s)\n\n\tfor _, name := range []string{\n\t\t\"get_task_change_requests_kandev\",\n\t\t\"manage_task_change_request_kandev\",\n\t\t\"update_task_change_request_automation_kandev\",\n\t\t\"report_change_request_auto_fix_outcome_kandev\",\n\t\t\"get_task_pr_automation_kandev\",\n\t\t\"update_task_pr_automation_kandev\",\n\t\t\"get_task_mr_automation_kandev\",\n\t\t\"update_task_mr_automation_kandev\",\n\t\t\"link_task_pr_kandev\",\n\t\t\"unlink_task_pr_kandev\",\n\t\t\"replace_task_pr_kandev\",\n\t\t\"report_pr_auto_fix_outcome_kandev\",\n\t} {\n\t\tassert.NotContains(t, tools, name)\n\t}\n}\n\nfunc TestServerModeTask_ProviderMembership(t *testing.T) {\n\tlog := newTestLogger(t)\n\n\ttests := []struct {\n\t\tname               string\n\t\tproviders          []string\n\t\twantChangeRequests bool\n\t\twantOutcome        bool\n\t}{\n\t\t{name: \"github only\", providers: []string{\" GITHUB \"}, wantChangeRequests: true, wantOutcome: true},\n\t\t{name: \"gitlab only\", providers: []string{\"gitlab\"}, wantChangeRequests: true},\n\t\t{name: \"mixed\", providers: []string{\"gitlab\", \"github\", \"github\"}, wantChangeRequests: true, wantOutcome: true},\n\t\t{name: \"empty\", providers: []string{}, wantChangeRequests: false, wantOutcome: false},\n\t\t{name: \"unsupported\", providers: []string{\"local\", \"azure\"}, wantChangeRequests: false, wantOutcome: false},\n\t}"
+        }
+      ],
+      "path": "apps/backend/internal/mcp/server/server_test.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "5ea95e48ecd4f7c0f9946649e2db03c5f5d272dcfd78aaccba741573059fc5aa"
+    },
+    {
+      "blob_sha1": "c210fc17d333a659e457426781b1bc4a5b36e75f",
+      "bytes": 4477,
+      "excerpts": [
+        {
+          "first_line": 29,
+          "last_line": 39,
+          "text": "func TestGetTaskChangeRequestsUsesBoundPrincipal(t *testing.T) {\n\tsvc, repo := newTestTaskService(t)\n\tnow := time.Now().UTC()\n\trequire.NoError(t, repo.CreateWorkspace(context.Background(), &models.Workspace{\n\t\tID: \"workspace-1\", Name: \"Workspace\", CreatedAt: now, UpdatedAt: now,\n\t}))\n\trequire.NoError(t, repo.CreateTask(context.Background(), &models.Task{\n\t\tID: \"task-current\", WorkspaceID: \"workspace-1\", Title: \"Current\", State: v1.TaskStateTODO,\n\t\tCreatedAt: now, UpdatedAt: now,\n\t}))\n\trecorder := &taskChangeRequestReadRecorder{result: TaskChangeRequestReadResponse{Complete: true}}"
+        },
+        {
+          "first_line": 59,
+          "last_line": 68,
+          "text": "func TestGetTaskChangeRequestsRejectsInjectedExecutionIdentity(t *testing.T) {\n\tsvc, repo := newTestTaskService(t)\n\tnow := time.Now().UTC()\n\trequire.NoError(t, repo.CreateWorkspace(context.Background(), &models.Workspace{\n\t\tID: \"workspace-1\", Name: \"Workspace\", CreatedAt: now, UpdatedAt: now,\n\t}))\n\trequire.NoError(t, repo.CreateTask(context.Background(), &models.Task{\n\t\tID: \"task-current\", WorkspaceID: \"workspace-1\", Title: \"Current\", State: v1.TaskStateTODO,\n\t\tCreatedAt: now, UpdatedAt: now,\n\t}))"
+        },
+        {
+          "first_line": 86,
+          "last_line": 96,
+          "text": "func TestGetTaskChangeRequestsChecksPrincipalBeforeTaskLookup(t *testing.T) {\n\tsvc, repo := newTestTaskService(t)\n\tnow := time.Now().UTC()\n\trequire.NoError(t, repo.CreateWorkspace(context.Background(), &models.Workspace{\n\t\tID: \"workspace-1\", Name: \"Workspace\", CreatedAt: now, UpdatedAt: now,\n\t}))\n\trecorder := &taskChangeRequestReadRecorder{}\n\th := NewHandlers(svc, nil, nil, nil, nil, repo, repo, nil, nil, nil, nil, nil, testLogger(t))\n\th.SetTaskChangeRequestReadService(recorder)\n\tctx := mcpscope.WithPrincipal(context.Background(), mcpscope.Principal{\n\t\tWorkspaceID: \"workspace-1\", CallerTaskID: \"task-current\", CallerSessionID: \"session-1\","
+        }
+      ],
+      "path": "apps/backend/internal/mcp/handlers/task_change_request_read_test.go",
+      "revision": "3c2f7e98689aab4e7bc97ece277c4f5abe04e951",
+      "sha256": "6f5993494e676b36352d4232d8516bb6fb9bbf772110d4f06e5947f20cce63ae"
+    }
+  ],
+  "live_task_or_profile_or_registry_reads": 0,
+  "no_permission_expansion": true,
+  "primary_source_files": [
+    {
+      "bytes": 91983,
+      "path": "apps/backend/internal/mcp/server/server.go",
+      "sha256": "ec6f2aaabfda69cb02cfaade68ff36f85f756ab1ded88cb731eae89021ba0fa9"
+    },
+    {
+      "bytes": 3434,
+      "path": "apps/backend/internal/mcp/profile/profile.go",
+      "sha256": "87d6eeee1999d368662ec7eab9278b5b65ed3920e9d2cccbc6aa8d3a16f22498"
+    },
+    {
+      "bytes": 6627,
+      "path": "apps/backend/internal/agent/mcpconfig/service.go",
+      "sha256": "e68578d9267295f37986a096243c58b0d445687fd0547317a22ea066fa2949a7"
+    },
+    {
+      "bytes": 1050,
+      "path": "apps/backend/internal/agent/mcpconfig/policy.go",
+      "sha256": "6efd288c62c5886b52288f78f75fbdb369173715bb67046659c23e3727973f5e"
+    }
+  ],
+  "primary_source_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "product_source_changes": false,
+  "provider_requests": 0,
+  "remote_fetch": false,
+  "request_id": "7abdbb5d-fb0a-4dcf-91f4-a693382c29b8",
+  "return_transport": "Support broker final result; no task messaging or polling",
+  "runtime_changes": false,
+  "schema": "n492-read-capability-diagnosis-v1",
+  "source_semantics": "linked association/settings read, not complete all-state MR/feedback census"
+}
