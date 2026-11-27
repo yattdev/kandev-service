@@ -1,0 +1,63 @@
+{
+  "action": "android-compat-no-app-draft-v2",
+  "materials": {
+    "builder": null,
+    "emulator.tar": "d9e597f5cb9ca3abeb3ae53e05c47716a5ae7342ecb7046dfebfa84d1a1cc8c1",
+    "platform-tools.tar": "57ab2bb97acfbe718830d73ca4dbd4652cf81681915ea9b216fcc646a63e9290",
+    "rootfs.tar": null,
+    "system-image.tar": null
+  },
+  "profile": {
+    "cleanup_ms": 30000,
+    "cpu": 2,
+    "dev": 67108864,
+    "early_writes": 33554432,
+    "external": 67108864,
+    "generation": "DRAFT-compat-7.5GiB-6GiB-v2",
+    "output": 52428800,
+    "pids": 128,
+    "prepare_ms": 90000,
+    "ram": 4294967296,
+    "run_ms": 600000,
+    "scratch": 8053063680,
+    "shm": 67108864,
+    "startup_ms": 180000,
+    "swap": 0,
+    "userdata_logical": 6442450944,
+    "whole_ms": 900000
+  },
+  "proofs": {
+    "factory_baseline": null,
+    "features": null,
+    "helper_paths": null,
+    "kernel_planes": null,
+    "key_paths": null,
+    "no_fallback": null,
+    "source_binding": null,
+    "sparse_copy": null
+  },
+  "semantics": {
+    "abi": "x86_64",
+    "api": 35,
+    "emulator": "35.6.11",
+    "emulator_build": "13610412",
+    "initial_userdata": "absent",
+    "marker_bytes": 107,
+    "marker_sha256": "e4dc7c33a83013f3d9eb9b5a5693c912e83a9c7f978933b5c7600039dbfde903",
+    "mode": "publisher-empty-marker-v1",
+    "platform_tools": "36.0.0",
+    "publisher_archive_sha256": "6dd7de33e63ef105cf2fabea6badda1dbe7665c96d8908e5f6e1407e63ff4556",
+    "revision": 2,
+    "tag": "default"
+  },
+  "sources": {
+    "candidates/android-compat-n471/accounting.py": "a8db83f1ba2b945826eb138e29edef5695864356f1f210a150e878a3449e99d6",
+    "candidates/android-compat-n471/candidate.py": "3bea9d56fe999bb199e683f58e6075bde1b264830328a84f401f1cdd04a216db",
+    "candidates/android-compat-n471/contract.py": "c3fdf02040bdfd018fc4a3c49748f5547ad2fbb79b9b92c00e8593d98729831d",
+    "candidates/android-compat-n471/pipeline.py": "b90bd07749978ac34be54518b4ffe40d99e44061f78275299de3c08c4d44eb27",
+    "candidates/android-n452/seal_exec.py": "89252d5fba038341242c4fdfee425f70043db346559dc076b96daadf00c6ba99",
+    "scripts/kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+  },
+  "state": "DRAFT",
+  "version": 2
+}

@@ -1,0 +1,23 @@
+{
+  "SDK_or_engine_executed": false,
+  "attempt": 2,
+  "authored_stdlib_child_mechanics_only": true,
+  "command": [
+    "timeout",
+    "60s",
+    "python3",
+    "-I",
+    "-B",
+    "tests/test-android-compat-n471.py"
+  ],
+  "edit_to_run_reason": "Complete preserved audio/GPU flags; reject factory bool/int alias and unreviewed baseline fields; reject duplicate plane identity; add FD and expired-cancel/missing-counter regressions. Attempt1 retained.",
+  "elapsed_ns": 1246999794,
+  "exit_code": 0,
+  "output_limit_bytes": 262144,
+  "stderr_bytes": 200,
+  "stderr_sha256": "792f26352e72f3737dab6f88f5fcb2685a57f403e4d35daecdd5ec8e569e8525",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "synthetic_only": true,
+  "termination_reason": null
+}

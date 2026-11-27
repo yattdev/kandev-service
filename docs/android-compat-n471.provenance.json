@@ -1,0 +1,685 @@
+{
+  "all65_intake_members_unchanged": true,
+  "base_commit": "3f1a8ca4cbb0fdc58c84198a42facd88f8559504",
+  "both_checkouts_inspected": true,
+  "documentation_base_parent_and_exact_scope_verified": true,
+  "draft_sources_exact": true,
+  "final_tests": 100,
+  "frozen_a283_evidence": {
+    "all_unchanged": true,
+    "manifest_sha256": "19169af57cd854dae76a27618d65a2368d1195a7a210a6028322bafa3ac3630f",
+    "members_verified": 18
+  },
+  "frozen_intakes": [
+    {
+      "alias": "frozen-intake-1",
+      "manifest_sha256": "616ef4c4c3e5f4383970d3941c3477ab09dd86c616a0f6eb4b1ac47feb2058ab",
+      "members": [
+        {
+          "bytes": 16962,
+          "mode": "0600",
+          "path": "android-sdk-license.txt",
+          "sha256": "1f8729233617b193fd619213792ae16a41b95d2bbbf525dfe66998252ba68b16"
+        },
+        {
+          "bytes": 5168,
+          "mode": "0600",
+          "path": "custody.json",
+          "sha256": "f0c51bfc53a554cb6c09218db806dc7b0faec93da0f5994e211169d04e9fecf3"
+        },
+        {
+          "bytes": 435058,
+          "mode": "0600",
+          "path": "google-repository2-3.xml",
+          "sha256": "ae1b7f98379c17f2f78fc60bca3013a861a6528f4ca4fe33447e1563c5c1164a"
+        },
+        {
+          "bytes": 936,
+          "mode": "0600",
+          "path": "intake-client-correction.patch",
+          "sha256": "c0bcf30699745b4962949b250a96c6de6dd6161a6513e0a6ad7b6a4aba63b719"
+        },
+        {
+          "bytes": 365,
+          "mode": "0600",
+          "path": "intake-client-synthetic-test.json",
+          "sha256": "f4ba0c8d606ff2e6d752b43b2a2fdacd5a5418c376a77f9c79a61e6531974616"
+        },
+        {
+          "bytes": 8468,
+          "mode": "0600",
+          "path": "intake-corrected.py",
+          "sha256": "9dd957b1719cfee020d9a0fac391d5f1b248db9ea4f54357a6eb9d53f26f3269"
+        },
+        {
+          "bytes": 8284,
+          "mode": "0600",
+          "path": "intake.py",
+          "sha256": "4eb86696d0834e3dabacc11445239117bfc978bea2fbf7233c690ecfd398b70f"
+        },
+        {
+          "bytes": 1403,
+          "mode": "0600",
+          "path": "lock.draft.json",
+          "sha256": "271d7065a910d00c49a745142109970172f39480cc768dcae05f00819a643bfb"
+        },
+        {
+          "bytes": 1814,
+          "mode": "0600",
+          "path": "receipt.json",
+          "sha256": "8a36972eb484fe599cc786c874256f5d6e7c7f7594a4c796fa3562caf64d8a72"
+        }
+      ],
+      "members_verified": 9
+    },
+    {
+      "alias": "frozen-intake-2",
+      "manifest_sha256": "318a52a12a796cce44993b01e41f4be1ed4796b717a55a3892985f24b9c7f99e",
+      "members": [
+        {
+          "bytes": 8667,
+          "mode": "0600",
+          "path": "client-next-cohort.py",
+          "sha256": "ceae78834b6ba265d2969d432ffb3f0e14486e6b1babceefd1366f3301476a07"
+        },
+        {
+          "bytes": 115,
+          "mode": "0600",
+          "path": "client-tests.stderr.txt",
+          "sha256": "15dbe03505bcc696bc21aaf450f7d6692c3aee41cbef16cf1db25819466a9ef8"
+        },
+        {
+          "bytes": 0,
+          "mode": "0600",
+          "path": "client-tests.stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 8218,
+          "mode": "0600",
+          "path": "client.py",
+          "sha256": "9f584707d539aeca437f5f0216ebcb2c69b0065f0ec36697170fcb6688074544"
+        },
+        {
+          "bytes": 4151,
+          "mode": "0600",
+          "path": "client_tests.py",
+          "sha256": "a4569b5745b919bc838e101e95b3f5a4e8f0e9d4eae048686863f4b631a3c73d"
+        },
+        {
+          "bytes": 10863,
+          "mode": "0600",
+          "path": "custody.json",
+          "sha256": "bbdf83a934f34b720e752cc924ca4030361c298e02856fd131e9b6f059e0bae9"
+        },
+        {
+          "bytes": 0,
+          "mode": "0600",
+          "path": "emulator-archive.frame",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 251147,
+          "mode": "0600",
+          "path": "emulator-archive.html",
+          "sha256": "d2bbe6082f1475dcc4e97605ced82105490c30d839496329842b1567413ba045"
+        },
+        {
+          "bytes": 2299,
+          "mode": "0600",
+          "path": "lock.draft.json",
+          "sha256": "fb55b44896243dcd2fb1fdaefa50a76b80b375bfc82496e8ffa16f20f5bb2134"
+        },
+        {
+          "bytes": 3994,
+          "mode": "0600",
+          "path": "receipt.json",
+          "sha256": "b350bfec16a20b94f7c6b7505713143c43df8dbe8dbf602771dc4cc8d1c41d46"
+        },
+        {
+          "bytes": 398,
+          "mode": "0600",
+          "path": "redirect-correction-synthetic.json",
+          "sha256": "1afdc331d614ee5fd3747d9813cd8b204ce4bfd29ac63b7f0ec4866a887916bb"
+        },
+        {
+          "bytes": 894,
+          "mode": "0600",
+          "path": "redirect-delegation-correction.patch",
+          "sha256": "690e335747b57fcc3a07546b88c2d5af96fa3089cbf63d40a790e41ab8d83cf7"
+        }
+      ],
+      "members_verified": 12
+    },
+    {
+      "alias": "frozen-intake-3",
+      "manifest_sha256": "fb7056732e927a2ec1f997410c4901a765a2c8e940f88a4d515bb58e7281acdb",
+      "members": [
+        {
+          "bytes": 0,
+          "mode": "0600",
+          "path": "aosp-system-images.xml",
+          "role": "evidence",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 9052,
+          "mode": "0600",
+          "path": "client-before-evidence-fix.py",
+          "role": "evidence",
+          "sha256": "a3215b540a816f6ba756d95ab1fc9a73aadebfd119f8781ce1a61c2ee519407b"
+        },
+        {
+          "bytes": 9438,
+          "mode": "0600",
+          "path": "client-before-publisher-policy.py",
+          "role": "evidence",
+          "sha256": "727c0c20c0ba7d502385248106aaac32c8fdcd1d3a5f3f30a072e5d53c6d5504"
+        },
+        {
+          "bytes": 1301,
+          "mode": "0600",
+          "path": "client-evidence-accounting-fix.patch",
+          "role": "evidence",
+          "sha256": "8500bd9c1cd7554eb3cdd7cb1a1af0d232a98561549746ffb8b7aac48e121f19"
+        },
+        {
+          "bytes": 676,
+          "mode": "0600",
+          "path": "client-evidence-accounting-review.json",
+          "role": "evidence",
+          "sha256": "90929c4da16bdbdd5c92ec7eb8c5bc2d04be030b922a4e261715ca6be4952c68"
+        },
+        {
+          "bytes": 1228,
+          "mode": "0600",
+          "path": "client-operational-refinement.patch",
+          "role": "evidence",
+          "sha256": "6356a79b2148ab2403b1671ab402d01312218d2926e0df1d18da67ec3f17cd15"
+        },
+        {
+          "bytes": 626,
+          "mode": "0600",
+          "path": "client-publisher-policy-review.json",
+          "role": "evidence",
+          "sha256": "3df8a2f321a51cd0c2b2cf8ba194ce4ea24cc49ee6209ea65130db67051c0540"
+        },
+        {
+          "bytes": 1116,
+          "mode": "0600",
+          "path": "client-publisher-policy.patch",
+          "role": "evidence",
+          "sha256": "99a4694da13b4572ad9e0f4de883c3e5509303c21eb0631900128c219ba25f35"
+        },
+        {
+          "bytes": 8667,
+          "mode": "0600",
+          "path": "client-reviewed.py",
+          "role": "evidence",
+          "sha256": "ceae78834b6ba265d2969d432ffb3f0e14486e6b1babceefd1366f3301476a07"
+        },
+        {
+          "bytes": 119,
+          "mode": "0600",
+          "path": "client-tests.stderr.txt",
+          "role": "evidence",
+          "sha256": "00486fe52cb2d4dc3c08054b47b0b5ff66513e048586a519c6349f55936e4e7f"
+        },
+        {
+          "bytes": 0,
+          "mode": "0600",
+          "path": "client-tests.stdout.txt",
+          "role": "evidence",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 9426,
+          "mode": "0600",
+          "path": "client.py",
+          "role": "evidence",
+          "sha256": "4bb4f42bed5bd0337288e89b6cf65f05dc67471c89b4ed205116f4135c87c450"
+        },
+        {
+          "bytes": 5826,
+          "mode": "0600",
+          "path": "client_tests.py",
+          "role": "evidence",
+          "sha256": "3ee407c3ecf3d9d7fc6163465e9ec77e0858474a97c40157cf145ebd7194318a"
+        },
+        {
+          "bytes": 12679,
+          "mode": "0600",
+          "path": "custody.json",
+          "role": "evidence",
+          "sha256": "7008a9302441448f9d4683ac5bb41e7b59e065a07387a1c63418bf532a1317b3"
+        },
+        {
+          "bytes": 304010,
+          "mode": "0600",
+          "path": "emulator-archive.frame",
+          "role": "evidence",
+          "sha256": "195ff24fb8aa4df9daa835c6c7903afa5c43b658d37cffbad473516a9a120c1d"
+        },
+        {
+          "bytes": 98863,
+          "mode": "0600",
+          "path": "emulator-inventory.json",
+          "role": "evidence",
+          "sha256": "b0e461a014f7c5cde332ca8bc0e548dab12b6a018dc797202ca5a7f1c5eb8df5"
+        },
+        {
+          "bytes": 319086252,
+          "mode": "0600",
+          "path": "emulator-linux_x64-13610412.zip",
+          "role": "material",
+          "sha256": "2fe2b56fe93ce75e1d478a40162131381d911c355efeaedb54dd1e0d0897a5cf"
+        },
+        {
+          "bytes": 779,
+          "mode": "0600",
+          "path": "emulator-release-proof.json",
+          "role": "evidence",
+          "sha256": "e28913e1da870417b3b44bb9951cac98dd727e642be65800e8a9d0618e9cea03"
+        },
+        {
+          "bytes": 805744640,
+          "mode": "0600",
+          "path": "emulator.tar",
+          "role": "material",
+          "sha256": "d9e597f5cb9ca3abeb3ae53e05c47716a5ae7342ecb7046dfebfa84d1a1cc8c1"
+        },
+        {
+          "bytes": 2423,
+          "mode": "0600",
+          "path": "lock.draft.json",
+          "role": "evidence",
+          "sha256": "816c9e267bf351ece222039e0f1ffeb251ecdbcb5b4d36adeb13bbc7ee23f41d"
+        },
+        {
+          "bytes": 5086,
+          "mode": "0600",
+          "path": "normalize-emulator.py",
+          "role": "evidence",
+          "sha256": "2ef436d5c0a74c2641dab416a1da465c86bcb8f4f01972065e5894be7dc36ca2"
+        },
+        {
+          "bytes": 5116,
+          "mode": "0600",
+          "path": "normalize-platform-tools.py",
+          "role": "evidence",
+          "sha256": "a60bbaba86516ab9305ef0e2470eddcfb10963c806806857fbdbdaabbab830f5"
+        },
+        {
+          "bytes": 3992,
+          "mode": "0600",
+          "path": "platform-tools-inventory.json",
+          "role": "evidence",
+          "sha256": "3054b58fd1e4fd6f563fcf94359adb8e9a236c12d1f438d729f9fd2c44d56172"
+        },
+        {
+          "bytes": 362079,
+          "mode": "0600",
+          "path": "platform-tools-release-notes.html",
+          "role": "evidence",
+          "sha256": "f7ec10092dba011a60e756bcf65ffd8ee3851b5f880fdb83d63cc459fa08b59b"
+        },
+        {
+          "bytes": 878,
+          "mode": "0600",
+          "path": "platform-tools-release-proof.json",
+          "role": "evidence",
+          "sha256": "062e9ac00227948d46813de8dbb8200ff75b64e6d4453480fb57584c0bf27a64"
+        },
+        {
+          "bytes": 19435520,
+          "mode": "0600",
+          "path": "platform-tools.tar",
+          "role": "material",
+          "sha256": "57ab2bb97acfbe718830d73ca4dbd4652cf81681915ea9b216fcc646a63e9290"
+        },
+        {
+          "bytes": 7904253,
+          "mode": "0600",
+          "path": "platform-tools_r36.0.0-linux.zip",
+          "role": "material",
+          "sha256": "0ead642c943ffe79701fccca8f5f1c69c4ce4f43df2eefee553f6ccb27cbfbe8"
+        },
+        {
+          "bytes": 8120,
+          "mode": "0600",
+          "path": "receipt.json",
+          "role": "evidence",
+          "sha256": "82c7f4e26afbc846fd2d1ee1e86d450d257073951a2272b2f39509db82d4e169"
+        }
+      ],
+      "members_verified": 28
+    },
+    {
+      "alias": "frozen-intake-4",
+      "manifest_sha256": "9eb29d094e4e99895ce3d2aa1d1224e84e4e7564c89a73572d655666f4f9f606",
+      "members": [
+        {
+          "bytes": 1085,
+          "mode": "0600",
+          "path": "accepted-input-references.json",
+          "role": "evidence",
+          "sha256": "b65a2b38c06fecccd3efd696c45ab69132c15e74b01f0953e4ba24039b448a82"
+        },
+        {
+          "bytes": 189048,
+          "mode": "0600",
+          "path": "aosp-system-images.xml",
+          "role": "evidence",
+          "sha256": "7b119fdc282a65432aab52e8bbc64546f7fb6ec74e79e235633c60d06564b111"
+        },
+        {
+          "bytes": 9426,
+          "mode": "0600",
+          "path": "client-accepted.py",
+          "role": "evidence",
+          "sha256": "4bb4f42bed5bd0337288e89b6cf65f05dc67471c89b4ed205116f4135c87c450"
+        },
+        {
+          "bytes": 3248,
+          "mode": "0600",
+          "path": "client-header-accounting.patch",
+          "role": "evidence",
+          "sha256": "d693c35461aa111f687f849764ffd9ee364f8668b79ec04a77e69b5f4ed942dc"
+        },
+        {
+          "bytes": 123,
+          "mode": "0600",
+          "path": "client-tests.stderr.txt",
+          "role": "evidence",
+          "sha256": "1c563e9ac19be410908338792b00f162cd17be756bd758174902ecb57190ed10"
+        },
+        {
+          "bytes": 0,
+          "mode": "0600",
+          "path": "client-tests.stdout.txt",
+          "role": "evidence",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 10597,
+          "mode": "0600",
+          "path": "client.py",
+          "role": "evidence",
+          "sha256": "1171f3a408704a418301e6a4a0ee0ef6e1849b54b074904d7501ba09cbc96321"
+        },
+        {
+          "bytes": 7229,
+          "mode": "0600",
+          "path": "client_tests.py",
+          "role": "evidence",
+          "sha256": "88c378610e0818d5288f73e27bb2d026d5813af03053cf117dda62d91a6b3272"
+        },
+        {
+          "bytes": 11582,
+          "mode": "0600",
+          "path": "custody.json",
+          "role": "evidence",
+          "sha256": "ab11cac52e9a59bd1ec11d4a276d7f94e669794086701ca341bb83d61915cc57"
+        },
+        {
+          "bytes": 1972,
+          "mode": "0600",
+          "path": "deployment-owner-handoff.json",
+          "role": "evidence",
+          "sha256": "6a61682d154ba7297b607e91ae78e6aab499813b1d671463268b2093c1d9bd2e"
+        },
+        {
+          "bytes": 2423,
+          "mode": "0600",
+          "path": "lock.draft.json",
+          "role": "evidence",
+          "sha256": "816c9e267bf351ece222039e0f1ffeb251ecdbcb5b4d36adeb13bbc7ee23f41d"
+        },
+        {
+          "bytes": 9045,
+          "mode": "0600",
+          "path": "receipt.json",
+          "role": "evidence",
+          "sha256": "1058eab2ee90f09e6c3841d98fceb991f26338eeab85130698eeaa075d3320c8"
+        },
+        {
+          "bytes": 6068,
+          "mode": "0600",
+          "path": "system-image-inventory.json",
+          "role": "evidence",
+          "sha256": "523e579d2b163a5781e5ab6c9491374a45c0fd5d8b5bfd94f3d19c3e10129567"
+        },
+        {
+          "bytes": 16962,
+          "mode": "0600",
+          "path": "system-image-license.txt",
+          "role": "evidence",
+          "sha256": "1f8729233617b193fd619213792ae16a41b95d2bbbf525dfe66998252ba68b16"
+        },
+        {
+          "bytes": 2104,
+          "mode": "0600",
+          "path": "system-image-release-proof.json",
+          "role": "evidence",
+          "sha256": "43bb6e85cde21779fe2d5fbc67ace650309a47aabc8d2a50481000f977ba5506"
+        },
+        {
+          "bytes": 782404023,
+          "mode": "0600",
+          "path": "x86_64-35_r02.zip",
+          "role": "material",
+          "sha256": "6dd7de33e63ef105cf2fabea6badda1dbe7665c96d8908e5f6e1407e63ff4556"
+        }
+      ],
+      "members_verified": 16
+    }
+  ],
+  "launch_authorized": false,
+  "native_execution": "UNADMITTED",
+  "new_candidate": "candidates/android-compat-n471",
+  "new_source_and_test_AST": "PASS",
+  "new_tests": 47,
+  "no_committed_source_task_ID_or_host_private_path_literals": true,
+  "no_native_SDK_engine_network_build_install_or_activation": true,
+  "old22_source_members_unchanged": true,
+  "old_source_members": [
+    {
+      "bytes": 736,
+      "path": "candidates/android-n452/Dockerfile",
+      "role": "unchanged replay dependency",
+      "sha256": "a0fa684b42e4975f0ab55b47c547fa35ac0590e75268e0d650a620998f634f6a"
+    },
+    {
+      "bytes": 21768,
+      "path": "candidates/android-n452/adapter.py",
+      "role": "unchanged replay dependency",
+      "sha256": "639595e2276717940ef71abd9afb68d5f7338c5e1ca92356880d46744a867858"
+    },
+    {
+      "bytes": 17103,
+      "path": "candidates/android-n452/entrypoint.py",
+      "role": "unchanged replay dependency",
+      "sha256": "971d5b5b6588830cc62ec892e45bbd208ed99bd3689bc811506a6e14b8a1775f"
+    },
+    {
+      "bytes": 2299,
+      "path": "candidates/android-n452/inputs.lock.json",
+      "role": "changed",
+      "sha256": "b5f221bcb53145a6b44d85e7f0a3bed7fa7e41effdddbebf20cdc6a316787b94"
+    },
+    {
+      "bytes": 11567,
+      "path": "candidates/android-n452/provision.py",
+      "role": "unchanged replay dependency",
+      "sha256": "ae950b857992528d200bbaa035eda6a01ca53ac1174fd40ff958bf01ea7113d6"
+    },
+    {
+      "bytes": 6545,
+      "path": "candidates/android-n452/sealing.py",
+      "role": "changed",
+      "sha256": "f4727045d53b6cb7816359392f04553d149e40d528923c85fa9578393c90c566"
+    },
+    {
+      "bytes": 4384,
+      "path": "candidates/android-n452/mount_contract.py",
+      "role": "changed",
+      "sha256": "1fd0e65618f572916ea774f819657fd0c6940cc96bae50a4f1af6cc433e1053b"
+    },
+    {
+      "bytes": 6227,
+      "path": "candidates/android-n452/semantics.py",
+      "role": "unchanged replay dependency",
+      "sha256": "15964facdbc4e665414819c1e55b05940ff36a116e40aa96657e227eca1de940"
+    },
+    {
+      "bytes": 8276,
+      "path": "candidates/android-n452/seal_exec.py",
+      "role": "changed",
+      "sha256": "89252d5fba038341242c4fdfee425f70043db346559dc076b96daadf00c6ba99"
+    },
+    {
+      "bytes": 53542,
+      "path": "tests/test-android-envelope-n452.py",
+      "role": "changed",
+      "sha256": "b69f8b8aa49e472bccdd87e841a2a6ea8b7f5656ec7c52361648527f4666d2e4"
+    },
+    {
+      "bytes": 14964,
+      "path": "docs/android-envelope-n452.md",
+      "role": "changed",
+      "sha256": "e756414131f328e1e1b185f0f4f6e5ccac5ccdabed54177c8d9983dbe7103ce7"
+    },
+    {
+      "bytes": 5000,
+      "path": "docs/android-envelope-source-repair-5fd898e5/README.md",
+      "role": "unchanged replay dependency",
+      "sha256": "bf009bd34223ebe792b41843ae23317bc8a76ec2a9fdcf07b4707d499447e27a"
+    },
+    {
+      "bytes": 584,
+      "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.json",
+      "role": "unchanged replay dependency",
+      "sha256": "52418fcc3cb52b968a18fb37ab4a673f7f1d0e31a1a887902f64bc01e983b297"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.stdout.txt",
+      "role": "unchanged replay dependency",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 142,
+      "path": "docs/android-envelope-source-repair-5fd898e5/attempt-01.stderr.txt",
+      "role": "unchanged replay dependency",
+      "sha256": "8b6cf5f75af450b0824a40a454b96031c986a0c232b83a0ea40d88d33264610b"
+    },
+    {
+      "bytes": 258,
+      "path": "candidates/android-n452/avd-config.ini",
+      "role": "unchanged replay dependency",
+      "sha256": "275008046913944003e1d284f0b1c25c4b03dcfba0c20426b2dd1e639e27e3b0"
+    },
+    {
+      "bytes": 145338,
+      "path": "scripts/kandev-test-worker.py",
+      "role": "unchanged replay dependency",
+      "sha256": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
+    },
+    {
+      "bytes": 6075,
+      "path": "scripts/kandev-android-envelope-policy.py",
+      "role": "unchanged replay dependency",
+      "sha256": "d8e3f127d543ed396ff01063e4b675fb6f67019e3c253a485eb6ea7123c2968c"
+    },
+    {
+      "bytes": 4945,
+      "path": "docs/android-envelope-source-repair-8d5088ad/README.md",
+      "role": "changed",
+      "sha256": "cbcb146624d16ae34bcfe477ebda226508a4635f090a6fa426cbf4b5860eae8a"
+    },
+    {
+      "bytes": 502,
+      "path": "docs/android-envelope-source-repair-8d5088ad/attempt-01.json",
+      "role": "changed",
+      "sha256": "617f589843c22f6bd4fb37c1a211980b095c587a157d64bef2dc4f04e214bc39"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/android-envelope-source-repair-8d5088ad/attempt-01.stdout.txt",
+      "role": "changed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 152,
+      "path": "docs/android-envelope-source-repair-8d5088ad/attempt-01.stderr.txt",
+      "role": "changed",
+      "sha256": "e731b38222776bf466822ccd8b2d51b908a6a7750e90c8d9d401182ad03fed71"
+    }
+  ],
+  "old_source_replay_sha256": "ea084b4e90cfc2fa038c6ae035fe038c055d2eb39ae4f21f3ecffb3c78b8bab8",
+  "postcommit_identity_sidecar": "docs/android-compat-n471.identity.json; separate SHA256 returned after commit; excluded to avoid self-reference",
+  "product_source_checkout_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "proposal_path": "docs/android-compat-n471.md",
+  "proposal_sha256": "0ce35924d6ef4e17c4b549157458a60f33efae80690be655c680c62cf7fdd688",
+  "public_default": "Unconditional MissingBoundary before any reservation; no provider or token interface",
+  "request_id": "1a733769-a934-4553-9b25-1eff02354139",
+  "runtime_attested": false,
+  "self_hash_returned_separately": true,
+  "status": "DRAFT_PARTIAL_DEFAULT_REFUSAL",
+  "stopped_branches": [
+    "Trusted per-job joint host/OCI kernel/resource/free-space collector and Root admission integration",
+    "Exclusive job-directory/original producer/FD-to-input custody and authenticated ledger release",
+    "Actual SDK/fixed-query bridge, factory baseline and guest lifecycle supervision",
+    "Actual material verification/build/source-to-publisher binding"
+  ],
+  "tests": [
+    {
+      "SDK_or_engine_executed": false,
+      "attempt": 1,
+      "authored_stdlib_child_mechanics_only": true,
+      "command": [
+        "timeout",
+        "60s",
+        "python3",
+        "-I",
+        "-B",
+        "tests/test-android-compat-n471.py"
+      ],
+      "edit_to_run_reason": "Initial new DRAFT implementation; first combined new+legacy suite",
+      "elapsed_ns": 1174535083,
+      "exit_code": 0,
+      "output_limit_bytes": 262144,
+      "stderr_bytes": 194,
+      "stderr_sha256": "4e0a8d748df73f8916b00aeaa5b14893bbbf6d2a696414d211b05a77ef2a903d",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "synthetic_only": true,
+      "termination_reason": null
+    },
+    {
+      "SDK_or_engine_executed": false,
+      "attempt": 2,
+      "authored_stdlib_child_mechanics_only": true,
+      "command": [
+        "timeout",
+        "60s",
+        "python3",
+        "-I",
+        "-B",
+        "tests/test-android-compat-n471.py"
+      ],
+      "edit_to_run_reason": "Complete preserved audio/GPU flags; reject factory bool/int alias and unreviewed baseline fields; reject duplicate plane identity; add FD and expired-cancel/missing-counter regressions. Attempt1 retained.",
+      "elapsed_ns": 1246999794,
+      "exit_code": 0,
+      "output_limit_bytes": 262144,
+      "stderr_bytes": 200,
+      "stderr_sha256": "792f26352e72f3737dab6f88f5fcb2685a57f403e4d35daecdd5ec8e569e8525",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "synthetic_only": true,
+      "termination_reason": null
+    }
+  ],
+  "unchanged_legacy_tests": 53,
+  "unresolved_material_and_proof_fields_remain_null": true
+}

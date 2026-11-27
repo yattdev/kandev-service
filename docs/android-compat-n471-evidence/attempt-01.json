@@ -1,0 +1,23 @@
+{
+  "SDK_or_engine_executed": false,
+  "attempt": 1,
+  "authored_stdlib_child_mechanics_only": true,
+  "command": [
+    "timeout",
+    "60s",
+    "python3",
+    "-I",
+    "-B",
+    "tests/test-android-compat-n471.py"
+  ],
+  "edit_to_run_reason": "Initial new DRAFT implementation; first combined new+legacy suite",
+  "elapsed_ns": 1174535083,
+  "exit_code": 0,
+  "output_limit_bytes": 262144,
+  "stderr_bytes": 194,
+  "stderr_sha256": "4e0a8d748df73f8916b00aeaa5b14893bbbf6d2a696414d211b05a77ef2a903d",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "synthetic_only": true,
+  "termination_reason": null
+}
