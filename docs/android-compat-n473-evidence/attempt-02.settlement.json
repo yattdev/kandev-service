@@ -1,0 +1,624 @@
+{
+  "children_settlement": "OBSERVED_WAITS_COMPLETE",
+  "created_handles": 19,
+  "events": [
+    {
+      "argv_kind": "refusal-cli:contract.py",
+      "argv_sha256": "e5f1caa56d87092aae165d9599018f9763ad09afc36a4991816e59fcb107c963",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-1",
+      "kind": "refusal-cli:contract.py",
+      "monotonic_ns": 1856235521322660,
+      "pgid": 5,
+      "pid": 5,
+      "start_new_session": true
+    },
+    {
+      "event": "wait",
+      "handle": "fixture-1",
+      "monotonic_ns": 1856235551812357,
+      "observed_via": "original_Popen.communicate",
+      "pid": 5,
+      "returncode": 1
+    },
+    {
+      "argv_kind": "refusal-cli:accounting.py",
+      "argv_sha256": "75804f0741471f684763f04b539c80a60893b912c43710c8fc813fb0098b245e",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-2",
+      "kind": "refusal-cli:accounting.py",
+      "monotonic_ns": 1856235552770719,
+      "pgid": 6,
+      "pid": 6,
+      "start_new_session": true
+    },
+    {
+      "event": "wait",
+      "handle": "fixture-2",
+      "monotonic_ns": 1856235591144457,
+      "observed_via": "original_Popen.communicate",
+      "pid": 6,
+      "returncode": 1
+    },
+    {
+      "argv_kind": "refusal-cli:pipeline.py",
+      "argv_sha256": "9d306eff9ca56089865707125dab270755aac62146a8a5880db53d774bbea104",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-3",
+      "kind": "refusal-cli:pipeline.py",
+      "monotonic_ns": 1856235591971550,
+      "pgid": 7,
+      "pid": 7,
+      "start_new_session": true
+    },
+    {
+      "event": "wait",
+      "handle": "fixture-3",
+      "monotonic_ns": 1856235640108314,
+      "observed_via": "original_Popen.communicate",
+      "pid": 7,
+      "returncode": 1
+    },
+    {
+      "argv_kind": "refusal-cli:candidate.py",
+      "argv_sha256": "0a83bb3b8d3396e3e35eea9c3ff2effedeef4b81f731d8b196bb942e3e02c27d",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-4",
+      "kind": "refusal-cli:candidate.py",
+      "monotonic_ns": 1856235640859808,
+      "pgid": 8,
+      "pid": 8,
+      "start_new_session": true
+    },
+    {
+      "event": "wait",
+      "handle": "fixture-4",
+      "monotonic_ns": 1856235687531145,
+      "observed_via": "original_Popen.communicate",
+      "pid": 8,
+      "returncode": 1
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-1",
+      "monotonic_ns": 1856235687615984,
+      "observed_via": "original_Popen.wait",
+      "pid": 5,
+      "returncode": 1
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-2",
+      "monotonic_ns": 1856235687637564,
+      "observed_via": "original_Popen.wait",
+      "pid": 6,
+      "returncode": 1
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-3",
+      "monotonic_ns": 1856235687652244,
+      "observed_via": "original_Popen.wait",
+      "pid": 7,
+      "returncode": 1
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-4",
+      "monotonic_ns": 1856235687665354,
+      "observed_via": "original_Popen.wait",
+      "pid": 8,
+      "returncode": 1
+    },
+    {
+      "children": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235687680154,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-5",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856235694372636,
+      "pgid": 9,
+      "pid": 9,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-5",
+      "monotonic_ns": 1856235695702335,
+      "observed_via": "original_Popen.wait",
+      "pid": 9,
+      "returncode": -9
+    },
+    {
+      "children": [
+        9
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235695748974,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-6",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856235700268175,
+      "pgid": 10,
+      "pid": 10,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-6",
+      "monotonic_ns": 1856235731816203,
+      "observed_via": "original_Popen.wait",
+      "pid": 10,
+      "returncode": 0
+    },
+    {
+      "children": [
+        10
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235731907122,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-7",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856235736174055,
+      "pgid": 11,
+      "pid": 11,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-7",
+      "monotonic_ns": 1856235737394345,
+      "observed_via": "original_Popen.wait",
+      "pid": 11,
+      "returncode": -9
+    },
+    {
+      "children": [
+        11
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235737434124,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-8",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856235741552549,
+      "pgid": 12,
+      "pid": 12,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-8",
+      "monotonic_ns": 1856235773170986,
+      "observed_via": "original_Popen.wait",
+      "pid": 12,
+      "returncode": 0
+    },
+    {
+      "children": [
+        12
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235773230395,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-9",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856235777547968,
+      "pgid": 13,
+      "pid": 13,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-9",
+      "monotonic_ns": 1856235809241294,
+      "observed_via": "original_Popen.wait",
+      "pid": 13,
+      "returncode": 0
+    },
+    {
+      "children": [
+        13
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235809320273,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-10",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856235813442438,
+      "pgid": 14,
+      "pid": 14,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-10",
+      "monotonic_ns": 1856235845887668,
+      "observed_via": "original_Popen.wait",
+      "pid": 14,
+      "returncode": 0
+    },
+    {
+      "children": [
+        14
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235845983407,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-11",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856235852923467,
+      "pgid": 15,
+      "pid": 15,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-11",
+      "monotonic_ns": 1856235884637103,
+      "observed_via": "original_Popen.wait",
+      "pid": 15,
+      "returncode": 0
+    },
+    {
+      "children": [
+        15
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235884746743,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-12",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856235891460565,
+      "pgid": 16,
+      "pid": 16,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-12",
+      "monotonic_ns": 1856235923211260,
+      "observed_via": "original_Popen.wait",
+      "pid": 16,
+      "returncode": 0
+    },
+    {
+      "children": [
+        16
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856235923365739,
+      "settled": true
+    },
+    {
+      "children": [],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236414667608,
+      "settled": true
+    },
+    {
+      "children": [],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236414693197,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-13",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856236418660663,
+      "pgid": 17,
+      "pid": 17,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-13",
+      "monotonic_ns": 1856236434309948,
+      "observed_via": "original_Popen.wait",
+      "pid": 17,
+      "returncode": 0
+    },
+    {
+      "children": [
+        17
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236434416937,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-14",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856236439810501,
+      "pgid": 18,
+      "pid": 18,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-14",
+      "monotonic_ns": 1856236471724325,
+      "observed_via": "original_Popen.wait",
+      "pid": 18,
+      "returncode": 0
+    },
+    {
+      "children": [
+        18
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236471806734,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-15",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856236473090363,
+      "pgid": 19,
+      "pid": 19,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-15",
+      "monotonic_ns": 1856236505010168,
+      "observed_via": "original_Popen.wait",
+      "pid": 19,
+      "returncode": 0
+    },
+    {
+      "children": [
+        19
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236505128767,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-16",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856236506089198,
+      "pgid": 20,
+      "pid": 20,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-16",
+      "monotonic_ns": 1856236537749655,
+      "observed_via": "original_Popen.wait",
+      "pid": 20,
+      "returncode": 0
+    },
+    {
+      "children": [
+        20
+      ],
+      "errors": [
+        "resource:OSError"
+      ],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236537898404,
+      "settled": false
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-17",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856236539034754,
+      "pgid": 21,
+      "pid": 21,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-17",
+      "monotonic_ns": 1856236570567102,
+      "observed_via": "original_Popen.wait",
+      "pid": 21,
+      "returncode": 0
+    },
+    {
+      "children": [
+        21
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236570680801,
+      "settled": true
+    },
+    {
+      "children": [],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236571457444,
+      "settled": true
+    },
+    {
+      "children": [],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236571487074,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-18",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856236576460231,
+      "pgid": 22,
+      "pid": 22,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-18",
+      "monotonic_ns": 1856236608475854,
+      "observed_via": "original_Popen.wait",
+      "pid": 22,
+      "returncode": 0
+    },
+    {
+      "children": [
+        22
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236608580893,
+      "settled": true
+    },
+    {
+      "argv_kind": "waiting-stdin",
+      "argv_sha256": "cb2a6aa437d063aba3c65c81f6fffb2831b99fb60a87b44ee1f440b9b4453d64",
+      "event": "created",
+      "executable_name": "python3",
+      "handle": "fixture-19",
+      "kind": "waiting-stdin",
+      "monotonic_ns": 1856236610111260,
+      "pgid": 23,
+      "pid": 23,
+      "start_new_session": true
+    },
+    {
+      "custody_grant": false,
+      "event": "wait",
+      "handle": "fixture-19",
+      "monotonic_ns": 1856236642030935,
+      "observed_via": "original_Popen.wait",
+      "pid": 23,
+      "returncode": 0
+    },
+    {
+      "children": [
+        23
+      ],
+      "errors": [],
+      "event": "fixture_cleanup",
+      "monotonic_ns": 1856236642109434,
+      "settled": true
+    }
+  ],
+  "handles_with_observed_wait": 19,
+  "journal_error": null,
+  "pidfd_custody_replaced_by_Popen_cleanup": false,
+  "raw_journal_retained_privately": true,
+  "raw_journal_sha256": "beec60936950c3892b732aecd5b30106b253d4a3c67a6bf93ff54b2a198973ae",
+  "runtime_attested": false,
+  "scope": "EXACT_NEW_AUTHORED_FIXTURES_ONLY",
+  "source_receipt_prior_root_children": "UNSETTLED_NOT_QUERIED",
+  "suite_original_Popen_observed_wait": 0,
+  "unsettled_handles": []
+}

@@ -1,0 +1,138 @@
+{
+  "a283_evidence_manifest_sha256": "19169af57cd854dae76a27618d65a2368d1195a7a210a6028322bafa3ac3630f",
+  "a283_source_evidence_unchanged": true,
+  "all65_intake_members_unchanged": true,
+  "all_prior100_scenario_method_intentions_retained": true,
+  "base_commit": "07736525dad72064704b08ef6e4ce8447b363cf3",
+  "both_checkouts_inspected": true,
+  "checks": {
+    "AST": "PASS",
+    "all_prior_tests_present": "PASS",
+    "exact_new_fixture_handle_and_observed_wait_journals": "PASS",
+    "no_common_worker_or_legacy_policy_change": true,
+    "per_run_output_and_clock_bounds": "PASS",
+    "source_and_frozen_evidence_hashes": "PASS",
+    "unconditional_MissingBoundary_and_no_native_binding_preserved": true
+  },
+  "doc": {
+    "bytes": 11489,
+    "path": "docs/android-compat-n473.md",
+    "sha256": "070159993bb0d6f42424a7add3a18ba57e0e708479c899947ecab2002ae836cb"
+  },
+  "final_test_count": 109,
+  "frozen_intakes": [
+    {
+      "alias": "frozen-intake-1",
+      "manifest_sha256": "616ef4c4c3e5f4383970d3941c3477ab09dd86c616a0f6eb4b1ac47feb2058ab",
+      "members_verified": 9
+    },
+    {
+      "alias": "frozen-intake-2",
+      "manifest_sha256": "318a52a12a796cce44993b01e41f4be1ed4796b717a55a3892985f24b9c7f99e",
+      "members_verified": 12
+    },
+    {
+      "alias": "frozen-intake-3",
+      "manifest_sha256": "fb7056732e927a2ec1f997410c4901a765a2c8e940f88a4d515bb58e7281acdb",
+      "members_verified": 28
+    },
+    {
+      "alias": "frozen-intake-4",
+      "manifest_sha256": "9eb29d094e4e99895ce3d2aa1d1224e84e4e7564c89a73572d655666f4f9f606",
+      "members_verified": 16
+    }
+  ],
+  "launch_authorized": false,
+  "legacy22_source_closure_unchanged": true,
+  "legacy_replay_sha256": "ea084b4e90cfc2fa038c6ae035fe038c055d2eb39ae4f21f3ecffb3c78b8bab8",
+  "native_execution": "UNADMITTED",
+  "new_exception_path_tests": 9,
+  "new_identity_sidecar": "docs/android-compat-n473.identity.json; post-commit public objects, independently hashed",
+  "new_owner_fixture_settlements": [
+    {
+      "all19_have_observed_wait": true,
+      "attempt": 1,
+      "created_handles": 19,
+      "prior_root_children": "UNSETTLED_NOT_QUERIED",
+      "settlement_sha256": "d3bf6b3409f8f9a94c1545139bd55efecb60b4ac266027bdeb6e595588650af5",
+      "suite_wait": 0
+    },
+    {
+      "all19_have_observed_wait": true,
+      "attempt": 2,
+      "created_handles": 19,
+      "prior_root_children": "UNSETTLED_NOT_QUERIED",
+      "settlement_sha256": "58faff5b1b43fa1194d34e1abe59ae0ee3be33809298b0fffb8335f877e389a1",
+      "suite_wait": 0
+    }
+  ],
+  "no_native_or_material_operation": true,
+  "old_N471_owner_receipts_unchanged": true,
+  "old_identity_sha256": "c01257ffd4b3583a8c4c9315ad72ee4c68b892a9d46f105df13f1acf99478eba",
+  "old_replay_sha256": "c3893f8e00e9323aa64f3e5c98db841b4e4edd2a06a7bc2e95a29d281be65b27",
+  "original_N450_rejection_preserved": true,
+  "original_caller_pidfd_cause": "UNKNOWN; no interpreter/guard alteration",
+  "original_recipient_history": {
+    "path": "docs/android-compat-n473-evidence/recipient-failure-history.json",
+    "sha256": "704d6f92e6c9c83d7462e66d0cd16db302e78327727f1353078c1fc1802dcdfe",
+    "source": "user supplied, not rereplayed"
+  },
+  "original_recipient_settlement": "UNSETTLED",
+  "original_record_audit": "Not performed: no scoped execution/child record reader or exact session/execution incarnation handle; no runtime query/census/cleanup attempted",
+  "product_source_checkout_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "record_custodian": "Original caller provider exec-tool execution/child-registration supervisor; outer Kandev agent-process waits insufficient",
+  "request_id": "f869a4f7-9e22-4fde-8e4a-b86c97c05059",
+  "runtime_attested": false,
+  "scope": "TARGETED_SOURCE_AND_OWN_SYNTHETIC_SETTLEMENT_REPAIR",
+  "self_hash_returned_separately": true,
+  "source_disposition": "Missing/unsupported pidfd precondition before allocation; owned child/FD cleanup before fallible setup; no policy/API bypass",
+  "test_invocations": 2,
+  "tests": [
+    {
+      "attempt": 1,
+      "combined_output_limit": 262144,
+      "deadline_seconds": 60,
+      "elapsed_ns": 1479154123,
+      "exit_code": 0,
+      "interpreter": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "native_execution": "UNADMITTED",
+      "pidfd_open_present": true,
+      "pidfd_send_signal_present": true,
+      "reason": "Initial N473 targeted prerequisite and exception-path correction; new owned-handle settlement supervisor; original recipient replay not repeated",
+      "settlement_sha256": "d3bf6b3409f8f9a94c1545139bd55efecb60b4ac266027bdeb6e595588650af5",
+      "started_utc": "2026-11-27T00:54:38.355986+00:00",
+      "status": "SUITE_FINISHED",
+      "stderr_bytes": 209,
+      "stderr_sha256": "eb195fa8f08d1d9758fdf8b7aaec572a8663e7234bb4526e72009da011e283d9",
+      "stdout_bytes": 200,
+      "stdout_sha256": "9088fff422bde601f38acef41b027ffb6698c8ddd4d787365962cc6c43ead482",
+      "suite_child_created": true,
+      "suite_pgid": 3,
+      "suite_pid": 3,
+      "termination_reason": null
+    },
+    {
+      "attempt": 2,
+      "combined_output_limit": 262144,
+      "deadline_seconds": 60,
+      "elapsed_ns": 1766872736,
+      "exit_code": 0,
+      "interpreter": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "native_execution": "UNADMITTED",
+      "pidfd_open_present": true,
+      "pidfd_send_signal_present": true,
+      "reason": "Tighten outer suite deadline: active TERM at50s, KILL after3s, pipe cutoff55s, bounded original-Popen cleanup before59s; close both captured pipes independently. Attempt01 retained.",
+      "settlement_sha256": "58faff5b1b43fa1194d34e1abe59ae0ee3be33809298b0fffb8335f877e389a1",
+      "started_utc": "2026-11-27T00:56:11.248711+00:00",
+      "status": "SUITE_FINISHED",
+      "stderr_bytes": 209,
+      "stderr_sha256": "88c3fe7de3a9ec65c3d8eebc85da419aa0d0c981ad604529877227807fe22fa5",
+      "stdout_bytes": 200,
+      "stdout_sha256": "9088fff422bde601f38acef41b027ffb6698c8ddd4d787365962cc6c43ead482",
+      "suite_child_created": true,
+      "suite_pgid": 4,
+      "suite_pid": 4,
+      "termination_reason": null
+    }
+  ]
+}

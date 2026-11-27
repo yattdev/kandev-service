@@ -1,0 +1,35 @@
+{
+  "amended_source_review_sha256": "38f5c935553c542123af77454bec6191704708055f17bb374d63ae69cfcb334d",
+  "candidate_base": "07736525dad72064704b08ef6e4ce8447b363cf3",
+  "cleanup_addendum_sha256": "954b2ea2ff29d9ea9d4258dc140d724103f24e5a6b6a13e2170252d5fe626025",
+  "command": [
+    "timeout",
+    "60s",
+    "python3",
+    "-I",
+    "-B",
+    "tests/test-android-compat-n471.py"
+  ],
+  "elapsed_ns": 996144958,
+  "errors": 8,
+  "exit_code": 1,
+  "failures": 0,
+  "no_original_child_cleanup_or_claim": true,
+  "optional_existing_record_audit": "NOT_PERFORMED: no callable exact execution/child-record reader and no original session/execution-incarnation handle supplied. No generic process/task/registry lookup attempted.",
+  "original_descendant_settlement": "UNSETTLED",
+  "record_custodian": "Original caller provider exec-tool execution/child-registration supervisor; instance execution-record owner must supply exact session/execution-incarnation/retained Popen-or-pidfd wait evidence. Kandev agentctl process.Manager owns outer agent waits, which alone cannot prove this tool child settlement.",
+  "replay_sha256": "c3893f8e00e9323aa64f3e5c98db841b4e4edd2a06a7bc2e95a29d281be65b27",
+  "reported_interpreter": "Python3.12.3/Clang17/linux; os.pidfd_open absent; cause UNKNOWN",
+  "reported_interval_utc": [
+    "2026-11-27T00:42:01Z",
+    "2026-11-27T00:42:28Z"
+  ],
+  "source": "USER_SUPPLIED_RECIPIENT_EVIDENCE_NOT_REEXECUTED_OR_DIRECTLY_OBSERVED_HERE",
+  "source_fix_independent_of_this_unsettled_branch": true,
+  "stderr_bytes": 6707,
+  "stderr_sha256": "695c4fca6d391c7639b5479b5312d40217a08ce15e2ff58c792efa7a0604fb1c",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_count": 100,
+  "unsupported_children_reaped_claim": "WITHDRAWN_NOT_REINSTATED"
+}

@@ -1,0 +1,23 @@
+{
+  "attempt": 2,
+  "combined_output_limit": 262144,
+  "deadline_seconds": 60,
+  "elapsed_ns": 1766872736,
+  "exit_code": 0,
+  "interpreter": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "native_execution": "UNADMITTED",
+  "pidfd_open_present": true,
+  "pidfd_send_signal_present": true,
+  "reason": "Tighten outer suite deadline: active TERM at50s, KILL after3s, pipe cutoff55s, bounded original-Popen cleanup before59s; close both captured pipes independently. Attempt01 retained.",
+  "settlement_sha256": "58faff5b1b43fa1194d34e1abe59ae0ee3be33809298b0fffb8335f877e389a1",
+  "started_utc": "2026-11-27T00:56:11.248711+00:00",
+  "status": "SUITE_FINISHED",
+  "stderr_bytes": 209,
+  "stderr_sha256": "88c3fe7de3a9ec65c3d8eebc85da419aa0d0c981ad604529877227807fe22fa5",
+  "stdout_bytes": 200,
+  "stdout_sha256": "9088fff422bde601f38acef41b027ffb6698c8ddd4d787365962cc6c43ead482",
+  "suite_child_created": true,
+  "suite_pgid": 4,
+  "suite_pid": 4,
+  "termination_reason": null
+}

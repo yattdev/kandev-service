@@ -1,5 +1,6 @@
 """Bounded v2 serialized copy/transport mechanics; no CLI or native binding."""
 import hashlib
+import errno
 import json
 import os
 from pathlib import Path
@@ -111,20 +112,61 @@ def identity(info):
             info.st_ctime_ns, info.st_nlink, info.st_uid, info.st_gid)
 
 
+def require_pidfd_apis():
+    for obj, name in ((os, "pidfd_open"), (signal, "pidfd_send_signal"),
+                      (os, "set_inheritable"), (select, "poll")):
+        if not callable(getattr(obj, name, None)):
+            raise C["MissingBoundary"]("PIDFD_PREREQUISITE_MISSING_API:" + name)
+
+
+def require_pidfd_capability():
+    """Own-process probe BEFORE any fixture child; never repair/expose an API."""
+    require_pidfd_apis()
+    fd = None
+    problem = None
+    try:
+        fd = os.pidfd_open(os.getpid())
+        os.set_inheritable(fd, False)
+        signal.pidfd_send_signal(fd, 0)
+    except OSError as exc:
+        problem = "PIDFD_PREREQUISITE_ERRNO:" + str(exc.errno)
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError as exc:
+                problem = "PIDFD_PREREQUISITE_CLOSE_UNSETTLED:" + str(exc.errno)
+    if problem:
+        raise C["MissingBoundary"](problem)
+    return None  # This is a prerequisite, never native admission evidence.
+
+
 class Producer:
-    """Exact Popen+pidfd mechanics; never constructible from a JSON proof."""
-    def __init__(self, process):
-        require(type(process) is subprocess.Popen, "producer_object")
-        self.process = process
-        self.pidfd = os.pidfd_open(process.pid)
-        os.set_inheritable(self.pidfd, False)
+    """Exact Popen+pidfd mechanics; cleanup owner registered before FD open."""
+    def __init__(self, process, register_cleanup):
+        require(type(process) is subprocess.Popen and callable(register_cleanup), "producer_object")
+        self.process, self.pidfd = process, None
+        register_cleanup(self.close)
+        require_pidfd_apis()
+        try:
+            self.pidfd = os.pidfd_open(process.pid)
+            os.set_inheritable(self.pidfd, False)
+        except BaseException as exc:
+            try:
+                self.close()
+            except BaseException as cleanup_exc:
+                exc.add_note("producer close unsettled: " + type(cleanup_exc).__name__)
+            if isinstance(exc, OSError):
+                raise C["MissingBoundary"]("PIDFD_CHILD_INITIALIZATION_ERRNO:" + str(exc.errno)) from exc
+            raise
 
     def stopped(self):
+        require(self.pidfd is not None, "producer_uninitialized")
         poll = select.poll(); poll.register(self.pidfd, select.POLLIN)
         return bool(poll.poll(0)) and self.process.poll() == 0
 
     def cancel(self, end_ns):
-        require(type(end_ns) is int, "cancel_deadline")
+        require(type(end_ns) is int and self.pidfd is not None, "cancel_deadline_or_handle")
         if not self.stopped():
             try:
                 signal.pidfd_send_signal(self.pidfd, signal.SIGKILL)
@@ -138,7 +180,11 @@ class Producer:
         return self.process.poll() is not None and time.monotonic_ns() <= end_ns
 
     def close(self):
-        os.close(self.pidfd)
+        if self.pidfd is not None:
+            fd, self.pidfd = self.pidfd, None
+            # Never blindly retry close after an OS error: fd reuse may have
+            # occurred. Report uncertainty; the independent owner still waits.
+            os.close(fd)
 
 
 class SealedArchive:
@@ -148,11 +194,13 @@ class SealedArchive:
     before live use. Python arguments and hashes cannot establish that boundary.
     The dispatcher refuses all live use; fixtures own their private directories.
     """
-    def __init__(self, directory, expected_digest):
+    def __init__(self, directory, expected_digest, register_cleanup):
+        require(callable(register_cleanup), "archive_cleanup_owner")
+        self.dirfd, self.fd = None, None
+        register_cleanup(self.close)
         C["pin"](expected_digest)
-        self.dirfd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
-        self.fd = None
         try:
+            self.dirfd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
             parent = os.fstat(self.dirfd)
             require(parent.st_uid == os.getuid() and stat.S_IMODE(parent.st_mode) == 0o700, "archive_parent")
             self.parent = (parent.st_dev, parent.st_ino, parent.st_uid, parent.st_mode)
@@ -167,8 +215,12 @@ class SealedArchive:
                 if not b: break
                 h.update(b)
             require(h.hexdigest() == expected_digest and identity(os.fstat(self.fd)) == self.expected, "archive_digest_drift")
-        except BaseException:
-            self.close(); raise
+        except BaseException as exc:
+            try:
+                self.close()
+            except BaseException as cleanup_exc:
+                exc.add_note("archive close unsettled: " + type(cleanup_exc).__name__)
+            raise
 
     def dispose_mechanical(self, producer):
         require(type(producer) is Producer and producer.stopped(), "producer_not_stopped")
@@ -188,10 +240,17 @@ class SealedArchive:
         raise C["Rejected"]("archive_replaced_unsettled")
 
     def close(self):
-        if self.fd is not None:
-            os.close(self.fd); self.fd = None
-        if getattr(self, "dirfd", None) is not None:
-            os.close(self.dirfd); self.dirfd = None
+        errors = []
+        for name in ("fd", "dirfd"):
+            fd = getattr(self, name, None)
+            if fd is not None:
+                setattr(self, name, None)
+                try:
+                    os.close(fd)
+                except OSError as exc:
+                    errors.append((name, exc.errno))
+        if errors:
+            raise C["Rejected"]("archive_close_unsettled:" + repr(errors))
 
 
 if __name__ == "__main__":

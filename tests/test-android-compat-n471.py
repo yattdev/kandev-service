@@ -12,6 +12,9 @@ import tempfile
 import time
 import unittest
 import uuid
+import errno
+import signal
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 NEW = ROOT / "candidates/android-compat-n471"
@@ -20,6 +23,7 @@ A = runpy.run_path(str(NEW / "accounting.py"))
 P = runpy.run_path(str(NEW / "pipeline.py"))
 D = runpy.run_path(str(NEW / "candidate.py"))
 W = runpy.run_path(str(ROOT / "scripts/kandev-test-worker.py"))
+F = runpy.run_path(str(ROOT / "tests/compat_fixture_support.py"))
 MIB, GIB = 1024**2, 1024**3
 APK = b"authored-inert-no-app-fixture"
 SHA = hashlib.sha256(APK).hexdigest()
@@ -109,9 +113,10 @@ class ContractTests(unittest.TestCase):
             D["dispatch"]({"selected_path":lambda *a,**k:None},lambda:{"owner":next(seq)},raw([C["ACTION"],"--source-manifest","control.json"]),None,None,SHA,v,v["sources"])
 
     def test_every_CLI_default_refuses(self):
+        resources=F["Fixtures"](P);self.addCleanup(resources.close)
         for name in ("contract.py","accounting.py","pipeline.py","candidate.py"):
-            r=subprocess.run([sys.executable,"-I","-B",str(NEW/name)],capture_output=True,timeout=3)
-            self.assertNotEqual(r.returncode,0);self.assertIn(b"UNADMITTED",r.stderr)
+            code,out,err=resources.run_refusal_cli(name)
+            self.assertNotEqual(code,0);self.assertIn(b"UNADMITTED",err)
 
 
 class AccountingTests(unittest.TestCase):
@@ -289,15 +294,12 @@ class PipelineTests(unittest.TestCase):
 class DispositionTests(unittest.TestCase):
     def setUp(self):
         self.f=Fixture(self);self.custody,_=self.f.copy()
-        # Authored stdlib-only child, waiting on its own input; not a workload.
-        self.child=subprocess.Popen([sys.executable,"-I","-B","-c","import sys; sys.stdin.buffer.read(1)"],stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,close_fds=True)
-        self.producer=P["Producer"](self.child)
-        self.artifact=P["SealedArchive"](self.f.job,self.custody["sha256"])
-        self.addCleanup(self.finish)
-    def finish(self):
-        if self.child.stdin and not self.child.stdin.closed:self.child.stdin.close()
-        if self.child.poll() is None:self.child.kill()
-        self.child.wait(timeout=2);self.artifact.close();self.producer.close()
+        self.resources=F["Fixtures"](P)
+        # Registered BEFORE every child/FD/Producer/archive allocation.
+        self.addCleanup(self.resources.close)
+        self.child=self.resources.spawn_waiter()
+        self.producer=self.resources.producer(self.child)
+        self.artifact=self.resources.archive(self.f.job,self.custody["sha256"])
     def stop(self):
         self.child.stdin.write(b"x");self.child.stdin.close();self.child.wait(timeout=2)
     def test_real_child_pidfd_stopped_and_exact_inode_disposition(self):
@@ -317,7 +319,7 @@ class DispositionTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.artifact.dispose_mechanical(self.producer)
     def test_symlink_parent_or_archive_refuses(self):
         self.artifact.close();self.f.archive.unlink();self.f.archive.symlink_to(self.f.root/self.f.member)
-        with self.assertRaises((ValueError,OSError)):P["SealedArchive"](self.f.job,self.custody["sha256"])
+        with self.assertRaises((ValueError,OSError)):self.resources.archive(self.f.job,self.custody["sha256"])
     def test_all_owned_descriptors_close_on_exec(self):
         self.assertFalse(os.get_inheritable(self.producer.pidfd))
         self.assertFalse(os.get_inheritable(self.artifact.fd))
@@ -329,6 +331,91 @@ class DispositionTests(unittest.TestCase):
     def test_actual_child_cancellation_uses_exact_pidfd(self):
         self.assertTrue(self.producer.cancel(time.monotonic_ns()+2_000_000_000))
         self.assertIsNotNone(self.child.poll());self.assertTrue(self.f.archive.exists())
+
+
+class PrerequisiteAndCleanupTests(unittest.TestCase):
+    def resources(self):
+        r=F["Fixtures"](P);self.addCleanup(r.close);return r
+
+    def test_missing_api_refuses_before_Popen(self):
+        for obj,name in [(P["os"],"pidfd_open"),(P["signal"],"pidfd_send_signal")]:
+            r=self.resources()
+            with patch.object(obj,name,None),patch.object(subprocess,"Popen",side_effect=AssertionError("child allocated")):
+                with self.assertRaisesRegex(ValueError,"PIDFD_PREREQUISITE_MISSING_API"):r.spawn_waiter()
+            self.assertEqual(r.children,[])
+
+    def test_ENOSYS_EPERM_prerequisite_refuses_before_Popen(self):
+        for number in (errno.ENOSYS,errno.EPERM):
+            r=self.resources()
+            with patch.object(P["os"],"pidfd_open",side_effect=OSError(number,"injected prerequisite")),patch.object(subprocess,"Popen",side_effect=AssertionError("child allocated")):
+                with self.assertRaisesRegex(ValueError,"PIDFD_PREREQUISITE_ERRNO"):r.spawn_waiter()
+            self.assertEqual(r.children,[])
+
+    def test_child_pidfd_open_failure_waits_original_Popen(self):
+        r=self.resources();child=r.spawn_waiter()
+        with patch.object(P["os"],"pidfd_open",side_effect=OSError(errno.EPERM,"injected child open")):
+            with self.assertRaisesRegex(ValueError,"PIDFD_CHILD_INITIALIZATION_ERRNO"):r.producer(child)
+        r.close();self.assertEqual(child.returncode,0)
+        self.assertTrue(any(e.get("event")=="wait" and e.get("pid")==child.pid for e in F["EVENTS"]))
+
+    def test_set_inheritable_failure_closes_pidfd_and_waits_child(self):
+        r=self.resources();child=r.spawn_waiter();opened=[];real_open=os.pidfd_open
+        def opening(pid):
+            fd=real_open(pid);opened.append(fd);return fd
+        with patch.object(P["os"],"pidfd_open",side_effect=opening),patch.object(P["os"],"set_inheritable",side_effect=OSError(errno.EPERM,"injected inheritable")):
+            with self.assertRaisesRegex(ValueError,"PIDFD_CHILD_INITIALIZATION_ERRNO"):r.producer(child)
+        r.close();self.assertEqual(child.returncode,0)
+        for fd in opened:
+            with self.assertRaises(OSError):os.fstat(fd)
+
+    def test_archive_open_failure_closes_parent_and_waits_child(self):
+        f=Fixture(self);custody,_=f.copy();r=self.resources();child=r.spawn_waiter();r.producer(child)
+        real_open=os.open;parent_fds=[]
+        def opening(path,*args,**kwargs):
+            if path=="source.tar":raise OSError(errno.EPERM,"injected archive open")
+            fd=real_open(path,*args,**kwargs);parent_fds.append(fd);return fd
+        with patch.object(P["os"],"open",side_effect=opening):
+            with self.assertRaises(OSError):r.archive(f.job,custody["sha256"])
+        r.close();self.assertEqual(child.returncode,0)
+        for fd in parent_fds:
+            with self.assertRaises(OSError):os.fstat(fd)
+
+    def test_archive_validation_failure_after_both_FDs_has_no_leak(self):
+        f=Fixture(self);custody,_=f.copy();r=self.resources();child=r.spawn_waiter();r.producer(child)
+        os.chmod(f.archive,0o644);opened=[];real_open=os.open
+        def opening(*args,**kwargs):
+            fd=real_open(*args,**kwargs);opened.append(fd);return fd
+        with patch.object(P["os"],"open",side_effect=opening):
+            with self.assertRaisesRegex(ValueError,"archive_identity"):r.archive(f.job,custody["sha256"])
+        r.close();self.assertEqual(child.returncode,0)
+        for fd in opened:
+            with self.assertRaises(OSError):os.fstat(fd)
+
+    def test_one_close_error_never_skips_remaining_FD_or_child(self):
+        f=Fixture(self);custody,_=f.copy();r=self.resources();child=r.spawn_waiter();r.producer(child);a=r.archive(f.job,custody["sha256"])
+        first,second=a.fd,a.dirfd;real_close=os.close;closed=[]
+        def closing(fd):
+            real_close(fd);closed.append(fd)
+            if fd==first:raise OSError(errno.EIO,"injected after actual own FD close")
+        with patch.object(P["os"],"close",side_effect=closing):
+            with self.assertRaisesRegex(ValueError,"close_unsettled"):a.close()
+        self.assertIn(second,closed);r.close();self.assertEqual(child.returncode,0)
+        for fd in (first,second):
+            with self.assertRaises(OSError):os.fstat(fd)
+
+    def test_cleanup_callback_failure_does_not_skip_other_resources(self):
+        r=self.resources();child=r.spawn_waiter();calls=[]
+        r.register(lambda:calls.append("remaining"))
+        def fails():raise OSError(errno.EIO,"injected cleanup callback")
+        r.register(fails)
+        with self.assertRaisesRegex(RuntimeError,"cleanup_unsettled"):r.close()
+        self.assertEqual(calls,["remaining"]);self.assertEqual(child.returncode,0)
+
+    def test_closed_partial_objects_are_idempotent_no_success_token(self):
+        r=self.resources();child=r.spawn_waiter();producer=r.producer(child)
+        r.close();producer.close();self.assertEqual(child.returncode,0)
+        with self.assertRaisesRegex(ValueError,"uninitialized"):producer.stopped()
+        with self.assertRaisesRegex(ValueError,"cancel_deadline_or_handle"):producer.cancel(time.monotonic_ns())
 
 
 class Clock:
@@ -398,6 +485,7 @@ class SessionTests(unittest.TestCase):
 
 
 def load_tests(loader, standard, pattern):
+    P["require_pidfd_capability"]()  # No skip or capability monkeypatch.
     # Preserve the real old53 regressions, including JSON drift and nodev/noexec.
     old=runpy.run_path(str(ROOT/"tests/test-android-envelope-n452.py"))
     for value in old.values():
@@ -406,4 +494,26 @@ def load_tests(loader, standard, pattern):
     return standard
 
 
-if __name__=="__main__":unittest.main()
+if __name__=="__main__":
+    try:
+        P["require_pidfd_capability"]()
+    except Exception as exc:
+        print(json.dumps({"status":"INCOMPLETE_PREREQUISITE","reason":str(exc),"tests_run":0,"children_allocated":0}),file=sys.stderr)
+        raise SystemExit(78)
+    def cancelled(signum, frame):
+        raise KeyboardInterrupt("owned suite cancellation")
+    signal.signal(signal.SIGTERM,cancelled)
+    program=None;failure=None
+    try:
+        program=unittest.main(exit=False)
+    except BaseException as exc:
+        failure=type(exc).__name__
+    finally:
+        cleanup_errors=F["settle_all"]()
+    created={e["handle"] for e in F["EVENTS"] if e["event"]=="created"}
+    waited={e["handle"] for e in F["EVENTS"] if e["event"]=="wait"}
+    unsettled=created-waited
+    print(json.dumps({"synthetic_fixture_settlement":"OBSERVED_WAITS_COMPLETE" if not unsettled else "UNSETTLED",
+        "created":len(created),"observed_waits":len(created & waited),"unsettled":len(unsettled),
+        "suite_exception":failure,"final_cleanup_errors":cleanup_errors,"native_execution":"UNADMITTED"},sort_keys=True))
+    raise SystemExit(0 if program and program.result.wasSuccessful() and not unsettled and not cleanup_errors and failure is None else 1)

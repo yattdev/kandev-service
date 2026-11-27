@@ -54,7 +54,7 @@
     "candidates/android-compat-n471/accounting.py": "a8db83f1ba2b945826eb138e29edef5695864356f1f210a150e878a3449e99d6",
     "candidates/android-compat-n471/candidate.py": "3bea9d56fe999bb199e683f58e6075bde1b264830328a84f401f1cdd04a216db",
     "candidates/android-compat-n471/contract.py": "c3fdf02040bdfd018fc4a3c49748f5547ad2fbb79b9b92c00e8593d98729831d",
-    "candidates/android-compat-n471/pipeline.py": "b90bd07749978ac34be54518b4ffe40d99e44061f78275299de3c08c4d44eb27",
+    "candidates/android-compat-n471/pipeline.py": "439e4fabab1ad6edfdd9bfa1a9b7e2e4086a919b0e8af7ff22290ef60981a52d",
     "candidates/android-n452/seal_exec.py": "89252d5fba038341242c4fdfee425f70043db346559dc076b96daadf00c6ba99",
     "scripts/kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96"
   },

@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "combined_output_limit": 262144,
+  "deadline_seconds": 60,
+  "elapsed_ns": 1479154123,
+  "exit_code": 0,
+  "interpreter": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "native_execution": "UNADMITTED",
+  "pidfd_open_present": true,
+  "pidfd_send_signal_present": true,
+  "reason": "Initial N473 targeted prerequisite and exception-path correction; new owned-handle settlement supervisor; original recipient replay not repeated",
+  "settlement_sha256": "d3bf6b3409f8f9a94c1545139bd55efecb60b4ac266027bdeb6e595588650af5",
+  "started_utc": "2026-11-27T00:54:38.355986+00:00",
+  "status": "SUITE_FINISHED",
+  "stderr_bytes": 209,
+  "stderr_sha256": "eb195fa8f08d1d9758fdf8b7aaec572a8663e7234bb4526e72009da011e283d9",
+  "stdout_bytes": 200,
+  "stdout_sha256": "9088fff422bde601f38acef41b027ffb6698c8ddd4d787365962cc6c43ead482",
+  "suite_child_created": true,
+  "suite_pgid": 3,
+  "suite_pid": 3,
+  "termination_reason": null
+}
