@@ -1,0 +1,316 @@
+{
+  "actual_operations": {
+    "builds": 0,
+    "container_creates_or_execs": 0,
+    "db_accesses": 0,
+    "image_pulls": 0,
+    "platform_installation_activation": 0,
+    "product_or_source_tests": 0,
+    "profile_context_client_changes_for_qa": 0,
+    "provider_or_registry_queries": 0,
+    "task_or_SQL_or_registry_lookups": 0
+  },
+  "base_commit": "6421e82d33d3f23d7f1bc8e6a2fffec01423ab6d",
+  "build_contract": {
+    "aggregate_build_pid_disk_cache_export_numeric_limits": "NOT_SPECIFIED in supplied contract",
+    "conditional_ratio": 0.5,
+    "corrected_dispatch_deadline": "T0+1200-(2+3+R+E), only after R/E qualification",
+    "cpu_period_candidate": 100000,
+    "cpu_quota_candidate": 50000,
+    "hard_wall_seconds": 1200,
+    "local_reap_seconds": 3,
+    "local_term_grace_seconds": 2,
+    "receipt_export_bound": "UNKNOWN",
+    "remote_settlement_bound": "UNKNOWN",
+    "resource_cpu_period_parser_qualification": "UNKNOWN",
+    "run_container_memory_bytes": 2147483648,
+    "stderr_bytes_cap": 2097152,
+    "stdout_bytes_cap": 8388608
+  },
+  "caller": {
+    "main": "83076311-49a8-4e70-8e41-6dd2d27f079c",
+    "qa": "ac5636a2-2352-44fe-b66f-e3ddbb867740",
+    "review": "81725c7a-a6cf-4443-89aa-c3dadd3a4422",
+    "source_manifest_sha256": "a1f012cc16918b158af6a1ada6fef36450e46656503820509ce88e7a390d6127",
+    "task": "d21b9ef3-e215-4853-b314-9a5276fcd432"
+  },
+  "default_builder_support_observation": {
+    "buildkit": "v0.35.1",
+    "driver": "docker",
+    "executor": "containerd",
+    "gc_is_task_quota": false,
+    "no_bootstrap": true,
+    "original_qa_builder_binding": "UNQUALIFIED; name/default/help do not prove same original client/endpoint",
+    "shared_gc_max_used_space": "544.8GiB",
+    "snapshotter": "overlayfs",
+    "status": "running"
+  },
+  "delivery": "Full diagnosis/acceptance content or encoded packet in Support terminal response; no task-message relay",
+  "diagnosis": {
+    "bytes": 12368,
+    "path": "docs/task2-build-qualification-c636e569.md",
+    "sha256": "d88d34176264ae33bab10f355dc9747284c7e41d8e980c7d90a4639a8d34bc07"
+  },
+  "diagnostic_raw_hashes": [
+    {
+      "bytes": 0,
+      "name": "buildx-build-help.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4799,
+      "name": "buildx-build-help.stdout",
+      "sha256": "2442863d8187cb551882204676b52382b90e8e098ca05da2136f9f9a5adeb079"
+    },
+    {
+      "bytes": 0,
+      "name": "buildx-history-help.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 699,
+      "name": "buildx-history-help.stdout",
+      "sha256": "f5c1f033242a45bbd0513d8b8f1fca7a079e18655275578df49656f5554fa140"
+    },
+    {
+      "bytes": 0,
+      "name": "buildx-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 74,
+      "name": "buildx-version.stdout",
+      "sha256": "ffc2fdbde965b89093c09cd6822f9fb22b48384c7e11b4d99e149cd679703ee5"
+    },
+    {
+      "bytes": 0,
+      "name": "default-builder-text.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1384,
+      "name": "default-builder-text.stdout",
+      "sha256": "105334d3718effa530f5e058774b994983ef63638a127801a226bdb1ffe9cc96"
+    },
+    {
+      "bytes": 118,
+      "name": "default-builder.stderr",
+      "sha256": "efc09f33c161340d92b67de0d7b3cdf5b7e414f3730315c879d9bfedcacb2353"
+    },
+    {
+      "bytes": 0,
+      "name": "default-builder.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11405,
+      "name": "host-run-help.stdout",
+      "sha256": "7758292537ff6a20e1bd33debbe0264fea5fe70bc2244cb0ee36050b68c5af30"
+    },
+    {
+      "bytes": 0,
+      "name": "inspect-help.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 392,
+      "name": "inspect-help.stdout",
+      "sha256": "94ccb383ec649756f2a8910203d993eb78176acbf9b6f15e93fad596586df34f"
+    },
+    {
+      "bytes": 0,
+      "name": "installed-buildx-buildinfo.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 10883,
+      "name": "installed-buildx-buildinfo.stdout",
+      "sha256": "fef876c6810e49faa42287cd25e934f8d4d19bbb301e2b17666e14ba7f131016"
+    },
+    {
+      "bytes": 119,
+      "name": "selected-php-base.stderr",
+      "sha256": "af0cb6f2f93fd5c17eca369342dbc85d11c8ffdd7374eca565f858f4e0b1e747"
+    },
+    {
+      "bytes": 1,
+      "name": "selected-php-base.stdout",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    }
+  ],
+  "host_buildx": {
+    "does_not_prove_original_qa_flag_support": true,
+    "sha256": "681fa83cb1967029b2d2f0d4c554195b02958bd2a66ae64d3e6b80aa9c2043d4",
+    "vcs_revision": "334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+    "version": "v0.39.1"
+  },
+  "installed_buildx": {
+    "bytes": 75886035,
+    "executed": false,
+    "go_version": "go1.26.10",
+    "module": "github.com/docker/buildx",
+    "observation": "public binary archive, static Go metadata parser",
+    "pflag_version": "v1.0.10",
+    "sha256": "c928ca76b5f4417029086635d8aa34145e6df2c4ab4b2727c6564c51bca47bd0",
+    "vcs_revision": "0dbe87f36ed472fe36b6796c3f70b4210a731fc5",
+    "version": "v0.38.1"
+  },
+  "notes_and_failures": {
+    "plugin_equality": {
+      "disposition": "Retained; downstream flag parse not executed; host plugin not substituted for caller",
+      "equal": false,
+      "host_sha256": "681fa83cb1967029b2d2f0d4c554195b02958bd2a66ae64d3e6b80aa9c2043d4",
+      "initial_assertion_exit": 1,
+      "installed_sha256": "c928ca76b5f4417029086635d8aa34145e6df2c4ab4b2727c6564c51bca47bd0"
+    },
+    "transcription": {
+      "all_16_final_inputs_match": true,
+      "corrected_against": "supplied original-QA 11405-byte SHA256",
+      "original_QA_command_rerun": false,
+      "private_failed_run_help_bytes": 11331,
+      "private_failed_run_help_sha256": "d4928e62c7ada914a62b77c64c41facdb5c38841d5a7b3c45a22fdc5ad0cfbe1"
+    },
+    "unsupported_formatter": {
+      "disposition": "Retained; source help then supported text inspection, no bootstrap or workload",
+      "exit": 125,
+      "operation": "Support buildx inspect default --format JSON"
+    }
+  },
+  "observed_utc": "2026-11-27T05:39:41.673023+00:00",
+  "preservation": "No application/source/task/profile/queue/index/archive/shared-resource mutation; prior N495 evidence retained",
+  "request_id": "c636e569-fc5a-4edf-a6fc-d7dfaf03b3c3",
+  "schema": "n505-task-build-qualification-v1",
+  "selected_local_base": {
+    "base_keyring_proof": "UNKNOWN; no archive inspected",
+    "metadata_query_exit": 1,
+    "no_global_absence_claim": true,
+    "pulls": 0,
+    "reference": "docker.io/library/php@sha256:0492c81c09517864dce04ab729961fe6df0aa549cfb57f22ce7022fdef132577",
+    "result": "No such image for exact local reference"
+  },
+  "source_checkout_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "source_origin": "broker request UTF-8; hashes verified; supplied caller/review history not independently observed",
+  "sources": [
+    {
+      "bytes": 13670,
+      "path": "docker-host-path-wrapper.sh",
+      "sha256": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41"
+    },
+    {
+      "bytes": 115994,
+      "path": "scripts/kandev-agent-docker-operations.py",
+      "sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8"
+    },
+    {
+      "bytes": 4026,
+      "path": "scripts/install-standard-docker.py",
+      "sha256": "fcd23bbac883af6ec97a534573c8b2ea860bea0463dc040b88ec28e9c6b11dbd"
+    },
+    {
+      "bytes": 10352,
+      "path": "docs/build-completion-806cdc24/pass1/README.md",
+      "sha256": "4d1a6d0d00a0dae2a042ecf3c8945fad16e6680883db229eac7ebb96c8a4d64d"
+    },
+    {
+      "bytes": 557,
+      "path": "docs/build-history-a63f/README.md",
+      "sha256": "d7865a51ffebdd34c373c261d20614c050d68bbeb2702ecfe5a56e7108df9999"
+    },
+    {
+      "bytes": 3112,
+      "path": "docs/standard-docker.md",
+      "sha256": "d7566556013d1eb728a7463d6c5ed4cb77fc56c4db280f5456f035fcaee5cfbd"
+    }
+  ],
+  "status": {
+    "build": "NOT_RUN",
+    "claim": "not global Docker capability absence or transport defect",
+    "legacy_worker_required": false,
+    "mechanism": "NO_QUALIFIED_TASK_BUILD_ENVELOPE_FOUND_IN_INSPECTED_ROUTE",
+    "original_qa_acceptance": "NOT_RUN",
+    "suite": "NOT_RUN"
+  },
+  "supplied_input_bytes": 36729,
+  "supplied_inputs": [
+    {
+      "bytes": 30,
+      "path": ".kandev/n501-task2-contract/context/.dockerignore",
+      "sha256": "dff903861d9f0c39b4b107cf206243154443e801c48042429b6eaeaa311c9f64"
+    },
+    {
+      "bytes": 2003,
+      "path": ".kandev/n501-task2-contract/context/Dockerfile",
+      "sha256": "cb7142ba4856c58d160d05cde6cbef27c13b1ee39e35462549a9d66a9e68ad9b"
+    },
+    {
+      "bytes": 8172,
+      "path": ".kandev/n501-task2-contract/contract.inert.md",
+      "sha256": "7f99b891452132e257ff50bef93491d016e25c910489500d40a840725eb977fb"
+    },
+    {
+      "bytes": 3822,
+      "path": ".kandev/n501-task2-contract/interface-stop.md",
+      "sha256": "64cc152aec66585452d2d1ebf757993d1e6c099cfaddee16551b7ebc5c8ed03a"
+    },
+    {
+      "bytes": 770,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/build/receipt.json",
+      "sha256": "356a56677260919183e26383d1d2a300d467948ca0d4483652177fc626696691"
+    },
+    {
+      "bytes": 4857,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/build/stdout",
+      "sha256": "0ff277e292493b7f1a327bccf9142e87b48961d05458bb182407e1ad96ddbd0c"
+    },
+    {
+      "bytes": 769,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/run/receipt.json",
+      "sha256": "b42d5957b43a1c1b6430db23d70286cd054396c89961529046b7684244d9d8cb"
+    },
+    {
+      "bytes": 11405,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/run/stdout",
+      "sha256": "7758292537ff6a20e1bd33debbe0264fea5fe70bc2244cb0ee36050b68c5af30"
+    },
+    {
+      "bytes": 768,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/stop/receipt.json",
+      "sha256": "97845a590cb321824061424e7b2fae32e8751d6515e9a28c3b8c80a490f1ab66"
+    },
+    {
+      "bytes": 274,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/stop/stdout",
+      "sha256": "62605f9d68f6f4b14c489ccebe11a85e9b74b65a22f46c76e7fe82b5c7185617"
+    },
+    {
+      "bytes": 768,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/wait/receipt.json",
+      "sha256": "22335f7c0c0868c3570376aec056d971fc4e15c440a5b9abc4ab8ae172bca143"
+    },
+    {
+      "bytes": 162,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/wait/stdout",
+      "sha256": "1768b6edeb70a2e66fc9005d6a3d088835c0ce174691c2f56147f7008d6ad8bc"
+    },
+    {
+      "bytes": 771,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/inspect/receipt.json",
+      "sha256": "92b35cdd2be1b594af81f672957c2fe17b42ea191eb9f53afb58376789f76f36"
+    },
+    {
+      "bytes": 667,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/inspect/stdout",
+      "sha256": "2e94dc3d902e5293d7041567c514910a751d4447dd113c4b6783bef87b50f9ef"
+    },
+    {
+      "bytes": 766,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/cp/receipt.json",
+      "sha256": "b3e24a0c5cca34150cf4edbe7a9a387bb019e4a90e12af44157519763bceee9d"
+    },
+    {
+      "bytes": 725,
+      "path": ".kandev/qa-ac5636a2-n501-interfaces/cp/stdout",
+      "sha256": "8cd431868f2a5edda9f33a02d205c078c02302f82bd481b3f79dcec03b6efe59"
+    }
+  ]
+}
