@@ -1,0 +1,250 @@
+{
+  "actual_launcher": "installed ordinary Docker wrapper -> existing standard task-engine transport -> shared host Engine",
+  "cpu_metadata_qualification": "Initial raw resource formatter labels CPUSet as cpu_quota; preserved as raw evidence. Receipt corrects it to cpuset and separately verifies exact CPUCfsQuota/CPUCfsPeriod fields; no quota claim depends on the original label.",
+  "deployment_commit_base": "4e40a30356bf6e677b7a3684787eddd17802e28b",
+  "diagnostic_outputs": [
+    {
+      "bytes": 59,
+      "name": "engine-cpu-metadata.stdout",
+      "sha256": "c15740ab5ac4ed6de711ba318c56316663cc8cdc48a8e4927c72a9cced31cde7"
+    },
+    {
+      "bytes": 182,
+      "name": "engine-resource-metadata.stdout",
+      "sha256": "c438c5933d93280f64d89a94e0a22b4dc0c0f4806950abbf9f7a0bbe40509edd"
+    },
+    {
+      "bytes": 893,
+      "name": "engine-version.stdout",
+      "sha256": "5a24cc16a7929867f31a4d09ce917ece81178d0ca03198472564ec3c4cbb1e46"
+    },
+    {
+      "bytes": 273,
+      "name": "kandev-identity.stdout",
+      "sha256": "2b0998d26f05b12b79b7e9b10c98d1a5ee186c36a982d1fc1eb5cbc4c4f1376c"
+    },
+    {
+      "bytes": 0,
+      "name": "engine-cpu-metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "engine-resource-metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "engine-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "kandev-identity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "doc": {
+    "bytes": 11819,
+    "path": "docs/php-task-route-3d181649.md",
+    "sha256": "95370a0808eff9b60d1d9b288a51bbaf2c9c823f7f1e3ab4c52896767b578077"
+  },
+  "engine": {
+    "api_version": "1.57",
+    "arch": "amd64",
+    "cgroup_driver": "systemd",
+    "cgroup_version": "2",
+    "cpu_cfs_period": true,
+    "cpu_cfs_quota": true,
+    "cpus": 32,
+    "cpuset": true,
+    "memory": 67330625536,
+    "memory_limit": true,
+    "min_api_version": "1.40",
+    "os": "linux",
+    "pids_limit": true,
+    "storage_driver": "overlayfs",
+    "swap_limit": true,
+    "version": "29.10.1"
+  },
+  "historical_review": {
+    "bytes": 846,
+    "path": "docs/standard-docker-evidence/review.json",
+    "sha256": "5a6b325583a12959b6c1dc39b1febaae65a7716d9194b20ee1c5b6dcb9d1aba4"
+  },
+  "installed_public_scripts": [
+    {
+      "bytes": 13670,
+      "gid": 0,
+      "installed_path": "/usr/local/bin/docker",
+      "matches_reviewed": true,
+      "mode": "0o755",
+      "reviewed_sha256": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+      "sha256": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+      "source": "docker-host-path-wrapper.sh",
+      "uid": 0
+    },
+    {
+      "bytes": 6721,
+      "gid": 0,
+      "installed_path": "/usr/local/bin/docker-entrypoint.sh",
+      "matches_reviewed": true,
+      "mode": "0o755",
+      "reviewed_sha256": "632d765d64b57391518e91452c04d8437ce2605e42d59b70e3ec48e88ea73a77",
+      "sha256": "632d765d64b57391518e91452c04d8437ce2605e42d59b70e3ec48e88ea73a77",
+      "source": "docker-entrypoint-local.sh",
+      "uid": 0
+    },
+    {
+      "bytes": 30177,
+      "gid": 0,
+      "installed_path": "/usr/local/bin/kandev-agent-guard",
+      "matches_reviewed": true,
+      "mode": "0o755",
+      "reviewed_sha256": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+      "sha256": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f",
+      "source": "scripts/kandev-agent-guard",
+      "uid": 0
+    }
+  ],
+  "kandev_identity": {
+    "id": "8409b870b5ce55ce6e1a74203c0844d15085785a4a30fe944c5088c424983b57",
+    "image": "sha256:9a7b489e428439e090157cb96e482f8e21426ac6f75ae27402dee19fd3b3c8d4",
+    "memory": 0,
+    "memory_swap": 0,
+    "nano_cpus": 0,
+    "pids_limit": null,
+    "running": true,
+    "started": "2026-11-25T20:31:11.237656793Z"
+  },
+  "kandev_post_diagnostic_identity_unchanged": true,
+  "limitations": [
+    "server capability fields are not available capacity/reservations",
+    "Support transport success is not original caller acceptance",
+    "read-only filesystem guards are not Docker resource containment",
+    "outer Kandev container is not an enforced per-job resource envelope",
+    "current source+dependency/image/fixture binding is not inherited from C436/N444",
+    "no raw socket or host endpoint is delivered to Root or QA"
+  ],
+  "missing_evidence": [
+    "exact existing unfiltered argv and repository recipe",
+    "numeric inherited whole/start/run/cleanup/CPU/RAM/swap/PID/storage/output ceilings",
+    "PHP8.4/MariaDB immutable image and dependency/vendor/gitlink closure",
+    "frozen input custody and fresh task-private fixture writer inventory",
+    "effective per-service and aggregate limits including helpers",
+    "enforced storage/log/export quotas and overlap",
+    "exact-ID child/resource cleanup and bounded export behavior"
+  ],
+  "observed_utc": "2026-11-27T04:47:41.483781+00:00",
+  "operations": {
+    "container_creates": 0,
+    "container_exec": 0,
+    "credential_reads": 0,
+    "image_queries_or_pulls_or_builds": 0,
+    "installation_or_activation_or_restart": 0,
+    "product_tests": 0,
+    "provider_requests": 0,
+    "task_records_or_registry_or_SQL": 0,
+    "task_source_reads_or_writes": 0
+  },
+  "owner": {
+    "next_operation": "original QA qualifies its ordinary existing recipe using own source and standard CLI, then independent preserving-plan review; no legacy-worker approval required",
+    "transport_installation": "deployment maintainer of scripts/install-standard-docker.py and three reviewed runtime scripts",
+    "workload": "existing source MAIN and original QA; no new actor"
+  },
+  "platform_sources": [
+    {
+      "bytes": 32601,
+      "path": "apps/backend/internal/agent/runtime/lifecycle/executor_docker.go",
+      "sha256": "442c32b8a714a64e7e857bbe6ffe199020f523ee6581c5db19747a927bca7cb9"
+    },
+    {
+      "bytes": 2359,
+      "path": "apps/backend/internal/agent/runtime/lifecycle/env_preparer_docker.go",
+      "sha256": "65317624c47c96ff91225095c8af82ddaed1e5ef8581023c24e0c97ba85b7bbe"
+    }
+  ],
+  "read_only_caller_preflight": "docker version --format '{{.Server.Version}}'",
+  "request_id": "3d181649-f9c0-4aa6-b17b-90ebb39c3f6b",
+  "request_supplied_binding": {
+    "caller_or_freeze_independently_read": false,
+    "candidate_manifest_bytes": 398057,
+    "candidate_manifest_sha256": "a1f012cc16918b158af6a1ada6fef36450e46656503820509ce88e7a390d6127",
+    "files": 1545,
+    "main_session_id": "83076311-49a8-4e70-8e41-6dd2d27f079c",
+    "qa_profile_id": "24eff7cc-14c2-4147-b635-5be3df285af3",
+    "qa_session_id": "ac5636a2-2352-44fe-b66f-e3ddbb867740",
+    "task_id": "d21b9ef3-e215-4853-b314-9a5276fcd432",
+    "workspace_id": "25f53734-5aea-490e-b7ba-d5da6fe821dd"
+  },
+  "schema": "n495-ordinary-task-test-capability-v1",
+  "source_agent_executor_required": false,
+  "source_checkout_head": "cfd6bdf65ae6f631d7701c105791a099c0325cc3",
+  "source_defaults": {
+    "actual_qa_php84": "UNKNOWN; not executed",
+    "mise_php": "8.3"
+  },
+  "source_files": [
+    {
+      "bytes": 3112,
+      "path": "docs/standard-docker.md",
+      "sha256": "d7566556013d1eb728a7463d6c5ed4cb77fc56c4db280f5456f035fcaee5cfbd"
+    },
+    {
+      "bytes": 336,
+      "path": "docs/standard-docker-reviewed.json",
+      "sha256": "9fb41a7fe5a8223e03dd72ac16bacdaeee967e9b696ea5bd868117378480206c"
+    },
+    {
+      "bytes": 4026,
+      "path": "scripts/install-standard-docker.py",
+      "sha256": "fcd23bbac883af6ec97a534573c8b2ea860bea0463dc040b88ec28e9c6b11dbd"
+    },
+    {
+      "bytes": 13670,
+      "path": "docker-host-path-wrapper.sh",
+      "sha256": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41"
+    },
+    {
+      "bytes": 6721,
+      "path": "docker-entrypoint-local.sh",
+      "sha256": "632d765d64b57391518e91452c04d8437ce2605e42d59b70e3ec48e88ea73a77"
+    },
+    {
+      "bytes": 30177,
+      "path": "scripts/kandev-agent-guard",
+      "sha256": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f"
+    },
+    {
+      "bytes": 2554,
+      "path": "mise.default.toml",
+      "sha256": "afd031205c4469e594c43b7bbe8e90dceaea1d0f7000a17540288ebf3c8802f1"
+    }
+  ],
+  "standing_authorization": "ordinary task-owned disposable Docker testing; legacy worker not prerequisite",
+  "status": {
+    "exact_job_admission": "NOT_YET_QUALIFIED",
+    "historical_red": "preserved, not rerun",
+    "legacy_consumer": "INERT/HELD/UNADMITTED unchanged per request",
+    "original_qa_acceptance": "NOT_RUN",
+    "original_qa_transport": "NOT_OBSERVED",
+    "product_suite": "NOT_RUN",
+    "transport_support_observation": "VERIFIED"
+  },
+  "support_standard_transport": {
+    "endpoint_location_disclosed": false,
+    "observed_utc": "2026-11-27T04:45:50.442380+00:00",
+    "original_qa_transport_observed": false,
+    "scope": "Support-only fixed standard task-engine transport metadata; no original QA operation",
+    "server_version": "29.10.1",
+    "socket_gid": 999,
+    "socket_is_socket": true,
+    "socket_mode": "0o600",
+    "socket_uid": 1000,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "task_app_source_read": false,
+    "test_executed": false,
+    "version_exit": 0
+  }
+}
