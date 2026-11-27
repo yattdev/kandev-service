@@ -1,0 +1,17 @@
+# N505 escalation audit 1: existing completion adapter
+
+Original diagnosis/receipt commit `53a5a1bb5909cee9711da36683e00f922ef838af` and all 16 supplied files reverified unchanged. Both checkouts were reinspected; unrelated edits preserved. No live diagnostic, build, pull, container/DB operation, suite, source change or installation was repeated in this audit.
+
+The existing checkout completion adapter is not a preserving substitute for the missing task build envelope:
+
+- `scripts/kandev-agent-docker-operations.py` lines 1046–1055 invokes native Buildx Bake through `run_command(..., timeout=COMMAND_TIMEOUT)`. Nonzero completion records `failed-or-unsettled`; successful native output is then validated. This preserves uncertainty rather than proving cancellation settlement.
+- `scripts/kandev-agent-docker-broker` line 65 defines `COMMAND_TIMEOUT = 30 * 60`, exceeding the proposed 1200-second build wall. Its `run_command` at lines 899–975 waits for the direct child; on timeout it kills/waits that Popen. There is no native solve cancellation/terminal reconciliation in that helper.
+- The helper sends stdout/stderr to temporary files and only afterward reads/truncates returned data at `max_output`. A returned-output limit is not a bound on the temporary storage consumed during execution. The default is 16 MiB per returned stream, also distinct from the proposed 8/2 MiB capture limits.
+
+These are exact checkout-source semantics, not a fresh installed-broker identity or original-QA observation. Ordinary standard Docker does not automatically pass through that adapter. Changing a timeout/output constant cannot supply task-attributable cache/disk/PID accounting or native cancellation custody. Switching QA to a different broker/client/context is not authorized as a workaround.
+
+No additional supported, already-qualified envelope operation was identified. This is not failure to exercise Support host authority: the preceding pass performed the permitted host read-only diagnostics. The remaining primitive needs the existing deployment Docker/BuildKit integration maintainer to identify an existing task-scoped enforcement/cancellation operation or scope its missing implementation/installation independently. It must preserve the original QA/client/context, bound native identity before work, enforce task-only aggregate budgets and hard storage, and return terminal cancellation/cleanup evidence within the original wall. No global daemon cap, new generic worker, N444 dependency or renewed ordinary Human testing approval is required by this diagnosis.
+
+The smallest current maintainer deliverable remains a non-dispatching versioned task-envelope capability receipt with exact implementation provenance, numeric task aggregate budgets, original-caller applicability, cpu-period/pull parser mapping, native cancellation identity and bounded remote settlement/export. If unavailable, return that exact missing primitive and preserving maintenance scope; do not issue a success token from source hashes or caller assertions.
+
+Acceptance is unchanged: independent mechanism review, complete MAIN/Review image/model/setup/export qualification, then one original-QA bounded build and authoritative settlement; the PHP suite follows only after its separate runtime/fresh-DB gates. No build or suite is admitted by this audit. Unknown cleanup remains UNSETTLED with no retry/reuse. Original-QA acceptance remains NOT_RUN.

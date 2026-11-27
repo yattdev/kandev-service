@@ -1,0 +1,49 @@
+{
+  "addendum": {
+    "bytes": 3441,
+    "path": "docs/task2-build-qualification-c636e569.pass1.md",
+    "sha256": "025f0e7feb94f2e394c11de41658333e0e563f565ae34d5cb18484d1d19cf9a9"
+  },
+  "base_commit": "53a5a1bb5909cee9711da36683e00f922ef838af",
+  "build": "NOT_RUN",
+  "escalation_pass": 1,
+  "installation_activation": 0,
+  "live_diagnostics_this_audit": 0,
+  "original_diagnosis": {
+    "bytes": 12368,
+    "path": "docs/task2-build-qualification-c636e569.md",
+    "sha256": "d88d34176264ae33bab10f355dc9747284c7e41d8e980c7d90a4639a8d34bc07"
+  },
+  "original_qa_acceptance": "NOT_RUN",
+  "original_receipt": {
+    "bytes": 11580,
+    "path": "docs/task2-build-qualification-c636e569.receipt.json",
+    "sha256": "e7fdeb77edb7d0b3733bbd9d5bc8776dafeabbfe4ae869753b8c09d75292f0c7"
+  },
+  "product_or_platform_code_changes": 0,
+  "request_id": "c636e569-fc5a-4edf-a6fc-d7dfaf03b3c3",
+  "schema": "n505-existing-adapter-audit-v1",
+  "scope": "checkout source only; no new installed identity/QA/runtime observation",
+  "source_findings": {
+    "capture": "temporary files precede post-exit read/truncation",
+    "command_timeout_seconds": 1800,
+    "default_returned_stream_cap_bytes": 16777216,
+    "helper_timeout_cancels": "direct Popen only; no remote solve settlement",
+    "native_nonzero_outcome": "failed-or-unsettled",
+    "required_candidate_build_wall_seconds": 1200
+  },
+  "sources": [
+    {
+      "bytes": 143440,
+      "path": "scripts/kandev-agent-docker-broker",
+      "sha256": "3e82839ed1c95b4b25ebc8e9bd6744d253b5f4292124c03807117ce2a2d8c4a8"
+    },
+    {
+      "bytes": 115994,
+      "path": "scripts/kandev-agent-docker-operations.py",
+      "sha256": "fbe379ae1c5174aeb619f010058ab5c855a98ea24a1ef11bbc290d066bbfc1e8"
+    }
+  ],
+  "suite": "NOT_RUN",
+  "task_envelope": "NOT_QUALIFIED"
+}
