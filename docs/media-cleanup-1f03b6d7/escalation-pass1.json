@@ -1,0 +1,16 @@
+{
+  "incident": "TASK-MEDIA-OWNERSHIP-CLEANUP-8505B-20261128",
+  "request_id": "1f03b6d7-9980-4cf0-a255-af9458dc0a93",
+  "escalation_pass": 1,
+  "status": "BLOCKED_PERMISSION_BOUNDARY",
+  "host_read_diagnostics_available_and_used_previously": true,
+  "automatic_execution_review_rejection": false,
+  "explicit_support_permission_mutation_prohibition_controls": true,
+  "both_checkouts_inspected": true,
+  "prior_evidence_artifacts_unchanged": true,
+  "proposal_unchanged_and_unactivated": true,
+  "new_live_target_or_provider_operations": 0,
+  "new_permission_or_resource_mutations": 0,
+  "missing_disposition": "Root decision and separately scoped filesystem-maintenance authority for temporary named UID1000 ACL on only device64512/inode192417233",
+  "audit_sha256": "6e7824ee6de4108ff5fee5207cb8576a5bbdbdefdc2691816883e3c2ef23dd72"
+}
