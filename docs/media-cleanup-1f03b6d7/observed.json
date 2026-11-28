@@ -1,0 +1,125 @@
+{
+  "incident": "TASK-MEDIA-OWNERSHIP-CLEANUP-8505B-20261128",
+  "verified_artifacts": {
+    "manifest.json": {
+      "bytes": 12071,
+      "sha256": "f86cc186aa1bee64dbcc4c3935907ec07dfa680b51b5e36bfc38dcb91166ed6b"
+    },
+    "cleanup-media/receipt.json": {
+      "bytes": 1091,
+      "sha256": "da3d95d621a7a18f89da0a48eb661a1f4a92e34af2b81a576ca9848d1ccd85ed"
+    },
+    "cleanup-media/helper.stderr": {
+      "bytes": 327,
+      "sha256": "664d97d0387c8c0a9a5b9447516b9f14799af9768984de616fb25f595c13b507"
+    }
+  },
+  "caller": {
+    "KANDEV_TASK_ID": "186f5591-f7fc-44e5-a41d-79d0373c08c3",
+    "KANDEV_SESSION_ID": "9afa34e1-911d-4638-9c84-7d2c833b18fb",
+    "KANDEV_INSTANCE_ID": "5ada6472-c5e2-4945-bda2-187e576f2675"
+  },
+  "original_provider_pid": 2586526,
+  "maps": {
+    "uid_map": "1000       1000          1",
+    "gid_map": "999        999          1"
+  },
+  "overflowuid": "65534",
+  "overflowgid": "65534",
+  "metadata": [
+    {
+      "path": "media",
+      "device": 64512,
+      "inode": 192417214,
+      "uid": 1000,
+      "gid": 999,
+      "mode": "0o700",
+      "size": 4096,
+      "mtime_ns": 1795877912727886916,
+      "ctime_ns": 1795877912727886916
+    },
+    {
+      "path": "media/signatures",
+      "device": 64512,
+      "inode": 192417231,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "size": 4096,
+      "mtime_ns": 1795877421196812560,
+      "ctime_ns": 1795877421196812560
+    },
+    {
+      "path": "media/signatures/2026",
+      "device": 64512,
+      "inode": 192417232,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "size": 4096,
+      "mtime_ns": 1795877421196812560,
+      "ctime_ns": 1795877421196812560
+    },
+    {
+      "path": "media/signatures/2026/11",
+      "device": 64512,
+      "inode": 192417233,
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o755",
+      "size": 4096,
+      "mtime_ns": 1795877912732886937,
+      "ctime_ns": 1795877912732886937
+    },
+    {
+      "path": "media/signatures/2026/11/sig_1_2_4f5210529b85468cb4ecb409b6550898.png",
+      "device": 64512,
+      "inode": 192417238,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o644",
+      "size": 79,
+      "mtime_ns": 1795877441282808192,
+      "ctime_ns": 1795877441282860642,
+      "recorded_sha256": "3c1bdb09e4e6b674a6ba8bcdb00de2dc4ee6f6c42eaecd8e3f8840f05cd512a8"
+    },
+    {
+      "path": "media/signatures/2026/11/synthetic_ordinary.png",
+      "device": 64512,
+      "inode": 192417237,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o644",
+      "size": 79,
+      "mtime_ns": 1795877441280150205,
+      "ctime_ns": 1795877441280235605,
+      "recorded_sha256": "0ab1555b7f8c1147bba35a0361e120cdc247d0bc1d4f5bf5e7315ce5ef30dc57"
+    },
+    {
+      "path": "media/signatures/2026/11/witness_1_2_6d59a5f2930448ebb3e7dfc322af007d.png",
+      "device": 64512,
+      "inode": 192417239,
+      "uid": 0,
+      "gid": 999,
+      "mode": "0o644",
+      "size": 79,
+      "mtime_ns": 1795877441283022840,
+      "ctime_ns": 1795877441283066520,
+      "recorded_sha256": "6fdd920b34509b36318610d400d58a31a750823bb513df95835d1822f4e6bf8f"
+    }
+  ],
+  "leaf_has_exact_three_names": true,
+  "leaf_posix_acl_present": false,
+  "public_code_sha256": {
+    "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41",
+    "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133",
+    "kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91",
+    "kandev-agent-docker-operations.py": "a5de96d68a8359df397261eb2c4a969a894606e1c3238627f1b32ad679e9b824",
+    "kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f"
+  },
+  "png_content_reads": 0,
+  "png_hashes_independently_recomputed": false,
+  "original_file_identity_size_mtime_ctime_unchanged": true,
+  "helper_runs": 0,
+  "mutations": 0
+}

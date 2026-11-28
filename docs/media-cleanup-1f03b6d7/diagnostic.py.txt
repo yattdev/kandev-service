@@ -1,0 +1,64 @@
+"""Read-only incident provenance; never open PNG content or run a helper."""
+import json
+import subprocess
+
+CODE = r'''
+import hashlib,json,os,stat
+from pathlib import Path
+root=Path('/data/tasks/feature-8505-backend_3u2c5m5u/performcoop/.kandev/fixture-14f-9afa-20261128b')
+assert root.resolve(strict=True)==root
+artifacts={
+ 'manifest.json':(12071,'f86cc186aa1bee64dbcc4c3935907ec07dfa680b51b5e36bfc38dcb91166ed6b'),
+ 'cleanup-media/receipt.json':(1091,'da3d95d621a7a18f89da0a48eb661a1f4a92e34af2b81a576ca9848d1ccd85ed'),
+ 'cleanup-media/helper.stderr':(327,'664d97d0387c8c0a9a5b9447516b9f14799af9768984de616fb25f595c13b507')}
+verified={}
+for name,(size,digest) in artifacts.items():
+ p=root/name;s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_size==size
+ raw=p.read_bytes();assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest
+ verified[name]={'bytes':size,'sha256':digest}
+paths={
+ 'signatures/2026/11/sig_1_2_4f5210529b85468cb4ecb409b6550898.png':('3c1bdb09e4e6b674a6ba8bcdb00de2dc4ee6f6c42eaecd8e3f8840f05cd512a8',192417238,1795877441282808192,1795877441282860642),
+ 'signatures/2026/11/synthetic_ordinary.png':('0ab1555b7f8c1147bba35a0361e120cdc247d0bc1d4f5bf5e7315ce5ef30dc57',192417237,1795877441280150205,1795877441280235605),
+ 'signatures/2026/11/witness_1_2_6d59a5f2930448ebb3e7dfc322af007d.png':('6fdd920b34509b36318610d400d58a31a750823bb513df95835d1822f4e6bf8f',192417239,1795877441283022840,1795877441283066520)}
+provenance=root/'logs/media-before-cleanup.json'
+assert provenance.lstat().st_size<16384 and not provenance.is_symlink()
+record=json.loads(provenance.read_bytes());assert record=={k:v[0] for k,v in paths.items()}
+metadata=[]
+for rel in ['media','media/signatures','media/signatures/2026','media/signatures/2026/11',*['media/'+p for p in paths]]:
+ p=root/rel;s=p.lstat();assert not stat.S_ISLNK(s.st_mode)
+ row={'path':rel,'device':s.st_dev,'inode':s.st_ino,'uid':s.st_uid,'gid':s.st_gid,
+      'mode':oct(stat.S_IMODE(s.st_mode)),'size':s.st_size,'mtime_ns':s.st_mtime_ns,'ctime_ns':s.st_ctime_ns}
+ if rel.startswith('media/signatures/2026/11/'):
+  digest,inode,mtime,ctime=paths[rel[len('media/'):]]
+  assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid,s.st_size,s.st_ino,s.st_mtime_ns,s.st_ctime_ns)==(0,999,79,inode,mtime,ctime)
+  row['recorded_sha256']=digest
+ metadata.append(row)
+leaf=root/'media/signatures/2026/11'
+names=[]
+with os.scandir(leaf) as entries:
+ for entry in entries:
+  names.append(entry.name);assert len(names)<=3
+assert set(names)=={Path(p).name for p in paths}
+assert not {'system.posix_acl_access','system.posix_acl_default'}.intersection(os.listxattr(leaf,follow_symlinks=False))
+process=Path('/proc/2586526');ids={}
+for entry in process.joinpath('environ').read_bytes().split(b'\0'):
+ key,_,value=entry.partition(b'=')
+ if key in (b'KANDEV_TASK_ID',b'KANDEV_SESSION_ID',b'KANDEV_INSTANCE_ID'):ids[key.decode()]=value.decode('ascii')
+assert ids=={'KANDEV_TASK_ID':'186f5591-f7fc-44e5-a41d-79d0373c08c3',
+ 'KANDEV_SESSION_ID':'9afa34e1-911d-4638-9c84-7d2c833b18fb','KANDEV_INSTANCE_ID':'5ada6472-c5e2-4945-bda2-187e576f2675'}
+maps={n:process.joinpath(n).read_text().strip() for n in ('uid_map','gid_map')}
+assert maps=={'uid_map':'1000       1000          1','gid_map':'999        999          1'}
+pins={n:hashlib.sha256(Path('/usr/local/bin',n).read_bytes()).hexdigest() for n in
+ ('docker','kandev-agent-docker-client','kandev-agent-docker-broker','kandev-agent-docker-operations.py','kandev-agent-guard')}
+print(json.dumps({'incident':'TASK-MEDIA-OWNERSHIP-CLEANUP-8505B-20261128','verified_artifacts':verified,
+ 'caller':ids,'original_provider_pid':2586526,'maps':maps,
+ 'overflowuid':Path('/proc/sys/kernel/overflowuid').read_text().strip(),
+ 'overflowgid':Path('/proc/sys/kernel/overflowgid').read_text().strip(),
+ 'metadata':metadata,'leaf_has_exact_three_names':True,'leaf_posix_acl_present':False,
+ 'public_code_sha256':pins,'png_content_reads':0,'png_hashes_independently_recomputed':False,
+ 'original_file_identity_size_mtime_ctime_unchanged':True,'helper_runs':0,'mutations':0},indent=2))
+'''
+
+result=subprocess.run(['docker','exec','--user','kandev','kandev','/usr/bin/python3','-I','-B','-c',CODE],
+                      capture_output=True,text=True,timeout=15,check=True)
+print(result.stdout,end='')

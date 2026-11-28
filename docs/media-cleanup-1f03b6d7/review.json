@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED_PERMISSION_BOUNDARY",
+  "contract_matches_fixed_observed_paths_and_hashes": true,
+  "proposal_contains_no_executable_or_activated_grant": true,
+  "all_three_file_identity_size_mtime_ctime_preserved": true,
+  "manifest_failed_receipt_stderr_hashes_verified": true,
+  "png_hashes_from_original_provenance_not_independent_reads": true,
+  "installed_lifecycle_and_all_other_public_code_unchanged": true,
+  "minimum_right": "parent-directory write/search for native UID1000 on pinned leaf; requires separate authorization",
+  "gate": "source/provenance and DAC review only; no approval of a new permission grant or live acceptance",
+  "artifact_sha256": {
+    "diagnostic.py.txt": "2bedce47db50c17e37aaa9bf18ab17a585df9b98eb8f58980b41bb68bc5bb1dc",
+    "observed.json": "d2e5335ff707dd26063216b373ba77cab3081f757755123f2fdce0d6ce2a6b7c",
+    "proposal.json": "6faf9cdb2b53eceaa8dec9c1bc1928abcf8f48bd80e6e2d7a4d87ff4bfb6fdfb",
+    "README.md": "c1c4706bc6282cea21fde2c5e50e2a434d3fb965700c43148e849c971d846d86"
+  }
+}

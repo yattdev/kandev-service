@@ -1,0 +1,72 @@
+{
+  "incident": "TASK-MEDIA-OWNERSHIP-CLEANUP-8505B-20261128",
+  "request_id": "1f03b6d7-9980-4cf0-a255-af9458dc0a93",
+  "status": "BLOCKED_PERMISSION_BOUNDARY",
+  "activated": false,
+  "owner_cleanup_admitted": false,
+  "executable_argv": null,
+  "required_owner": "separately authorized native filesystem maintenance owner for one pinned UID0-owned directory",
+  "required_decision": "independently approve only temporary named UID1000 access ACL on exact leaf; preserve all other rights; revoke after exact original-owner operation",
+  "caller_task": "186f5591-f7fc-44e5-a41d-79d0373c08c3",
+  "caller_session": "9afa34e1-911d-4638-9c84-7d2c833b18fb",
+  "caller_execution": "5ada6472-c5e2-4945-bda2-187e576f2675",
+  "caller_native_uid": 1000,
+  "caller_native_gid": 999,
+  "fixture": "/data/tasks/feature-8505-backend_3u2c5m5u/performcoop/.kandev/fixture-14f-9afa-20261128b",
+  "leaf": "media/signatures/2026/11",
+  "leaf_device": 64512,
+  "leaf_inode": 192417233,
+  "leaf_native_uid": 0,
+  "leaf_native_gid": 0,
+  "original_leaf_mode": "0755",
+  "original_access_acl_present": false,
+  "original_default_acl_present": false,
+  "manifest_bytes": 12071,
+  "manifest_sha256": "f86cc186aa1bee64dbcc4c3935907ec07dfa680b51b5e36bfc38dcb91166ed6b",
+  "failed_receipt_bytes": 1091,
+  "failed_receipt_sha256": "da3d95d621a7a18f89da0a48eb661a1f4a92e34af2b81a576ca9848d1ccd85ed",
+  "files": [
+    {
+      "basename": "sig_1_2_4f5210529b85468cb4ecb409b6550898.png",
+      "sha256": "3c1bdb09e4e6b674a6ba8bcdb00de2dc4ee6f6c42eaecd8e3f8840f05cd512a8",
+      "bytes": 79,
+      "inode": 192417238
+    },
+    {
+      "basename": "synthetic_ordinary.png",
+      "sha256": "0ab1555b7f8c1147bba35a0361e120cdc247d0bc1d4f5bf5e7315ce5ef30dc57",
+      "bytes": 79,
+      "inode": 192417237
+    },
+    {
+      "basename": "witness_1_2_6d59a5f2930448ebb3e7dfc322af007d.png",
+      "sha256": "6fdd920b34509b36318610d400d58a31a750823bb513df95835d1822f4e6bf8f",
+      "bytes": 79,
+      "inode": 192417239
+    }
+  ],
+  "conditional_acceptance": {
+    "invocations": 1,
+    "foreground": true,
+    "deadline_seconds": 15,
+    "max_unlinks": 3,
+    "retries": 0,
+    "preflight_all_before_any_unlink": true,
+    "required_writer_custody": "exclusive no-writer window independently established by original owner and Root; descriptors alone do not provide inode compare-and-unlink",
+    "manifest_and_failed_receipt_must_remain_unchanged": true,
+    "no_helper_or_identity_change": true,
+    "no_directory_removal": true,
+    "no_permissions_or_ownership_change_by_task": true,
+    "all_unlisted_targets_denied": true,
+    "on_partial_failure": "stop; report exact completed subset; no automatic retry"
+  },
+  "support_effects": {
+    "live_helper_runs": 0,
+    "png_content_reads": 0,
+    "unlinks": 0,
+    "permission_changes": 0,
+    "runtime_changes": 0,
+    "source_or_index_changes": 0,
+    "installed_code_changes": 0
+  }
+}
