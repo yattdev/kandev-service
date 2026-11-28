@@ -59,6 +59,24 @@ def docker(*args, **kwargs):
     return subprocess.run(['docker', *args], check=True, capture_output=True, **kwargs)
 
 
+def reviewed_source(review, review_path):
+    source_path = ROOT / 'scripts/kandev-agent-docker-operations.py'
+    # An exact installed-base overlay avoids activating unrelated, uninstalled
+    # source candidates when maintaining one existing per-request capability.
+    if 'candidate_source' in review:
+        name = review['candidate_source']
+        if not isinstance(name, str) or Path(name).name != name:
+            raise SystemExit('Candidate overlay must be a filename beside its review manifest')
+        selected = review_path.parent / name
+        source_path = selected.resolve(strict=True)
+        if source_path.parent != review_path.parent or selected.is_symlink():
+            raise SystemExit('Candidate overlay must be a file beside its review manifest')
+    source = source_path.read_bytes()
+    if hashlib.sha256(source).hexdigest() != review['candidate_sha256']:
+        raise SystemExit('Candidate differs from reviewed source')
+    return source
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--review', type=Path, default=REVIEW)
@@ -71,9 +89,7 @@ def main():
     if branch != 'main':
         raise SystemExit('Install only from deployment main')
     review = json.loads(review_path.read_text())
-    source = (ROOT / 'scripts/kandev-agent-docker-operations.py').read_bytes()
-    if hashlib.sha256(source).hexdigest() != review['candidate_sha256']:
-        raise SystemExit('Candidate differs from reviewed source')
+    source = reviewed_source(review, review_path)
     for name, digest in review['tests_sha256'].items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise SystemExit('Acceptance test differs from reviewed source')

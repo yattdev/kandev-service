@@ -1,0 +1,15 @@
+{
+  "incident": "LIFECYCLE-COORDINATOR-ACCESS-20261128",
+  "request_id": "4672962b-9ad8-4553-b31e-a72995f8567f",
+  "status": "RESOLVED",
+  "installed_operations_sha256": "a5de96d68a8359df397261eb2c4a969a894606e1c3238627f1b32ad679e9b824",
+  "installed_lifecycle_cases": 31,
+  "installed_image_cases": 28,
+  "installed_volume_cases": 24,
+  "installer_cases": 5,
+  "live_lifecycle_target_reads": 0,
+  "session_or_provider_actions": 0,
+  "deployment_recreates": 0,
+  "owner_socket_acceptance": "reserved to unchanged Root1269 exactly once on OWN task after pushed repair",
+  "notification": "normal reviewed Support broker final reply"
+}

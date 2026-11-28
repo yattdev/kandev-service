@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import shutil
 import socket
 import sqlite3
 import subprocess
@@ -217,6 +218,119 @@ class LifecycleTests(unittest.TestCase):
         self.sql('INSERT INTO task_sessions SELECT ?,task_id,task_environment_id,state,?,workspace_path FROM task_sessions',(uid(31),uid(41)))
         self.sql('INSERT INTO executors_running SELECT task_id,?,?,pid,local_pid,status,runtime,worktree_path,metadata FROM executors_running',(uid(31),uid(51)))
         self.assertEqual(self.code(self.execute()),'ACCESS_DENIED');self.assert_no_target_query()
+
+    def native_shared_controller(self, scenario='valid'):
+        """Real installed guard + private controller/backend; no auth mocks."""
+        canonical = Path(broker.COORDINATOR_REPOSITORY)
+        canonical.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(['git','init','-q',str(canonical)],check=True)
+        self.addCleanup(shutil.rmtree, canonical)
+        subprocess.run(['git','-C',str(canonical),'-c','user.name=Fixture',
+                        '-c','user.email=fixture@example.invalid','commit','-qm','fixture','--allow-empty'],check=True)
+        checkout = self.root/'coordinator'
+        subprocess.run(['git','-C',str(canonical),'worktree','add','-qb',self.root.name,str(checkout)],check=True)
+        self.addCleanup(shutil.rmtree, checkout)
+        self.sql('CREATE TABLE task_workspace_folders(task_id TEXT,local_path TEXT)')
+        for table in ('task_sessions','task_environments'):
+            self.sql('UPDATE '+table+' SET workspace_path=?',(str(checkout),))
+        self.sql('UPDATE executors_running SET worktree_path=?,metadata=?',
+                 (str(checkout),json.dumps({'original_workspace_path':str(checkout)})))
+        self.sql('INSERT INTO task_sessions SELECT ?,task_id,task_environment_id,state,?,workspace_path FROM task_sessions',
+                 (uid(31),uid(41)))
+        self.sql('INSERT INTO executors_running SELECT task_id,?,?,pid,local_pid,status,runtime,worktree_path,metadata FROM executors_running',
+                 (uid(31),uid(51)))
+        if scenario=='guard_drift':
+            guard=Path('/usr/local/bin/kandev-agent-guard');original=guard.read_bytes()
+            def restore_guard():
+                guard.chmod(0o755);guard.write_bytes(original);guard.chmod(0o555)
+            self.addCleanup(restore_guard)
+            guard.chmod(0o755);guard.write_bytes(original+b'\n');guard.chmod(0o555)
+        key=b'private-native-fixture-key'
+        endpoint=self.root/'native.sock'
+        child_code = '''import os,subprocess,json
+if os.environ.get('FIXTURE_SCENARIO')=='spoof_client':
+ os.environ.update(KANDEV_SESSION_ID='00000000-0000-0000-0000-00000000001f',KANDEV_INSTANCE_ID='00000000-0000-0000-0000-000000000033')
+r=subprocess.run(['/usr/local/bin/docker','kandev','task-lifecycle',os.environ['FIXTURE_TARGET']],capture_output=True,text=True,timeout=10)
+print(json.dumps({'returncode':r.returncode,'stdout':r.stdout,'stderr':r.stderr}),flush=True)
+'''
+        controller_code = '''import os,subprocess,sys
+sys.stdin.readline()
+command=['/usr/local/bin/kandev-agent-guard','--','/usr/bin/python3','-I','-c',sys.argv[1]]
+if os.environ.get('FIXTURE_SCENARIO')=='untrusted_parent':
+ command=['/usr/bin/python3','-I','-c','import subprocess,sys;sys.exit(subprocess.call(sys.argv[1:]))',*command]
+sys.exit(subprocess.call(command))
+'''
+        env={**os.environ,'HOME':'/data/home','KANDEV_TASK_ID':uid(10),'KANDEV_SESSION_ID':uid(30),'KANDEV_INSTANCE_ID':uid(50),
+             'KANDEV_DB':str(self.database),'KANDEV_COORDINATOR_SCOPE_AUDIT_LOG':str(self.base/'scope.jsonl'),
+             'KANDEV_AGENT_GUARD_ACTIVE':'1','KANDEV_AGENT_GUARD_SCOPE':'project',
+             'KANDEV_AGENT_DOCKER_ROOT':str(self.root),'KANDEV_AGENT_DOCKER_SOCKET':str(endpoint),
+             'KANDEV_AGENT_DOCKER_TOKEN':broker.expected_token(key,self.root),
+             'FIXTURE_TARGET':uid(13) if scenario=='foreign' else uid(12),'FIXTURE_SCENARIO':scenario}
+        if scenario=='wrong_execution':env['KANDEV_INSTANCE_ID']=uid(51)
+        if scenario=='missing_ids':env.pop('KANDEV_INSTANCE_ID')
+        if scenario=='wrong_workspace':env['KANDEV_WORKSPACE_ID']=uid(2)
+        with broker.ThreadedUnixServer(str(endpoint),broker.BrokerHandler) as server:
+            server.broker_key=key
+            thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+            child=None
+            try:
+                child=subprocess.Popen(['/usr/local/bin/agentctl','-I','-c',controller_code,child_code],
+                    cwd=checkout,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                self.sql('UPDATE executors_running SET pid=?,local_pid=?',(child.pid,child.pid))
+                if scenario=='duplicate_exact':
+                    self.sql('INSERT INTO executors_running SELECT * FROM executors_running WHERE session_id=?',(uid(30),))
+                before=self.snapshot()
+                stdout,stderr=child.communicate('go\n',timeout=15)
+                self.assertEqual(child.returncode,0,stderr)
+                self.assertEqual(stderr,'')
+                self.assertEqual(before,self.snapshot())
+                return json.loads(stdout)
+            finally:
+                if child is not None and child.poll() is None:
+                    child.kill();child.communicate(timeout=5)
+                server.shutdown();thread.join(timeout=5)
+                endpoint.unlink(missing_ok=True)
+
+    def test_native_shared_controller_uses_original_exact_guard(self):
+        result=self.native_shared_controller()
+        self.assertEqual(result['returncode'],0,result)
+        audit=json.loads((self.base/'audit.jsonl').read_text().splitlines()[-1])
+        self.assertEqual(audit['session_id'],uid(30));self.assertEqual(audit['execution_id'],uid(50))
+
+    def test_native_client_environment_cannot_choose_other_launch(self):
+        result=self.native_shared_controller('spoof_client')
+        self.assertEqual(result['returncode'],0,result)
+        audit=json.loads((self.base/'audit.jsonl').read_text().splitlines()[-1])
+        self.assertEqual(audit['session_id'],uid(30));self.assertEqual(audit['execution_id'],uid(50))
+
+    def test_native_wrong_execution_denied(self):
+        self.assertEqual(self.code(self.native_shared_controller('wrong_execution')),'ACCESS_DENIED')
+        self.assert_no_target_query()
+
+    def test_native_missing_ids_denied(self):
+        self.assertEqual(self.code(self.native_shared_controller('missing_ids')),'ACCESS_DENIED')
+        self.assert_no_target_query()
+
+    def test_native_duplicate_exact_launch_denied(self):
+        self.assertEqual(self.code(self.native_shared_controller('duplicate_exact')),'ACCESS_DENIED')
+        self.assert_no_target_query()
+
+    def test_native_untrusted_parent_denied(self):
+        self.assertEqual(self.code(self.native_shared_controller('untrusted_parent')),'ACCESS_DENIED')
+        self.assert_no_target_query()
+
+    def test_native_wrong_workspace_denied(self):
+        self.assertEqual(self.code(self.native_shared_controller('wrong_workspace')),'ACCESS_DENIED')
+        self.assert_no_target_query()
+
+    def test_native_guard_drift_denied(self):
+        self.assertEqual(self.code(self.native_shared_controller('guard_drift')),'ACCESS_DENIED')
+        self.assert_no_target_query()
+
+    def test_native_foreign_workspace_remains_masked(self):
+        result=self.native_shared_controller('foreign')
+        self.assertEqual(self.code(result),'TASK_NOT_FOUND_OR_INACCESSIBLE')
+        self.assertEqual(json.loads(result['stdout'])['error']['deletion_evidence'],'unproven')
 
     def test_wrong_registered_root_denied_before_target(self):
         self.assertEqual(self.code(self.execute(root=Path('/data/tasks/unregistered-fixture'))),'ACCESS_DENIED')

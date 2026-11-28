@@ -1,0 +1,17 @@
+{
+  "installed_caller_helper": "accepted",
+  "binding": {
+    "task_id": "f2949187-8689-4b64-a674-93ddd90a03b6",
+    "workspace_id": "d35ace87-2aae-4e9c-9114-f9899af7f64b",
+    "session_id": "1269fed2-9542-4bfc-acf0-f30da5af7596",
+    "incarnation": "5e547ad3-0814-43ab-a019-8c4079c2185d",
+    "environment_id": "6619eba0-01d0-4213-b4fd-d5ef2cf496b7",
+    "ownership_generation": 1,
+    "execution_id": "142721ed-187c-476a-914a-314a74b022c5",
+    "execution_workspace_path": "/data/tasks/coordinator-long-liv_hnr95fk5/coordinator"
+  },
+  "guard_pid": 6399,
+  "provider_pid": 7272,
+  "target_reads": 0,
+  "socket_owner_acceptance": "reserved to Root1269"
+}

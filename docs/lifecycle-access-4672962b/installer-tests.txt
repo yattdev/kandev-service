@@ -1,0 +1,10 @@
+test_changed_overlay_denied (__main__.OverlaySelectionTests.test_changed_overlay_denied) ... ok
+test_exact_reviewed_overlay (__main__.OverlaySelectionTests.test_exact_reviewed_overlay) ... ok
+test_legacy_selection_still_checks_source_digest (__main__.OverlaySelectionTests.test_legacy_selection_still_checks_source_digest) ... ok
+test_paths_and_nonstring_names_denied (__main__.OverlaySelectionTests.test_paths_and_nonstring_names_denied) ... ok
+test_symlink_even_to_same_directory_denied (__main__.OverlaySelectionTests.test_symlink_even_to_same_directory_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

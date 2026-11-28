@@ -1,0 +1,38 @@
+{"mode": "candidate", "public_code_sha256": {"kandev-agent-docker-broker": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91", "kandev-agent-docker-operations.py": "a5de96d68a8359df397261eb2c4a969a894606e1c3238627f1b32ad679e9b824", "kandev-test-worker.py": "6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96", "kandev-agent-guard": "73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f", "docker": "d05643a229d78f6cc724b1bc7a1a82904cd7f29ec40a0c61bd105caaff0bbd41", "kandev-agent-docker-client": "fc18ec0fc01645ee8908f026d3e113a729ff815ca008803a1cc4a5d8b3f85133"}, "synthetic_backend_controller": "copied public Python interpreter", "guard": "actual installed public script", "live_lifecycle_reads": 0, "engine_calls": 0, "authorization_function_mocks": 0}
+{"installed": true, "broker_sha256": "9514b692d9833fcc64c1978b7553c181c37e84625e645a0ad0521d4b2f298e91", "operations_sha256": "a5de96d68a8359df397261eb2c4a969a894606e1c3238627f1b32ad679e9b824", "fixture": "private namespaces; live /data /run /app hidden; copied public interpreter backend", "authorization_mocks": 0, "live_task_operations": 0, "real_engine_calls": 0, "restarts": 0}
+test_active_planless_read_preserves_all_tables (__main__.LifecycleTests.test_active_planless_read_preserves_all_tables) ... ok
+test_ambiguous_launch_has_no_sole_session_fallback (__main__.LifecycleTests.test_ambiguous_launch_has_no_sole_session_fallback) ... ok
+test_archived_caller_denied_before_target (__main__.LifecycleTests.test_archived_caller_denied_before_target) ... ok
+test_archived_plan_is_retained_without_content_read (__main__.LifecycleTests.test_archived_plan_is_retained_without_content_read) ... ok
+test_audit_failure_is_typed_and_does_not_leak_path (__main__.LifecycleTests.test_audit_failure_is_typed_and_does_not_leak_path) ... ok
+test_caller_revocation_during_read_discards_result (__main__.LifecycleTests.test_caller_revocation_during_read_discards_result) ... ok
+test_caller_storage_fault_is_not_missing (__main__.LifecycleTests.test_caller_storage_fault_is_not_missing) ... ok
+test_exited_original_peer_pidfd_denies_before_target (__main__.LifecycleTests.test_exited_original_peer_pidfd_denies_before_target) ... ok
+test_full_wrapper_hmac_pidfd_and_metadata_path (__main__.LifecycleTests.test_full_wrapper_hmac_pidfd_and_metadata_path) ... ok
+test_incarnation_change_during_read_discards_result (__main__.LifecycleTests.test_incarnation_change_during_read_discards_result) ... ok
+test_malformed_target_and_identity_override_are_rejected (__main__.LifecycleTests.test_malformed_target_and_identity_override_are_rejected) ... ok
+test_mismatched_session_environment_denied_before_target (__main__.LifecycleTests.test_mismatched_session_environment_denied_before_target) ... ok
+test_missing_and_both_foreign_workspaces_are_identically_masked (__main__.LifecycleTests.test_missing_and_both_foreign_workspaces_are_identically_masked) ... ok
+test_missing_socket_peer_denies_before_target (__main__.LifecycleTests.test_missing_socket_peer_denies_before_target) ... ok
+test_native_client_environment_cannot_choose_other_launch (__main__.LifecycleTests.test_native_client_environment_cannot_choose_other_launch) ... ok
+test_native_duplicate_exact_launch_denied (__main__.LifecycleTests.test_native_duplicate_exact_launch_denied) ... ok
+test_native_foreign_workspace_remains_masked (__main__.LifecycleTests.test_native_foreign_workspace_remains_masked) ... ok
+test_native_guard_drift_denied (__main__.LifecycleTests.test_native_guard_drift_denied) ... ok
+test_native_missing_ids_denied (__main__.LifecycleTests.test_native_missing_ids_denied) ... ok
+test_native_shared_controller_uses_original_exact_guard (__main__.LifecycleTests.test_native_shared_controller_uses_original_exact_guard) ... ok
+test_native_untrusted_parent_denied (__main__.LifecycleTests.test_native_untrusted_parent_denied) ... ok
+test_native_wrong_execution_denied (__main__.LifecycleTests.test_native_wrong_execution_denied) ... ok
+test_native_wrong_workspace_denied (__main__.LifecycleTests.test_native_wrong_workspace_denied) ... ok
+test_ordinary_task_denied_before_target (__main__.LifecycleTests.test_ordinary_task_denied_before_target) ... ok
+test_other_launch_pid_denied_before_target (__main__.LifecycleTests.test_other_launch_pid_denied_before_target) ... ok
+test_projection_bound (__main__.LifecycleTests.test_projection_bound) ... ok
+test_real_validator_custody_rejects_writable_copy (__main__.LifecycleTests.test_real_validator_custody_rejects_writable_copy) ... ok
+test_real_validator_pin_drift_is_unavailable (__main__.LifecycleTests.test_real_validator_pin_drift_is_unavailable) ... ok
+test_revoked_session_denied_before_target (__main__.LifecycleTests.test_revoked_session_denied_before_target) ... ok
+test_target_storage_fault_is_not_missing (__main__.LifecycleTests.test_target_storage_fault_is_not_missing) ... ok
+test_wrong_registered_root_denied_before_target (__main__.LifecycleTests.test_wrong_registered_root_denied_before_target) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 10.867s
+
+OK

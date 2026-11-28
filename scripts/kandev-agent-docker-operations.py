@@ -543,6 +543,7 @@ class VolumePreservation:
 class TaskLifecycle:
     """Read-only Coordinator metadata over the existing authenticated stream."""
     VALIDATOR_SHA256 = '6a09ebeb96429f955546cf8b30616cd287cf92fe36156ea54f7d7b843ad78a96'
+    GUARD_SHA256 = '73caa9ebd359e11b1047be861de0ddb2acc456fa166c450407a64af4f840b92f'
 
     def __init__(self, broker, root, stdin):
         self.b, self.root, self.stdin = broker, root, stdin
@@ -584,11 +585,42 @@ class TaskLifecycle:
                 process['userns'], exe.st_dev, exe.st_ino)
 
     def caller(self, validator, pid):
-        owner = validator['metadata'](self.b.KANDEV_DB, self.root,
-                                      ancestors=validator['ancestry'](pid))
+        chain = validator['ancestry'](pid)
+        hints, native, anchor_identity = None, None, None
+        # A shared agentctl PID is not a session identity. Only the original
+        # outer guard, directly launched by the trusted controller/backend,
+        # supplies native IDs. Never read the socket client's environment.
+        for anchor in chain.values():
+            if anchor['argv'][1:3] != [b'/usr/local/bin/kandev-agent-guard', b'--']:
+                continue
+            controller = chain.get(anchor['ppid'])
+            backend = chain.get(controller['ppid']) if controller else None
+            if not controller or not backend:
+                raise ValueError('native Coordinator ancestry is incomplete')
+            validator['native_executable'](anchor, '/usr/bin/bash')
+            validator['native_executable'](controller, '/usr/local/bin/agentctl')
+            validator['native_executable'](backend, '/app/apps/backend/bin/kandev', allow_service_owner=True)
+            if b'__backend' not in backend['argv'][:3]:
+                raise ValueError('native Coordinator backend differs')
+            broker = validator['process'](os.getpid())
+            if any(record[key] != broker[key] for record in (anchor, controller, backend)
+                   for key in ('mnt', 'pidns', 'userns')):
+                raise ValueError('native Coordinator namespaces differ')
+            if validator['native_file_hash']('/usr/local/bin/kandev-agent-guard') != self.GUARD_SHA256:
+                raise ValueError('native Coordinator guard differs')
+            with open('/proc/' + str(anchor['pid']) + '/environ', 'rb') as stream:
+                hints = validator['native_launch_ids'](stream.read(1024 * 1024 + 1))
+            native = {'execution_id': hints['execution_id'], 'controller_pid': controller['pid']}
+            anchor_identity = self.peer_identity(validator, anchor['pid'])
+            break
+        owner = validator['metadata'](self.b.KANDEV_DB, self.root, hints, chain, native=native)
+        if native is not None and owner['execution_id'] != native['execution_id']:
+            raise ValueError('native Coordinator execution differs')
         coordinator = self.b.coordinator_context(self.root)
         if any(owner[k] != coordinator[k] for k in ('task_id', 'workspace_id')):
             raise ValueError('Coordinator launch differs from registration')
+        if anchor_identity is not None:
+            owner['_lifecycle_anchor'] = anchor_identity
         return owner
 
     def target(self, workspace_id, task_id):

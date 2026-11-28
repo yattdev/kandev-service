@@ -1,0 +1,21 @@
+{
+  "base_commit": "737759e",
+  "base_sha256": "25fdd24aa6235215d312930b4137ebc5197372532ad6229daa215ef2eb0ee9cf",
+  "candidate_sha256": "a5de96d68a8359df397261eb2c4a969a894606e1c3238627f1b32ad679e9b824",
+  "source_sha256": "cce2397eeadc0eaa299471014c90f102614b52b90acfcc7f799d4428143c61a0",
+  "only_changed": "TaskLifecycle.caller plus pinned GUARD_SHA256",
+  "every_other_installed_byte_preserved": true,
+  "source_future_features_preserved_uninstalled": true,
+  "prior_fixes_preserved": [
+    "1daf optional WorkingDir",
+    "0297 native index capture",
+    "d6e9 scoped tag curation",
+    "806 completion capture",
+    "successful build history",
+    "immutable project/image admission",
+    "volume preservation",
+    "selected worker controls",
+    "typed lifecycle projection and masking"
+  ],
+  "binary_overlay_replacements": 0
+}
